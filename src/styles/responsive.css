@@ -1,0 +1,310 @@
+/* ==========================================================================
+   UNIFIED RESPONSIVE DESIGN SYSTEM
+   Breakpoints:
+   - Small mobile:   320px – 480px
+   - Large mobile:   481px – 767px
+   - Tablet / iPad:  768px – 1023px
+   - Small laptop:   1024px – 1279px
+   - Medium laptop:  1280px – 1439px
+   - Large laptop:   1440px – 1919px
+   - Desktop:        1920px+
+   ========================================================================== */
+
+/* 1. Global Box-Sizing & Overflow Protection */
+html {
+  font-size: 16px;
+  -webkit-text-size-adjust: 100%;
+  overflow-x: hidden;
+}
+
+body {
+  overflow-x: hidden;
+  min-width: 320px;
+}
+
+img, svg, video, canvas {
+  max-width: 100%;
+}
+
+/* 2. Fluid Typography (clamp) */
+h1, .page-title, .dashboard-header h1 {
+  font-size: clamp(1.25rem, 1.1rem + 0.8vw, 1.875rem);
+  line-height: 1.25;
+}
+
+h2 {
+  font-size: clamp(1.1rem, 1rem + 0.5vw, 1.5rem);
+  line-height: 1.3;
+}
+
+h3 {
+  font-size: clamp(0.95rem, 0.9rem + 0.35vw, 1.25rem);
+  line-height: 1.35;
+}
+
+/* 3. Global Flex/Grid Overflow Prevention */
+.main-content,
+.main-content > *,
+.page-content,
+.dashboard,
+.dashboard-container,
+.superadmin-dashboard,
+.principal-page-container,
+.wmn-page-container {
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+/* 4. Responsive Tables (Global) */
+.table-container,
+.table-wrapper,
+.table-responsive,
+.data-table-wrapper {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.table-container table,
+.table-wrapper table,
+.table-responsive table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+/* Keep action buttons accessible in tables */
+td .action-buttons,
+td .actions-cell,
+td .btn-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+}
+
+/* 5. Responsive Charts & Graphs */
+.recharts-responsive-container,
+.chart-container,
+.chart-card {
+  max-width: 100%;
+  min-width: 0;
+}
+
+/* 6. Responsive Modals & Popups */
+.modal-overlay,
+.modal-backdrop {
+  padding: 12px;
+  box-sizing: border-box;
+}
+
+.modal-content,
+.modal-box,
+.modal-dialog,
+.modal-card {
+  max-width: calc(100vw - 24px);
+  max-height: calc(100dvh - 24px);
+  overflow-y: auto;
+  box-sizing: border-box;
+}
+
+/* ==========================================================================
+   BREAKPOINT: Desktop Monitors (1920px and above)
+   ========================================================================== */
+@media (min-width: 1920px) {
+  .main-content {
+    padding: 24px 32px 36px;
+  }
+
+  .dashboard .stats-grid {
+    gap: 1.25rem;
+  }
+}
+
+/* ==========================================================================
+   BREAKPOINT: Large Laptop (1440px – 1919px)
+   ========================================================================== */
+@media (min-width: 1440px) and (max-width: 1919px) {
+  .main-content {
+    padding: 20px 26px 32px;
+  }
+}
+
+/* ==========================================================================
+   BREAKPOINT: Medium Laptop (1280px – 1439px)
+   ========================================================================== */
+@media (min-width: 1280px) and (max-width: 1439px) {
+  .main-content {
+    padding: 16px 20px 28px;
+  }
+
+  .dashboard .admin-kpi-value {
+    font-size: 1.3rem;
+  }
+}
+
+/* ==========================================================================
+   BREAKPOINT: Small Laptop (1024px – 1279px)
+   Compact sidebar (240px) so content area has plenty of breathing room
+   ========================================================================== */
+@media (min-width: 1024px) and (max-width: 1279px) {
+  .sidebar {
+    width: 240px;
+  }
+
+  .main-wrapper.sidebar-open {
+    margin-left: 240px;
+    width: calc(100% - 240px);
+  }
+
+  .main-content {
+    padding: 14px 16px 24px;
+  }
+
+  .navbar {
+    padding: 0 16px;
+    gap: 12px;
+  }
+
+  .dashboard .stats-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.85rem;
+  }
+
+  .dashboard-grid,
+  .charts-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ==========================================================================
+   BREAKPOINT: Tablet / iPad (768px – 1023px)
+   Sidebar acts as slide-over drawer so main content gets full 100% width
+   ========================================================================== */
+@media (max-width: 1023px) {
+  .main-wrapper,
+  .main-wrapper.sidebar-open {
+    margin-left: 0 !important;
+    width: 100% !important;
+  }
+
+  .sidebar {
+    z-index: 250;
+    box-shadow: 4px 0 24px rgba(15, 23, 42, 0.35);
+  }
+
+  .sidebar-close-btn {
+    display: flex !important;
+  }
+
+  .main-content {
+    padding: 14px 16px 32px;
+  }
+
+  .dashboard-header,
+  .page-header,
+  .header-actions {
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .filter-bar,
+  .toolbar,
+  .search-filter-bar {
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .dashboard .stats-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.75rem;
+  }
+
+  .form-grid,
+  .form-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* ==========================================================================
+   BREAKPOINT: Large Mobile (481px – 767px)
+   ========================================================================== */
+@media (max-width: 767px) {
+  .main-content {
+    padding: 12px 12px 48px;
+  }
+
+  .dashboard-header,
+  .page-header {
+    flex-direction: column;
+    align-items: flex-start !important;
+    gap: 10px;
+  }
+
+  .filter-bar,
+  .toolbar,
+  .search-filter-bar {
+    flex-direction: column;
+    align-items: stretch !important;
+  }
+
+  .filter-bar > *,
+  .toolbar > *,
+  .search-filter-bar > * {
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+
+  .form-grid,
+  .form-row {
+    grid-template-columns: 1fr !important;
+  }
+
+  .col-span-2 {
+    grid-column: span 1 !important;
+  }
+
+  .table-container th,
+  .table-container td,
+  .table-wrapper th,
+  .table-wrapper td {
+    padding: 10px 8px;
+    font-size: 0.82rem;
+  }
+}
+
+/* ==========================================================================
+   BREAKPOINT: Small Mobile (320px – 480px)
+   ========================================================================== */
+@media (max-width: 480px) {
+  .main-content {
+    padding: 8px 8px 48px;
+  }
+
+  .dashboard .stats-grid {
+    grid-template-columns: 1fr !important;
+    gap: 0.65rem;
+  }
+
+  .dashboard .admin-kpi-card {
+    padding: 0.75rem 0.9rem;
+    min-height: 92px;
+  }
+
+  .dashboard .admin-kpi-value {
+    font-size: 1.25rem;
+  }
+
+  .modal-content,
+  .modal-box,
+  .modal-dialog {
+    padding: 14px !important;
+    border-radius: 12px !important;
+  }
+
+  button,
+  .btn {
+    max-width: 100%;
+  }
+}

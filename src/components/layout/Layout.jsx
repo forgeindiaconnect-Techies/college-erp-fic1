@@ -16,7 +16,7 @@ const LOCKED_MODULES = [
 ];
 
 const Layout = () => {
-  const [sidebarOpen, setSidebarOpen] = useState(window.innerWidth > 768);
+  const [sidebarOpen, setSidebarOpen] = useState(window.innerWidth >= 1024);
   const [subscription, setSubscription] = useState(null);
   const [loading, setLoading] = useState(true);
   const location = useLocation();
