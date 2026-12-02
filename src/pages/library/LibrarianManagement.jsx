@@ -7,6 +7,7 @@ import {
 } from 'lucide-react';
 import { getLibrarians, createLibrarian, updateLibrarian, deleteLibrarian } from '../../api/index';
 import useRealtimeSync from '../../hooks/useRealtimeSync';
+import { cleanPhoneInput, cleanEmailInput, getMobileValidationError, getEmailValidationError } from '../../utils/validationHelper';
 import './LibrarianManagement.css';
 
 const EMPTY_FORM = {
@@ -133,6 +134,13 @@ const LibrarianManagement = () => {
     if (!editTarget && (!form.password || !form.password.trim())) {
       showToast('Portal Password is required for new accounts', 'warning');
       return;
+    }
+    if (form.phone && form.phone.trim()) {
+      const phoneErr = getMobileValidationError(form.phone, 'Contact Phone', false);
+      if (phoneErr) {
+        showToast(phoneErr, 'error');
+        return;
+      }
     }
 
     try {
@@ -511,10 +519,12 @@ const LibrarianManagement = () => {
                   <div className="fld">
                     <label><Phone size={13} /> Contact Phone</label>
                     <input
-                      type="text"
+                      type="tel"
+                      maxLength={10}
+                      inputMode="numeric"
                       placeholder="e.g. 9876543210"
                       value={form.phone}
-                      onChange={(e) => setForm(prev => ({ ...prev, phone: e.target.value }))}
+                      onChange={(e) => setForm(prev => ({ ...prev, phone: cleanPhoneInput(e.target.value) }))}
                       autoComplete="off"
                     />
                   </div>
@@ -554,11 +564,11 @@ const LibrarianManagement = () => {
                 </div>
               </div>
 
-              <div className="modal-ft">
-                <button type="button" className="btn-ghost" onClick={closeModal}>
+              <div className="modal-ft" style={{ padding: '16px 24px 24px', marginBottom: '8px', display: 'flex', justifyContent: 'flex-end', alignItems: 'center', gap: '12px', borderTop: '1px solid var(--border-color, #e2e8f0)', flexShrink: 0 }}>
+                <button type="button" className="btn-ghost" onClick={closeModal} style={{ height: '40px', padding: '0 18px', display: 'inline-flex', alignItems: 'center', justifyContent: 'center', margin: 0, borderRadius: '8px' }}>
                   Cancel
                 </button>
-                <button type="submit" className="btn-primary shadow-glow">
+                <button type="submit" className="btn-primary shadow-glow" style={{ height: '40px', padding: '0 20px', display: 'inline-flex', alignItems: 'center', justifyContent: 'center', margin: 0, borderRadius: '8px' }}>
                   {editTarget ? 'Save Changes' : 'Create Credentials'}
                 </button>
               </div>

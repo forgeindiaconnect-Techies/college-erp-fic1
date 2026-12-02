@@ -30,7 +30,7 @@ const AddBookModal = ({
         <form onSubmit={onSubmit} className="lib-modal-form">
           <div className="form-grid">
             <div className="form-group">
-              <label className="text-xs font-bold text-muted">Book ID / Code *</label>
+              <label className="text-xs font-bold text-muted">Book ID / Code <span className="req">*</span></label>
               <input 
                 type="text" 
                 required 
@@ -40,7 +40,7 @@ const AddBookModal = ({
               />
             </div>
             <div className="form-group">
-              <label className="text-xs font-bold text-muted">Book Title *</label>
+              <label className="text-xs font-bold text-muted">Book Title <span className="req">*</span></label>
               <input 
                 type="text" 
                 required 
@@ -53,7 +53,7 @@ const AddBookModal = ({
 
           <div className="form-grid">
             <div className="form-group">
-              <label className="text-xs font-bold text-muted">Author(s) *</label>
+              <label className="text-xs font-bold text-muted">Author(s) <span className="req">*</span></label>
               <input 
                 type="text" 
                 required 
@@ -77,7 +77,7 @@ const AddBookModal = ({
           <div className="form-grid">
             <div className="form-group">
               <label className="text-xs font-bold text-muted flex items-center gap-1">
-                <Building size={14} className="text-primary" /> Department *
+                <Building size={14} className="text-primary" /> Department <span className="req">*</span>
               </label>
               <select 
                 required 
@@ -101,7 +101,7 @@ const AddBookModal = ({
 
             <div className="form-group">
               <label className="text-xs font-bold text-muted flex items-center gap-1">
-                <GraduationCap size={14} className="text-primary" /> Course / Category *
+                <GraduationCap size={14} className="text-primary" /> Course / Category <span className="req">*</span>
               </label>
               <select 
                 required 
@@ -129,7 +129,7 @@ const AddBookModal = ({
               />
             </div>
             <div className="form-group">
-              <label className="text-xs font-bold text-muted">Initial Total Copies *</label>
+              <label className="text-xs font-bold text-muted">Initial Total Copies <span className="req">*</span></label>
               <input 
                 type="number" 
                 min="1" 

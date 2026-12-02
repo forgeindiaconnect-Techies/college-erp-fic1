@@ -3,6 +3,7 @@ import bcrypt from 'bcryptjs';
 import User from '../models/User.js';
 import { protect, authorize, checkSubscription } from '../middleware/authMiddleware.js';
 import { sendNotification } from '../utils/notificationHelper.js';
+import { validateMobileNumber } from '../utils/validationHelper.js';
 
 const router = express.Router();
 
@@ -24,9 +25,21 @@ router.get('/', protect, authorize('Admin', 'Super Admin'), async (req, res) => 
 router.post('/', protect, authorize('Admin', 'Super Admin'), checkSubscription, async (req, res) => {
   try {
     const { name, email, phone, password, employeeId, referenceId } = req.body;
+    if (phone !== undefined && phone !== null && String(phone).trim()) {
+      const phoneCheck = validateMobileNumber(phone, 'Contact Phone', false);
+      if (!phoneCheck.isValid) {
+        return res.status(400).json({ message: phoneCheck.message });
+      }
+    }
     
     if (!email || !password || !name) {
       return res.status(400).json({ message: 'Name, email, and password are required' });
+    }
+    if (phone && String(phone).trim()) {
+      const phoneCheck = validateMobileNumber(phone, 'Contact Phone', false);
+      if (!phoneCheck.isValid) {
+        return res.status(400).json({ message: phoneCheck.message });
+      }
     }
 
     let userExists = await User.findOne({ email: { $regex: new RegExp(`^${email.trim()}$`, 'i') } });
@@ -102,6 +115,12 @@ router.put('/:id', protect, authorize('Admin', 'Super Admin'), checkSubscription
     }
 
     const { name, email, phone, password, employeeId, referenceId } = req.body;
+    if (phone !== undefined && phone !== null && String(phone).trim()) {
+      const phoneCheck = validateMobileNumber(phone, 'Contact Phone', false);
+      if (!phoneCheck.isValid) {
+        return res.status(400).json({ message: phoneCheck.message });
+      }
+    }
 
     if (name) user.name = name.trim();
     if (email) user.email = email.trim().toLowerCase();

@@ -5,6 +5,7 @@ import {
 } from 'lucide-react';
 import { getAccountsOfficers, createAccountsOfficer, deleteAccountsOfficer } from '../../api/index';
 import useRealtimeSync from '../../hooks/useRealtimeSync';
+import { cleanPhoneInput, cleanEmailInput, getMobileValidationError, getEmailValidationError } from '../../utils/validationHelper';
 import '../admin/UserManagementCommon.css';
 
 const EMPTY_FORM = {
@@ -56,6 +57,18 @@ const AccountsOfficerManagement = () => {
     if (!formData.name.trim() || !formData.email.trim() || !formData.password.trim()) {
       alert('Name, Email, and Password are required.');
       return;
+    }
+    const emailErr = getEmailValidationError(formData.email, 'Login Email');
+    if (emailErr) {
+      alert(emailErr);
+      return;
+    }
+    if (formData.phone && formData.phone.trim()) {
+      const phoneErr = getMobileValidationError(formData.phone, 'Contact Phone', false);
+      if (phoneErr) {
+        alert(phoneErr);
+        return;
+      }
     }
 
     try {
@@ -352,7 +365,7 @@ const AccountsOfficerManagement = () => {
                     type="email"
                     placeholder="e.g. accounts@college.edu"
                     value={formData.email}
-                    onChange={(e) => setFormData(prev => ({ ...prev, email: e.target.value }))}
+                    onChange={(e) => setFormData(prev => ({ ...prev, email: cleanEmailInput(e.target.value) }))}
                     required
                     className="mgmt-form-input"
                   />
@@ -385,10 +398,12 @@ const AccountsOfficerManagement = () => {
               <div className="mgmt-form-field">
                 <label>Contact Phone</label>
                 <input
-                  type="text"
+                  type="tel"
+                  maxLength={10}
+                  inputMode="numeric"
                   placeholder="e.g. 9876543210"
                   value={formData.phone}
-                  onChange={(e) => setFormData(prev => ({ ...prev, phone: e.target.value }))}
+                  onChange={(e) => setFormData(prev => ({ ...prev, phone: cleanPhoneInput(e.target.value) }))}
                   className="mgmt-form-input"
                 />
               </div>

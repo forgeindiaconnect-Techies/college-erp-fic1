@@ -11,6 +11,13 @@
  * - Mongoose Global Context Plugin & Query Interception
  */
 
+import dns from 'dns';
+try {
+  dns.setServers(['8.8.8.8', '8.8.4.4']);
+  if (dns.setDefaultResultOrder) dns.setDefaultResultOrder('ipv4first');
+} catch (e) {}
+import dotenv from 'dotenv';
+dotenv.config({ path: 'backend/.env' });
 import mongoose from 'mongoose';
 import { context } from '../context.js';
 import College from '../models/College.js';
@@ -25,7 +32,7 @@ import Fee from '../models/Fee.js';
 import Mark from '../models/Mark.js';
 import CampusPerson from '../models/CampusPerson.js';
 
-const MONGO_URI = process.env.MONGODB_URI || 'mongodb://127.0.0.1:27017/college_erp';
+const MONGO_URI = process.env.MONGO_URI || process.env.MONGODB_URI || 'mongodb://127.0.0.1:27017/college_erp';
 
 async function runTests() {
   console.log('🔄 Connecting to MongoDB at', MONGO_URI);

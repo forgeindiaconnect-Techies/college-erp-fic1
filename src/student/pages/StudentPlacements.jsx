@@ -697,6 +697,7 @@ const StudentPlacements = () => {
                         onClick={() => handleApply(job)}
                         disabled={submitting}
                         className="btn-placement-apply"
+                        style={{ background: 'linear-gradient(135deg, #1e3a8a 0%, #1d4ed8 100%)', color: '#ffffff' }}
                       >
                         Apply Now
                       </button>

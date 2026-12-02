@@ -10,7 +10,7 @@ router.get('/', protect, collegeScope, async (req, res) => {
   const filter = {};
   
   const collegeId = req.collegeId || req.user?.collegeId || req.user?.tenantId;
-  if (req.user?.role !== 'Super Admin' && collegeId && collegeId !== 'system') {
+  if (collegeId && collegeId !== 'system') {
     filter.$or = [{ collegeId }, { tenantId: collegeId }];
   }
   

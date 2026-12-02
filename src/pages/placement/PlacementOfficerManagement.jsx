@@ -7,6 +7,7 @@ import {
 } from 'lucide-react';
 import { getPlacementOfficers, createPlacementOfficer, updatePlacementOfficer, deletePlacementOfficer } from '../../api/index';
 import useRealtimeSync from '../../hooks/useRealtimeSync';
+import { cleanPhoneInput, cleanEmailInput, getMobileValidationError, getEmailValidationError } from '../../utils/validationHelper';
 import './PlacementOfficerManagement.css';
 
 const EMPTY_FORM = {

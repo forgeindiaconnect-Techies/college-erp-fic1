@@ -6,7 +6,7 @@ import {
 } from 'lucide-react';
 import { getStudents, createStudent, updateStudent, deleteStudent, getDepartments } from '../../api/index';
 import useRealtimeSync from '../../hooks/useRealtimeSync';
-import { cleanPhoneInput, cleanEmailInput, getMobileValidationError, getEmailValidationError } from '../../utils/validationHelper';
+import { cleanPhoneInput, cleanEmailInput, getMobileValidationError, getEmailValidationError, cleanAadhaarInput, getAadhaarValidationError } from '../../utils/validationHelper';
 import './StudentManagement.css';
 
 const SEMESTERS  = ['Sem 1','Sem 2','Sem 3','Sem 4','Sem 5','Sem 6','Sem 7','Sem 8'];
@@ -185,6 +185,10 @@ const StudentManagement = () => {
     if (form.guardianPhone && form.guardianPhone.trim()) {
       const guardianErr = getMobileValidationError(form.guardianPhone, 'Guardian mobile number');
       if (guardianErr) e.guardianPhone = guardianErr;
+    }
+    if (form.idNumber && form.idNumber.trim()) {
+      const aadharErr = getAadhaarValidationError(form.idNumber, 'Aadhar/ID Number', false);
+      if (aadharErr) e.idNumber = aadharErr;
     }
     if (!form.dept)              e.dept       = 'Select a department';
     if (!form.sem)               e.sem        = 'Select a semester';
@@ -605,7 +609,8 @@ const StudentManagement = () => {
                   {/* Aadhar/ID Number */}
                   <div className="fld">
                     <label>Aadhar/ID Number</label>
-                    <input type="text" placeholder="ID Number" {...field('idNumber')} />
+                    <input type="tel" maxLength={12} inputMode="numeric" placeholder="12-digit Aadhar Number" value={form.idNumber || ''} onChange={(e) => { setForm(p => ({ ...p, idNumber: cleanAadhaarInput(e.target.value) })); if (formErrors.idNumber) setFormErrors(p => ({ ...p, idNumber: '' })); }} />
+                    {formErrors.idNumber && <span className="err-msg">{formErrors.idNumber}</span>}
                   </div>
 
                   {/* Date of Birth */}

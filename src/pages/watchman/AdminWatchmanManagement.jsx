@@ -604,7 +604,11 @@ const AdminWatchmanManagement = () => {
       {/* ═════════════════════════════════════════════════════════════════════ */}
       {addModalOpen && (
         <div className="wmn-modal-overlay" onClick={() => !submitting && setAddModalOpen(false)}>
-          <div className="wmn-modal-dialog" onClick={(e) => e.stopPropagation()}>
+          <div
+            className="wmn-modal-dialog"
+            style={{ backgroundColor: 'var(--bg-card, #ffffff)', borderRadius: '14px', boxShadow: '0 20px 50px rgba(15, 23, 42, 0.28)', width: '100%', maxWidth: '520px', maxHeight: 'calc(100dvh - 24px)', overflowY: 'auto' }}
+            onClick={(e) => e.stopPropagation()}
+          >
             <div className="wmn-modal-header">
               <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
                 <div style={{ width: '36px', height: '36px', borderRadius: '8px', background: '#eff6ff', color: '#2563eb', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
@@ -716,10 +720,11 @@ const AdminWatchmanManagement = () => {
 
                     <div className="wmn-form-group">
                       <label className="wmn-form-label">Portal Password *</label>
-                      <div className="wmn-password-input-wrap">
+                      <div className="wmn-password-input-wrap" style={{ position: 'relative', display: 'flex', alignItems: 'center' }}>
                         <input
                           type={showPassword ? 'text' : 'password'}
                           className="wmn-form-input"
+                          style={{ paddingRight: '38px', width: '100%' }}
                           placeholder="Temporary login password"
                           value={form.password}
                           onChange={(e) => setForm({ ...form, password: e.target.value })}
@@ -728,6 +733,7 @@ const AdminWatchmanManagement = () => {
                         <button
                           type="button"
                           className="wmn-password-toggle-btn"
+                          style={{ position: 'absolute', right: '10px', background: 'transparent', border: 'none', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#64748b', padding: '4px' }}
                           onClick={() => setShowPassword(!showPassword)}
                         >
                           {showPassword ? <EyeOff size={16} /> : <Eye size={16} />}

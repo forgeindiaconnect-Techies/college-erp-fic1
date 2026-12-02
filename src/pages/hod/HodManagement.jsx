@@ -3,6 +3,7 @@ import { Plus, Search, Edit2, Trash2, X, GraduationCap, Mail, Phone, CheckCircle
 import { getStaff, createStaff, updateStaff, deleteStaff, getDepartments, createUser } from '../../api/index';
 import useRealtimeSync from '../../hooks/useRealtimeSync';
 import CustomSelect from '../../components/CustomSelect';
+import { cleanPhoneInput, cleanEmailInput, getMobileValidationError, getEmailValidationError } from '../../utils/validationHelper';
 import './HodManagement.css';
 
 const EMPTY_FORM = {
@@ -132,6 +133,18 @@ const HodManagement = () => {
     if (!form.email || !form.email.trim()) {
       alert("Please provide the HOD's Email Address before saving.");
       return;
+    }
+    const emailErr = getEmailValidationError(form.email, 'HOD Email');
+    if (emailErr) {
+      alert(emailErr);
+      return;
+    }
+    if (form.phone && form.phone.trim()) {
+      const phoneErr = getMobileValidationError(form.phone, 'Phone Number', false);
+      if (phoneErr) {
+        alert(phoneErr);
+        return;
+      }
     }
 
     if (!editTarget && !form.password?.trim()) {

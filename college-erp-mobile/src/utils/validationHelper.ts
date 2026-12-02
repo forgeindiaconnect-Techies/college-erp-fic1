@@ -39,6 +39,9 @@ export const cleanPhoneInput = (val: string): string => {
     digits = digits.slice(1);
   }
 
+  // Strip leading digits that are not 6, 7, 8, or 9
+  digits = digits.replace(/^[^6-9]+/, '');
+
   // Cap at 10 digits max
   return digits.slice(0, 10);
 };
@@ -48,8 +51,15 @@ export const cleanPhoneInput = (val: string): string => {
  */
 export const isValidMobile = (phone: string): boolean => {
   if (!phone) return false;
-  const cleaned = cleanPhoneInput(phone);
-  return INDIAN_MOBILE_REGEX.test(cleaned);
+  const raw = String(phone).trim();
+  if (/[a-zA-Z]/.test(raw)) return false;
+  let digits = raw.replace(/\D/g, '');
+  if (digits.length === 12 && digits.startsWith('91') && /^[6-9]/.test(digits.slice(2))) {
+    digits = digits.slice(2);
+  } else if (digits.length === 11 && digits.startsWith('0') && /^[6-9]/.test(digits.slice(1))) {
+    digits = digits.slice(1);
+  }
+  return INDIAN_MOBILE_REGEX.test(digits);
 };
 
 /**
@@ -66,7 +76,12 @@ export const getMobileValidationError = (phone: string, fieldName: string = 'Mob
     return `${fieldName} must contain numbers only without alphabets or special characters.`;
   }
 
-  const cleaned = cleanPhoneInput(raw);
+  let cleaned = raw.replace(/\D/g, '');
+  if (cleaned.length === 12 && cleaned.startsWith('91') && /^[6-9]/.test(cleaned.slice(2))) {
+    cleaned = cleaned.slice(2);
+  } else if (cleaned.length === 11 && cleaned.startsWith('0') && /^[6-9]/.test(cleaned.slice(1))) {
+    cleaned = cleaned.slice(1);
+  }
 
   if (cleaned.length === 0) {
     if (!required) return '';
@@ -74,7 +89,7 @@ export const getMobileValidationError = (phone: string, fieldName: string = 'Mob
   }
 
   if (!/^[6-9]/.test(cleaned)) {
-    return `${fieldName} must start with 6, 7, 8, or 9 (numbers starting with 1, 2, 3, 4, or 5 are not accepted).`;
+    return `${fieldName} must start with 6, 7, 8, or 9 (numbers starting with 0, 1, 2, 3, 4, or 5 are not accepted).`;
   }
 
   if (cleaned.length !== 10) {
@@ -249,6 +264,39 @@ export const formatDueDateAndTime = (dueDateRaw?: any, customTime?: string): For
       isOverdue: false,
     };
   }
+};
+
+// ── Strict Aadhaar Number Validation (Exactly 12 numeric digits) ─────────────
+export const AADHAAR_REGEX = /^\d{12}$/;
+
+export const cleanAadhaarInput = (val: string): string => {
+  if (!val) return '';
+  return String(val).replace(/\D/g, '').slice(0, 12);
+};
+
+export const isValidAadhaar = (aadhaar: string): boolean => {
+  if (!aadhaar) return false;
+  const raw = String(aadhaar).trim();
+  if (/[^0-9]/.test(raw)) return false;
+  return AADHAAR_REGEX.test(raw);
+};
+
+export const getAadhaarValidationError = (aadhaar: string, fieldName: string = 'Aadhaar number', required: boolean = true): string => {
+  if (!aadhaar || !String(aadhaar).trim()) {
+    if (!required) return '';
+    return `${fieldName} is required.`;
+  }
+
+  const raw = String(aadhaar).trim();
+  if (/[^0-9]/.test(raw)) {
+    return `${fieldName} must contain only 12 numeric digits without spaces, alphabets, or special characters.`;
+  }
+
+  if (raw.length !== 12) {
+    return `${fieldName} must contain exactly 12 digits (currently ${raw.length} digit${raw.length === 1 ? '' : 's'}).`;
+  }
+
+  return '';
 };
 
 

@@ -42,7 +42,7 @@ import {
   createFee
 } from '../../api/index';
 import useRealtimeSync, { emitERPDataUpdate } from '../../hooks/useRealtimeSync';
-import { cleanPhoneInput, cleanEmailInput, isValidMobile, getMobileValidationError, isValidEmail, getEmailValidationError } from '../../utils/validationHelper';
+import { cleanPhoneInput, cleanEmailInput, isValidMobile, getMobileValidationError, isValidEmail, getEmailValidationError, cleanAadhaarInput, getAadhaarValidationError } from '../../utils/validationHelper';
 import './StudentRegistration.css';
 
 const getDepartmentDegree = (deptName) => {
@@ -1277,11 +1277,13 @@ const StudentRegistration = () => {
                 <div className="erp-field">
                   <label className="erp-field-label">Aadhar Number</label>
                   <input 
-                    type="text" 
+                    type="tel" 
+                    maxLength={12}
+                    inputMode="numeric"
                     className="erp-input" 
                     placeholder="12-digit UID"
                     value={form.aadharNo} 
-                    onChange={(e) => handleChange('aadharNo', e.target.value)} 
+                    onChange={(e) => handleChange('aadharNo', cleanAadhaarInput(e.target.value))} 
                   />
                 </div>
 

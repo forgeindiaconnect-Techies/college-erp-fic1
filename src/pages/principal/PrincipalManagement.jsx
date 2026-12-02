@@ -5,6 +5,7 @@ import {
 } from 'lucide-react';
 import { getUsers, createUser, deleteUser } from '../../api/index';
 import useRealtimeSync from '../../hooks/useRealtimeSync';
+import { cleanPhoneInput, cleanEmailInput, getMobileValidationError, getEmailValidationError } from '../../utils/validationHelper';
 import '../admin/UserManagementCommon.css';
 
 const EMPTY_FORM = {
@@ -60,6 +61,18 @@ const PrincipalManagement = () => {
     if (!form.name.trim() || !form.email.trim() || !form.password.trim()) {
       alert('Name, Email and Password are required.');
       return;
+    }
+    const emailErr = getEmailValidationError(form.email, 'Login Email');
+    if (emailErr) {
+      alert(emailErr);
+      return;
+    }
+    if (form.phone && form.phone.trim()) {
+      const phoneErr = getMobileValidationError(form.phone, 'Contact Phone', false);
+      if (phoneErr) {
+        alert(phoneErr);
+        return;
+      }
     }
 
     try {
@@ -395,10 +408,12 @@ const PrincipalManagement = () => {
               <div className="mgmt-form-field">
                 <label>Contact Phone</label>
                 <input
-                  type="text"
+                  type="tel"
+                  maxLength={10}
+                  inputMode="numeric"
                   placeholder="e.g. 9876543210"
                   value={form.phone}
-                  onChange={(e) => setForm(prev => ({ ...prev, phone: e.target.value }))}
+                  onChange={(e) => setForm(prev => ({ ...prev, phone: cleanPhoneInput(e.target.value) }))}
                   className="mgmt-form-input"
                 />
               </div>

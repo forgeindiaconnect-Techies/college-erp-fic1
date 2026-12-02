@@ -430,19 +430,19 @@ const StudentFees = () => {
           <div className="kpi-content">
             <span className="kpi-label">Standard Gross Fee</span>
             <h3 className="kpi-value">₹{grossFee.toLocaleString('en-IN')}</h3>
-            <span className="kpi-sub info">Institutional Assessment</span>
+            <span className="kpi-sub text-muted">Institutional Assessment</span>
           </div>
         </div>
 
         {/* Card 2: Concessions & Scholarships */}
         <div className="erp-kpi-card">
-          <div className="kpi-icon-wrap purple">
+          <div className="kpi-icon-wrap blue">
             <Award size={20} />
           </div>
           <div className="kpi-content">
             <span className="kpi-label">Sanctioned Concessions</span>
-            <h3 className="kpi-value text-purple">-₹{totalConcessions.toLocaleString('en-IN')}</h3>
-            <span className="kpi-sub success">
+            <h3 className="kpi-value">-₹{totalConcessions.toLocaleString('en-IN')}</h3>
+            <span className="kpi-sub text-muted">
               {totalConcessions > 0 ? 'Scholarship & Quota applied' : 'No waivers applied'}
             </span>
           </div>
@@ -450,7 +450,7 @@ const StudentFees = () => {
 
         {/* Card 3: Net Payable */}
         <div className="erp-kpi-card">
-          <div className="kpi-icon-wrap indigo">
+          <div className="kpi-icon-wrap blue">
             <DollarSign size={20} />
           </div>
           <div className="kpi-content">
@@ -462,7 +462,7 @@ const StudentFees = () => {
 
         {/* Card 4: Total Paid to Date */}
         <div className="erp-kpi-card">
-          <div className="kpi-icon-wrap green">
+          <div className="kpi-icon-wrap blue">
             <CheckCircle2 size={20} />
           </div>
           <div className="kpi-content">
@@ -470,7 +470,7 @@ const StudentFees = () => {
               <span className="kpi-label">Total Paid to Date</span>
               <span className="kpi-tag-success">{paymentProgressPercent}% Paid</span>
             </div>
-            <h3 className="kpi-value text-success">₹{paidAmount.toLocaleString('en-IN')}</h3>
+            <h3 className="kpi-value">₹{paidAmount.toLocaleString('en-IN')}</h3>
             <div className="erp-mini-progress">
               <div 
                 className="erp-mini-progress-bar" 
@@ -481,8 +481,8 @@ const StudentFees = () => {
         </div>
 
         {/* Card 5: Net Outstanding Due */}
-        <div className={`erp-kpi-card highlight ${isFullyPaid ? 'cleared' : (paidAmount > 0 ? 'partial' : 'due')}`}>
-          <div className={`kpi-icon-wrap ${isFullyPaid ? 'green' : 'amber'}`}>
+        <div className="erp-kpi-card">
+          <div className="kpi-icon-wrap blue">
             {isFullyPaid ? <ShieldCheck size={20} /> : <AlertTriangle size={20} />}
           </div>
           <div className="kpi-content">

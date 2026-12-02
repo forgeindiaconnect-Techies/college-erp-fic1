@@ -875,11 +875,11 @@ const FeeStructure = () => {
   };
 
   return (
-    <div className="fee-structure-page" style={{ padding: "24px 32px", maxWidth: "1680px", margin: "0 auto", color: "#1e293b", fontFamily: "'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" }}>
+    <div className="fee-structure-page" style={{ padding: "12px 16px", maxWidth: "1680px", margin: "0 auto", color: "#1e293b", fontFamily: "'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" }}>
       
       {/* ── ERP Breadcrumb & Header ── */}
-      <div className="fs-header-card" style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", flexWrap: "wrap", gap: "16px", marginBottom: "22px" }}>
-        <div>
+      <div className="fs-header-card" style={{ display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: "16px", marginBottom: "18px" }}>
+        <div style={{ flex: "1 1 320px", minWidth: 0 }}>
           <div style={{ display: "flex", alignItems: "center", gap: "6px", fontSize: "12px", color: "#64748b", fontWeight: "600", marginBottom: "8px", textTransform: "uppercase", letterSpacing: "0.6px" }}>
             <span>Finance & Accounts</span>
             <ChevronRight size={13} />

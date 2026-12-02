@@ -233,7 +233,7 @@ router.post('/', protect, authorize('Admin', 'Sub Admin', 'Principal', 'HOD', 'A
         { mobile: phone10 },
         { mobile: cleanPhone }
       ],
-      ...(collegeId && collegeId !== 'unassigned_college' ? { $or: [{ collegeId }, { tenantId: collegeId }] } : {})
+      ...(collegeId && collegeId !== 'unassigned_college' ? { $and: [{ $or: [{ collegeId }, { tenantId: collegeId }] }] } : {})
     });
 
     if (duplicatePhoneStudent) {

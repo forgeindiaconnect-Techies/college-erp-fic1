@@ -11,6 +11,13 @@
    ========================================================================== */
 
 /* 1. Global Box-Sizing & Overflow Protection */
+.req,
+.required-star,
+label .req {
+  color: #ef4444 !important;
+  font-weight: 700;
+}
+
 html {
   font-size: 16px;
   -webkit-text-size-adjust: 100%;
@@ -54,6 +61,23 @@ h3 {
   min-width: 0;
   max-width: 100%;
   box-sizing: border-box;
+}
+
+/* Flexible filter/search bars across all modules */
+.filters-row,
+.filter-bar,
+.lib-filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.filters-row .search-box,
+.filter-bar .search-box,
+.lib-filter-bar .search-box {
+  flex: 1 1 240px;
+  min-width: 200px;
 }
 
 /* 4. Responsive Tables (Global) */
@@ -110,33 +134,45 @@ td .btn-group {
 }
 
 /* ==========================================================================
-   BREAKPOINT: Desktop Monitors (1920px and above)
+   BREAKPOINT: Large Laptop & Desktop (1441px and above)
    ========================================================================== */
-@media (min-width: 1920px) {
+@media (min-width: 1441px) {
   .main-content {
-    padding: 24px 32px 36px;
+    padding: 20px 26px 28px;
+  }
+
+  .dashboard {
+    gap: 1.5rem;
   }
 
   .dashboard .stats-grid {
+    gap: 1rem;
+  }
+}
+
+/* ==========================================================================
+   BREAKPOINT: Medium Laptop (1281px – 1440px)
+   ========================================================================== */
+@media (min-width: 1281px) and (max-width: 1440px) {
+  .sidebar {
+    width: 256px;
+  }
+
+  .main-wrapper.sidebar-open {
+    margin-left: 256px;
+    width: calc(100% - 256px);
+  }
+
+  .main-content {
+    padding: 16px 20px 24px;
+  }
+
+  .dashboard {
     gap: 1.25rem;
   }
-}
 
-/* ==========================================================================
-   BREAKPOINT: Large Laptop (1440px – 1919px)
-   ========================================================================== */
-@media (min-width: 1440px) and (max-width: 1919px) {
-  .main-content {
-    padding: 20px 26px 32px;
-  }
-}
-
-/* ==========================================================================
-   BREAKPOINT: Medium Laptop (1280px – 1439px)
-   ========================================================================== */
-@media (min-width: 1280px) and (max-width: 1439px) {
-  .main-content {
-    padding: 16px 20px 28px;
+  .dashboard .stats-grid {
+    gap: 0.85rem;
   }
 
   .dashboard .admin-kpi-value {
@@ -145,21 +181,21 @@ td .btn-group {
 }
 
 /* ==========================================================================
-   BREAKPOINT: Small Laptop (1024px – 1279px)
-   Compact sidebar (240px) so content area has plenty of breathing room
+   BREAKPOINT: Small Laptop (1024px – 1280px)
+   Compact sidebar (236px) and tighter spacing to prevent empty gaps
    ========================================================================== */
-@media (min-width: 1024px) and (max-width: 1279px) {
+@media (min-width: 1024px) and (max-width: 1280px) {
   .sidebar {
-    width: 240px;
+    width: 236px;
   }
 
   .main-wrapper.sidebar-open {
-    margin-left: 240px;
-    width: calc(100% - 240px);
+    margin-left: 236px;
+    width: calc(100% - 236px);
   }
 
   .main-content {
-    padding: 14px 16px 24px;
+    padding: 14px 16px 20px;
   }
 
   .navbar {
@@ -167,14 +203,25 @@ td .btn-group {
     gap: 12px;
   }
 
+  .dashboard {
+    gap: 1.1rem;
+  }
+
   .dashboard .stats-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 0.85rem;
+    gap: 0.75rem;
+    margin-bottom: 1rem;
+  }
+
+  .dashboard-header,
+  .page-header {
+    margin-bottom: 1rem !important;
   }
 
   .dashboard-grid,
   .charts-grid {
     grid-template-columns: 1fr;
+    gap: 1rem;
   }
 }
 

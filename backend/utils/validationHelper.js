@@ -20,7 +20,7 @@ export const INDIAN_MOBILE_REGEX = /^[6-9]\d{9}$/;
 export const EMAIL_REGEX = /^[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}$/;
 
 export const INDIAN_MOBILE_ERROR_MESSAGE =
-  'Mobile number must contain exactly 10 digits and start with 6, 7, 8, or 9 (numbers starting with 1, 2, 3, 4, or 5 are not accepted).';
+  'Mobile number must contain exactly 10 digits and start with 6, 7, 8, or 9 (numbers starting with 0, 1, 2, 3, 4, or 5 are not accepted).';
 
 export const EMAIL_ERROR_MESSAGE =
   'Please provide a valid email address in lowercase format (e.g. name@institution.edu).';
@@ -95,7 +95,7 @@ export const validateMobileNumber = (phone, fieldName = 'Mobile number', require
   if (!/^[6-9]/.test(cleaned)) {
     return {
       isValid: false,
-      message: `${fieldName} must start with 6, 7, 8, or 9 (numbers starting with 1, 2, 3, 4, or 5 are not accepted).`,
+      message: `${fieldName} must start with 6, 7, 8, or 9 (numbers starting with 0, 1, 2, 3, 4, or 5 are not accepted).`,
     };
   }
 
@@ -138,4 +138,41 @@ export const validateEmail = (email, fieldName = 'Email address', required = tru
   }
 
   return { isValid: true, normalized };
+};
+
+// ── Strict Aadhaar Number Validation (Exactly 12 numeric digits) ─────────────
+export const AADHAAR_REGEX = /^\d{12}$/;
+
+export const AADHAAR_ERROR_MESSAGE =
+  'Aadhaar number must contain exactly 12 numeric digits without spaces, alphabets, or special characters.';
+
+export const isValidAadhaar = (aadhaar) => {
+  if (!aadhaar) return false;
+  const raw = String(aadhaar).trim();
+  if (/[^0-9]/.test(raw)) return false;
+  return AADHAAR_REGEX.test(raw);
+};
+
+export const validateAadhaarNumber = (aadhaar, fieldName = 'Aadhaar number', required = true) => {
+  if (!aadhaar || !String(aadhaar).trim()) {
+    if (!required) return { isValid: true, cleaned: '' };
+    return { isValid: false, message: `${fieldName} is required.` };
+  }
+
+  const raw = String(aadhaar).trim();
+  if (/[^0-9]/.test(raw)) {
+    return {
+      isValid: false,
+      message: `${fieldName} must contain only 12 numeric digits without spaces, alphabets, or special characters.`,
+    };
+  }
+
+  if (raw.length !== 12) {
+    return {
+      isValid: false,
+      message: `${fieldName} must contain exactly 12 digits (currently ${raw.length} digit${raw.length === 1 ? '' : 's'}).`,
+    };
+  }
+
+  return { isValid: true, cleaned: raw };
 };

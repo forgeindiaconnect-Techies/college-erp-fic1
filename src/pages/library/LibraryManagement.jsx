@@ -2624,7 +2624,7 @@ const LibraryManagement = ({ defaultTab = 'Dashboard' }) => {
             </div>
 
             <button 
-              className="btn-primary shadow-glow flex items-center gap-2 text-sm py-2 px-4"
+              style={{ display: 'none' }} className="btn-primary shadow-glow flex items-center gap-2 text-sm py-2 px-4"
               onClick={() => {
                 const initialDept = realDeptNames[0] || 'Computer Science and Engineering';
                 const availableCourses = getCoursesForDepartment(initialDept);
@@ -2749,6 +2749,23 @@ const LibraryManagement = ({ defaultTab = 'Dashboard' }) => {
                               title="Reserve this book"
                             >
                               <Bookmark size={14} /> {reservationLoading === (b._id || b.id) ? "Reserving..." : "Reserve"}
+                            </button>
+                            <button
+                              type="button"
+                              className="btn-secondary text-xs py-1.5 px-2.5 flex items-center gap-1"
+                              style={{ color: '#e11d48', borderColor: '#fecdd3', background: '#fff1f2' }}
+                              title="Delete this book"
+                              onClick={async () => {
+                                if (!window.confirm(`Delete "${b.title}" from Book Inventory?`)) return;
+                                try {
+                                  await deleteLibraryBook(b._id || b.id);
+                                  setBooks(prev => prev.filter(item => (item._id || item.id) !== (b._id || b.id)));
+                                } catch (err) {
+                                  alert(err?.response?.data?.message || 'Failed to delete book');
+                                }
+                              }}
+                            >
+                              <Trash2 size={14} /> Delete
                             </button>
                           </div>
                         </td>
@@ -3576,7 +3593,7 @@ const LibraryManagement = ({ defaultTab = 'Dashboard' }) => {
                   </p>
                   <p className="text-[11px] text-amber-600/80 dark:text-amber-400/70 mt-1 font-medium">Awaiting physical check-in</p>
                 </div>
-                <div className="w-11 h-11 rounded-xl bg-amber-500/10 dark:bg-amber-400/10 border border-amber-500/20 flex items-center justify-center text-amber-600 dark:text-amber-400 shadow-inner">
+                <div className="w-11 h-11 rounded-xl bg-amber-500/10 dark:bg-amber-400/10 border border-amber-500/20 flex items-center justify-center text-amber-600 dark:text-amber-400 shadow-inner" style={{ width: '44px', height: '44px', borderRadius: '12px', background: '#fef3c7', color: '#d97706', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
                   <Clock size={22} />
                 </div>
               </div>
@@ -3591,7 +3608,7 @@ const LibraryManagement = ({ defaultTab = 'Dashboard' }) => {
                   </p>
                   <p className="text-[11px] text-emerald-600/80 dark:text-emerald-400/70 mt-1 font-medium">Approved & released to shelf</p>
                 </div>
-                <div className="w-11 h-11 rounded-xl bg-emerald-500/10 dark:bg-emerald-400/10 border border-emerald-500/20 flex items-center justify-center text-emerald-600 dark:text-emerald-400 shadow-inner">
+                <div className="w-11 h-11 rounded-xl bg-emerald-500/10 dark:bg-emerald-400/10 border border-emerald-500/20 flex items-center justify-center text-emerald-600 dark:text-emerald-400 shadow-inner" style={{ width: '44px', height: '44px', borderRadius: '12px', background: '#dcfce7', color: '#16a34a', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
                   <CheckCircle2 size={22} />
                 </div>
               </div>
@@ -3606,7 +3623,7 @@ const LibraryManagement = ({ defaultTab = 'Dashboard' }) => {
                   </p>
                   <p className="text-[11px] text-rose-600/80 dark:text-rose-400/70 mt-1 font-medium">Declined condition / mismatch</p>
                 </div>
-                <div className="w-11 h-11 rounded-xl bg-rose-500/10 dark:bg-rose-400/10 border border-rose-500/20 flex items-center justify-center text-rose-600 dark:text-rose-400 shadow-inner">
+                <div className="w-11 h-11 rounded-xl bg-rose-500/10 dark:bg-rose-400/10 border border-rose-500/20 flex items-center justify-center text-rose-600 dark:text-rose-400 shadow-inner" style={{ width: '44px', height: '44px', borderRadius: '12px', background: '#ffe4e6', color: '#e11d48', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
                   <XCircle size={22} />
                 </div>
               </div>
@@ -3621,7 +3638,7 @@ const LibraryManagement = ({ defaultTab = 'Dashboard' }) => {
                   </p>
                   <p className="text-[11px] text-indigo-600/80 dark:text-indigo-400/70 mt-1 font-medium">Cumulative student submissions</p>
                 </div>
-                <div className="w-11 h-11 rounded-xl bg-indigo-500/10 dark:bg-indigo-400/10 border border-indigo-500/20 flex items-center justify-center text-indigo-600 dark:text-indigo-400 shadow-inner">
+                <div className="w-11 h-11 rounded-xl bg-indigo-500/10 dark:bg-indigo-400/10 border border-indigo-500/20 flex items-center justify-center text-indigo-600 dark:text-indigo-400 shadow-inner" style={{ width: '44px', height: '44px', borderRadius: '12px', background: '#e0e7ff', color: '#4f46e5', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
                   <ArrowRightLeft size={22} />
                 </div>
               </div>
@@ -4613,6 +4630,7 @@ const LibraryManagement = ({ defaultTab = 'Dashboard' }) => {
             <button
               type="button"
               onClick={() => setActiveMemberSubTab('hod')}
+              style={activeMemberSubTab === 'hod' ? { backgroundColor: '#7c3aed', color: '#ffffff' } : undefined}
               className={`px-4 py-2 rounded-xl text-xs font-bold transition flex items-center gap-2 ${
                 activeMemberSubTab === 'hod'
                   ? 'bg-purple-600 text-white shadow-glow'
@@ -4681,11 +4699,22 @@ const LibraryManagement = ({ defaultTab = 'Dashboard' }) => {
                         <td>
                           <div className="flex flex-col gap-0.5">
                             <span className="text-sm font-semibold">{student.dept || student.department || 'General'}</span>
-                            <span className={`text-[10px] font-bold px-1.5 py-0.2 rounded border w-max ${
-                              student.role === 'HOD' ? 'bg-purple-100 text-purple-700 dark:bg-purple-950/50 dark:text-purple-300 border-purple-200 dark:border-purple-800' :
-                              student.role === 'Staff' ? 'bg-blue-100 text-blue-700 dark:bg-blue-950/50 dark:text-blue-300 border-blue-200 dark:border-blue-800' :
-                              'bg-emerald-100 text-emerald-700 dark:bg-emerald-950/50 dark:text-emerald-300 border-emerald-200 dark:border-emerald-800'
-                            }`}>
+                            <span
+                              style={{
+                                display: 'inline-block',
+                                width: 'max-content',
+                                fontSize: '11px',
+                                fontWeight: 700,
+                                padding: '2px 8px',
+                                borderRadius: '6px',
+                                marginTop: '2px',
+                                ...(student.role === 'HOD'
+                                  ? { background: '#f3e8ff', color: '#7e22ce', border: '1px solid #d8b4fe' }
+                                  : student.role === 'Staff'
+                                  ? { background: '#dbeafe', color: '#1d4ed8', border: '1px solid #93c5fd' }
+                                  : { background: '#dcfce7', color: '#15803d', border: '1px solid #86efac' })
+                              }}
+                            >
                               {student.role === 'HOD' ? 'HOD' : student.role === 'Staff' ? (student.designation || 'Staff') : 'Student'}
                             </span>
                           </div>
@@ -5091,7 +5120,7 @@ const LibraryManagement = ({ defaultTab = 'Dashboard' }) => {
           {activeReportSubTab === 'weekly' && (
             <div className="space-y-4">
               {/* Weekly Header Banner & Metric Strip */}
-              <div className="glass-card p-4 rounded-xl border border-[var(--border-color)] bg-gradient-to-r from-blue-500/5 via-indigo-500/5 to-purple-500/5 flex flex-wrap items-center justify-between gap-4">
+              <div className="glass-card p-4 rounded-xl border border-[var(--border-color)] bg-gradient-to-r from-blue-500/5 via-indigo-500/5 to-purple-500/5 flex flex-wrap items-center justify-start gap-6" style={{ justifyContent: 'flex-start', gap: '24px' }}>
                 <div className="flex items-center gap-3">
                   <div className="w-10 h-10 rounded-xl bg-primary/10 text-primary flex items-center justify-center font-bold">
                     <Calendar size={20} />
@@ -5107,7 +5136,7 @@ const LibraryManagement = ({ defaultTab = 'Dashboard' }) => {
                 </div>
                 
                 {/* 4 Quick Stat Pills for the Week */}
-                <div className="flex flex-wrap items-center gap-3">
+                <div className="flex flex-wrap items-center gap-3" style={{ flex: '1 1 440px', display: 'grid', gridTemplateColumns: 'repeat(4, minmax(100px, 1fr))', gap: '12px' }}>
                   <div className="px-3 py-2 rounded-lg bg-[var(--bg-card)] border border-[var(--border-color)] text-center min-w-[100px]">
                     <span className="text-[10px] uppercase font-bold text-muted block">Books Issued</span>
                     <strong className="text-base font-black text-blue-600 dark:text-blue-400">{weeklyIssuedList.length}</strong>
@@ -5301,7 +5330,7 @@ const LibraryManagement = ({ defaultTab = 'Dashboard' }) => {
                 </div>
                 
                 {/* 4 Quick Stat Pills for the Month */}
-                <div className="flex flex-wrap items-center gap-3">
+                <div className="flex flex-wrap items-center gap-3" style={{ flex: '1 1 440px', display: 'grid', gridTemplateColumns: 'repeat(4, minmax(100px, 1fr))', gap: '12px' }}>
                   <div className="px-3 py-2 rounded-lg bg-[var(--bg-card)] border border-[var(--border-color)] text-center min-w-[100px]">
                     <span className="text-[10px] uppercase font-bold text-muted block">Month Issues</span>
                     <strong className="text-base font-black text-blue-600 dark:text-blue-400">{monthlyIssuedList.length}</strong>

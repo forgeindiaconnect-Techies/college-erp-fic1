@@ -85,8 +85,8 @@ export default function AcademicMaster() {
       {loading ? (
         <div className="flex justify-center p-12"><div className="loader"></div></div>
       ) : activeTab === 'years' ? (
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          <div className="md:col-span-1 bg-white p-6 rounded-xl shadow-sm border border-gray-100">
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: '20px', alignItems: 'start', width: '100%' }}>
+          <div className="bg-white p-6 rounded-xl shadow-sm border border-gray-100" style={{ width: '100%', boxSizing: 'border-box' }}>
             <h3 className="font-semibold text-lg mb-4 flex items-center gap-2"><Plus size={18} /> New Academic Year</h3>
             <form onSubmit={handleCreateYear}>
               <div className="mb-4">
@@ -102,8 +102,8 @@ export default function AcademicMaster() {
             </form>
           </div>
           
-          <div className="md:col-span-2 bg-white rounded-xl shadow-sm border border-gray-100 overflow-hidden">
-            <table className="w-full text-left">
+          <div className="bg-white rounded-xl shadow-sm border border-gray-100" style={{ width: '100%', minWidth: 0, overflowX: 'auto', gridColumn: 'span 2 / auto' }}>
+            <table className="w-full text-left" style={{ width: '100%', borderCollapse: 'collapse' }}>
               <thead className="bg-gray-50 border-b border-gray-100">
                 <tr>
                   <th className="p-4 font-medium text-gray-600">Year</th>
@@ -129,8 +129,8 @@ export default function AcademicMaster() {
           </div>
         </div>
       ) : (
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          <div className="md:col-span-1 bg-white p-6 rounded-xl shadow-sm border border-gray-100">
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: '20px', alignItems: 'start', width: '100%' }}>
+          <div className="bg-white p-6 rounded-xl shadow-sm border border-gray-100" style={{ width: '100%', boxSizing: 'border-box' }}>
             <h3 className="font-semibold text-lg mb-4 flex items-center gap-2"><Plus size={18} /> New Regulation</h3>
             <form onSubmit={handleCreateReg}>
               <div className="mb-4">
@@ -154,8 +154,8 @@ export default function AcademicMaster() {
             </form>
           </div>
           
-          <div className="md:col-span-2 bg-white rounded-xl shadow-sm border border-gray-100 overflow-hidden">
-            <table className="w-full text-left">
+          <div className="bg-white rounded-xl shadow-sm border border-gray-100" style={{ width: '100%', minWidth: 0, overflowX: 'auto', gridColumn: 'span 2 / auto' }}>
+            <table className="w-full text-left" style={{ width: '100%', borderCollapse: 'collapse' }}>
               <thead className="bg-gray-50 border-b border-gray-100">
                 <tr>
                   <th className="p-4 font-medium text-gray-600">Regulation Name</th>

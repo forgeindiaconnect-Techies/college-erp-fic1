@@ -527,11 +527,12 @@ const AcademicStructure = () => {
           <h1>Academic Management Module</h1>
           <p className="text-muted">Manage Departments, Semesters, Subjects, and Course Regulations across the institution.</p>
         </div>
-        <div style={{ display: 'flex', gap: '10px' }}>
-          <button className="btn-secondary"><Settings size={18} /> Regulations</button>
+        <div style={{ display: 'flex', gap: '10px', flexWrap: 'wrap', alignItems: 'center' }}>
+          <button type="button" className="btn-secondary" style={{ display: 'inline-flex', alignItems: 'center', gap: '8px' }}><Settings size={18} /> Regulations</button>
           <button
             type="button"
             className="btn-secondary"
+            style={{ display: 'inline-flex', alignItems: 'center', gap: '8px' }}
             onClick={() => navigate('/admin/subjects')}
           >
             <BookOpen size={18} />
@@ -540,6 +541,7 @@ const AcademicStructure = () => {
           <button
             type="button"
             className="btn-primary shadow-glow"
+            style={{ display: 'inline-flex', alignItems: 'center', gap: '8px' }}
             onClick={() => navigate('/admin/departments')}
           >
             <Plus size={18} />

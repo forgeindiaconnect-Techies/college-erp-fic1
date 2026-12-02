@@ -1099,6 +1099,7 @@ const HodLibrary = () => {
                   <button
                     type="button"
                     onClick={() => setCatalogScope('department')}
+                    style={catalogScope === 'department' ? { backgroundColor: '#4f46e5', color: '#ffffff' } : undefined}
                     className={`px-3 py-1.5 rounded-md transition-all ${catalogScope === 'department' ? 'bg-indigo-600 text-white shadow-sm font-bold' : 'text-slate-600 dark:text-slate-300 hover:text-indigo-600'}`}
                   >
                     Department Books ({departmentBooks.length})
@@ -1106,6 +1107,7 @@ const HodLibrary = () => {
                   <button
                     type="button"
                     onClick={() => setCatalogScope('all')}
+                    style={catalogScope === 'all' ? { backgroundColor: '#4f46e5', color: '#ffffff' } : undefined}
                     className={`px-3 py-1.5 rounded-md transition-all ${catalogScope === 'all' ? 'bg-indigo-600 text-white shadow-sm font-bold' : 'text-slate-600 dark:text-slate-300 hover:text-indigo-600'}`}
                   >
                     All College Catalog ({books.length})
