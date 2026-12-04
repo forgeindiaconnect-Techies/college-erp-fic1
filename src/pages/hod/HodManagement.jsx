@@ -424,10 +424,13 @@ const HodManagement = () => {
                 <div className="form-group">
                   <label>Phone Number</label>
                   <input 
+                    type="tel"
+                    maxLength={10}
+                    inputMode="numeric"
                     placeholder="e.g. 9876543210" 
                     value={form.phone || ''} 
                     onChange={e => {
-                      const val = e.target.value;
+                      const val = cleanPhoneInput(e.target.value);
                       setForm(prev => ({ ...prev, phone: val }));
                     }}
                     autoComplete="off"

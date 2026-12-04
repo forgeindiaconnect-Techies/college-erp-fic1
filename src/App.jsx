@@ -514,6 +514,7 @@ function App() {
               <Route path="departments/:id" element={<DepartmentDashboard />} />
               <Route path="hods"          element={<HodManagement />} />
               <Route path="students"      element={<StudentManagement />} />
+              <Route path="student-registration" element={<StudentRegistration />} />
               <Route path="promotion"     element={<StudentPromotion />} />
               <Route path="staff"         element={<StaffManagement />} />
               <Route path="parents"       element={<ParentsManagement />} />

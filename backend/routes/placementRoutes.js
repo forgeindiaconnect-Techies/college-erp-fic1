@@ -40,7 +40,7 @@ const tenantFilter = (req) => {
     return {};
   }
   const collegeId = req.collegeId || req.user?.tenantId || req.user?.collegeId;
-  if (!collegeId || collegeId === 'system') return {};
+  if (!collegeId || collegeId === 'system') return { collegeId: '__BLOCKED_UNAUTHORIZED__' };
   return {
     $or: [
       { collegeId: collegeId },

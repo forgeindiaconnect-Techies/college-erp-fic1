@@ -39,6 +39,7 @@ import {
   getQuotas,
   getFeeStructures,
   getScholarships,
+  getSections,
   createFee
 } from '../../api/index';
 import useRealtimeSync, { emitERPDataUpdate } from '../../hooks/useRealtimeSync';
@@ -64,6 +65,8 @@ const getDeptCode = (deptName) => {
   }
   return clean.replace(/[^A-Za-z0-9]/g, '').slice(0, 3).toUpperCase() || 'STU';
 };
+
+const REAL_COLLEGE_DEPARTMENTS = [];
 
 const DEGREE_OPTIONS = [
   { code: 'B.A', name: 'B.A (Bachelor of Arts)' },
@@ -195,6 +198,7 @@ const StudentRegistration = () => {
   const [quotasList, setQuotasList] = useState([]);
   const [feeStructuresList, setFeeStructuresList] = useState([]);
   const [scholarshipsList, setScholarshipsList] = useState([]);
+  const [sectionsList, setSectionsList] = useState([]);
   const [loading, setLoading] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [successMsg, setSuccessMsg] = useState('');
@@ -211,14 +215,22 @@ const StudentRegistration = () => {
   const loadData = async () => {
     try {
       setLoading(true);
-      const [stuRes, deptRes, coursesRes, quotaRes, structRes, scholarRes] = await Promise.all([
+      const [stuRes, deptRes, coursesRes, quotaRes, structRes, scholarRes, secRes] = await Promise.all([
         getStudents().catch(() => ({ data: [] })),
         getDepartments().catch(() => ({ data: [] })),
         getCourses ? getCourses().catch(() => ({ data: [] })) : Promise.resolve({ data: [] }),
         getQuotas ? getQuotas().catch(() => ({ data: [] })) : Promise.resolve({ data: [] }),
         getFeeStructures ? getFeeStructures().catch(() => ({ data: [] })) : Promise.resolve({ data: [] }),
-        getScholarships ? getScholarships().catch(() => ({ data: [] })) : Promise.resolve({ data: [] })
+        getScholarships ? getScholarships().catch(() => ({ data: [] })) : Promise.resolve({ data: [] }),
+        getSections ? getSections().catch(() => ({ data: { sections: [] } })) : Promise.resolve({ data: { sections: [] } })
       ]);
+
+      const loadedSections = Array.isArray(secRes?.data?.sections)
+        ? secRes.data.sections
+        : Array.isArray(secRes?.data)
+        ? secRes.data
+        : [];
+      setSectionsList(loadedSections);
 
       const fetchedStudents = Array.isArray(stuRes?.data) ? stuRes.data : (stuRes?.data?.students || []);
       setStudentsList(fetchedStudents);
@@ -283,7 +295,7 @@ const StudentRegistration = () => {
 
   useRealtimeSync(() => {
     loadData();
-  }, ['students', 'fees', 'hostel', 'transport', 'quotas', 'departments', 'courses', 'admissions', 'scholarships', 'fee-structures']);
+  }, ['students', 'fees', 'hostel', 'transport', 'quotas', 'departments', 'courses', 'sections', 'admissions', 'scholarships', 'fee-structures']);
 
   // Dynamic Courses for Department (Real-time DB only)
   const getDepartmentCourses = (deptName) => {
@@ -936,6 +948,12 @@ const StudentRegistration = () => {
           </div>
 
           <div className="erp-header-actions">
+            {location.pathname.startsWith('/admin') && (
+              <button className="erp-btn-header" onClick={() => navigate('/admin/students')} type="button" title="Back to Students">
+                <ArrowLeft size={14} />
+                <span>Back to Students</span>
+              </button>
+            )}
             <button className="erp-btn-header" onClick={loadData} type="button" title="Sync Data">
               <RefreshCw size={14} className={loading ? 'animate-spin' : ''} />
               <span>Sync</span>
@@ -1567,10 +1585,18 @@ const StudentRegistration = () => {
                     value={form.section} 
                     onChange={(e) => handleChange('section', e.target.value)}
                   >
-                    <option value="A">Section A</option>
-                    <option value="B">Section B</option>
-                    <option value="C">Section C</option>
-                    <option value="D">Section D</option>
+                    {sectionsList.length === 0 ? (
+                      <option value="">No sections available. Please configure sections in Academic Management.</option>
+                    ) : (
+                      sectionsList.map(sec => {
+                        const secName = sec.sectionName || sec.name || sec.section || '';
+                        return (
+                          <option key={sec._id || secName} value={secName}>
+                            {secName.startsWith('Section') ? secName : `Section ${secName}`}
+                          </option>
+                        );
+                      })
+                    )}
                   </select>
                 </div>
 
@@ -1633,6 +1659,40 @@ const StudentRegistration = () => {
                     </div>
                   </div>
                 </div>
+
+                {form.hostel === 'Yes' && (
+                  <div className="erp-form-grid-3" style={{ marginTop: '14px', padding: '12px', background: '#f8fafc', borderRadius: '8px', border: '1px solid #e2e8f0' }}>
+                    <div className="erp-field">
+                      <label className="erp-field-label">Hostel Name / Block</label>
+                      <input type="text" className="erp-input" placeholder="e.g. Boys Hostel A" value={form.hostelName || ''} onChange={(e) => handleChange('hostelName', e.target.value)} />
+                    </div>
+                    <div className="erp-field">
+                      <label className="erp-field-label">Room Number / Type</label>
+                      <input type="text" className="erp-input" placeholder="e.g. Room 101 / AC" value={form.roomNumber || ''} onChange={(e) => handleChange('roomNumber', e.target.value)} />
+                    </div>
+                    <div className="erp-field">
+                      <label className="erp-field-label">Hostel Fee (₹)</label>
+                      <input type="number" className="erp-input" placeholder="e.g. 25000" value={form.hostelFeeAmount || ''} onChange={(e) => handleChange('hostelFeeAmount', e.target.value)} />
+                    </div>
+                  </div>
+                )}
+
+                {form.transport === 'Yes' && (
+                  <div className="erp-form-grid-3" style={{ marginTop: '14px', padding: '12px', background: '#f8fafc', borderRadius: '8px', border: '1px solid #e2e8f0' }}>
+                    <div className="erp-field">
+                      <label className="erp-field-label">Bus Route</label>
+                      <input type="text" className="erp-input" placeholder="e.g. Route 1 - City Center" value={form.busRoute || ''} onChange={(e) => handleChange('busRoute', e.target.value)} />
+                    </div>
+                    <div className="erp-field">
+                      <label className="erp-field-label">Pickup Point</label>
+                      <input type="text" className="erp-input" placeholder="e.g. Main Bus Stand" value={form.pickupPoint || ''} onChange={(e) => handleChange('pickupPoint', e.target.value)} />
+                    </div>
+                    <div className="erp-field">
+                      <label className="erp-field-label">Transport Fee (₹)</label>
+                      <input type="number" className="erp-input" placeholder="e.g. 12000" value={form.transportFeeAmount || ''} onChange={(e) => handleChange('transportFeeAmount', e.target.value)} />
+                    </div>
+                  </div>
+                )}
               </div>
             </div>
 

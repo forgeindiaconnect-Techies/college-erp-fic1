@@ -29,9 +29,10 @@ router.post('/', protect, authorize('Admin', 'Super Admin'), collegeScope, check
   try {
     const { name, email, phone, password } = req.body;
     
-    let userExists = await User.findOne({ email });
+    const normalizedEmail = String(email || '').trim().toLowerCase();
+    let userExists = await User.findOne({ email: normalizedEmail }).setOptions({ skipTenant: true });
     if (userExists) {
-      return res.status(400).json({ message: 'User with this email already exists' });
+      return res.status(400).json({ message: `User with email '${normalizedEmail}' already exists` });
     }
 
     const collegeId = req.collegeId || req.user?.collegeId || req.user?.tenantId || 'unassigned_college';

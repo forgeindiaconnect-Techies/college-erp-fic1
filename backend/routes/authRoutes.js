@@ -309,7 +309,7 @@ router.post('/register-college', async (req, res) => {
     }
 
     const normalizedPrincipalEmail = principalEmail?.trim().toLowerCase();
-    if (normalizedPrincipalEmail && !emailRegex.test(normalizedPrincipalEmail)) {
+    if (normalizedPrincipalEmail && !validateEmail(normalizedPrincipalEmail, 'Principal email', false).isValid) {
       return res.status(400).json({ message: 'Please provide a valid principal email address.' });
     }
 

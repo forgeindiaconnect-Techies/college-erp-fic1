@@ -8,7 +8,7 @@ const router = express.Router();
 router.get('/', protect, collegeScope, async (req, res) => {
   try {
     const targetCollegeId = req.collegeId || req.user?.tenantId || req.user?.collegeId;
-    if (req.user?.role === 'Super Admin' || targetCollegeId === 'system') {
+    if (!targetCollegeId || targetCollegeId === 'system') {
       const departments = await Department.find({}).sort({ name: 1 });
       return res.json(departments);
     }

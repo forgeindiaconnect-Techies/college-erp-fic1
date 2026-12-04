@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useCallback } from 'react';
+import { useNavigate } from 'react-router-dom';
 import {
   Plus, Search, Edit2, Trash2, Filter, X,
   User, BookOpen, Hash, Percent, DollarSign,
@@ -157,13 +158,9 @@ const StudentManagement = () => {
   const handleSort = (key) => { if (sortKey === key) setSortAsc(!sortAsc); else { setSortKey(key); setSortAsc(true); } };
 
   /* ── Modal helpers ── */
-  const openAdd  = ()  => { 
-    const activeDepts = dbDepartments.length > 0 ? dbDepartments.map(d => d.name) : [];
-    setForm({ ...EMPTY_FORM, dept: activeDepts[0] || '' }); 
-    setEditTarget(null); 
-    setFormErrors({}); 
-    setSaved(false); 
-    setModalOpen(true); 
+  const navigate = useNavigate();
+  const openAdd  = ()  => {
+    navigate('/admin/student-registration');
   };
   const openEdit = (s) => { setForm({ ...s });   setEditTarget(s.id); setFormErrors({}); setSaved(false); setModalOpen(true); };
   const closeModal = () => { setModalOpen(false); setEditTarget(null); setForm(EMPTY_FORM); setFormErrors({}); };

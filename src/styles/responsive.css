@@ -98,6 +98,10 @@ h3 {
   border-collapse: collapse;
 }
 
+.department-table thead th {
+  color: #ffffff !important;
+}
+
 /* Keep action buttons accessible in tables */
 td .action-buttons,
 td .actions-cell,
