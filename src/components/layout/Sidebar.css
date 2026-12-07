@@ -1,9 +1,25 @@
 /* Fixed EduSys-style sidebar */
+:root {
+  --sidebar-width: 280px;
+}
+
+@media (max-width: 1440px) and (min-width: 1281px) {
+  :root {
+    --sidebar-width: 260px;
+  }
+}
+
+@media (max-width: 1280px) and (min-width: 769px) {
+  :root {
+    --sidebar-width: 240px;
+  }
+}
+
 .sidebar {
   position: fixed;
   inset: 0 auto 0 0;
   z-index: 200;
-  width: 280px;
+  width: var(--sidebar-width);
   height: 100vh;
   height: 100dvh;
   height: -webkit-fill-available;
@@ -59,10 +75,12 @@
 
 /* Navigation area */
 .sidebar-nav {
-  flex: 1;
+  flex: 1 1 0%;
+  min-height: 0;
   padding: 12px 10px 20px !important;
   overflow-x: hidden;
   overflow-y: auto !important;
+  -webkit-overflow-scrolling: touch;
 }
 
 .sidebar-nav::-webkit-scrollbar {
@@ -270,6 +288,22 @@
 
 .sidebar-overlay {
   display: none;
+}
+
+/* Compact vertical spacing on short laptop screens */
+@media (max-height: 768px) and (min-width: 769px) {
+  .sidebar-header {
+    height: 60px;
+  }
+  .nav-link,
+  .nav-group-header {
+    min-height: 38px;
+    padding: 8px 12px !important;
+    font-size: 13px;
+  }
+  .sidebar-footer {
+    padding: 10px 12px !important;
+  }
 }
 
 /* Mobile sidebar */

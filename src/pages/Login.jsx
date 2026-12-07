@@ -14,15 +14,15 @@ const applySession = (userData) => {
     'admin': 'Admin', 'sub admin': 'Sub Admin', 'subadmin': 'Sub Admin',
     'principal': 'Principal', 'hod': 'HOD', 'staff': 'Staff',
     'student': 'Student', 'parent': 'Parent', 'accounts': 'Accounts', 'accountant': 'Accounts',
-    'driver': 'Driver', 'hostel': 'Hostel', 'watchman': 'Watchman',
+    'driver': 'Driver', 'driverincharge': 'DriverIncharge', 'driver incharge': 'DriverIncharge', 'hostel': 'Hostel', 'watchman': 'Watchman',
     'librarian': 'Librarian', 'library': 'Librarian',
     'placement': 'Placement', 'placement officer': 'Placement', 'placement cell': 'Placement'
   };
   const role = roleMap[userData.role?.toLowerCase()] || userData.role;
   const roleKey = role.toLowerCase().replace(/\s+/g, '');
   const allKeys = [
-    'superadmin_token','admin_token','subadmin_token','principal_token','hod_token','staff_token','student_token','parent_token','accounts_token','driver_token','hostel_token','watchman_token','librarian_token','placement_token',
-    'superadmin_session','admin_session','subadmin_session','principal_session','hod_session','staff_session','student_session','parent_session','accounts_session','driver_session','hostel_session','watchman_session','librarian_session','placement_session', 'tenantId', 'active_role', 'token', 'role'
+    'superadmin_token','admin_token','subadmin_token','principal_token','hod_token','staff_token','student_token','parent_token','accounts_token','driver_token','driverincharge_token','hostel_token','watchman_token','librarian_token','placement_token',
+    'superadmin_session','admin_session','subadmin_session','principal_session','hod_session','staff_session','student_session','parent_session','accounts_session','driver_session','driverincharge_session','hostel_session','watchman_session','librarian_session','placement_session', 'tenantId', 'active_role', 'token', 'role'
   ];
   allKeys.forEach(k => {
     sessionStorage.removeItem(k);
@@ -77,7 +77,7 @@ const applySession = (userData) => {
     'Principal': '/principal/dashboard', 'HOD': '/hod',
     'Staff': '/staff/dashboard', 'Student': '/student/dashboard',
     'Parent': '/parent/dashboard', 'Accounts': '/accounts/dashboard',
-    'Driver': '/driver/dashboard', 'Hostel': '/hostel/dashboard', 'Watchman': '/watchman/dashboard',
+    'Driver': '/driver/dashboard', 'DriverIncharge': '/driver-incharge/dashboard', 'Hostel': '/hostel/dashboard', 'Watchman': '/watchman/dashboard',
     'Librarian': '/librarian/dashboard',
     'Placement': '/placement/dashboard'
   };
@@ -133,7 +133,7 @@ const UnifiedLogin = () => {
         'admin': 'Admin', 'sub admin': 'Sub Admin', 'subadmin': 'Sub Admin',
         'principal': 'Principal', 'hod': 'HOD', 'staff': 'Staff',
         'student': 'Student', 'parent': 'Parent', 'accounts': 'Accounts', 'accountant': 'Accounts',
-        'driver': 'Driver', 'hostel': 'Hostel', 'watchman': 'Watchman',
+        'driver': 'Driver', 'driverincharge': 'DriverIncharge', 'driver incharge': 'DriverIncharge', 'hostel': 'Hostel', 'watchman': 'Watchman',
         'librarian': 'Librarian', 'library': 'Librarian',
         'placement': 'Placement', 'placement officer': 'Placement', 'placement cell': 'Placement'
       };

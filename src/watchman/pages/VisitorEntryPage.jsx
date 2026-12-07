@@ -69,6 +69,7 @@ const VisitorEntryPage = () => {
     let { name, value, type, checked } = e.target;
     if (name === 'email') value = cleanEmailInput(value);
     if (name === 'phone') value = cleanPhoneInput(value);
+    if (name === 'idProofNumber') value = value.replace(/\D/g, '').slice(0, 4);
     setFormData(prev => ({ ...prev, [name]: type === 'checkbox' ? checked : value }));
     if (error) setError('');
   };
@@ -91,6 +92,10 @@ const VisitorEntryPage = () => {
         return;
       }
     }
+    if (formData.idProofNumber && !/^\d{4}$/.test(formData.idProofNumber.trim())) {
+      setError('ID Document Number must be exactly 4 digits.');
+      return;
+    }
 
     const payload = {
       ...formData,
@@ -106,7 +111,7 @@ const VisitorEntryPage = () => {
         setCreatedPass(res.data.data);
       }
     } catch (err) {
-      setError(err.response?.data?.error || err.response?.data?.message || 'Failed to record visitor entry');
+      setError(err.response?.data?.error || err.response?.data?.message || err.message || 'Failed to record visitor entry');
     } finally {
       setSubmitting(false);
     }
@@ -623,12 +628,15 @@ const VisitorEntryPage = () => {
                 </div>
 
                 <div className="wmn-form-group">
-                  <label className="wmn-form-label">ID Document Number</label>
+                  <label className="wmn-form-label">ID Document Number (Last 4 Digits)</label>
                   <input
                     type="text"
                     name="idProofNumber"
+                    inputMode="numeric"
+                    maxLength={4}
+                    pattern="\d{4}"
                     className="wmn-form-input"
-                    placeholder="e.g. Aadhaar last 4 digits / DL number"
+                    placeholder="Enter last 4 digits (e.g. 1234)"
                     value={formData.idProofNumber}
                     onChange={handleChange}
                   />

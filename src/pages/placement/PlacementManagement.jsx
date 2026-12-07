@@ -22,6 +22,7 @@ import {
 } from 'recharts';
 import './PlacementManagement.css';
 import EmployeeAttendanceCard from '../../components/common/EmployeeAttendanceCard';
+import { cleanPhoneInput, cleanEmailInput, getMobileValidationError, getEmailValidationError } from '../../utils/validationHelper';
 
 const CHART_DATA_FALLBACK = [
   { month: 'Jul', placed: 15 }, { month: 'Aug', placed: 35 },
@@ -995,6 +996,14 @@ const PlacementManagement = ({ defaultTab = 'Dashboard' }) => {
   const handleAddCompany = async (e) => {
     e.preventDefault();
     if (!companyForm.name.trim()) return showToast('Please enter company name', 'warning');
+    if (companyForm.hrContact && companyForm.hrContact.trim()) {
+      const phoneErr = getMobileValidationError(companyForm.hrContact, 'HR Contact Phone', false);
+      if (phoneErr) return showToast(phoneErr, 'warning');
+    }
+    if (companyForm.hrEmail && companyForm.hrEmail.trim()) {
+      const emailErr = getEmailValidationError(companyForm.hrEmail, 'HR Official Email');
+      if (emailErr) return showToast(emailErr, 'warning');
+    }
     const tenantId = sessionStorage.getItem('tenantId') || 'mock_college_id';
     const fallbackCompany = {
       _id: `COMP_LOCAL_${Date.now()}`,
@@ -4850,8 +4859,11 @@ const PlacementManagement = ({ defaultTab = 'Dashboard' }) => {
                       <input 
                         type="tel" 
                         value={companyForm.hrContact} 
-                        onChange={e => setCompanyForm({...companyForm, hrContact: e.target.value})} 
-                        placeholder="e.g. +91 9876543210" 
+                        onChange={e => setCompanyForm({...companyForm, hrContact: cleanPhoneInput(e.target.value)})} 
+                        maxLength={10}
+                        inputMode="numeric"
+                        pattern="[6-9][0-9]{9}"
+                        placeholder="10-digit mobile (starts with 6-9)" 
                         className="erp-input-field" 
                       />
                     </div>
@@ -4868,7 +4880,7 @@ const PlacementManagement = ({ defaultTab = 'Dashboard' }) => {
                       <input 
                         type="email" 
                         value={companyForm.hrEmail} 
-                        onChange={e => setCompanyForm({...companyForm, hrEmail: e.target.value})} 
+                        onChange={e => setCompanyForm({...companyForm, hrEmail: cleanEmailInput(e.target.value)})} 
                         placeholder="e.g. campus@company.com" 
                         className="erp-input-field" 
                       />

@@ -73,6 +73,12 @@
   box-sizing: border-box;
 }
 
+html, body, #root {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: hidden;
+}
+
 body {
   font-family: 'Inter', sans-serif;
   font-size: 16px;
@@ -2641,6 +2647,200 @@ tbody tr:hover td {
 
   .modal-actions button {
     width: 100% !important;
+  }
+}
+
+/* ─────────────────────────────────────────────────────────
+   0. UNIVERSAL LAPTOP, MODAL, FORM & TABLE RESPONSIVENESS
+   ───────────────────────────────────────────────────────── */
+.main-content > *,
+.main-content .glass-card,
+.main-content .stat-card,
+.main-content .dashboard-card,
+.main-content form {
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+.main-content input:not([type="checkbox"]):not([type="radio"]),
+.main-content select,
+.main-content textarea,
+.modal-box input:not([type="checkbox"]):not([type="radio"]),
+.modal-box select,
+.modal-box textarea,
+.modal-dialog input:not([type="checkbox"]):not([type="radio"]),
+.modal-dialog select,
+.modal-dialog textarea {
+  max-width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  text-overflow: ellipsis;
+}
+
+.filter-bar,
+.filters-row,
+.table-toolbar,
+.actions-bar,
+.controls-row,
+.pagination {
+  flex-wrap: wrap;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+.notification-dropdown,
+.profile-dropdown,
+.dropdown-menu {
+  max-width: calc(100vw - 24px);
+  max-height: 75dvh;
+  overflow-y: auto;
+}
+
+.wmn-table-wrap,
+.wm-table-wrap,
+.table-card {
+  width: 100% !important;
+  max-width: 100% !important;
+  overflow-x: auto !important;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* Ensure modals fit on ALL screen heights (including 720p/768p laptops) without cutting off buttons */
+.modal-overlay,
+.erp-modal-overlay,
+.wmn-modal-overlay,
+.wm-modal-overlay {
+  padding: 14px !important;
+  overflow-y: auto !important;
+  overscroll-behavior: contain;
+  z-index: 9999 !important;
+  box-sizing: border-box;
+}
+
+.modal-box,
+.modal-dialog,
+.modal-container,
+.modal-content,
+.modal-card,
+.erp-modal-box,
+.wmn-modal-dialog,
+.wm-modal,
+.wm-modal-content,
+.modal-checkout-card,
+.modal-receipt-container {
+  max-width: calc(100vw - 28px) !important;
+  max-height: 90dvh !important;
+  margin: auto !important;
+  display: flex !important;
+  flex-direction: column !important;
+  overflow-x: hidden !important;
+  overflow-y: auto !important;
+  box-sizing: border-box !important;
+}
+
+.layout-container:has(.modal-overlay, .erp-modal-overlay, .wmn-modal-overlay, .wm-modal-overlay) .main-content {
+  overflow-y: hidden !important;
+}
+
+.modal-box > form,
+.modal-dialog > form,
+.modal-container > form,
+.modal-content > form,
+.erp-modal-box > form,
+.wmn-modal-dialog > form,
+.wm-modal > form {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  flex: 1 1 auto;
+  overflow: hidden;
+}
+
+.modal-hd,
+.modal-header,
+.wmn-modal-header,
+.wm-modal-header,
+.modal-ft,
+.modal-footer,
+.modal-actions,
+.wmn-modal-footer,
+.wm-modal-actions {
+  flex-shrink: 0;
+  flex-wrap: wrap;
+}
+
+.modal-body,
+.wmn-modal-body,
+.wm-modal-body {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto !important;
+  scrollbar-gutter: stable;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* Keep Fee Structure & Accounts KPI grids consistent whether sidebar is expanded or collapsed */
+.fs-kpi-grid {
+  display: grid !important;
+  grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+  gap: 14px !important;
+  width: 100% !important;
+  margin-bottom: 18px;
+}
+
+@media (max-width: 1024px) {
+  .fs-kpi-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+}
+
+@media (max-width: 480px) {
+  .fs-kpi-grid {
+    grid-template-columns: 1fr !important;
+  }
+}
+
+/* Small & Medium Laptops (769px to 1366px) */
+@media (max-width: 1366px) {
+  body {
+    font-size: 14.5px;
+  }
+  h1, .page-title, .sa-header-title {
+    font-size: 1.55rem;
+  }
+  h2 {
+    font-size: 1.25rem;
+  }
+  h3 {
+    font-size: 1.08rem;
+  }
+  .page-header,
+  .dashboard-header,
+  .sa-header {
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+}
+
+@media (max-width: 1024px) {
+  body {
+    font-size: 14px;
+  }
+  .grid-3,
+  .grid-4,
+  .wm-grid-3 {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+}
+
+@media (max-width: 640px) {
+  .grid-3,
+  .grid-4,
+  .wm-grid-3,
+  .wmn-form-grid-2,
+  .wm-grid-2 {
+    grid-template-columns: 1fr !important;
   }
 }
 

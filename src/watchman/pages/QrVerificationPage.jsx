@@ -63,6 +63,17 @@ const QrVerificationPage = () => {
       : 'members_scanner'
   );
 
+  useEffect(() => {
+    const params = new URLSearchParams(location.search);
+    const typeParam = params.get('type');
+    const codeParam = params.get('code') || params.get('id');
+    if (typeParam === 'visitor' || codeParam?.startsWith('PASS-') || codeParam?.startsWith('V-')) {
+      setActiveMode('visitor_scanner');
+    } else if (typeParam === 'members' || typeParam === 'member') {
+      setActiveMode('members_scanner');
+    }
+  }, [location.search]);
+
   // Selected Gate
   const [gate, setGate] = useState('Gate 1 (Main Entrance)');
   const [remarks, setRemarks] = useState('');

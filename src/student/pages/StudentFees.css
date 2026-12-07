@@ -1092,32 +1092,35 @@
   inset: 0;
   background: rgba(15, 23, 42, 0.75);
   backdrop-filter: blur(4px);
-  z-index: 1000;
+  z-index: 9999;
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 1.5rem;
+  padding: 1rem;
   overflow-y: auto;
+  overscroll-behavior: contain;
 }
 
 .modal-receipt-container {
   background: var(--bg-card, #ffffff);
   border-radius: 16px;
-  max-width: 680px;
+  max-width: min(680px, calc(100vw - 28px));
   width: 100%;
+  margin: auto;
   box-shadow: var(--shadow-lg, 0 20px 25px -5px rgba(0,0,0,0.2));
   display: flex;
   flex-direction: column;
   overflow: hidden;
-  max-height: 90vh;
+  max-height: 90dvh;
 }
 
 .modal-receipt-actions {
+  flex-shrink: 0;
   display: flex;
   justify-content: flex-end;
   align-items: center;
   gap: 0.75rem;
-  padding: 1rem 1.5rem;
+  padding: 0.9rem 1.25rem;
   background: var(--bg-secondary, #f8fafc);
   border-bottom: 1px solid var(--border-color, #e2e8f0);
 }
@@ -1290,9 +1293,12 @@
 }
 
 .printable-certificate-sheet {
-  padding: 2.5rem;
+  padding: 2rem;
   background: #ffffff;
   color: #0f172a;
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
 }
 
 .cert-border-frame {
@@ -1350,7 +1356,7 @@
 
 .cert-meta-table {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
   gap: 1rem;
   background: #f8fafc;
   padding: 1rem;
@@ -1408,8 +1414,10 @@
 .modal-checkout-card {
   background: var(--bg-card, #ffffff);
   border-radius: 16px;
-  max-width: 480px;
+  max-width: min(480px, calc(100vw - 28px));
   width: 100%;
+  max-height: 90dvh;
+  margin: auto;
   box-shadow: var(--shadow-lg, 0 20px 25px -5px rgba(0,0,0,0.2));
   display: flex;
   flex-direction: column;
@@ -1417,10 +1425,11 @@
 }
 
 .checkout-header {
+  flex-shrink: 0;
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 1.25rem 1.5rem;
+  padding: 1rem 1.25rem;
   border-bottom: 1px solid var(--border-color, #e2e8f0);
 }
 
@@ -1471,10 +1480,15 @@
 }
 
 .checkout-form-content {
-  padding: 1.5rem;
+  padding: 1.25rem;
   display: flex;
   flex-direction: column;
-  gap: 1.25rem;
+  gap: 1rem;
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  scrollbar-gutter: stable;
+  -webkit-overflow-scrolling: touch;
 }
 
 .checkout-amount-display {
@@ -1630,8 +1644,10 @@
 .checkout-modal-actions {
   display: flex;
   justify-content: flex-end;
+  flex-wrap: wrap;
   gap: 0.75rem;
   margin-top: 0.5rem;
+  flex-shrink: 0;
 }
 
 .btn-cancel-checkout {

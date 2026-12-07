@@ -8,7 +8,8 @@ import { useNavigate } from 'react-router-dom';
 import {
   getAssignments,
   submitAssignment as apiSubmitAssignment,
-  getStudentSubmissions
+  getStudentSubmissions,
+  downloadAssignmentSubmission
 } from '../../api/index';
 import useRealtimeSync from '../../hooks/useRealtimeSync';
 import {
@@ -29,7 +30,8 @@ import {
   AlertTriangle,
   User,
   CheckCircle2,
-  FileCheck
+  FileCheck,
+  Download
 } from 'lucide-react';
 import './StudentAssignments.css';
 
@@ -45,6 +47,8 @@ const StudentAssignments = () => {
   const [submitOpen, setSubmitOpen] = useState(false);
   const [activeTask, setActiveTask] = useState(null);
   const [fileName, setFileName] = useState('');
+  const [fileData, setFileData] = useState('');
+  const [mimeType, setMimeType] = useState('');
   const [submittedTasks, setSubmittedTasks] = useState({});
   const [submitting, setSubmitting] = useState(false);
   const [success, setSuccess] = useState(false);
@@ -186,6 +190,8 @@ const StudentAssignments = () => {
   const openSubmit = (task) => {
     setActiveTask(task);
     setFileName('');
+    setFileData('');
+    setMimeType('');
     setSuccess(false);
     setSubmitOpen(true);
   };
@@ -197,8 +203,47 @@ const StudentAssignments = () => {
   };
 
   const handleFileSelect = (e) => {
-    if (e.target.files && e.target.files[0]) {
-      setFileName(e.target.files[0].name);
+    const file = e.target.files && e.target.files[0];
+    if (file) {
+      setFileName(file.name);
+      setMimeType(file.type || '');
+      if (file.size <= 5 * 1024 * 1024) {
+        const reader = new FileReader();
+        reader.onload = () => setFileData(typeof reader.result === 'string' ? reader.result : '');
+        reader.readAsDataURL(file);
+      } else {
+        setFileData('');
+      }
+    }
+  };
+
+  const handleDownloadSubmission = async (sub) => {
+    if (!sub) return;
+    const name = sub.fileName || 'assignment_submission.pdf';
+    if (sub.fileData) {
+      const a = document.createElement('a');
+      a.href = sub.fileData;
+      a.download = name;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      return;
+    }
+    if (!sub._id) return;
+    try {
+      const res = await downloadAssignmentSubmission(sub._id);
+      const blob = new Blob([res.data], { type: res.headers?.['content-type'] || 'application/octet-stream' });
+      const url = window.URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = res.headers?.['content-type']?.includes('text/plain') && !name.endsWith('.txt') ? `${name}.txt` : name;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      window.URL.revokeObjectURL(url);
+    } catch (err) {
+      console.error('Download failed:', err);
+      alert('Failed to download submission.');
     }
   };
 
@@ -231,7 +276,9 @@ const StudentAssignments = () => {
           studentSession.department ||
           activeTask.department ||
           'General',
-        fileName: fileName.trim()
+        fileName: fileName.trim(),
+        fileData,
+        mimeType
       };
 
       const res = await apiSubmitAssignment(activeTask._id || activeTask.id, payload);
@@ -546,13 +593,35 @@ const StudentAssignments = () => {
                             <FileCheck size={14} color="#15803d" />
                             {subData?.fileName || 'solution_submission.pdf'}
                           </span>
-                          <button
-                            type="button"
-                            className="btn-resubmit-link"
-                            onClick={() => openSubmit(a)}
-                          >
-                            Resubmit
-                          </button>
+                          <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexShrink: 0 }}>
+                            <button
+                              type="button"
+                              onClick={() => handleDownloadSubmission(subData)}
+                              title="Download submitted file"
+                              style={{
+                                display: 'inline-flex',
+                                alignItems: 'center',
+                                gap: '4px',
+                                padding: '4px 10px',
+                                borderRadius: '6px',
+                                border: '1px solid #bbf7d0',
+                                background: '#ffffff',
+                                color: '#15803d',
+                                fontSize: '0.76rem',
+                                fontWeight: 700,
+                                cursor: 'pointer'
+                              }}
+                            >
+                              <Download size={13} /> Download
+                            </button>
+                            <button
+                              type="button"
+                              className="btn-resubmit-link"
+                              onClick={() => openSubmit(a)}
+                            >
+                              Resubmit
+                            </button>
+                          </div>
                         </div>
                       ) : (
                         <button

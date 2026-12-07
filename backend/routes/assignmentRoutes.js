@@ -5,7 +5,8 @@ import {
   getAssignments,
   submitAssignment,
   getAssignmentSubmissions,
-  getStudentSubmissions
+  getStudentSubmissions,
+  downloadAssignmentSubmission
 } from '../controllers/assignmentController.js';
 
 import {
@@ -52,6 +53,12 @@ router.get(
   '/student/:studentId',
   authorize('Admin', 'Principal', 'HOD', 'Staff', 'Student', 'Parent'),
   getStudentSubmissions
+);
+
+router.get(
+  '/submissions/:submissionId/download',
+  authorize('Admin', 'Principal', 'HOD', 'Staff', 'Student', 'Parent'),
+  downloadAssignmentSubmission
 );
 
 export default router;

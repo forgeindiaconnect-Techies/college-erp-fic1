@@ -68,21 +68,6 @@ const PlacementOfficerManagement = () => {
       }
       
       // Default demo officer if completely empty
-      if (list.length === 0) {
-        list = [
-          {
-            _id: 'PLC-DEMO-001',
-            name: 'Dr. Suresh Kumar',
-            email: 'placement@college.edu',
-            phone: '9876543210',
-            referenceId: 'PLC-001',
-            department: 'Head of Corporate Relations & Placement',
-            status: 'Active',
-            role: 'Placement'
-          }
-        ];
-      }
-
       setOfficers(list);
     } catch (err) {
       console.error('Failed to load placement officers:', err);

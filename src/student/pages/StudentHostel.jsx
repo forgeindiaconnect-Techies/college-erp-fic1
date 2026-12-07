@@ -377,18 +377,24 @@ const StudentHostel = () => {
           background: 'var(--bg-surface, #ffffff)',
           border: '1px solid var(--border-color, #e2e8f0)',
           borderRadius: '16px',
-          padding: '3rem 2rem',
+          padding: 'clamp(1.5rem, 4vw, 3rem) clamp(1.25rem, 3vw, 2rem)',
           textAlign: 'center',
+          display: 'flex',
+          flexDirection: 'column',
+          alignItems: 'center',
+          justifyContent: 'center',
+          width: '100%',
           maxWidth: '600px',
-          margin: '0 auto',
+          margin: '1.5rem auto',
+          boxSizing: 'border-box',
           boxShadow: '0 1px 3px rgba(0,0,0,0.04)'
         }}>
           <div style={{ background: 'rgba(239, 68, 68, 0.1)', color: '#dc2626', display: 'inline-flex', padding: '20px', borderRadius: '50%', marginBottom: '1.25rem', border: '1px solid rgba(239, 68, 68, 0.2)' }}>
             <AlertCircle size={40} />
           </div>
-          <h2 style={{ fontSize: '1.4rem', color: 'var(--text-main)', marginBottom: '0.5rem', fontWeight: 800 }}>Not Registered for Hostel</h2>
-          <p style={{ color: 'var(--text-muted)', fontSize: '0.92rem', lineHeight: '1.6' }}>You are currently not registered for campus hostel accommodation. If you believe this is an error or wish to apply, please submit an application below.</p>
-          <button onClick={handleApplyHostel} className="btn-primary" style={{ marginTop: '1.5rem', padding: '10px 22px', fontSize: '0.9rem', borderRadius: '10px' }}>Apply for Hostel</button>
+          <h2 style={{ fontSize: 'clamp(1.2rem, 2vw, 1.4rem)', color: 'var(--text-main)', marginBottom: '0.5rem', fontWeight: 800 }}>Not Registered for Hostel</h2>
+          <p style={{ color: 'var(--text-muted)', fontSize: '0.92rem', lineHeight: '1.6', maxWidth: '460px', margin: '0 auto' }}>You are currently not registered for campus hostel accommodation. If you believe this is an error or wish to apply, please submit an application below.</p>
+          <button onClick={handleApplyHostel} className="btn-primary" style={{ marginTop: '1.5rem', padding: '10px 24px', fontSize: '0.9rem', borderRadius: '10px', alignSelf: 'center' }}>Apply for Hostel</button>
         </div>
       ) : (
         <div style={{ display: 'grid', gridTemplateColumns: '1fr', gap: '1.5rem' }}>

@@ -26,11 +26,11 @@
   transition: margin-left 0.25s cubic-bezier(0.4, 0, 0.2, 1), width 0.25s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
-/* Desktop: 260px sidebar spacing when sidebar-open, 100% when collapsed */
+/* Desktop: fluid sidebar spacing when sidebar-open, 100% when collapsed */
 @media (min-width: 769px) {
   .main-wrapper.sidebar-open {
-    margin-left: 280px;
-    width: calc(100% - 280px);
+    margin-left: var(--sidebar-width, 280px);
+    width: calc(100% - var(--sidebar-width, 280px));
   }
 
   .main-wrapper:not(.sidebar-open) {
@@ -50,8 +50,10 @@
   background: #eef1f4;
   overflow-x: hidden;
   overflow-y: auto !important;
+  scrollbar-gutter: stable;
   -webkit-overflow-scrolling: touch;
   touch-action: pan-y;
+  box-sizing: border-box;
 }
 
 /* Prevent nested .main-content containers from locking scroll */
@@ -73,6 +75,13 @@
   width: 100%;
   max-width: 100%;
   min-width: 0;
+}
+
+/* Small & Medium Laptops (769px to 1366px) */
+@media (max-width: 1366px) and (min-width: 769px) {
+  .main-content {
+    padding: 14px 16px 24px;
+  }
 }
 
 /* Tablet layout (769px to 1024px) */

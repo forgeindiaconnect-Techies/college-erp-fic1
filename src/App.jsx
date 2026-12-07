@@ -239,6 +239,8 @@ import DriverPayroll from './driver/pages/DriverPayroll';
 import DriverNotifications from './driver/pages/DriverNotifications';
 import DriverAttendance from './driver/pages/DriverAttendance';
 import DriverLeaves from './driver/pages/DriverLeaves';
+import DriverInchargeLayout, { DriverInchargeGuard } from './driver-incharge/DriverInchargeLayout';
+import DriverInchargeDashboard from './driver-incharge/DriverInchargeDashboard';
 
 // Librarian Layout & Pages
 import LibrarianLayout from './librarian/components/LibrarianLayout';
@@ -278,7 +280,7 @@ export const ThemeContext = createContext({ theme: 'light', toggleTheme: () => {
 export const SettingsContext = createContext({ collegeSettings: null, setCollegeSettings: () => {} });
 
 const hasAnyOtherSession = (excludeKey) => {
-  const keys = ['superadmin_session', 'admin_session', 'subadmin_session', 'principal_session', 'hod_session', 'staff_session', 'student_session', 'parent_session', 'accounts_session', 'driver_session', 'hostel_session', 'watchman_session', 'librarian_session', 'placement_session'];
+  const keys = ['superadmin_session', 'admin_session', 'subadmin_session', 'principal_session', 'hod_session', 'staff_session', 'student_session', 'parent_session', 'accounts_session', 'driver_session', 'driverincharge_session', 'hostel_session', 'watchman_session', 'librarian_session', 'placement_session'];
   return keys.some(key => key !== excludeKey && sessionStorage.getItem(key));
 };
 
@@ -797,6 +799,25 @@ function App() {
               <Route path="business-referral/account-opening" element={<BusinessReferralAccountOpening />} />
             </Route>
 
+            {/* ── DRIVER INCHARGE ROUTES ── */}
+            <Route path="/driver-incharge" element={<DriverInchargeGuard><GlobalLockdown><DriverInchargeLayout /></GlobalLockdown></DriverInchargeGuard>}>
+              <Route index element={<Navigate to="/driver-incharge/dashboard" replace />} />
+              <Route path="dashboard" element={<DriverInchargeDashboard defaultSection="dashboard" />} />
+              <Route path="drivers" element={<DriverInchargeDashboard defaultSection="all" />} />
+              <Route path="active-drivers" element={<DriverInchargeDashboard defaultSection="active" />} />
+              <Route path="inactive-drivers" element={<DriverInchargeDashboard defaultSection="inactive" />} />
+              <Route path="expiring-licenses" element={<DriverInchargeDashboard defaultSection="expiring" />} />
+              <Route path="profiles" element={<DriverInchargeDashboard defaultSection="profiles" />} />
+              <Route path="vehicles" element={<DriverInchargeDashboard defaultSection="vehicles" />} />
+              <Route path="routes" element={<DriverInchargeDashboard defaultSection="routes" />} />
+              <Route path="trips" element={<DriverInchargeDashboard defaultSection="trips" />} />
+              <Route path="attendance" element={<DriverInchargeDashboard defaultSection="attendance" />} />
+              <Route path="leaves" element={<DriverInchargeDashboard defaultSection="leaves" />} />
+              <Route path="tasks" element={<DriverInchargeDashboard defaultSection="tasks" />} />
+              <Route path="reports" element={<DriverInchargeDashboard defaultSection="reports" />} />
+              <Route path="profile" element={<DriverInchargeDashboard defaultSection="profile" />} />
+            </Route>
+
             {/* ── HOSTEL WARDEN ROUTES ── */}
             <Route path="/hostel" element={<HostelGuard><GlobalLockdown><HostelLayout /></GlobalLockdown></HostelGuard>}>
               <Route index element={<Navigate to="/hostel/dashboard" replace />} />
@@ -912,7 +933,6 @@ function App() {
 
             {/* Direct Verification Route for Mobile Camera / Google Lens Scans */}
             <Route path="/verify-gate-pass" element={<QrVerificationPage />} />
-            <Route path="/watchman/verify" element={<QrVerificationPage />} />
 
             {/* Convenience Aliases */}
             <Route path="/transport/complaints/:id" element={<TransportComplaintRedirect />} />

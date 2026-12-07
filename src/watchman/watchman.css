@@ -410,16 +410,16 @@
 /* Stat Cards in Dashboard */
 .wmn-ov-grid {
   display: grid;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
   gap: 14px;
   margin-bottom: 20px;
   width: 100%;
   box-sizing: border-box;
 }
 
-@media (max-width: 1440px) {
+@media (max-width: 1024px) {
   .wmn-ov-grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
   }
 }
 
@@ -735,6 +735,34 @@
   0% { top: 8%; opacity: 0.8; }
   50% { top: 88%; opacity: 1; }
   100% { top: 8%; opacity: 0.8; }
+}
+
+@media (max-width: 1280px) {
+  .wmn-page-container,
+  .wm-page {
+    padding: 16px;
+  }
+}
+
+@media (max-width: 768px) {
+  .wmn-page-container,
+  .wm-page {
+    padding: 12px;
+  }
+  .wmn-form-grid-2,
+  .wm-grid-2 {
+    grid-template-columns: 1fr !important;
+  }
+  .wmn-form-grid-2 > [style*="grid-column"],
+  .wm-grid-2 > [style*="grid-column"] {
+    grid-column: 1 / -1 !important;
+  }
+  .wmn-modal-dialog,
+  .wm-modal,
+  .wm-modal-content {
+    max-width: calc(100vw - 20px) !important;
+    max-height: 92dvh !important;
+  }
 }
 
 /* Print Styles for Gate Reports */

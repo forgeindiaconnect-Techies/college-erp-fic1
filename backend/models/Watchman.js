@@ -9,7 +9,6 @@ const watchmanSchema = new mongoose.Schema({
   employeeId: {
     type: String,
     required: true,
-    unique: true,
     trim: true
   },
   name: {
@@ -65,6 +64,8 @@ const watchmanSchema = new mongoose.Schema({
     default: 'COL001'
   }
 }, { timestamps: true });
+
+watchmanSchema.index({ employeeId: 1, tenantId: 1 }, { unique: true });
 
 watchmanSchema.pre('save', function() {
   if (this.email) this.email = this.email.trim().toLowerCase();

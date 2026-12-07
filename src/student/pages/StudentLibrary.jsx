@@ -2077,6 +2077,7 @@ const StudentLibrary = () => {
               <button
                 onClick={() => setActiveTab('catalog')}
                 className="btn-request-action primary"
+                style={{ background: '#1e3a8a', borderColor: '#1e3a8a', boxShadow: '0 2px 8px rgba(30, 58, 138, 0.28)' }}
               >
                 Explore Catalog
               </button>

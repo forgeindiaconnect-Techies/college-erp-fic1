@@ -58,6 +58,8 @@ api.interceptors.request.use(
         token = sessionStorage.getItem('parent_token');
       } else if (path.startsWith('/accounts')) {
         token = sessionStorage.getItem('accounts_token') || sessionStorage.getItem('admin_token') || sessionStorage.getItem('superadmin_token');
+      } else if (path.startsWith('/driver-incharge')) {
+        token = sessionStorage.getItem('driverincharge_token');
       } else if (path.startsWith('/driver')) {
         token = sessionStorage.getItem('driver_token');
       } else if (path.startsWith('/hostel')) {
@@ -416,6 +418,9 @@ export const getTransportDrivers = (params) => api.get('/transport/drivers', { p
 export const createTransportDriver = (data) => api.post('/transport/drivers', data);
 export const updateTransportDriver = (id, data) => api.put(`/transport/drivers/${id}`, data);
 export const deleteTransportDriver = (id) => api.delete(`/transport/drivers/${id}`);
+export const getDriverIncharges = () => api.get('/transport/driver-incharges');
+export const createDriverIncharge = (data) => api.post('/transport/driver-incharges', data);
+export const deleteDriverIncharge = (id) => api.delete(`/transport/driver-incharges/${id}`);
 export const getTransportStudents = (params) => api.get('/transport/students', { params });
 export const getTransportStudentById = (id) => api.get(`/transport/students/${id}`);
 export const createTransportStudent = (data) => api.post('/transport/students', data);
@@ -730,6 +735,7 @@ export const createAssignment = (assignmentData) => api.post('/assignments', ass
 export const submitAssignment = (assignmentId, data) => api.post(`/assignments/${assignmentId}/submit`, data);
 export const getAssignmentSubmissions = (assignmentId) => api.get(`/assignments/${assignmentId}/submissions`);
 export const getStudentSubmissions = (studentId) => api.get(`/assignments/student/${studentId}`);
+export const downloadAssignmentSubmission = (submissionId) => api.get(`/assignments/submissions/${submissionId}/download`, { responseType: 'blob' });
 
 // Accounts Officer Endpoints
 export const getAccountsOfficers = () => api.get('/accounts-officer');
@@ -845,6 +851,7 @@ export const updateDocumentStatus = (id, status, remarks = '') => api.patch(`/do
 export const getDocumentFileUrl = (id) => `/api/documents/${id}/file`;
 
 // College Management APIs
+export const getColleges = () => api.get('/superadmin/subscriptions');
 export const deleteCollege = (id) => api.delete(`/superadmin/college/${id}`);
 
 // ── Business Referral & Incentive Management APIs ──────────────────────────

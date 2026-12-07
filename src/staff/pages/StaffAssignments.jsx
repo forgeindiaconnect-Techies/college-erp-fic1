@@ -1,11 +1,11 @@
 import React, { useState, useEffect, useMemo, useCallback } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { getAssignments, createAssignment, getAssignmentSubmissions, getStudents, getSubjects, getMyFacultyAllocations } from '../../api/index';
+import { getAssignments, createAssignment, getAssignmentSubmissions, getStudents, getSubjects, getMyFacultyAllocations, downloadAssignmentSubmission } from '../../api/index';
 import useRealtimeSync from '../../hooks/useRealtimeSync';
 import {
   ClipboardList, Plus, Search, Calendar, Users, FileText,
   Trash2, X, CheckCircle, ArrowLeft, AlertCircle, BookOpen,
-  Clock, CheckCircle2, Filter, ChevronRight, FolderOpen, Send
+  Clock, CheckCircle2, Filter, ChevronRight, FolderOpen, Send, Download
 } from 'lucide-react';
 import './StaffAssignments.css';
 
@@ -31,6 +31,36 @@ const StaffAssignments = () => {
   const [subsLoading, setSubsLoading] = useState(false);
   const [availableSubjects, setAvailableSubjects] = useState([]);
   const [dbSubjects, setDbSubjects] = useState([]);
+
+  const handleDownloadSubmission = async (sub) => {
+    if (!sub) return;
+    const name = sub.fileName || 'assignment_submission.pdf';
+    if (sub.fileData) {
+      const a = document.createElement('a');
+      a.href = sub.fileData;
+      a.download = name;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      return;
+    }
+    if (!sub._id) return;
+    try {
+      const res = await downloadAssignmentSubmission(sub._id);
+      const blob = new Blob([res.data], { type: res.headers?.['content-type'] || 'application/octet-stream' });
+      const url = window.URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = res.headers?.['content-type']?.includes('text/plain') && !name.endsWith('.txt') ? `${name}.txt` : name;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      window.URL.revokeObjectURL(url);
+    } catch (err) {
+      console.error('Download failed:', err);
+      alert('Failed to download student submission.');
+    }
+  };
 
   const fetchAssignments = useCallback(async (facultyName, deptName) => {
     try {
@@ -630,22 +660,49 @@ const StaffAssignments = () => {
 
                         const hasSubmitted = Boolean(matchingSub);
                         return (
-                          <div key={student._id || student.id || idx} style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '10px 14px', borderBottom: '1px solid #f1f5f9', background: idx % 2 === 0 ? '#ffffff' : '#f8fafc' }}>
+                          <div key={student._id || student.id || idx} style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '10px', flexWrap: 'wrap', padding: '10px 14px', borderBottom: '1px solid #f1f5f9', background: idx % 2 === 0 ? '#ffffff' : '#f8fafc' }}>
                             <div>
                               <div style={{ fontWeight: 700, fontSize: '0.84rem', color: '#1e293b' }}>{student.name}</div>
-                              <div style={{ fontSize: '0.74rem', color: '#64748b' }}>Roll: {student.rollNo || student.id || `CS-2026-${100 + idx}`}</div>
+                              <div style={{ fontSize: '0.74rem', color: '#64748b' }}>
+                                Roll: {student.rollNo || student.id || `CS-2026-${100 + idx}`}
+                                {hasSubmitted && matchingSub?.fileName ? ` • ${matchingSub.fileName}` : ''}
+                              </div>
                             </div>
-                            <span style={{ 
-                              color: hasSubmitted ? '#16a34a' : '#ea580c',
-                              background: hasSubmitted ? '#ecfdf5' : '#fff7ed',
-                              border: hasSubmitted ? '1px solid #a7f3d0' : '1px solid #fed7aa',
-                              fontWeight: 800,
-                              fontSize: '0.74rem',
-                              padding: '3px 10px',
-                              borderRadius: '20px'
-                            }}>
-                              {hasSubmitted ? '✓ Submitted' : 'Pending Turn-in'}
-                            </span>
+                            <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+                              {hasSubmitted && (
+                                <button
+                                  type="button"
+                                  onClick={() => handleDownloadSubmission(matchingSub)}
+                                  title="Download submitted assignment"
+                                  style={{
+                                    display: 'inline-flex',
+                                    alignItems: 'center',
+                                    gap: '5px',
+                                    padding: '4px 10px',
+                                    borderRadius: '8px',
+                                    border: '1px solid #cbd5e1',
+                                    background: '#ffffff',
+                                    color: '#1e293b',
+                                    fontWeight: 700,
+                                    fontSize: '0.74rem',
+                                    cursor: 'pointer'
+                                  }}
+                                >
+                                  <Download size={13} color="#2563eb" /> Download
+                                </button>
+                              )}
+                              <span style={{ 
+                                color: hasSubmitted ? '#16a34a' : '#ea580c',
+                                background: hasSubmitted ? '#ecfdf5' : '#fff7ed',
+                                border: hasSubmitted ? '1px solid #a7f3d0' : '1px solid #fed7aa',
+                                fontWeight: 800,
+                                fontSize: '0.74rem',
+                                padding: '3px 10px',
+                                borderRadius: '20px'
+                              }}>
+                                {hasSubmitted ? '✓ Submitted' : 'Pending Turn-in'}
+                              </span>
+                            </div>
                           </div>
                         );
                       })

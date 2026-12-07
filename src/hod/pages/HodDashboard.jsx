@@ -178,22 +178,18 @@ const HodDashboard = () => {
         } catch {}
       }
 
-      // Raw fees
-      let rawFees = readArray(feesResponse, 'fees');
-      if (rawFees.length === 0) {
-        try {
-          const localF = localStorage.getItem('erp_fees');
-          if (localF) rawFees = JSON.parse(localF);
-        } catch {}
-      }
+      // Raw fees (database only, no unscoped localStorage fallback)
+      const rawFees = readArray(feesResponse, 'fees');
 
-      // Raw marks & submissions
+      // Raw marks & submissions (tenant-scoped only)
       const rawMarks = readArray(marksResponse, 'marks');
       let localMarks = [];
-      try {
-        const lm = localStorage.getItem(`erp_marks_${tenantId}`) || localStorage.getItem('erp_marks');
-        if (lm) localMarks = JSON.parse(lm);
-      } catch {}
+      if (tenantId && tenantId !== 'default') {
+        try {
+          const lm = localStorage.getItem(`erp_marks_${tenantId}`);
+          if (lm) localMarks = JSON.parse(lm);
+        } catch {}
+      }
 
       const allMergedMarks = [...rawMarks];
       localMarks.forEach(lm => {
@@ -206,12 +202,14 @@ const HodDashboard = () => {
         else allMergedMarks.push(lm);
       });
 
-      // Load batch submissions
+      // Load batch submissions (tenant-scoped only)
       let rawSubmissions = [];
-      try {
-        const ls = localStorage.getItem(`erp_marks_submissions_${tenantId}`) || localStorage.getItem('erp_marks_submissions');
-        if (ls) rawSubmissions = JSON.parse(ls);
-      } catch {}
+      if (tenantId && tenantId !== 'default') {
+        try {
+          const ls = localStorage.getItem(`erp_marks_submissions_${tenantId}`);
+          if (ls) rawSubmissions = JSON.parse(ls);
+        } catch {}
+      }
 
       // Auto-construct submissions for any pending marks if not explicitly in batches
       const submittedMarks = allMergedMarks.filter(m => 

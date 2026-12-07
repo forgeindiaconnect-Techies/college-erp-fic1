@@ -26,6 +26,14 @@ const assignmentSubmissionSchema = new mongoose.Schema({
     type: String,
     required: true
   },
+  fileData: {
+    type: String,
+    default: ''
+  },
+  mimeType: {
+    type: String,
+    default: ''
+  },
   status: {
     type: String,
     default: 'Submitted'

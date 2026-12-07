@@ -17,7 +17,7 @@ const userSchema = new mongoose.Schema({
   },
   role: {
     type: String,
-    enum: ['Super Admin', 'Admin', 'Sub Admin', 'Principal', 'HOD', 'Staff', 'Student', 'Parent', 'Accounts', 'Hostel', 'Driver', 'Watchman', 'Librarian', 'Library', 'Placement', 'Placement Officer', 'Placement Cell'],
+    enum: ['Super Admin', 'Admin', 'Sub Admin', 'Principal', 'HOD', 'Staff', 'Student', 'Parent', 'Accounts', 'Hostel', 'Driver', 'DriverIncharge', 'Watchman', 'Librarian', 'Library', 'Placement', 'Placement Officer', 'Placement Cell'],
     required: true
   },
   name: {
@@ -75,6 +75,11 @@ const userSchema = new mongoose.Schema({
   permissions: {
     type: [String],
     default: []    // For Sub Admin: array of accessible modules (e.g., 'students', 'staff', 'attendance')
+  },
+  status: {
+    type: String,
+    enum: ['Active', 'Inactive'],
+    default: 'Active'
   }
 }, { timestamps: true });
 

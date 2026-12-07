@@ -878,14 +878,14 @@ const FeeStructure = () => {
     <div className="fee-structure-page" style={{ padding: "12px 16px", maxWidth: "1680px", margin: "0 auto", color: "#1e293b", fontFamily: "'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" }}>
       
       {/* ── ERP Breadcrumb & Header ── */}
-      <div className="fs-header-card" style={{ display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: "16px", marginBottom: "18px" }}>
-        <div style={{ flex: "1 1 320px", minWidth: 0 }}>
-          <div style={{ display: "flex", alignItems: "center", gap: "6px", fontSize: "12px", color: "#64748b", fontWeight: "600", marginBottom: "8px", textTransform: "uppercase", letterSpacing: "0.6px" }}>
-            <span>Finance & Accounts</span>
-            <ChevronRight size={13} />
-            <span>Fee Management</span>
-            <ChevronRight size={13} />
-            <span style={{ color: "#2563eb", fontWeight: "700" }}>{isAdmin ? "Fee Structure Master" : "Fee Structure Catalog"}</span>
+      <div className="fs-header-card" style={{ display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: "14px", marginBottom: "18px", width: "100%" }}>
+        <div style={{ flex: "1 1 380px", minWidth: 0 }}>
+          <div style={{ display: "flex", alignItems: "center", flexWrap: "wrap", gap: "6px", fontSize: "12px", color: "#64748b", fontWeight: "600", marginBottom: "8px", textTransform: "uppercase", letterSpacing: "0.6px" }}>
+            <span style={{ whiteSpace: "nowrap" }}>Finance & Accounts</span>
+            <ChevronRight size={13} style={{ flexShrink: 0 }} />
+            <span style={{ whiteSpace: "nowrap" }}>Fee Management</span>
+            <ChevronRight size={13} style={{ flexShrink: 0 }} />
+            <span style={{ color: "#2563eb", fontWeight: "700", whiteSpace: "nowrap" }}>{isAdmin ? "Fee Structure Master" : "Fee Structure Catalog"}</span>
           </div>
 
           <div style={{ display: "flex", alignItems: "center", gap: "14px" }}>
@@ -899,14 +899,15 @@ const FeeStructure = () => {
                 alignItems: "center",
                 justifyContent: "center",
                 color: "#ffffff",
+                flexShrink: 0,
                 boxShadow: "0 6px 18px rgba(37, 99, 235, 0.28)"
               }}
             >
               <Layers3 size={24} />
             </div>
-            <div>
-              <div style={{ display: "flex", alignItems: "center", gap: "10px" }}>
-                <h1 style={{ fontSize: "22px", fontWeight: "800", margin: 0, color: "#0f172a", letterSpacing: "-0.5px" }}>
+            <div style={{ minWidth: 0 }}>
+              <div style={{ display: "flex", alignItems: "center", flexWrap: "wrap", gap: "10px" }}>
+                <h1 style={{ fontSize: "22px", fontWeight: "800", margin: 0, color: "#0f172a", letterSpacing: "-0.5px", whiteSpace: "nowrap" }}>
                   {isAdmin ? "Fee Structure Master" : "Fee Structure Catalog"}
                 </h1>
                 {!isAdmin ? (
@@ -921,7 +922,8 @@ const FeeStructure = () => {
                       fontWeight: "700",
                       display: "inline-flex",
                       alignItems: "center",
-                      gap: "5px"
+                      gap: "5px",
+                      whiteSpace: "nowrap"
                     }}
                   >
                     <ShieldCheck size={13} />
@@ -939,7 +941,8 @@ const FeeStructure = () => {
                       fontWeight: "700",
                       display: "inline-flex",
                       alignItems: "center",
-                      gap: "5px"
+                      gap: "5px",
+                      whiteSpace: "nowrap"
                     }}
                   >
                     <CheckCircle2 size={13} />
@@ -957,7 +960,7 @@ const FeeStructure = () => {
         </div>
 
         {/* Global Toolbar */}
-        <div className="fs-toolbar" style={{ display: "flex", alignItems: "center", gap: "10px" }}>
+        <div className="fs-toolbar" style={{ display: "flex", alignItems: "center", flexWrap: "wrap", gap: "10px" }}>
           <button
             type="button"
             onClick={handleOpenAddModal}

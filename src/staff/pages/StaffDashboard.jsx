@@ -370,10 +370,6 @@ const StaffDashboard = () => {
       else defaulter++;
     });
 
-    if (departmentStudents.length === 0) {
-      high = 38; moderate = 5; defaulter = 2;
-    }
-
     return { high, moderate, defaulter };
   }, [departmentStudents]);
 
@@ -390,32 +386,6 @@ const StaffDashboard = () => {
     });
 
     if (dayClasses.length > 0) return dayClasses;
-
-    // Smart default schedule if weekday
-    if (['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'].includes(selectedDay)) {
-      return [
-        {
-          _id: 'default_slot_1',
-          subject: mySubjects[0] || 'RDBMS',
-          department: staffDept,
-          semester: 'Semester 4',
-          section: 'A',
-          roomNo: 'Lab CS-02',
-          periodId: { periodName: 'Period 1', startTime: '09:00 AM', endTime: '09:50 AM' },
-          status: 'Upcoming'
-        },
-        {
-          _id: 'default_slot_2',
-          subject: mySubjects[1] || mySubjects[0] || 'RDBMS',
-          department: staffDept,
-          semester: 'Semester 4',
-          section: 'B',
-          roomNo: 'Room 304',
-          periodId: { periodName: 'Period 3', startTime: '11:00 AM', endTime: '11:50 AM' },
-          status: 'Upcoming'
-        }
-      ];
-    }
 
     return [];
   }, [selectedDay, currentDayName, todaySchedule, allTimetables, mySubjects, staffDept]);

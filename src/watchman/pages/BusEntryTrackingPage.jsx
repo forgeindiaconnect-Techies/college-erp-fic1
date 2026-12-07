@@ -310,24 +310,26 @@ const BusEntryTrackingPage = () => {
 
         {/* Arrived & Inside Campus */}
         <div style={{
-          background: 'linear-gradient(135deg, #065f46 0%, #047857 100%)',
-          color: '#ffffff',
+          background: 'var(--bg-card, #ffffff)',
+          border: '1px solid var(--border-color, #e2e8f0)',
           borderRadius: '12px',
           padding: '14px 16px',
-          boxShadow: '0 4px 12px rgba(4, 120, 87, 0.25)',
+          boxShadow: '0 2px 4px rgba(0,0,0,0.02)',
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'space-between'
         }}>
           <div>
-            <div style={{ fontSize: '0.78rem', color: '#a7f3d0', fontWeight: 600 }}>Inside Campus (Arrived)</div>
-            <div style={{ fontSize: '1.6rem', fontWeight: 800, color: '#ffffff' }}>
+            <div style={{ fontSize: '0.78rem', color: 'var(--text-muted, #64748b)', fontWeight: 600 }}>Inside Campus (Arrived)</div>
+            <div style={{ fontSize: '1.6rem', fontWeight: 800, color: '#059669' }}>
               {stats.insideCampus}
             </div>
-            <div style={{ fontSize: '0.75rem', color: '#d1fae5', marginTop: '2px' }}>Currently at parking / bay</div>
+            <div style={{ fontSize: '0.75rem', color: '#64748b', marginTop: '2px' }}>Currently at parking / bay</div>
           </div>
           <div style={{
-            background: 'rgba(255,255,255,0.2)',
+            background: '#ecfdf5',
+            border: '1px solid #a7f3d0',
+            color: '#059669',
             padding: '10px',
             borderRadius: '10px'
           }}>
@@ -337,24 +339,26 @@ const BusEntryTrackingPage = () => {
 
         {/* Departed Today */}
         <div style={{
-          background: 'linear-gradient(135deg, #1e3a8a 0%, #2563eb 100%)',
-          color: '#ffffff',
+          background: 'var(--bg-card, #ffffff)',
+          border: '1px solid var(--border-color, #e2e8f0)',
           borderRadius: '12px',
           padding: '14px 16px',
-          boxShadow: '0 4px 12px rgba(37, 99, 235, 0.25)',
+          boxShadow: '0 2px 4px rgba(0,0,0,0.02)',
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'space-between'
         }}>
           <div>
-            <div style={{ fontSize: '0.78rem', color: '#bfdbfe', fontWeight: 600 }}>Departed Today</div>
-            <div style={{ fontSize: '1.6rem', fontWeight: 800, color: '#ffffff' }}>
+            <div style={{ fontSize: '0.78rem', color: 'var(--text-muted, #64748b)', fontWeight: 600 }}>Departed Today</div>
+            <div style={{ fontSize: '1.6rem', fontWeight: 800, color: '#2563eb' }}>
               {stats.departedToday}
             </div>
-            <div style={{ fontSize: '0.75rem', color: '#dbeafe', marginTop: '2px' }}>Left campus safely</div>
+            <div style={{ fontSize: '0.75rem', color: '#64748b', marginTop: '2px' }}>Left campus safely</div>
           </div>
           <div style={{
-            background: 'rgba(255,255,255,0.2)',
+            background: '#eff6ff',
+            border: '1px solid #bfdbfe',
+            color: '#2563eb',
             padding: '10px',
             borderRadius: '10px'
           }}>

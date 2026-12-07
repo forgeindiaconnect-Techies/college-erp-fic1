@@ -164,7 +164,7 @@ export const submitAssignment = async (req, res) => {
   try {
     const collegeId = req.collegeId || req.user?.collegeId || req.user?.tenantId || 'mock_college_id';
     const { assignmentId } = req.params;
-    const { studentId, studentName, department, fileName } = req.body;
+    const { studentId, studentName, department, fileName, fileData, mimeType } = req.body;
 
     let assignment = await Assignment.findOne({
       _id: assignmentId,
@@ -223,6 +223,8 @@ export const submitAssignment = async (req, res) => {
 
     if (existing) {
       existing.fileName = fileName || 'assignment_submission.pdf';
+      if (fileData) existing.fileData = fileData;
+      if (mimeType) existing.mimeType = mimeType;
       existing.status = 'Submitted';
       existing.collegeId = effectiveCollegeId;
       await existing.save();
@@ -240,7 +242,9 @@ export const submitAssignment = async (req, res) => {
       studentId: studentId || 'CS2022001',
       studentName: studentName || 'Student',
       department: department || assignment.department || 'General',
-      fileName: fileName || 'assignment_submission.pdf'
+      fileName: fileName || 'assignment_submission.pdf',
+      fileData: fileData || '',
+      mimeType: mimeType || ''
     });
     await newSubmission.save();
 
@@ -289,5 +293,67 @@ export const getStudentSubmissions = async (req, res) => {
     res.status(200).json(submissions);
   } catch (err) {
     res.status(500).json({ message: 'Error fetching student submissions', error: err.message });
+  }
+};
+
+// Download a submitted assignment file
+export const downloadAssignmentSubmission = async (req, res) => {
+  try {
+    const collegeId = req.collegeId || req.user?.tenantId || req.user?.collegeId;
+    const { submissionId } = req.params;
+    const filter = (req.user?.role === 'Super Admin' || !collegeId || collegeId === 'system')
+      ? { _id: submissionId }
+      : { _id: submissionId, collegeId };
+
+    const submission = await AssignmentSubmission.findOne(filter).populate('assignmentId', 'title subject');
+    if (!submission) {
+      return res.status(404).json({ message: 'Submission not found' });
+    }
+
+    if (
+      req.user?.role === 'Student' &&
+      req.user?.referenceId &&
+      submission.studentId !== req.user.referenceId &&
+      req.user.referenceId !== 'mock-id'
+    ) {
+      return res.status(403).json({ message: 'You can only download your own submission' });
+    }
+
+    const safeName = (submission.fileName || 'assignment_submission.pdf').replace(/[^\w.\-() ]+/g, '_');
+
+    if (submission.fileData) {
+      let base64Str = submission.fileData;
+      let contentType = submission.mimeType || 'application/octet-stream';
+      const dataUrlMatch = String(submission.fileData).match(/^data:([^;]+);base64,(.+)$/);
+      if (dataUrlMatch) {
+        contentType = dataUrlMatch[1] || contentType;
+        base64Str = dataUrlMatch[2];
+      }
+      const buffer = Buffer.from(base64Str, 'base64');
+      res.setHeader('Content-Type', contentType);
+      res.setHeader('Content-Disposition', `attachment; filename="${safeName}"`);
+      return res.send(buffer);
+    }
+
+    // Fallback for legacy submissions that only recorded filename
+    const receipt = [
+      'Assignment Submission Receipt',
+      '=============================',
+      `Assignment: ${submission.assignmentId?.title || 'Assignment'}`,
+      `Subject: ${submission.assignmentId?.subject || 'N/A'}`,
+      `Student: ${submission.studentName} (${submission.studentId})`,
+      `Department: ${submission.department}`,
+      `Original File Name: ${submission.fileName}`,
+      `Status: ${submission.status}`,
+      `Submitted At: ${submission.updatedAt || submission.createdAt}`,
+      '',
+      'Note: This submission was recorded before binary file storage was enabled. Ask the student to re-upload if you need the full file.'
+    ].join('\n');
+
+    res.setHeader('Content-Type', 'text/plain; charset=utf-8');
+    res.setHeader('Content-Disposition', `attachment; filename="${safeName}.txt"`);
+    return res.send(receipt);
+  } catch (err) {
+    res.status(500).json({ message: 'Error downloading submission', error: err.message });
   }
 };

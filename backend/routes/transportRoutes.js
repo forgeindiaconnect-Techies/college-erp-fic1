@@ -12,6 +12,7 @@ import TransportDriverAttendance from '../models/TransportDriverAttendance.js';
 import TransportStudentAttendance from '../models/TransportStudentAttendance.js';
 import TransportNotification from '../models/TransportNotification.js';
 import { protect, authorize, collegeScope } from '../middleware/authMiddleware.js';
+import { validateMobileNumber, validateEmail } from '../utils/validationHelper.js';
 import User from '../models/User.js';
 import Student from '../models/Student.js';
 
@@ -26,7 +27,11 @@ const router = express.Router();
 // @access  Private
 router.get('/routes', protect, collegeScope, async (req, res) => {
   try {
-    const routes = await TransportRoute.find({});
+    const cid = req.collegeId || req.user?.tenantId || req.user?.collegeId;
+    const filter = (req.user?.role === 'Super Admin' && (!cid || cid === 'system'))
+      ? {}
+      : (cid ? { $or: [{ collegeId: cid }, { tenantId: cid }] } : { collegeId: '__BLOCKED__' });
+    const routes = await TransportRoute.find(filter);
     res.json(routes);
   } catch (error) {
     res.status(500).json({ message: 'Server Error fetching routes' });
@@ -187,35 +192,6 @@ router.get('/drivers', protect, collegeScope, async (req, res) => {
         uniqueList.push(d);
       }
     });
-
-    // Ensure Viji is preserved if missing
-    const hasViji = uniqueList.some(d => 
-      (d?.name || '').toLowerCase().includes('viji') || 
-      (d?.email || '').toLowerCase().includes('viji')
-    );
-    if (!hasViji) {
-      let maxNum = 0;
-      uniqueList.forEach(d => {
-        const m = String(d.driverId || '').match(/\d+/);
-        if (m) {
-          const num = parseInt(m[0], 10);
-          if (num > maxNum) maxNum = num;
-        }
-      });
-      const vijiId = `DRV-${String(Math.max(maxNum + 1, 3)).padStart(4, '0')}`;
-      uniqueList.push({
-        _id: 'drv_viji_persistent',
-        driverId: vijiId,
-        name: 'Viji',
-        email: 'viji.driver@college.edu',
-        phone: '9845123456',
-        license: 'TN-38-20200005678',
-        experience: '4 Years',
-        status: 'Active',
-        collegeId: effectiveTenantId || 'COL004-3190860',
-        tenantId: effectiveTenantId || 'COL004-3190860'
-      });
-    }
 
     res.json(uniqueList);
   } catch (error) {
@@ -1885,6 +1861,93 @@ router.get('/student-attendance/report', protect, collegeScope, async (req, res)
   } catch (err) {
     console.error('Error generating transport attendance report:', err);
     res.status(500).json({ message: 'Server error generating attendance report' });
+  }
+});
+
+// ==========================================
+// DRIVER INCHARGE MANAGEMENT (Super Admin)
+// ==========================================
+router.get('/driver-incharges', protect, authorize('Super Admin', 'Admin'), collegeScope, async (req, res) => {
+  try {
+    const cid = req.collegeId || req.user?.tenantId || req.user?.collegeId;
+    const filter = { role: 'DriverIncharge' };
+    if (req.user?.role !== 'Super Admin' && cid && cid !== 'system') {
+      filter.$or = [{ collegeId: cid }, { tenantId: cid }];
+    }
+    const list = await User.find(filter).select('-password').sort({ createdAt: -1 });
+    res.json(list);
+  } catch (error) {
+    res.status(500).json({ message: 'Failed to load Driver Incharge accounts', error: error.message });
+  }
+});
+
+router.post('/driver-incharges', protect, authorize('Super Admin', 'Admin'), collegeScope, async (req, res) => {
+  try {
+    const { name, email, password, phone, employeeId, collegeId: bodyCollegeId, status } = req.body;
+    const resolvedCollegeId = req.user?.role === 'Super Admin'
+      ? (bodyCollegeId || req.collegeId || req.user?.tenantId || req.user?.collegeId)
+      : (req.collegeId || req.user?.tenantId || req.user?.collegeId);
+
+    if (!name || !email || !password || !resolvedCollegeId || resolvedCollegeId === 'system') {
+      return res.status(400).json({ message: 'Full name, login email, password, and valid college context are required.' });
+    }
+    const emailCheck = validateEmail(email, 'Login Email', true);
+    if (!emailCheck.isValid) {
+      return res.status(400).json({ message: emailCheck.message });
+    }
+    if (phone && String(phone).trim()) {
+      const phoneCheck = validateMobileNumber(phone, 'Contact Phone', false);
+      if (!phoneCheck.isValid) {
+        return res.status(400).json({ message: phoneCheck.message });
+      }
+    }
+    const existing = await User.findOne({ email: emailCheck.normalized }).setOptions({ skipTenant: true });
+    if (existing) {
+      return res.status(400).json({ message: `User with email '${emailCheck.normalized}' already exists.` });
+    }
+
+    const incharge = await User.create({
+      name: name.trim(),
+      email: emailCheck.normalized,
+      password: password.trim(),
+      phone: phone ? phone.trim() : null,
+      referenceId: (employeeId && employeeId.trim()) || `DIN-${Date.now().toString().slice(-4)}`,
+      role: 'DriverIncharge',
+      collegeId: String(resolvedCollegeId).trim(),
+      tenantId: String(resolvedCollegeId).trim(),
+      status: status || 'Active'
+    });
+
+    res.status(201).json({
+      message: 'Driver Incharge account created successfully.',
+      user: {
+        _id: incharge._id,
+        name: incharge.name,
+        email: incharge.email,
+        phone: incharge.phone,
+        referenceId: incharge.referenceId,
+        role: incharge.role,
+        collegeId: incharge.collegeId,
+        tenantId: incharge.tenantId
+      }
+    });
+  } catch (error) {
+    res.status(500).json({ message: error.message || 'Failed to create Driver Incharge' });
+  }
+});
+
+router.delete('/driver-incharges/:id', protect, authorize('Super Admin', 'Admin'), collegeScope, async (req, res) => {
+  try {
+    const filter = { _id: req.params.id, role: 'DriverIncharge' };
+    if (req.user?.role !== 'Super Admin') {
+      const cid = req.collegeId || req.user?.tenantId || req.user?.collegeId;
+      filter.$or = [{ collegeId: cid }, { tenantId: cid }];
+    }
+    const deleted = await User.findOneAndDelete(filter).setOptions({ skipTenant: true });
+    if (!deleted) return res.status(404).json({ message: 'Driver Incharge not found' });
+    res.json({ message: 'Driver Incharge deleted successfully' });
+  } catch (error) {
+    res.status(500).json({ message: error.message || 'Failed to delete Driver Incharge' });
   }
 });
 

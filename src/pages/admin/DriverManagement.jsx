@@ -6,7 +6,8 @@ import {
 } from 'lucide-react';
 import { 
   getTransportDrivers, createTransportDriver, updateTransportDriver, 
-  deleteTransportDriver, getTransportVehicles, getTransportRoutes 
+  deleteTransportDriver, getTransportVehicles, getTransportRoutes,
+  getDriverIncharges, createDriverIncharge, deleteDriverIncharge
 } from '../../api/index';
 import useRealtimeSync, { emitERPDataUpdate } from '../../hooks/useRealtimeSync';
 import { cleanPhoneInput, cleanEmailInput, getMobileValidationError, getEmailValidationError } from '../../utils/validationHelper';
@@ -43,6 +44,65 @@ const DriverManagement = () => {
 
   const [vehicles, setVehicles] = useState([]);
   const [routes, setRoutes] = useState([]);
+  const [incharges, setIncharges] = useState([]);
+  const [inchargeModalOpen, setInchargeModalOpen] = useState(false);
+  const [inchargeForm, setInchargeForm] = useState({ name: '', email: '', password: '', phone: '', employeeId: '', status: 'Active' });
+  const [showInchargePwd, setShowInchargePwd] = useState(false);
+  const [submittingIncharge, setSubmittingIncharge] = useState(false);
+  const [inchargeError, setInchargeError] = useState('');
+
+  const loadInchargeMeta = async () => {
+    try {
+      const incRes = await getDriverIncharges().catch(() => ({ data: [] }));
+      setIncharges(Array.isArray(incRes?.data) ? incRes.data : []);
+    } catch {}
+  };
+
+  useEffect(() => {
+    loadInchargeMeta();
+  }, []);
+
+  const handleCreateIncharge = async (e) => {
+    e.preventDefault();
+    setInchargeError('');
+    if (!inchargeForm.name.trim() || !inchargeForm.email.trim() || !inchargeForm.password.trim()) {
+      const msg = 'Name, Email, and Password are required.';
+      setInchargeError(msg);
+      showToast(msg, 'warning');
+      return;
+    }
+    const emailErr = getEmailValidationError(inchargeForm.email, 'Login Email');
+    if (emailErr) { setInchargeError(emailErr); showToast(emailErr, 'warning'); return; }
+    if (inchargeForm.phone && inchargeForm.phone.trim()) {
+      const phoneErr = getMobileValidationError(inchargeForm.phone, 'Contact Phone', false);
+      if (phoneErr) { setInchargeError(phoneErr); showToast(phoneErr, 'warning'); return; }
+    }
+    try {
+      setSubmittingIncharge(true);
+      await createDriverIncharge(inchargeForm);
+      showToast('Driver Incharge created successfully!');
+      setInchargeModalOpen(false);
+      setInchargeForm({ name: '', email: '', password: '', phone: '', employeeId: '', status: 'Active' });
+      loadInchargeMeta();
+    } catch (err) {
+      const msg = err?.response?.data?.message || err?.message || 'Failed to create Driver Incharge';
+      setInchargeError(msg);
+      showToast(msg, 'warning');
+    } finally {
+      setSubmittingIncharge(false);
+    }
+  };
+
+  const handleDeleteIncharge = async (inc) => {
+    if (!window.confirm(`Remove Driver Incharge "${inc.name}"?`)) return;
+    try {
+      await deleteDriverIncharge(inc._id);
+      showToast('Driver Incharge removed.');
+      loadInchargeMeta();
+    } catch (err) {
+      showToast(err?.response?.data?.message || 'Failed to remove Driver Incharge', 'warning');
+    }
+  };
 
   const getCachedDrivers = (tenant) => {
     try {
@@ -255,9 +315,24 @@ const DriverManagement = () => {
           </div>
           <p className="text-muted">Centralized fleet driver registry, license verification, route allocations, and driver authentication.</p>
         </div>
-        <button id="add-driver-btn" className="btn-primary shadow-glow" onClick={openAdd}>
-          <Plus size={18} /> Add New Driver
-        </button>
+        <div style={{ display: 'flex', gap: '10px', flexWrap: 'wrap', alignItems: 'center' }}>
+          <button id="add-driver-btn" className="btn-primary shadow-glow" onClick={openAdd}>
+            <Plus size={18} /> Add New Driver
+          </button>
+          <button
+            type="button"
+            id="add-driver-incharge-btn"
+            className="btn-secondary"
+            style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', background: '#0f766e', color: '#ffffff', border: 'none', padding: '0.65rem 1.15rem', borderRadius: '10px', fontWeight: 600 }}
+            onClick={() => {
+              setInchargeError('');
+              setInchargeForm({ name: '', email: '', password: '', phone: '', employeeId: '', status: 'Active' });
+              setInchargeModalOpen(true);
+            }}
+          >
+            <ShieldCheck size={18} /> Add Driver Incharge
+          </button>
+        </div>
       </div>
 
       {/* ── KPI Summary Cards ── */}
@@ -466,6 +541,58 @@ const DriverManagement = () => {
         )}
       </div>
 
+      {/* ── Driver Incharge Accounts ── */}
+      {incharges.length > 0 && (
+        <div className="glass-card table-wrapper" style={{ marginTop: '1.5rem' }}>
+          <div style={{ padding: '1rem 1.4rem', borderBottom: '1px solid var(--border-color, #e2e8f0)', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+            <div>
+              <h3 style={{ margin: 0, fontSize: '1.05rem', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+                <ShieldCheck size={18} color="#0f766e" /> Driver Incharge Accounts ({incharges.length})
+              </h3>
+              <p className="text-muted" style={{ margin: '2px 0 0', fontSize: '0.82rem' }}>Dedicated Driver Incharges for your college fleet portal.</p>
+            </div>
+          </div>
+          <div className="table-container">
+            <table>
+              <thead>
+                <tr>
+                  <th style={{ width: 45, textAlign: 'center' }}>#</th>
+                  <th>Name & Employee ID</th>
+                  <th>Login Email</th>
+                  <th>Phone</th>
+                  <th>Status</th>
+                  <th style={{ textAlign: 'center' }}>Actions</th>
+                </tr>
+              </thead>
+              <tbody>
+                {incharges.map((inc, idx) => (
+                  <tr key={inc._id || idx}>
+                    <td style={{ textAlign: 'center', fontWeight: 600, color: 'var(--text-muted)' }}>{idx + 1}</td>
+                    <td>
+                      <p style={{ margin: 0, fontWeight: 700 }}>{inc.name}</p>
+                      <span className="code-badge">{inc.referenceId || 'DIN'}</span>
+                    </td>
+                    <td>{inc.email}</td>
+                    <td>{inc.phone || 'N/A'}</td>
+                    <td>
+                      <span className={`status-badge ${(inc.status || 'Active') === 'Active' ? 'badge-active' : 'badge-inactive'}`}>
+                        <span className="status-dot"></span>
+                        {inc.status || 'Active'}
+                      </span>
+                    </td>
+                    <td style={{ textAlign: 'center' }}>
+                      <button className="act-btn act-delete" title="Remove Driver Incharge" onClick={() => handleDeleteIncharge(inc)}>
+                        <Trash2 size={15} />
+                      </button>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      )}
+
       {/* ── Add / Edit Driver Modal ── */}
       {modalOpen && (
         <div className="modal-overlay" onClick={closeModal}>
@@ -598,6 +725,70 @@ const DriverManagement = () => {
                 </button>
                 <button type="submit" className="btn-primary shadow-glow">
                   {form._id ? 'Save Changes' : 'Create Driver Profile'}
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      )}
+
+      {/* Modal: Register Driver Incharge */}
+      {inchargeModalOpen && (
+        <div className="modal-overlay" onClick={() => setInchargeModalOpen(false)}>
+          <div className="modal-box glass-card" style={{ maxWidth: '540px', width: '100%' }} onClick={e => e.stopPropagation()}>
+            <div className="modal-hd">
+              <div>
+                <h2>Add Driver Incharge</h2>
+                <p className="text-muted" style={{ fontSize: '0.84rem', marginTop: '2px' }}>Create a dedicated Driver Incharge account scoped to a college.</p>
+              </div>
+              <button className="modal-close-btn" onClick={() => setInchargeModalOpen(false)}><X size={20} /></button>
+            </div>
+            <form onSubmit={handleCreateIncharge}>
+              <div className="modal-body">
+                {inchargeError && (
+                  <div style={{ marginBottom: '12px', padding: '10px 12px', borderRadius: '8px', background: '#fef2f2', border: '1px solid #fecaca', color: '#b91c1c', fontSize: '0.85rem', fontWeight: 600 }}>
+                    {inchargeError}
+                  </div>
+                )}
+                <div className="form-grid">
+                  <div className="fld" style={{ gridColumn: '1 / -1' }}>
+                    <label>Full Name <span className="req">*</span></label>
+                    <input type="text" required placeholder="e.g. Karthik M" value={inchargeForm.name} onChange={e => setInchargeForm(p => ({ ...p, name: e.target.value }))} />
+                  </div>
+                  <div className="fld">
+                    <label>Login Email <span className="req">*</span></label>
+                    <input type="email" required placeholder="incharge@college.edu" value={inchargeForm.email} onChange={e => setInchargeForm(p => ({ ...p, email: cleanEmailInput(e.target.value) }))} />
+                  </div>
+                  <div className="fld">
+                    <label>Portal Password <span className="req">*</span></label>
+                    <div style={{ position: 'relative', display: 'flex', alignItems: 'center' }}>
+                      <input type={showInchargePwd ? 'text' : 'password'} required placeholder="Enter password" value={inchargeForm.password} onChange={e => setInchargeForm(p => ({ ...p, password: e.target.value }))} style={{ paddingRight: '2.5rem' }} />
+                      <button type="button" onClick={() => setShowInchargePwd(v => !v)} style={{ position: 'absolute', right: '8px', background: 'transparent', border: 'none', cursor: 'pointer' }}>
+                        {showInchargePwd ? <EyeOff size={16} /> : <Eye size={16} />}
+                      </button>
+                    </div>
+                  </div>
+                  <div className="fld">
+                    <label>Contact Phone</label>
+                    <input type="tel" maxLength={10} inputMode="numeric" placeholder="10-digit mobile number" value={inchargeForm.phone} onChange={e => setInchargeForm(p => ({ ...p, phone: cleanPhoneInput(e.target.value) }))} />
+                  </div>
+                  <div className="fld">
+                    <label>Employee ID</label>
+                    <input type="text" placeholder="e.g. DIN-001" value={inchargeForm.employeeId} onChange={e => setInchargeForm(p => ({ ...p, employeeId: e.target.value }))} />
+                  </div>
+                  <div className="fld" style={{ gridColumn: '1 / -1' }}>
+                    <label>Account Status</label>
+                    <select value={inchargeForm.status} onChange={e => setInchargeForm(p => ({ ...p, status: e.target.value }))}>
+                      <option value="Active">Active</option>
+                      <option value="Inactive">Inactive</option>
+                    </select>
+                  </div>
+                </div>
+              </div>
+              <div className="modal-ft" style={{ padding: '14px 24px 20px', display: 'flex', justifyContent: 'flex-end', gap: '12px' }}>
+                <button type="button" className="btn-ghost" onClick={() => setInchargeModalOpen(false)}>Cancel</button>
+                <button type="submit" className="btn-primary shadow-glow" disabled={submittingIncharge}>
+                  {submittingIncharge ? 'Creating...' : 'Create Driver Incharge'}
                 </button>
               </div>
             </form>

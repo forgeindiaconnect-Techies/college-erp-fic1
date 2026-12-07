@@ -17,7 +17,7 @@ import StudentCampusEntry from '../models/StudentCampusEntry.js';
 import EmployeeAttendance from '../models/EmployeeAttendance.js';
 import CampusPerson from '../models/CampusPerson.js';
 import Staff from '../models/Staff.js';
-import { protect, authorize } from '../middleware/authMiddleware.js';
+import { protect, authorize, collegeScope } from '../middleware/authMiddleware.js';
 import { sendNotification } from '../utils/notificationHelper.js';
 
 const router = express.Router();
@@ -517,8 +517,10 @@ export const ensureWatchmanRealtimeData = async () => {
   }
 };
 
-// Auto-seed asynchronously in background
+// Auto-seed asynchronously in background & drop stale global employeeId_1 index if present
 setTimeout(() => {
+  Watchman.collection.dropIndex('employeeId_1').catch(() => {});
+  Watchman.syncIndexes().catch(() => {});
   ensureWatchmanRealtimeData();
 }, 2000);
 
@@ -538,18 +540,13 @@ router.get('/network-info', (req, res) => {
 // ══════════════════════════════════════════════════════════════════════════
 
 // GET /api/watchman - List all watchmen
-router.get('/', protect, authorize('Admin', 'Super Admin'), async (req, res) => {
+router.get('/', protect, authorize('Admin', 'Super Admin'), collegeScope, async (req, res) => {
   try {
     const tenantId = getTenant(req);
     const isSuperAdmin = req.user && String(req.user.role).toLowerCase() === 'super admin';
-    const filter = isSuperAdmin
+    const filter = (isSuperAdmin && (!tenantId || tenantId === 'system'))
       ? {}
-      : {
-        $or: [
-          { tenantId },
-          { collegeId: tenantId }
-        ]
-      };
+      : (tenantId ? { $or: [{ tenantId }, { collegeId: tenantId }] } : { collegeId: '__BLOCKED__' });
 
     let watchmen = [];
     try {
@@ -570,125 +567,121 @@ router.get('/', protect, authorize('Admin', 'Super Admin'), async (req, res) => 
 });
 
 // POST /api/watchman - Create watchman (User account + Watchman profile)
-router.post('/', protect, authorize('Admin', 'Super Admin'), async (req, res) => {
+router.post('/', protect, authorize('Admin', 'Super Admin'), collegeScope, async (req, res) => {
   try {
     const { name, phone, email, address, shift, assignedGate, status, password, employeeId } = req.body;
 
-    if (!name || !email || !password || !phone) {
-      return res.status(400).json({ success: false, message: 'Name, phone, email, and password are required' });
+    if (!name || !String(name).trim() || !email || !String(email).trim() || !password || !String(password).trim() || !phone || !String(phone).trim()) {
+      return res.status(400).json({ success: false, message: 'Full Name, Phone Number, Login Email, and Portal Password are required.' });
     }
-    const pVal = validateMobileNumber(phone, 'Watchman phone number', true);
+
+    const emailVal = validateEmail(email, 'Login Email', true);
+    if (!emailVal.isValid) {
+      return res.status(400).json({ success: false, message: emailVal.message });
+    }
+    const normalizedMail = emailVal.normalized;
+
+    const pVal = validateMobileNumber(phone, 'Phone Number', true);
     if (!pVal.isValid) {
       return res.status(400).json({ success: false, message: pVal.message });
     }
     const wmn10 = pVal.cleaned;
 
+    const ALLOWED_SHIFTS = ['Morning', 'Evening', 'Night'];
+    const resolvedShift = shift && ALLOWED_SHIFTS.includes(String(shift).trim()) ? String(shift).trim() : 'Morning';
+    if (shift && !ALLOWED_SHIFTS.includes(String(shift).trim())) {
+      return res.status(400).json({ success: false, message: 'Duty Shift must be Morning, Evening, or Night.' });
+    }
+
+    const resolvedGate = (assignedGate && String(assignedGate).trim()) || 'Gate 1 (Main Entrance)';
+    const resolvedStatus = status === 'Inactive' ? 'Inactive' : 'Active';
+
     const tenantId = getTenant(req);
-
-    // Auto-generate employeeId if not given
-    let empId = employeeId ? employeeId.trim() : null;
-    if (!empId) {
-      const count = await Watchman.countDocuments();
-      empId = `WMN-${String(count + 1).padStart(3, '0')}`;
+    if (!tenantId || tenantId === 'system') {
+      return res.status(400).json({ success: false, message: 'Valid college context is required to create a watchman.' });
     }
 
-    // Check duplicate employee ID
-    const duplicateEmp = await Watchman.findOne({ employeeId: empId, email: { $ne: email.trim().toLowerCase() } });
-    if (duplicateEmp) {
-      empId = `WMN-${Date.now().toString().slice(-4)}`;
+    // Check email uniqueness across all tenants to prevent E11000 or cross-college hijacking
+    const existingUser = await User.findOne({ email: normalizedMail }).setOptions({ skipTenant: true });
+    if (existingUser) {
+      const existingTenant = existingUser.tenantId || existingUser.collegeId;
+      if (existingTenant && existingTenant !== tenantId) {
+        return res.status(400).json({ success: false, message: `An account with email '${normalizedMail}' already exists in the system.` });
+      }
+      return res.status(400).json({ success: false, message: `An account with email '${normalizedMail}' already exists (${existingUser.role}). Please use a different email.` });
     }
 
-    let user = await User.findOne({ email: { $regex: new RegExp(`^${email.trim()}$`, 'i') } });
-    let newWatchman = null;
+    const existingWatchmanByEmail = await Watchman.findOne({ email: normalizedMail, $or: [{ collegeId: tenantId }, { tenantId }] }).setOptions({ skipTenant: true });
+    if (existingWatchmanByEmail) {
+      return res.status(400).json({ success: false, message: `A watchman with email '${normalizedMail}' already exists in this college.` });
+    }
 
-    if (user) {
-      // User with this email already exists in system -> Update & provision as Watchman
-      user.name = name.trim();
-      user.phone = phone.trim();
-      user.role = 'Watchman';
-      user.password = password.trim();
-      user.isActive = status !== 'Inactive';
-      if (!user.tenantId) user.tenantId = tenantId;
-      if (!user.collegeId) user.collegeId = tenantId;
-      await user.save();
-
-      newWatchman = await Watchman.findOne({
-        $or: [{ user: user._id }, { email: email.trim().toLowerCase() }]
-      });
-
-      if (newWatchman) {
-        newWatchman.name = name.trim();
-        newWatchman.phone = phone.trim();
-        newWatchman.shift = shift || newWatchman.shift || 'Morning';
-        newWatchman.assignedGate = assignedGate || newWatchman.assignedGate || 'Gate 1 (Main Entrance)';
-        newWatchman.status = status || newWatchman.status || 'Active';
-        newWatchman.address = address ? address.trim() : newWatchman.address;
-        newWatchman.user = user._id;
-        if (empId && (!newWatchman.employeeId || newWatchman.employeeId === 'WMN-001')) {
-          newWatchman.employeeId = empId;
-        }
-        await newWatchman.save();
-      } else {
-        newWatchman = new Watchman({
-          user: user._id,
-          employeeId: empId,
-          name: name.trim(),
-          phone: phone.trim(),
-          email: email.trim().toLowerCase(),
-          address: address ? address.trim() : '',
-          shift: shift || 'Morning',
-          assignedGate: assignedGate || 'Gate 1 (Main Entrance)',
-          status: status || 'Active',
-          collegeId: tenantId,
-          tenantId: tenantId
-        });
-        await newWatchman.save();
+    // Resolve or auto-generate employeeId scoped to this college
+    let empId = employeeId ? String(employeeId).trim() : '';
+    if (empId) {
+      const dupEmp = await Watchman.findOne({
+        employeeId: empId,
+        $or: [{ collegeId: tenantId }, { tenantId }]
+      }).setOptions({ skipTenant: true });
+      if (dupEmp) {
+        return res.status(400).json({ success: false, message: `Employee ID '${empId}' is already assigned to another watchman in this college.` });
       }
     } else {
-      // 1. Create User
-      const newUser = new User({
-        name: name.trim(),
-        email: email.trim().toLowerCase(),
-        phone: phone.trim(),
-        password: password.trim(), // Pre-save hook hashes this
-        role: 'Watchman',
-        referenceId: empId,
-        collegeId: tenantId,
-        tenantId: tenantId
-      });
-      await newUser.save();
-      user = newUser;
+      let count = await Watchman.countDocuments({ $or: [{ collegeId: tenantId }, { tenantId }] }).setOptions({ skipTenant: true });
+      empId = `WMN-${String(count + 1).padStart(3, '0')}`;
+      while (await Watchman.findOne({ employeeId: empId, $or: [{ collegeId: tenantId }, { tenantId }] }).setOptions({ skipTenant: true })) {
+        count += 1;
+        empId = `WMN-${String(count + 1).padStart(3, '0')}`;
+      }
+    }
 
-      // 2. Create Watchman profile
+    // 1. Create User account for Watchman login
+    const newUser = new User({
+      name: String(name).trim(),
+      email: normalizedMail,
+      phone: wmn10,
+      password: String(password).trim(), // Pre-save hook hashes this
+      role: 'Watchman',
+      referenceId: empId,
+      status: resolvedStatus,
+      collegeId: tenantId,
+      tenantId: tenantId
+    });
+    await newUser.save();
+
+    // 2. Create Watchman profile
+    let newWatchman;
+    try {
       newWatchman = new Watchman({
         user: newUser._id,
         employeeId: empId,
-        name: name.trim(),
-        phone: phone.trim(),
-        email: email.trim().toLowerCase(),
-        address: address ? address.trim() : '',
-        shift: shift || 'Morning',
-        assignedGate: assignedGate || 'Gate 1 (Main Entrance)',
-        status: status || 'Active',
+        name: String(name).trim(),
+        phone: wmn10,
+        email: normalizedMail,
+        address: address ? String(address).trim() : '',
+        shift: resolvedShift,
+        assignedGate: resolvedGate,
+        status: resolvedStatus,
         collegeId: tenantId,
         tenantId: tenantId
       });
       await newWatchman.save();
+    } catch (watchmanErr) {
+      // Rollback User if Watchman creation fails so no orphan User remains
+      await User.findByIdAndDelete(newUser._id).setOptions({ skipTenant: true }).catch(() => {});
+      throw watchmanErr;
     }
 
     // Notify Admin & Watchman
-    const targetUser = user || newUser;
-    if (targetUser && targetUser._id) {
-      await sendNotification(req, {
-        receiverId: targetUser._id,
-        collegeId: tenantId,
-        tenantId: tenantId,
-        title: 'Watchman Account Provisioned',
-        message: `Welcome ${targetUser.name || name}! Your campus security guard account is ready. Assigned shift: ${shift || 'Morning'} at ${assignedGate || 'Gate 1'}.`,
-        category: 'system',
-        type: 'Success'
-      }).catch(err => console.warn('Watchman notification skipped:', err.message));
-    }
+    await sendNotification(req, {
+      receiverId: newUser._id,
+      collegeId: tenantId,
+      tenantId: tenantId,
+      title: 'Watchman Account Provisioned',
+      message: `Welcome ${newUser.name}! Your campus security guard account is ready. Assigned shift: ${resolvedShift} at ${resolvedGate}.`,
+      category: 'system',
+      type: 'Success'
+    }).catch(err => console.warn('Watchman notification skipped:', err.message));
 
     if (req.app.get('io')) {
       req.app.get('io').emit('watchmanUpdated', { action: 'created', watchmanId: newWatchman._id });
@@ -700,14 +693,36 @@ router.post('/', protect, authorize('Admin', 'Super Admin'), async (req, res) =>
       data: newWatchman
     });
   } catch (err) {
-    res.status(500).json({ success: false, message: 'Failed to create watchman', error: err.message });
+    console.error('Watchman creation error:', err);
+    if (err.code === 11000) {
+      const dupField = Object.keys(err.keyPattern || {})[0] || 'record';
+      return res.status(400).json({
+        success: false,
+        message: `Duplicate ${dupField} detected. Please use a unique value.`,
+        error: err.message
+      });
+    }
+    if (err.name === 'ValidationError') {
+      return res.status(400).json({
+        success: false,
+        message: Object.values(err.errors).map(e => e.message).join(', '),
+        error: err.message
+      });
+    }
+    res.status(500).json({ success: false, message: err.message || 'Failed to create watchman', error: err.message });
   }
 });
 
 // PUT /api/watchman/:id - Update watchman details
-router.put('/:id', protect, authorize('Admin', 'Super Admin'), async (req, res) => {
+router.put('/:id', protect, authorize('Admin', 'Super Admin'), collegeScope, async (req, res) => {
   try {
-    const watchman = await Watchman.findById(req.params.id);
+    const tenantId = getTenant(req);
+    const isSuperAdmin = req.user && String(req.user.role).toLowerCase() === 'super admin';
+    const ownershipFilter = (isSuperAdmin && (!tenantId || tenantId === 'system'))
+      ? { _id: req.params.id }
+      : { _id: req.params.id, $or: [{ collegeId: tenantId }, { tenantId }] };
+
+    const watchman = await Watchman.findOne(ownershipFilter);
     if (!watchman) {
       return res.status(404).json({ success: false, message: 'Watchman profile not found' });
     }
@@ -715,18 +730,32 @@ router.put('/:id', protect, authorize('Admin', 'Super Admin'), async (req, res) 
     const { name, phone, email, address, shift, assignedGate, status, employeeId } = req.body;
 
     if (name) watchman.name = name.trim();
-    if (phone) watchman.phone = phone.trim();
+    if (phone) {
+      const pVal = validateMobileNumber(phone, 'Phone Number', true);
+      if (!pVal.isValid) return res.status(400).json({ success: false, message: pVal.message });
+      watchman.phone = pVal.cleaned;
+    }
     if (address !== undefined) watchman.address = address.trim();
     if (shift) watchman.shift = shift;
     if (assignedGate) watchman.assignedGate = assignedGate;
     if (status) watchman.status = status;
-    if (employeeId) watchman.employeeId = employeeId.trim();
+    if (employeeId && employeeId.trim() !== watchman.employeeId) {
+      const dupEmp = await Watchman.findOne({
+        _id: { $ne: watchman._id },
+        employeeId: employeeId.trim(),
+        $or: [{ collegeId: watchman.collegeId }, { tenantId: watchman.tenantId }]
+      }).setOptions({ skipTenant: true });
+      if (dupEmp) {
+        return res.status(400).json({ success: false, message: `Employee ID '${employeeId.trim()}' is already in use in this college.` });
+      }
+      watchman.employeeId = employeeId.trim();
+    }
 
     if (email && email.trim().toLowerCase() !== watchman.email) {
       const emailInUse = await User.findOne({
         email: email.trim().toLowerCase(),
         _id: { $ne: watchman.user }
-      });
+      }).setOptions({ skipTenant: true });
       if (emailInUse) {
         return res.status(400).json({ success: false, message: 'Email address already in use by another user' });
       }
@@ -737,12 +766,13 @@ router.put('/:id', protect, authorize('Admin', 'Super Admin'), async (req, res) 
 
     // Sync User record
     if (watchman.user) {
-      const user = await User.findById(watchman.user);
+      const user = await User.findById(watchman.user).setOptions({ skipTenant: true });
       if (user) {
         if (name) user.name = name.trim();
         if (email) user.email = email.trim().toLowerCase();
-        if (phone) user.phone = phone.trim();
+        if (phone) user.phone = watchman.phone;
         if (employeeId) user.referenceId = employeeId.trim();
+        if (status) user.status = status;
         await user.save();
       }
     }
@@ -753,14 +783,20 @@ router.put('/:id', protect, authorize('Admin', 'Super Admin'), async (req, res) 
 
     res.json({ success: true, message: 'Watchman updated successfully', data: watchman });
   } catch (err) {
-    res.status(500).json({ success: false, message: 'Failed to update watchman', error: err.message });
+    res.status(500).json({ success: false, message: err.message || 'Failed to update watchman', error: err.message });
   }
 });
 
 // PATCH /api/watchman/:id/status - Toggle activate/deactivate
-router.patch('/:id/status', protect, authorize('Admin', 'Super Admin'), async (req, res) => {
+router.patch('/:id/status', protect, authorize('Admin', 'Super Admin'), collegeScope, async (req, res) => {
   try {
-    const watchman = await Watchman.findById(req.params.id);
+    const tenantId = getTenant(req);
+    const isSuperAdmin = req.user && String(req.user.role).toLowerCase() === 'super admin';
+    const ownershipFilter = (isSuperAdmin && (!tenantId || tenantId === 'system'))
+      ? { _id: req.params.id }
+      : { _id: req.params.id, $or: [{ collegeId: tenantId }, { tenantId }] };
+
+    const watchman = await Watchman.findOne(ownershipFilter);
     if (!watchman) {
       return res.status(404).json({ success: false, message: 'Watchman profile not found' });
     }
@@ -768,6 +804,10 @@ router.patch('/:id/status', protect, authorize('Admin', 'Super Admin'), async (r
     const newStatus = watchman.status === 'Active' ? 'Inactive' : 'Active';
     watchman.status = newStatus;
     await watchman.save();
+
+    if (watchman.user) {
+      await User.findByIdAndUpdate(watchman.user, { status: newStatus }).setOptions({ skipTenant: true }).catch(() => {});
+    }
 
     if (req.app.get('io')) {
       req.app.get('io').emit('watchmanUpdated', { action: 'status_changed', watchmanId: watchman._id, status: newStatus });
@@ -779,50 +819,61 @@ router.patch('/:id/status', protect, authorize('Admin', 'Super Admin'), async (r
       data: { id: watchman._id, status: newStatus }
     });
   } catch (err) {
-    res.status(500).json({ success: false, message: 'Failed to toggle status', error: err.message });
+    res.status(500).json({ success: false, message: err.message || 'Failed to toggle status', error: err.message });
   }
 });
 
 // POST /api/watchman/:id/reset-password - Admin resets watchman password
-router.post('/:id/reset-password', protect, authorize('Admin', 'Super Admin'), async (req, res) => {
+router.post('/:id/reset-password', protect, authorize('Admin', 'Super Admin'), collegeScope, async (req, res) => {
   try {
-    const watchman = await Watchman.findById(req.params.id);
+    const tenantId = getTenant(req);
+    const isSuperAdmin = req.user && String(req.user.role).toLowerCase() === 'super admin';
+    const ownershipFilter = (isSuperAdmin && (!tenantId || tenantId === 'system'))
+      ? { _id: req.params.id }
+      : { _id: req.params.id, $or: [{ collegeId: tenantId }, { tenantId }] };
+
+    const watchman = await Watchman.findOne(ownershipFilter);
     if (!watchman) {
       return res.status(404).json({ success: false, message: 'Watchman profile not found' });
     }
 
     const { newPassword } = req.body;
-    if (!newPassword || newPassword.trim().length < 6) {
-      return res.status(400).json({ success: false, message: 'Password must be at least 6 characters long' });
+    if (!newPassword || newPassword.trim().length < 4) {
+      return res.status(400).json({ success: false, message: 'Password must be at least 4 characters long' });
     }
 
-    const user = await User.findById(watchman.user);
+    const user = await User.findById(watchman.user).setOptions({ skipTenant: true });
     if (!user) {
       return res.status(404).json({ success: false, message: 'Associated User account not found' });
     }
 
-    const salt = await bcrypt.genSalt(10);
-    user.password = await bcrypt.hash(newPassword.trim(), salt);
+    user.password = newPassword.trim(); // User pre-save hook hashes this once
     await user.save();
 
     res.json({ success: true, message: `Password reset successfully for ${watchman.name}` });
   } catch (err) {
-    res.status(500).json({ success: false, message: 'Failed to reset password', error: err.message });
+    res.status(500).json({ success: false, message: err.message || 'Failed to reset password', error: err.message });
   }
 });
 
 // DELETE /api/watchman/:id - Remove watchman
-router.delete('/:id', protect, authorize('Admin', 'Super Admin'), async (req, res) => {
+router.delete('/:id', protect, authorize('Admin', 'Super Admin'), collegeScope, async (req, res) => {
   try {
-    const watchman = await Watchman.findById(req.params.id);
+    const tenantId = getTenant(req);
+    const isSuperAdmin = req.user && String(req.user.role).toLowerCase() === 'super admin';
+    const ownershipFilter = (isSuperAdmin && (!tenantId || tenantId === 'system'))
+      ? { _id: req.params.id }
+      : { _id: req.params.id, $or: [{ collegeId: tenantId }, { tenantId }] };
+
+    const watchman = await Watchman.findOne(ownershipFilter);
     if (!watchman) {
       return res.status(404).json({ success: false, message: 'Watchman profile not found' });
     }
 
     if (watchman.user) {
-      await User.findByIdAndDelete(watchman.user);
+      await User.findByIdAndDelete(watchman.user).setOptions({ skipTenant: true });
     }
-    await Watchman.findByIdAndDelete(req.params.id);
+    await Watchman.findByIdAndDelete(watchman._id).setOptions({ skipTenant: true });
 
     if (req.app.get('io')) {
       req.app.get('io').emit('watchmanUpdated', { action: 'deleted', watchmanId: req.params.id });
@@ -830,7 +881,7 @@ router.delete('/:id', protect, authorize('Admin', 'Super Admin'), async (req, re
 
     res.json({ success: true, message: 'Watchman account deleted successfully' });
   } catch (err) {
-    res.status(500).json({ success: false, message: 'Failed to delete watchman', error: err.message });
+    res.status(500).json({ success: false, message: err.message || 'Failed to delete watchman', error: err.message });
   }
 });
 
@@ -927,7 +978,7 @@ router.get('/stats', protect, authorize('Watchman', 'Admin', 'Super Admin'), asy
       StudentCampusEntry.countDocuments({ ...studentFilter, dateString: todayStr }),
       StudentCampusEntry.countDocuments({ ...studentFilter, dateString: todayStr, status: 'Checked Out' }),
       CampusGateMovement.countDocuments({ ...movementFilter, personType: 'Staff', direction: 'In' }),
-      VisitorLog.countDocuments({ ...visitorFilter, status: 'Inside' }),
+      VisitorLog.countDocuments({ ...visitorFilter, status: { $in: ['Inside', 'Inside Campus'] } }),
       VisitorLog.countDocuments({ ...visitorFilter, entryTime: { $gte: startOfToday, $lte: endOfToday } }),
       VisitorLog.countDocuments({
         ...visitorFilter,
@@ -1053,7 +1104,7 @@ const handleVisitorEntry = async (req, res) => {
       visitorId,
       passNumber,
       name: name.trim(),
-      phone: phone.trim(),
+      phone: phone10,
       email: email ? email.trim().toLowerCase() : '',
       purpose: purpose.trim(),
       personToMeet: personToMeet.trim(),
@@ -1720,7 +1771,7 @@ router.post('/visitors/pre-register', protect, authorize('Watchman', 'Admin', 'S
       visitorId,
       passNumber,
       name: name.trim(),
-      phone: phone.trim(),
+      phone: phone10,
       email: (email || '').trim().toLowerCase(),
       purpose: purpose.trim(),
       personToMeet: personToMeet.trim(),

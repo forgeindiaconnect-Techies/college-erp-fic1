@@ -60,6 +60,7 @@ const AdminWatchmanManagement = () => {
   const [createdCredentials, setCreatedCredentials] = useState(null);
   const [copied, setCopied] = useState(false);
   const [showPassword, setShowPassword] = useState(false);
+  const [createError, setCreateError] = useState('');
 
   // Toast feedback
   const [toast, setToast] = useState({ show: false, message: '', type: 'success' });
@@ -99,17 +100,22 @@ const AdminWatchmanManagement = () => {
   // Handle Create Watchman
   const handleCreateWatchman = async (e) => {
     e.preventDefault();
+    setCreateError('');
     if (!form.name || !form.email || !form.password || !form.phone) {
-      showToast('Please fill in Name, Phone, Email, and Password', 'error');
+      const msg = 'Please fill in Name, Phone, Email, and Password';
+      setCreateError(msg);
+      showToast(msg, 'error');
       return;
     }
     const phoneErr = getMobileValidationError(form.phone, 'Mobile number');
     if (phoneErr) {
+      setCreateError(phoneErr);
       showToast(phoneErr, 'error');
       return;
     }
     const emailErr = getEmailValidationError(form.email, 'Watchman Email');
     if (emailErr) {
+      setCreateError(emailErr);
       showToast(emailErr, 'error');
       return;
     }
@@ -130,7 +136,11 @@ const AdminWatchmanManagement = () => {
         fetchWatchmenData();
       }
     } catch (err) {
-      showToast(err.response?.data?.message || 'Failed to create watchman', 'error');
+      const backendMsg = err.response?.data?.message && err.response?.data?.error
+        ? `${err.response.data.message}: ${err.response.data.error}`
+        : (err.response?.data?.message || err.response?.data?.error || err.message || 'Failed to create watchman');
+      setCreateError(backendMsg);
+      showToast(backendMsg, 'error');
     } finally {
       setSubmitting(false);
     }
@@ -318,6 +328,7 @@ const AdminWatchmanManagement = () => {
             onClick={() => {
               setForm(EMPTY_FORM);
               setCreatedCredentials(null);
+              setCreateError('');
               setAddModalOpen(true);
             }}
           >
@@ -670,6 +681,12 @@ const AdminWatchmanManagement = () => {
             ) : (
               <form onSubmit={handleCreateWatchman}>
                 <div className="wmn-modal-body">
+                  {createError && (
+                    <div style={{ marginBottom: '14px', padding: '10px 14px', borderRadius: '8px', background: '#fef2f2', border: '1px solid #fecaca', color: '#b91c1c', fontSize: '0.86rem', fontWeight: 600, display: 'flex', alignItems: 'center', gap: '8px' }}>
+                      <AlertTriangle size={16} />
+                      <span>{createError}</span>
+                    </div>
+                  )}
                   <div className="wmn-form-grid">
                     <div className="wmn-form-group">
                       <label className="wmn-form-label">Full Name *</label>
