@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { createPortal } from 'react-dom';
 import { 
   Search, Plus, Filter, Edit2, Trash2, Mail, Phone, 
   Clock, AlertTriangle, CheckCircle, Bus, Users, X, Eye, EyeOff, 
@@ -594,7 +595,7 @@ const DriverManagement = () => {
       )}
 
       {/* ── Add / Edit Driver Modal ── */}
-      {modalOpen && (
+      {modalOpen && createPortal(
         <div className="modal-overlay erp-ref-modal-overlay" onClick={closeModal}>
           <div className="modal-box glass-card erp-ref-modal" onClick={(e) => e.stopPropagation()}>
             <div className="modal-hd">
@@ -729,11 +730,12 @@ const DriverManagement = () => {
               </div>
             </form>
           </div>
-        </div>
+        </div>,
+        document.body
       )}
 
       {/* Modal: Register Driver Incharge */}
-      {inchargeModalOpen && (
+      {inchargeModalOpen && createPortal(
         <div className="modal-overlay erp-ref-modal-overlay" onClick={() => setInchargeModalOpen(false)}>
           <div className="modal-box glass-card erp-ref-modal" onClick={e => e.stopPropagation()}>
             <div className="modal-hd">
@@ -793,7 +795,8 @@ const DriverManagement = () => {
               </div>
             </form>
           </div>
-        </div>
+        </div>,
+        document.body
       )}
 
       {/* Toast Notification */}

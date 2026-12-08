@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useCallback } from 'react';
+import { createPortal } from 'react-dom';
 import { Search, Plus, Filter, MoreVertical, Edit2, Trash2, Mail, Phone, Clock, AlertTriangle, CheckCircle, X, BookOpen, Eye, EyeOff } from 'lucide-react';
 import { getStaff, createStaff, updateStaff, deleteStaff, approveStaff, getSubjects, getDepartments } from '../../api/index';
 import useRealtimeSync from '../../hooks/useRealtimeSync';
@@ -272,7 +273,7 @@ const StaffManagement = () => {
       </div>
 
       {/* Modal */}
-      {modalOpen && (
+      {modalOpen && createPortal(
         <div 
           className="modal-overlay erp-ref-modal-overlay" 
           onMouseDown={(e) => {
@@ -421,7 +422,8 @@ const StaffManagement = () => {
               </div>
             </form>
           </div>
-        </div>
+        </div>,
+        document.body
       )}
     </div>
   );

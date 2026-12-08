@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useCallback } from 'react';
+import { createPortal } from 'react-dom';
 import { useNavigate } from 'react-router-dom';
 import {
   Briefcase, Plus, Search, Edit2, Trash2, Mail, Phone,
@@ -476,7 +477,7 @@ const PlacementOfficerManagement = () => {
       </div>
 
       {/* ── Add / Edit Placement Officer Modal ── */}
-      {modalOpen && (
+      {modalOpen && createPortal(
         <div 
           className="placement-modal-overlay erp-ref-modal-overlay" 
           onMouseDown={(e) => {
@@ -648,7 +649,8 @@ const PlacementOfficerManagement = () => {
               </div>
             </form>
           </div>
-        </div>
+        </div>,
+        document.body
       )}
 
       {/* Toast Notification */}

@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useCallback } from 'react';
+import { createPortal } from 'react-dom';
 import { useNavigate } from 'react-router-dom';
 import {
   Library, Plus, Search, Edit2, Trash2, Mail, Phone,
@@ -432,7 +433,7 @@ const LibrarianManagement = () => {
       </div>
 
       {/* ── Add / Edit Librarian Modal ── */}
-      {modalOpen && (
+      {modalOpen && createPortal(
         <div 
           className="modal-overlay erp-ref-modal-overlay" 
           onMouseDown={(e) => {
@@ -574,7 +575,8 @@ const LibrarianManagement = () => {
               </div>
             </form>
           </div>
-        </div>
+        </div>,
+        document.body
       )}
 
       {/* Toast Notification */}

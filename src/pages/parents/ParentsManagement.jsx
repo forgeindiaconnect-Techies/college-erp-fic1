@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { createPortal } from 'react-dom';
 import { Plus, Search, Edit2, Trash2, X, Heart, Mail, Phone, User, Link2, CheckCircle, Eye, EyeOff } from 'lucide-react';
 import { getUsers, getStudents, createUser, updateUser, deleteUser } from '../../api/index';
 import { cleanPhoneInput, cleanEmailInput, getMobileValidationError, getEmailValidationError } from '../../utils/validationHelper';
@@ -275,7 +276,7 @@ const ParentsManagement = () => {
         {!loading && <div className="table-footer">Showing {filtered.length} of {parents.length} parent accounts</div>}
       </div>
 
-      {modalOpen && (
+      {modalOpen && createPortal(
         <div 
           className="modal-overlay erp-ref-modal-overlay" 
           onMouseDown={(e) => {
@@ -385,7 +386,8 @@ const ParentsManagement = () => {
               </div>
             </form>
           </div>
-        </div>
+        </div>,
+        document.body
       )}
     </div>
   );

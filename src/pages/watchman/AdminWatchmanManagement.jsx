@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useCallback } from 'react';
+import { createPortal } from 'react-dom';
 import {
   Shield, Plus, Search, Edit2, Trash2, Key, CheckCircle2,
   XCircle, Clock, MapPin, Phone, Mail, User, Eye, EyeOff,
@@ -613,7 +614,7 @@ const AdminWatchmanManagement = () => {
       {/* ═════════════════════════════════════════════════════════════════════ */}
       {/* MODAL: ADD WATCHMAN                                                   */}
       {/* ═════════════════════════════════════════════════════════════════════ */}
-      {addModalOpen && (
+      {addModalOpen && createPortal(
         <div className="wmn-modal-overlay erp-ref-modal-overlay" onClick={() => !submitting && setAddModalOpen(false)}>
           <div
             className="wmn-modal-dialog erp-ref-modal"
@@ -803,13 +804,14 @@ const AdminWatchmanManagement = () => {
               </form>
             )}
           </div>
-        </div>
+        </div>,
+        document.body
       )}
 
       {/* ═════════════════════════════════════════════════════════════════════ */}
       {/* MODAL: EDIT WATCHMAN                                                  */}
       {/* ═════════════════════════════════════════════════════════════════════ */}
-      {editModalOpen && (
+      {editModalOpen && createPortal(
         <div className="wmn-modal-overlay erp-ref-modal-overlay" onClick={() => !submitting && setEditModalOpen(false)}>
           <div className="wmn-modal-dialog erp-ref-modal" onClick={(e) => e.stopPropagation()}>
             <div className="wmn-modal-header">
@@ -927,13 +929,14 @@ const AdminWatchmanManagement = () => {
               </div>
             </form>
           </div>
-        </div>
+        </div>,
+        document.body
       )}
 
       {/* ═════════════════════════════════════════════════════════════════════ */}
       {/* MODAL: RESET PASSWORD                                                 */}
       {/* ═════════════════════════════════════════════════════════════════════ */}
-      {resetModalOpen && selectedWatchman && (
+      {resetModalOpen && selectedWatchman && createPortal(
         <div className="wmn-modal-overlay erp-ref-modal-overlay" onClick={() => !submitting && setResetModalOpen(false)}>
           <div className="wmn-modal-dialog erp-ref-modal" style={{ maxWidth: '440px' }} onClick={(e) => e.stopPropagation()}>
             <div className="wmn-modal-header">
@@ -979,13 +982,14 @@ const AdminWatchmanManagement = () => {
               </div>
             </form>
           </div>
-        </div>
+        </div>,
+        document.body
       )}
 
       {/* ═════════════════════════════════════════════════════════════════════ */}
       {/* MODAL: VIEW PROFILE                                                   */}
       {/* ═════════════════════════════════════════════════════════════════════ */}
-      {viewModalOpen && selectedWatchman && (
+      {viewModalOpen && selectedWatchman && createPortal(
         <div className="wmn-modal-overlay erp-ref-modal-overlay" onClick={() => setViewModalOpen(false)}>
           <div className="wmn-modal-dialog erp-ref-modal" onClick={(e) => e.stopPropagation()}>
             <div className="wmn-modal-header">
@@ -1049,7 +1053,8 @@ const AdminWatchmanManagement = () => {
               </button>
             </div>
           </div>
-        </div>
+        </div>,
+        document.body
       )}
     </div>
   );
