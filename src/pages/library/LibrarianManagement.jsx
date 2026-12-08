@@ -434,13 +434,13 @@ const LibrarianManagement = () => {
       {/* ── Add / Edit Librarian Modal ── */}
       {modalOpen && (
         <div 
-          className="modal-overlay" 
+          className="modal-overlay erp-ref-modal-overlay" 
           onMouseDown={(e) => {
             if (e.target === e.currentTarget) closeModal();
           }}
         >
           <div 
-            className="modal-box glass-card" 
+            className="modal-box glass-card erp-ref-modal" 
             onMouseDown={(e) => e.stopPropagation()}
             onClick={(e) => e.stopPropagation()}
           >
@@ -564,11 +564,11 @@ const LibrarianManagement = () => {
                 </div>
               </div>
 
-              <div className="modal-ft" style={{ padding: '16px 24px 24px', marginBottom: '8px', display: 'flex', justifyContent: 'flex-end', alignItems: 'center', gap: '12px', borderTop: '1px solid var(--border-color, #e2e8f0)', flexShrink: 0 }}>
-                <button type="button" className="btn-ghost" onClick={closeModal} style={{ height: '40px', padding: '0 18px', display: 'inline-flex', alignItems: 'center', justifyContent: 'center', margin: 0, borderRadius: '8px' }}>
+              <div className="modal-ft">
+                <button type="button" className="btn-ghost" onClick={closeModal}>
                   Cancel
                 </button>
-                <button type="submit" className="btn-primary shadow-glow" style={{ height: '40px', padding: '0 20px', display: 'inline-flex', alignItems: 'center', justifyContent: 'center', margin: 0, borderRadius: '8px' }}>
+                <button type="submit" className="btn-primary shadow-glow">
                   {editTarget ? 'Save Changes' : 'Create Credentials'}
                 </button>
               </div>

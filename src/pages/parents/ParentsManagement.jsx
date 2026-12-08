@@ -277,18 +277,21 @@ const ParentsManagement = () => {
 
       {modalOpen && (
         <div 
-          className="modal-overlay" 
+          className="modal-overlay erp-ref-modal-overlay" 
           onMouseDown={(e) => {
             if (e.target === e.currentTarget) closeModal();
           }}
         >
           <div 
-            className="modal-card glass-card" 
+            className="modal-card glass-card erp-ref-modal" 
             onMouseDown={e => e.stopPropagation()}
             onClick={e => e.stopPropagation()}
           >
             <div className="modal-header">
-              <h2>{editTarget ? 'Edit Parent Profile' : 'Register Parent'}</h2>
+              <div>
+                <h2>{editTarget ? 'Edit Parent Profile' : 'Register Parent'}</h2>
+                <p>Link parent or guardian portal access directly to a student record.</p>
+              </div>
               <button className="btn-icon" onClick={closeModal}><X size={20} /></button>
             </div>
             
@@ -299,8 +302,9 @@ const ParentsManagement = () => {
             )}
 
             <form onSubmit={handleSubmit} className="modal-form">
+              <div className="modal-body">
               <div className="form-grid">
-                <div className="form-group">
+                <div className="form-group" style={{ gridColumn: '1 / -1' }}>
                   <label><User size={13} style={{ display: 'inline', marginRight: '4px' }} /> Parent Full Name *</label>
                   <input 
                     required 
@@ -374,6 +378,7 @@ const ParentsManagement = () => {
                 </div>
               </div>
               
+              </div>
               <div className="modal-actions">
                 <button type="button" className="btn-ghost" onClick={closeModal}>Cancel</button>
                 <button type="submit" className="btn-primary">{editTarget ? 'Save Changes' : 'Create Account'}</button>

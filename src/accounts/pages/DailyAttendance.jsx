@@ -1389,11 +1389,13 @@ const DailyAttendance = () => {
                         {idx + 1}
                       </td>
 
-                      <td className="daily-att-sticky-name">
-                        <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
+                      <td className="daily-att-sticky-name" style={{ minWidth: '240px', maxWidth: '300px' }}>
+                        <div style={{ display: 'flex', alignItems: 'center', gap: '10px', minWidth: 0 }}>
                           <div style={{
                             width: '36px',
                             height: '36px',
+                            minWidth: '36px',
+                            flexShrink: 0,
                             borderRadius: '50%',
                             background: 'linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%)',
                             color: '#ffffff',
@@ -1405,8 +1407,8 @@ const DailyAttendance = () => {
                           }}>
                             {(emp.name || 'E').charAt(0).toUpperCase()}
                           </div>
-                          <div>
-                            <div style={{ fontWeight: 800, color: '#0f172a', fontSize: '0.9rem', display: 'flex', alignItems: 'center', gap: '6px' }}>
+                          <div style={{ minWidth: 0, flex: 1 }}>
+                            <div style={{ fontWeight: 800, color: '#0f172a', fontSize: '0.9rem', display: 'flex', alignItems: 'center', gap: '6px', flexWrap: 'wrap' }}>
                               <span>{emp.name || 'Employee'}</span>
                               {isModified && (
                                 <span style={{ fontSize: '0.65rem', background: '#d97706', color: '#fff', padding: '1px 5px', borderRadius: '4px' }}>
@@ -1414,7 +1416,7 @@ const DailyAttendance = () => {
                                 </span>
                               )}
                             </div>
-                            <div style={{ fontSize: '0.75rem', color: '#64748b', fontFamily: 'monospace', fontWeight: 600 }}>
+                            <div style={{ fontSize: '0.75rem', color: '#64748b', fontFamily: 'monospace', fontWeight: 600, whiteSpace: 'normal', wordBreak: 'break-word', overflowWrap: 'anywhere', lineHeight: 1.35 }}>
                               ID: {emp.referenceId || emp._id || 'N/A'} • {emp.email || 'No email'}
                             </div>
                           </div>

@@ -40,6 +40,20 @@
   
   --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
   --backdrop-blur: blur(12px);
+
+  /* Global Typography System */
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --fs-page-title: clamp(1.375rem, 1.7vw, 1.65rem);   /* 22px - 26.4px */
+  --fs-section: clamp(1.125rem, 1.3vw, 1.25rem);      /* 18px - 20px */
+  --fs-card: clamp(1rem, 1.1vw, 1.125rem);            /* 16px - 18px */
+  --fs-body: clamp(0.875rem, 0.92vw, 0.9375rem);      /* 14px - 15px */
+  --fs-table: 0.84375rem;                             /* 13.5px */
+  --fs-table-head: 0.78125rem;                        /* 12.5px */
+  --fs-label: 0.84375rem;                             /* 13.5px - 14px */
+  --fs-input: 0.875rem;                               /* 14px */
+  --fs-button: 0.875rem;                              /* 14px */
+  --fs-nav: 0.875rem;                                 /* 14px */
+  --fs-helper: 0.8125rem;                             /* 13px */
 }
 
 .dark {
@@ -80,9 +94,10 @@ html, body, #root {
 }
 
 body {
-  font-family: 'Inter', sans-serif;
-  font-size: 16px;
-  font-weight: 500;
+  font-family: var(--font-sans);
+  font-size: var(--fs-body);
+  line-height: 1.5;
+  font-weight: 400;
   background-color: var(--bg-primary);
   color: var(--text-main);
   -webkit-font-smoothing: antialiased;
@@ -2734,13 +2749,70 @@ tbody tr:hover td {
 .wm-modal-content,
 .modal-checkout-card,
 .modal-receipt-container {
-  max-width: calc(100vw - 32px) !important;
-  max-height: calc(100dvh - 32px) !important;
+  max-width: min(640px, calc(100vw - 32px)) !important;
+  max-height: calc(100dvh - 48px) !important;
+  padding: 0 !important;
   margin: auto !important;
   display: flex !important;
   flex-direction: column !important;
   overflow: hidden !important;
   box-sizing: border-box !important;
+}
+
+/* Compact, crisp modal & form sizing on small/medium laptops (1082x662, 1280x720, 1366x768) */
+@media (max-width: 1366px), (max-height: 768px) {
+  .modal-hd,
+  .modal-header,
+  .wmn-modal-header,
+  .wm-modal-header,
+  .erp-modal-header {
+    padding: 12px 18px !important;
+  }
+
+  .modal-hd h2,
+  .modal-header h2,
+  .wmn-modal-header h3,
+  .wm-modal-header h3,
+  .erp-modal-title {
+    font-size: 1.08rem !important;
+  }
+
+  .modal-body,
+  .wmn-modal-body,
+  .wm-modal-body,
+  .erp-modal-body {
+    padding: 14px 18px !important;
+  }
+
+  .modal-ft,
+  .modal-footer,
+  .modal-actions,
+  .wmn-modal-footer,
+  .wm-modal-actions,
+  .erp-modal-footer {
+    padding: 12px 18px !important;
+    gap: 10px !important;
+  }
+
+  .modal-box .form-grid,
+  .modal-card .form-grid,
+  .wmn-modal-dialog .wmn-form-grid {
+    gap: 10px 14px !important;
+  }
+
+  .modal-box .fld input,
+  .modal-box .fld select,
+  .modal-card .form-group input,
+  .modal-card .form-group select {
+    padding: 7px 10px !important;
+    font-size: 0.84rem !important;
+    min-height: 36px;
+  }
+
+  .modal-box .fld label,
+  .modal-card .form-group label {
+    font-size: 0.72rem !important;
+  }
 }
 
 /* Plain view/detail modals without <form> or .modal-body scroll directly */
@@ -2769,24 +2841,26 @@ tbody tr:hover td {
   min-height: 0 !important;
   flex: 1 1 auto !important;
   overflow: hidden !important;
+  padding: 0 !important;
 }
 
 /* Modals whose <form> directly holds .form-grid + .modal-actions without a .modal-body wrapper */
-.modal-form:not(:has(> .modal-body, > .erp-modal-body, > .wmn-modal-body, > .wm-modal-body)) {
+.modal-form:not(:has(> .modal-body, > .erp-modal-body, > .wmn-modal-body, > .wm-modal-body)) > .form-grid {
+  flex: 1 1 auto !important;
+  min-height: 0 !important;
   overflow-y: auto !important;
+  padding: 14px 18px !important;
   scrollbar-gutter: stable;
   -webkit-overflow-scrolling: touch;
 }
 
 .modal-form:not(:has(> .modal-body, > .erp-modal-body, > .wmn-modal-body, > .wm-modal-body)) > .modal-actions {
-  position: sticky;
-  bottom: 0;
-  background: var(--bg-card, #ffffff);
-  z-index: 2;
-  padding-top: 12px;
-  padding-bottom: 4px;
-  margin-top: 14px;
-  border-top: 1px solid var(--border-color, #e2e8f0);
+  flex: 0 0 auto !important;
+  position: static !important;
+  background: var(--bg-secondary, #f8fafc) !important;
+  padding: 12px 18px !important;
+  margin: 0 !important;
+  border-top: 1px solid var(--border-color, #e2e8f0) !important;
 }
 
 .modal-hd,
@@ -2811,6 +2885,7 @@ tbody tr:hover td {
   flex: 1 1 auto !important;
   min-height: 0 !important;
   overflow-y: auto !important;
+  padding: 14px 18px !important;
   scrollbar-gutter: stable;
   -webkit-overflow-scrolling: touch;
 }
@@ -2907,6 +2982,133 @@ tbody tr:hover td {
 }
 
 /* ─────────────────────────────────────────────────────────
+   5. GLOBAL TYPOGRAPHY STANDARDIZATION (ALL 10+ DASHBOARDS)
+   ───────────────────────────────────────────────────────── */
+.main-content,
+.modal-box,
+.modal-card,
+.modal-dialog,
+.modal-container,
+.modal-content,
+.erp-modal-box,
+.wmn-modal-dialog,
+.wm-modal {
+  font-family: var(--font-sans);
+}
+
+.main-content h1,
+.page-header h1,
+.dashboard-header h1,
+.sa-header h1,
+.wmn-page-title-group h2,
+.wm-title,
+.page-title,
+.sa-header-title {
+  font-size: var(--fs-page-title);
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+}
+
+.main-content h2,
+.modal-hd h2,
+.modal-header h2,
+.erp-modal-title,
+.wmn-modal-header h3,
+.wm-modal-title,
+.section-title {
+  font-size: var(--fs-section);
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+}
+
+.main-content h3,
+.card-header h3,
+.wmn-card-title h3,
+.card-title {
+  font-size: var(--fs-card);
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.main-content p,
+.main-content li {
+  font-size: var(--fs-body);
+  line-height: 1.5;
+}
+
+.page-header p,
+.dashboard-header p,
+.text-muted,
+.field-hint,
+.err-msg,
+.subtitle,
+.wm-subtitle,
+.wmn-page-title-group p,
+.erp-modal-subtitle {
+  font-size: var(--fs-helper);
+  line-height: 1.45;
+}
+
+.main-content table th,
+.modal-box table th,
+.modal-card table th {
+  font-size: var(--fs-table-head);
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: 0.04em;
+}
+
+.main-content table td,
+.modal-box table td,
+.modal-card table td {
+  font-size: var(--fs-table);
+  line-height: 1.45;
+}
+
+.main-content label,
+.modal-box label,
+.modal-card label,
+.erp-modal-box label,
+.wmn-modal-dialog label {
+  font-size: var(--fs-label);
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.main-content input:not([type="checkbox"]):not([type="radio"]),
+.main-content select,
+.main-content textarea,
+.modal-box input:not([type="checkbox"]):not([type="radio"]),
+.modal-box select,
+.modal-box textarea,
+.modal-card input:not([type="checkbox"]):not([type="radio"]),
+.modal-card select,
+.modal-card textarea,
+.erp-modal-box input:not([type="checkbox"]):not([type="radio"]),
+.erp-modal-box select,
+.erp-modal-box textarea {
+  font-family: var(--font-sans);
+  font-size: var(--fs-input);
+  line-height: 1.4;
+}
+
+.btn-primary,
+.btn-secondary,
+.btn-ghost,
+.wmn-btn-primary,
+.wmn-btn-sec,
+.wm-btn,
+.erp-btn-submit,
+.erp-btn-cancel {
+  font-family: var(--font-sans);
+  font-size: var(--fs-button);
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+/* ─────────────────────────────────────────────────────────
    4. EXTRA SMALL PHONES (max-width: 360px - e.g. iPhone SE, Fold)
    ───────────────────────────────────────────────────────── */
 @media (max-width: 360px) {
@@ -2920,5 +3122,222 @@ tbody tr:hover td {
     padding: 10px 12px !important;
   }
 }
+
+/* ─────────────────────────────────────────────────────────
+   5. USER MANAGEMENT COMPACT REFERENCE MODAL (.erp-ref-modal)
+   Matches the Provision Accounts Officer modal layout across
+   all Admin -> User Management tabs (excluding Students).
+   ───────────────────────────────────────────────────────── */
+.erp-ref-modal-overlay {
+  position: fixed !important;
+  inset: 0 !important;
+  background: rgba(15, 23, 42, 0.72) !important;
+  backdrop-filter: blur(4px);
+  z-index: 99999 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  padding: 24px 16px !important;
+  overflow: hidden !important;
+  overscroll-behavior: contain;
+  box-sizing: border-box !important;
+}
+
+.erp-ref-modal {
+  background: var(--bg-card, #ffffff) !important;
+  border-radius: 16px !important;
+  max-width: min(520px, calc(100vw - 32px)) !important;
+  width: 100% !important;
+  height: auto !important;
+  min-height: 0 !important;
+  max-height: min(460px, 78vh) !important;
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.2) !important;
+  border: 1px solid var(--border-color, #e2e8f0) !important;
+  overflow: hidden !important;
+  display: flex !important;
+  flex-direction: column !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  box-sizing: border-box !important;
+}
+
+.erp-ref-modal .modal-header,
+.erp-ref-modal .modal-hd,
+.erp-ref-modal .placement-modal-hd,
+.erp-ref-modal .wmn-modal-header {
+  display: flex !important;
+  justify-content: space-between !important;
+  align-items: flex-start !important;
+  padding: 14px 20px 10px !important;
+  border-bottom: 1px solid var(--border-color, #e2e8f0) !important;
+  background: var(--bg-card, #ffffff) !important;
+  flex-shrink: 0 !important;
+  gap: 12px !important;
+}
+
+.erp-ref-modal .modal-header h2,
+.erp-ref-modal .modal-hd h2,
+.erp-ref-modal .placement-modal-hd h2,
+.erp-ref-modal .wmn-modal-header h3 {
+  margin: 0 !important;
+  font-size: 1.125rem !important;
+  font-weight: 800 !important;
+  color: var(--text-main, #0f172a) !important;
+  line-height: 1.3 !important;
+}
+
+.erp-ref-modal .modal-header p,
+.erp-ref-modal .modal-hd p,
+.erp-ref-modal .placement-modal-hd p,
+.erp-ref-modal .wmn-modal-header span {
+  margin: 3px 0 0 !important;
+  font-size: 0.78rem !important;
+  color: var(--text-muted, #64748b) !important;
+  line-height: 1.4 !important;
+}
+
+.erp-ref-modal > form {
+  display: flex !important;
+  flex-direction: column !important;
+  flex: 0 1 auto !important;
+  height: auto !important;
+  min-height: 0 !important;
+  overflow: hidden !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  gap: 0 !important;
+}
+
+.erp-ref-modal .modal-body,
+.erp-ref-modal .placement-modal-body,
+.erp-ref-modal .wmn-modal-body {
+  flex: 0 1 auto !important;
+  height: auto !important;
+  min-height: 0 !important;
+  max-height: calc(min(460px, 78vh) - 135px) !important;
+  overflow-y: auto !important;
+  padding: 12px 20px !important;
+  scrollbar-gutter: stable;
+  -webkit-overflow-scrolling: touch;
+  box-sizing: border-box !important;
+}
+
+.erp-ref-modal .form-grid,
+.erp-ref-modal .placement-form-grid,
+.erp-ref-modal .wmn-form-grid {
+  display: grid !important;
+  grid-template-columns: 1fr 1fr !important;
+  gap: 10px 12px !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  height: auto !important;
+  min-height: 0 !important;
+  overflow: visible !important;
+}
+
+.erp-ref-modal .placement-fld.full {
+  grid-column: 1 / -1 !important;
+}
+
+.erp-ref-modal .form-group,
+.erp-ref-modal .fld,
+.erp-ref-modal .placement-fld,
+.erp-ref-modal .wmn-form-group {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 5px !important;
+  margin: 0 !important;
+  min-width: 0 !important;
+}
+
+.erp-ref-modal label,
+.erp-ref-modal .wmn-form-label {
+  font-size: 0.76rem !important;
+  font-weight: 700 !important;
+  color: var(--text-main, #0f172a) !important;
+  text-transform: none !important;
+  letter-spacing: 0 !important;
+  margin: 0 !important;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.erp-ref-modal input:not([type="radio"]):not([type="checkbox"]),
+.erp-ref-modal select,
+.erp-ref-modal textarea,
+.erp-ref-modal .wmn-form-input,
+.erp-ref-modal .wmn-form-select {
+  padding: 6px 10px !important;
+  border-radius: 8px !important;
+  border: 1px solid var(--border-color, #e2e8f0) !important;
+  background: var(--bg-secondary, #f8fafc) !important;
+  font-size: 0.84rem !important;
+  color: var(--text-main, #0f172a) !important;
+  font-family: inherit !important;
+  width: 100%;
+  box-sizing: border-box !important;
+  min-height: 35px !important;
+}
+
+.erp-ref-modal .modal-actions,
+.erp-ref-modal .modal-ft,
+.erp-ref-modal .placement-modal-ftr,
+.erp-ref-modal .wmn-modal-footer {
+  flex: 0 0 auto !important;
+  display: flex !important;
+  justify-content: flex-end !important;
+  align-items: center !important;
+  gap: 10px !important;
+  padding: 10px 20px 14px !important;
+  margin: 0 !important;
+  border-top: 1px solid var(--border-color, #e2e8f0) !important;
+  background: var(--bg-card, #ffffff) !important;
+}
+
+.erp-ref-modal .modal-actions .btn-ghost,
+.erp-ref-modal .modal-ft .btn-ghost,
+.erp-ref-modal .wmn-modal-footer .wmn-btn-sec,
+.erp-ref-modal .placement-modal-ftr button[type="button"] {
+  height: 38px !important;
+  padding: 0 16px !important;
+  border-radius: 8px !important;
+  font-size: 0.84rem !important;
+  font-weight: 600 !important;
+  border: 1px solid var(--border-color, #e2e8f0) !important;
+  background: transparent !important;
+  color: var(--text-muted, #64748b) !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  margin: 0 !important;
+}
+
+.erp-ref-modal .modal-actions .btn-primary,
+.erp-ref-modal .modal-ft .btn-primary,
+.erp-ref-modal .wmn-modal-footer .wmn-btn-primary,
+.erp-ref-modal .placement-modal-ftr button[type="submit"] {
+  height: 38px !important;
+  padding: 0 18px !important;
+  border-radius: 8px !important;
+  font-size: 0.84rem !important;
+  font-weight: 700 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  margin: 0 !important;
+}
+
+@media (max-width: 560px) {
+  .erp-ref-modal .form-grid,
+  .erp-ref-modal .placement-form-grid,
+  .erp-ref-modal .wmn-form-grid {
+    grid-template-columns: 1fr !important;
+  }
+  .erp-ref-modal .wmn-form-group[style*="span 2"] {
+    grid-column: span 1 !important;
+  }
+}
+
 
 

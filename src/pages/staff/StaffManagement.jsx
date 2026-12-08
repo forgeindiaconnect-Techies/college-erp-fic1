@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useCallback } from 'react';
-import { Search, Plus, Filter, MoreVertical, Edit2, Trash2, Mail, Phone, Clock, AlertTriangle, CheckCircle, X, BookOpen } from 'lucide-react';
+import { Search, Plus, Filter, MoreVertical, Edit2, Trash2, Mail, Phone, Clock, AlertTriangle, CheckCircle, X, BookOpen, Eye, EyeOff } from 'lucide-react';
 import { getStaff, createStaff, updateStaff, deleteStaff, approveStaff, getSubjects, getDepartments } from '../../api/index';
 import useRealtimeSync from '../../hooks/useRealtimeSync';
 import CustomSelect from '../../components/CustomSelect';
@@ -19,6 +19,7 @@ const StaffManagement = () => {
   const [modalOpen, setModalOpen] = useState(false);
   const [editTarget, setEditTarget] = useState(null);
   const [form, setForm] = useState(EMPTY_FORM);
+  const [showPassword, setShowPassword] = useState(false);
   const [dbDepartments, setDbDepartments] = useState([]);
 
   useEffect(() => {
@@ -273,18 +274,21 @@ const StaffManagement = () => {
       {/* Modal */}
       {modalOpen && (
         <div 
-          className="modal-overlay" 
+          className="modal-overlay erp-ref-modal-overlay" 
           onMouseDown={(e) => {
             if (e.target === e.currentTarget) closeModal();
           }}
         >
           <div 
-            className="modal-card glass-card" 
+            className="modal-card glass-card erp-ref-modal" 
             onMouseDown={e => e.stopPropagation()}
             onClick={e => e.stopPropagation()}
           >
             <div className="modal-header">
-              <h2>{editTarget ? 'Edit Staff Member' : 'Add New Staff'}</h2>
+              <div>
+                <h2>{editTarget ? 'Edit Staff Member' : 'Add New Staff'}</h2>
+                <p>Configure faculty profile, department assignment, workload, and portal access.</p>
+              </div>
               <button className="btn-icon" type="button" onClick={closeModal}><X size={20} /></button>
             </div>
             <form 
@@ -297,8 +301,9 @@ const StaffManagement = () => {
                 }
               }}
             >
+              <div className="modal-body">
               <div className="form-grid">
-                <div className="form-group">
+                <div className="form-group" style={{ gridColumn: '1 / -1' }}>
                   <label>Full Name *</label>
                   <input 
                     required 
@@ -329,17 +334,28 @@ const StaffManagement = () => {
                 </div>
                 <div className="form-group">
                   <label>Login Password {editTarget ? '' : '*'}</label>
-                  <input 
-                    type="password" 
-                    required={!editTarget} 
-                    placeholder={editTarget ? "Leave blank to keep current" : "e.g. password123"} 
-                    value={form.password || ''} 
-                    onChange={e => {
-                      const val = e.target.value;
-                      setForm(prev => ({ ...prev, password: val }));
-                    }}
-                    autoComplete="new-password"
-                  />
+                  <div style={{ position: 'relative', display: 'flex', alignItems: 'center' }}>
+                    <input 
+                      type={showPassword ? 'text' : 'password'} 
+                      required={!editTarget} 
+                      placeholder={editTarget ? "Leave blank to keep current" : "e.g. password123"} 
+                      value={form.password || ''} 
+                      onChange={e => {
+                        const val = e.target.value;
+                        setForm(prev => ({ ...prev, password: val }));
+                      }}
+                      autoComplete="new-password"
+                      style={{ paddingRight: '2.5rem' }}
+                    />
+                    <button
+                      type="button"
+                      onClick={() => setShowPassword(p => !p)}
+                      style={{ position: 'absolute', right: '8px', background: 'transparent', border: 'none', cursor: 'pointer', color: 'var(--text-muted, #64748b)', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '4px' }}
+                      title={showPassword ? 'Hide password' : 'Show password'}
+                    >
+                      {showPassword ? <EyeOff size={16} /> : <Eye size={16} />}
+                    </button>
+                  </div>
                 </div>
                 <div className="form-group">
                   <label><Phone size={13} /> Phone</label>
@@ -396,6 +412,7 @@ const StaffManagement = () => {
                     ]}
                   />
                 </div>
+              </div>
               </div>
 
               <div className="modal-actions">

@@ -478,13 +478,13 @@ const PlacementOfficerManagement = () => {
       {/* ── Add / Edit Placement Officer Modal ── */}
       {modalOpen && (
         <div 
-          className="placement-modal-overlay" 
+          className="placement-modal-overlay erp-ref-modal-overlay" 
           onMouseDown={(e) => {
             if (e.target === e.currentTarget) closeModal();
           }}
         >
           <div 
-            className="placement-modal-box" 
+            className="placement-modal-box erp-ref-modal" 
             onMouseDown={(e) => e.stopPropagation()}
             onClick={(e) => e.stopPropagation()}
           >

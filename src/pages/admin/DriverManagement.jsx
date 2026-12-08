@@ -595,8 +595,8 @@ const DriverManagement = () => {
 
       {/* ── Add / Edit Driver Modal ── */}
       {modalOpen && (
-        <div className="modal-overlay" onClick={closeModal}>
-          <div className="modal-box glass-card" onClick={(e) => e.stopPropagation()}>
+        <div className="modal-overlay erp-ref-modal-overlay" onClick={closeModal}>
+          <div className="modal-box glass-card erp-ref-modal" onClick={(e) => e.stopPropagation()}>
             <div className="modal-hd">
               <div>
                 <h2>{form._id ? 'Edit Driver Details' : 'Register New Driver'}</h2>
@@ -734,8 +734,8 @@ const DriverManagement = () => {
 
       {/* Modal: Register Driver Incharge */}
       {inchargeModalOpen && (
-        <div className="modal-overlay" onClick={() => setInchargeModalOpen(false)}>
-          <div className="modal-box glass-card" style={{ maxWidth: '540px', width: '100%' }} onClick={e => e.stopPropagation()}>
+        <div className="modal-overlay erp-ref-modal-overlay" onClick={() => setInchargeModalOpen(false)}>
+          <div className="modal-box glass-card erp-ref-modal" onClick={e => e.stopPropagation()}>
             <div className="modal-hd">
               <div>
                 <h2>Add Driver Incharge</h2>

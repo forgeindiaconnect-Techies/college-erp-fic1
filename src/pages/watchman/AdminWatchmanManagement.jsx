@@ -614,10 +614,9 @@ const AdminWatchmanManagement = () => {
       {/* MODAL: ADD WATCHMAN                                                   */}
       {/* ═════════════════════════════════════════════════════════════════════ */}
       {addModalOpen && (
-        <div className="wmn-modal-overlay" onClick={() => !submitting && setAddModalOpen(false)}>
+        <div className="wmn-modal-overlay erp-ref-modal-overlay" onClick={() => !submitting && setAddModalOpen(false)}>
           <div
-            className="wmn-modal-dialog"
-            style={{ backgroundColor: 'var(--bg-card, #ffffff)', borderRadius: '14px', boxShadow: '0 20px 50px rgba(15, 23, 42, 0.28)', width: '100%', maxWidth: '520px', maxHeight: 'calc(100dvh - 24px)', overflowY: 'auto' }}
+            className="wmn-modal-dialog erp-ref-modal"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="wmn-modal-header">
@@ -811,12 +810,15 @@ const AdminWatchmanManagement = () => {
       {/* MODAL: EDIT WATCHMAN                                                  */}
       {/* ═════════════════════════════════════════════════════════════════════ */}
       {editModalOpen && (
-        <div className="wmn-modal-overlay" onClick={() => !submitting && setEditModalOpen(false)}>
-          <div className="wmn-modal-dialog" onClick={(e) => e.stopPropagation()}>
+        <div className="wmn-modal-overlay erp-ref-modal-overlay" onClick={() => !submitting && setEditModalOpen(false)}>
+          <div className="wmn-modal-dialog erp-ref-modal" onClick={(e) => e.stopPropagation()}>
             <div className="wmn-modal-header">
               <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
                 <Edit2 size={20} style={{ color: '#2563eb' }} />
-                <h3 style={{ margin: 0, fontSize: '1.15rem', color: '#0f172a' }}>Edit Guard Profile</h3>
+                <div>
+                  <h3 style={{ margin: 0, fontSize: '1.15rem', color: '#0f172a' }}>Edit Guard Profile</h3>
+                  <span style={{ fontSize: '0.78rem', color: '#64748b' }}>Update guard contact details, shift, and assigned gate post</span>
+                </div>
               </div>
               <button type="button" className="wmn-close-btn" onClick={() => setEditModalOpen(false)}>
                 <X size={18} />
@@ -932,12 +934,15 @@ const AdminWatchmanManagement = () => {
       {/* MODAL: RESET PASSWORD                                                 */}
       {/* ═════════════════════════════════════════════════════════════════════ */}
       {resetModalOpen && selectedWatchman && (
-        <div className="wmn-modal-overlay" onClick={() => !submitting && setResetModalOpen(false)}>
-          <div className="wmn-modal-dialog" style={{ maxWidth: '440px' }} onClick={(e) => e.stopPropagation()}>
+        <div className="wmn-modal-overlay erp-ref-modal-overlay" onClick={() => !submitting && setResetModalOpen(false)}>
+          <div className="wmn-modal-dialog erp-ref-modal" style={{ maxWidth: '440px' }} onClick={(e) => e.stopPropagation()}>
             <div className="wmn-modal-header">
               <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
                 <Key size={20} style={{ color: '#2563eb' }} />
-                <h3 style={{ margin: 0, fontSize: '1.15rem', color: '#0f172a' }}>Reset Guard Password</h3>
+                <div>
+                  <h3 style={{ margin: 0, fontSize: '1.15rem', color: '#0f172a' }}>Reset Guard Password</h3>
+                  <span style={{ fontSize: '0.78rem', color: '#64748b' }}>Set a new temporary portal password for this guard</span>
+                </div>
               </div>
               <button type="button" className="wmn-close-btn" onClick={() => setResetModalOpen(false)}>
                 <X size={18} />
@@ -981,8 +986,8 @@ const AdminWatchmanManagement = () => {
       {/* MODAL: VIEW PROFILE                                                   */}
       {/* ═════════════════════════════════════════════════════════════════════ */}
       {viewModalOpen && selectedWatchman && (
-        <div className="wmn-modal-overlay" onClick={() => setViewModalOpen(false)}>
-          <div className="wmn-modal-dialog" style={{ maxWidth: '500px' }} onClick={(e) => e.stopPropagation()}>
+        <div className="wmn-modal-overlay erp-ref-modal-overlay" onClick={() => setViewModalOpen(false)}>
+          <div className="wmn-modal-dialog erp-ref-modal" onClick={(e) => e.stopPropagation()}>
             <div className="wmn-modal-header">
               <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
                 <Shield size={20} style={{ color: '#2563eb' }} />
