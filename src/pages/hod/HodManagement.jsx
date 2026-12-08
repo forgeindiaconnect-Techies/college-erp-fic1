@@ -347,7 +347,7 @@ const HodManagement = () => {
             className="modal-card glass-card" 
             onMouseDown={(e) => e.stopPropagation()} 
             onClick={(e) => e.stopPropagation()}
-            style={{ maxWidth: '650px', width: '100%', maxHeight: '90vh', overflowY: 'auto' }}
+            style={{ maxWidth: '650px', width: '100%' }}
           >
             <div className="modal-header">
               <h2>{editTarget ? 'Edit HOD Account' : 'Register New HOD'}</h2>

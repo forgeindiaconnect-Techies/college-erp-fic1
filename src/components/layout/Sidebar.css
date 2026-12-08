@@ -1,17 +1,23 @@
 /* Fixed EduSys-style sidebar */
 :root {
-  --sidebar-width: 280px;
+  --sidebar-width: 272px;
 }
 
 @media (max-width: 1440px) and (min-width: 1281px) {
   :root {
-    --sidebar-width: 260px;
+    --sidebar-width: 250px;
   }
 }
 
-@media (max-width: 1280px) and (min-width: 769px) {
+@media (max-width: 1280px) and (min-width: 1081px) {
   :root {
-    --sidebar-width: 240px;
+    --sidebar-width: 232px;
+  }
+}
+
+@media (max-width: 1080px) and (min-width: 769px) {
+  :root {
+    --sidebar-width: 216px;
   }
 }
 
@@ -290,19 +296,30 @@
   display: none;
 }
 
-/* Compact vertical spacing on short laptop screens */
+/* Compact vertical spacing on short laptop screens (1082x662, 1024x600, 1280x720) */
 @media (max-height: 768px) and (min-width: 769px) {
   .sidebar-header {
-    height: 60px;
+    height: 56px;
+    padding: 0 14px;
   }
   .nav-link,
   .nav-group-header {
-    min-height: 38px;
-    padding: 8px 12px !important;
+    min-height: 36px;
+    padding: 7px 12px !important;
     font-size: 13px;
   }
+  .nav-group-items .nav-link {
+    min-height: 34px;
+    padding: 6px 10px 6px 22px !important;
+    font-size: 12.5px;
+  }
   .sidebar-footer {
-    padding: 10px 12px !important;
+    padding: 8px 12px !important;
+  }
+  .sidebar-footer button {
+    min-height: 38px;
+    padding: 8px 12px !important;
+    font-size: 0.86rem !important;
   }
 }
 

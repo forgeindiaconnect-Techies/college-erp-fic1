@@ -80,7 +80,7 @@
 /* Small & Medium Laptops (769px to 1366px) */
 @media (max-width: 1366px) and (min-width: 769px) {
   .main-content {
-    padding: 14px 16px 24px;
+    padding: 12px 14px 22px;
   }
 }
 

@@ -233,6 +233,32 @@
   background: #e2e8f0;
 }
 
+/* Compact Laptop Header (1024x600, 1082x662, 1280x720, 1366x768) */
+@media (max-width: 1366px) and (min-width: 769px), (max-height: 768px) and (min-width: 769px) {
+  .navbar {
+    min-height: 56px;
+    padding: 0 14px;
+    gap: 10px;
+  }
+  .navbar-greeting h3 {
+    font-size: 14.5px !important;
+  }
+  .navbar-greeting span {
+    font-size: 11px !important;
+  }
+  .profile-info {
+    max-width: 135px;
+  }
+  .profile-img {
+    width: 32px;
+    height: 32px;
+  }
+  .navbar .icon-btn {
+    width: 34px;
+    height: 34px;
+  }
+}
+
 /* Mobile */
 /* Mobile Responsive Media Queries */
 .welcome-prefix {

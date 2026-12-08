@@ -398,14 +398,14 @@ function App() {
   };
   const [activeToken, setActiveToken] = useState(getActiveToken());
 
-  // Poll for token changes every second so we react immediately even if routing in SPA
+  // Poll for token changes every 2.5s so we react to SPA token updates without excess CPU wakeups
   useEffect(() => {
     const interval = setInterval(() => {
       const current = getActiveToken();
       if (current !== activeToken) {
         setActiveToken(current);
       }
-    }, 1000);
+    }, 2500);
     return () => clearInterval(interval);
   }, [activeToken]);
 

@@ -160,8 +160,7 @@ input, select {
 }
 
 .glass-card:hover, .stat-card:hover, .dashboard-card:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 15px 40px rgba(0,0,0,0.08);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.06);
 }
 
 .dark .glass-card, .dark .stat-card, .dark .dashboard-card {
@@ -2706,15 +2705,21 @@ tbody tr:hover td {
   -webkit-overflow-scrolling: touch;
 }
 
-/* Ensure modals fit on ALL screen heights (including 720p/768p laptops) without cutting off buttons */
+/* Ensure modals fit on ALL screen heights (including 1082x662, 1280x720, 1366x768) without cutting off buttons */
 .modal-overlay,
 .erp-modal-overlay,
 .wmn-modal-overlay,
 .wm-modal-overlay {
-  padding: 14px !important;
+  position: fixed !important;
+  inset: 0 !important;
+  background: rgba(15, 23, 42, 0.55);
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  padding: 16px !important;
   overflow-y: auto !important;
   overscroll-behavior: contain;
-  z-index: 9999 !important;
+  z-index: 99999 !important;
   box-sizing: border-box;
 }
 
@@ -2729,14 +2734,22 @@ tbody tr:hover td {
 .wm-modal-content,
 .modal-checkout-card,
 .modal-receipt-container {
-  max-width: calc(100vw - 28px) !important;
-  max-height: 90dvh !important;
+  max-width: calc(100vw - 32px) !important;
+  max-height: calc(100dvh - 32px) !important;
   margin: auto !important;
   display: flex !important;
   flex-direction: column !important;
-  overflow-x: hidden !important;
-  overflow-y: auto !important;
+  overflow: hidden !important;
   box-sizing: border-box !important;
+}
+
+/* Plain view/detail modals without <form> or .modal-body scroll directly */
+.modal-card:not(:has(> form, > .modal-body, > .erp-modal-body, > .wmn-modal-body, > .wm-modal-body)),
+.modal-box:not(:has(> form, > .modal-body, > .erp-modal-body, > .wmn-modal-body, > .wm-modal-body)),
+.modal-dialog:not(:has(> form, > .modal-body, > .erp-modal-body, > .wmn-modal-body, > .wm-modal-body)),
+.modal-container:not(:has(> form, > .modal-body, > .erp-modal-body, > .wmn-modal-body, > .wm-modal-body)),
+.modal-content:not(:has(> form, > .modal-body, > .erp-modal-body, > .wmn-modal-body, > .wm-modal-body)) {
+  overflow-y: auto !important;
 }
 
 .layout-container:has(.modal-overlay, .erp-modal-overlay, .wmn-modal-overlay, .wm-modal-overlay) .main-content {
@@ -2747,34 +2760,56 @@ tbody tr:hover td {
 .modal-dialog > form,
 .modal-container > form,
 .modal-content > form,
+.modal-card > form,
 .erp-modal-box > form,
 .wmn-modal-dialog > form,
 .wm-modal > form {
-  display: flex;
-  flex-direction: column;
-  min-height: 0;
-  flex: 1 1 auto;
-  overflow: hidden;
+  display: flex !important;
+  flex-direction: column !important;
+  min-height: 0 !important;
+  flex: 1 1 auto !important;
+  overflow: hidden !important;
+}
+
+/* Modals whose <form> directly holds .form-grid + .modal-actions without a .modal-body wrapper */
+.modal-form:not(:has(> .modal-body, > .erp-modal-body, > .wmn-modal-body, > .wm-modal-body)) {
+  overflow-y: auto !important;
+  scrollbar-gutter: stable;
+  -webkit-overflow-scrolling: touch;
+}
+
+.modal-form:not(:has(> .modal-body, > .erp-modal-body, > .wmn-modal-body, > .wm-modal-body)) > .modal-actions {
+  position: sticky;
+  bottom: 0;
+  background: var(--bg-card, #ffffff);
+  z-index: 2;
+  padding-top: 12px;
+  padding-bottom: 4px;
+  margin-top: 14px;
+  border-top: 1px solid var(--border-color, #e2e8f0);
 }
 
 .modal-hd,
 .modal-header,
 .wmn-modal-header,
 .wm-modal-header,
+.erp-modal-header,
 .modal-ft,
 .modal-footer,
 .modal-actions,
 .wmn-modal-footer,
-.wm-modal-actions {
-  flex-shrink: 0;
+.wm-modal-actions,
+.erp-modal-footer {
+  flex-shrink: 0 !important;
   flex-wrap: wrap;
 }
 
 .modal-body,
 .wmn-modal-body,
-.wm-modal-body {
-  flex: 1 1 auto;
-  min-height: 0;
+.wm-modal-body,
+.erp-modal-body {
+  flex: 1 1 auto !important;
+  min-height: 0 !important;
   overflow-y: auto !important;
   scrollbar-gutter: stable;
   -webkit-overflow-scrolling: touch;
@@ -2807,19 +2842,46 @@ tbody tr:hover td {
     font-size: 14.5px;
   }
   h1, .page-title, .sa-header-title {
-    font-size: 1.55rem;
+    font-size: 1.5rem;
   }
   h2 {
-    font-size: 1.25rem;
+    font-size: 1.2rem;
   }
   h3 {
-    font-size: 1.08rem;
+    font-size: 1.05rem;
   }
   .page-header,
   .dashboard-header,
   .sa-header {
     gap: 12px;
     flex-wrap: wrap;
+  }
+}
+
+@media (max-width: 1280px) and (min-width: 769px) {
+  body {
+    font-size: 14px;
+  }
+  h1, .page-title, .sa-header-title {
+    font-size: 1.38rem;
+  }
+  .glass-card, .stat-card, .dashboard-card {
+    padding: 12px 14px;
+  }
+  th, td {
+    padding: 0.65rem 0.75rem;
+    font-size: 0.85rem;
+  }
+  .btn-primary, .btn-ghost, .btn-secondary {
+    padding: 0.5rem 0.95rem;
+    font-size: 0.85rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
   }
 }
 
