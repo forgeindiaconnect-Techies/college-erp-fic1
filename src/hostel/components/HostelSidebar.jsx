@@ -56,6 +56,7 @@ const HostelSidebar = ({ isOpen, onClose }) => {
       name: 'Accommodation',
       icon: <Building size={20} />,
       items: [
+        { name: 'Hostel Requests', path: '/hostel/requests', icon: <FileCheck size={20} /> },
         { name: 'Hostel Blocks', path: '/hostel/blocks', icon: <Building size={20} /> },
         { name: 'Rooms Master', path: '/hostel/rooms', icon: <DoorOpen size={20} /> },
         { name: 'Student Allocation', path: '/hostel/allocations', icon: <Users size={20} /> }

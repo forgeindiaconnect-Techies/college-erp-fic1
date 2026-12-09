@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useCallback } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Home, MapPin, User, Phone, CheckCircle2, AlertCircle, Calendar, MessageSquare, Users, CreditCard } from 'lucide-react';
-import { getStudentById, getStudentHostelComplaints, createHostelComplaint, updateStudent } from '../../api/index';
+import { getStudentById, getStudentHostelComplaints, createHostelComplaint, updateStudent, getHostelRequests, createHostelRequest } from '../../api/index';
 import useRealtimeSync, { emitERPDataUpdate } from '../../hooks/useRealtimeSync';
 import { getStudentHostelFeeInfo } from '../../pages/hostel/HostelDashboard';
 import './StudentDashboard.css';
@@ -37,6 +37,23 @@ const StudentHostel = () => {
   const [complaintPriority, setComplaintPriority] = useState('Medium');
   const [myVisitors, setMyVisitors] = useState([]);
   const [attendanceMarked, setAttendanceMarked] = useState(false);
+  const [myHostelRequest, setMyHostelRequest] = useState(null);
+  const [applyForm, setApplyForm] = useState({ preferredBlock: 'Boys Hostel A', roomType: '2-Sharing', remarks: '' });
+  const [applyingHostel, setApplyingHostel] = useState(false);
+
+  const fetchMyHostelRequest = useCallback(async () => {
+    try {
+      const res = await getHostelRequests();
+      const list = Array.isArray(res?.data) ? res.data : [];
+      if (list.length > 0) setMyHostelRequest(list[0]);
+    } catch {}
+  }, []);
+
+  useEffect(() => {
+    fetchMyHostelRequest();
+  }, [fetchMyHostelRequest]);
+
+  useRealtimeSync(fetchMyHostelRequest, ['hostel', 'hostel-requests', 'accounts', 'fees']);
   
   // Leave Pass State
   const [showLeaveModal, setShowLeaveModal] = useState(false);
@@ -377,24 +394,95 @@ const StudentHostel = () => {
           background: 'var(--bg-surface, #ffffff)',
           border: '1px solid var(--border-color, #e2e8f0)',
           borderRadius: '16px',
-          padding: 'clamp(1.5rem, 4vw, 3rem) clamp(1.25rem, 3vw, 2rem)',
-          textAlign: 'center',
-          display: 'flex',
-          flexDirection: 'column',
-          alignItems: 'center',
-          justifyContent: 'center',
+          padding: 'clamp(1.25rem, 3vw, 2rem)',
           width: '100%',
-          maxWidth: '600px',
-          margin: '1.5rem auto',
+          maxWidth: '680px',
+          margin: '1.25rem auto',
           boxSizing: 'border-box',
           boxShadow: '0 1px 3px rgba(0,0,0,0.04)'
         }}>
-          <div style={{ background: 'rgba(239, 68, 68, 0.1)', color: '#dc2626', display: 'inline-flex', padding: '20px', borderRadius: '50%', marginBottom: '1.25rem', border: '1px solid rgba(239, 68, 68, 0.2)' }}>
-            <AlertCircle size={40} />
-          </div>
-          <h2 style={{ fontSize: 'clamp(1.2rem, 2vw, 1.4rem)', color: 'var(--text-main)', marginBottom: '0.5rem', fontWeight: 800 }}>Not Registered for Hostel</h2>
-          <p style={{ color: 'var(--text-muted)', fontSize: '0.92rem', lineHeight: '1.6', maxWidth: '460px', margin: '0 auto' }}>You are currently not registered for campus hostel accommodation. If you believe this is an error or wish to apply, please submit an application below.</p>
-          <button onClick={handleApplyHostel} className="btn-primary" style={{ marginTop: '1.5rem', padding: '10px 24px', fontSize: '0.9rem', borderRadius: '10px', alignSelf: 'center' }}>Apply for Hostel</button>
+          {myHostelRequest ? (
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '14px' }}>
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '8px' }}>
+                <div>
+                  <h2 style={{ margin: 0, fontSize: '1.2rem', fontWeight: 800, color: '#0f172a' }}>Hostel Application Status</h2>
+                  <p style={{ margin: '2px 0 0', fontSize: '0.82rem', color: '#64748b' }}>Request ID: <strong style={{ fontFamily: 'monospace' }}>{myHostelRequest.requestId || 'HREQ'}</strong></p>
+                </div>
+                <span style={{
+                  padding: '4px 12px', borderRadius: '999px', fontSize: '0.78rem', fontWeight: 800,
+                  background: myHostelRequest.status === 'Approved' ? '#dcfce7' : myHostelRequest.status === 'Rejected' ? '#fee2e2' : '#fef3c7',
+                  color: myHostelRequest.status === 'Approved' ? '#15803d' : myHostelRequest.status === 'Rejected' ? '#b91c1c' : '#b45309'
+                }}>
+                  {myHostelRequest.status}
+                </span>
+              </div>
+              <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '10px', background: '#f8fafc', padding: '12px', borderRadius: '10px', border: '1px solid #e2e8f0', fontSize: '0.82rem' }}>
+                <div><strong>Hostel Approval:</strong> {myHostelRequest.hostelApproval?.status || 'Pending'}</div>
+                <div><strong>Accounts Approval:</strong> {myHostelRequest.accountsApproval?.status || 'Pending'}</div>
+                <div><strong>Preferred Block:</strong> {myHostelRequest.preferredBlock || 'Any'}</div>
+                <div><strong>Room Type:</strong> {myHostelRequest.roomType || '2-Sharing'}</div>
+              </div>
+              {myHostelRequest.status === 'Approved' && (
+                <div style={{ padding: '10px 12px', borderRadius: '8px', background: myHostelRequest.hostelFee > 0 ? '#f0fdf4' : '#fffbeb', color: myHostelRequest.hostelFee > 0 ? '#166534' : '#b45309', fontSize: '0.82rem', fontWeight: 600 }}>
+                  {myHostelRequest.hostelFee > 0 ? `Hostel Fee Applicable: ₹${myHostelRequest.hostelFee.toLocaleString()}` : 'Hostel fee structure is not configured.'}
+                </div>
+              )}
+            </div>
+          ) : (
+            <form
+              onSubmit={async (e) => {
+                e.preventDefault();
+                try {
+                  setApplyingHostel(true);
+                  const res = await createHostelRequest({
+                    studentId: studentDetails?.id || studentDetails?.referenceId,
+                    preferredBlock: applyForm.preferredBlock,
+                    roomType: applyForm.roomType,
+                    remarks: applyForm.remarks
+                  });
+                  setMyHostelRequest(res?.data);
+                  emitERPDataUpdate(['hostel', 'hostel-requests', 'accounts'], 'request_created', res?.data);
+                } catch (err) {
+                  alert(err?.response?.data?.message || 'Failed to submit hostel request.');
+                } finally {
+                  setApplyingHostel(false);
+                }
+              }}
+              style={{ display: 'flex', flexDirection: 'column', gap: '14px' }}
+            >
+              <div style={{ textAlign: 'center' }}>
+                <h2 style={{ fontSize: '1.25rem', color: 'var(--text-main)', margin: '0 0 4px', fontWeight: 800 }}>Apply for Campus Hostel</h2>
+                <p style={{ color: 'var(--text-muted)', fontSize: '0.86rem', margin: 0 }}>Submit your hostel accommodation request for Hostel &amp; Accounts approval.</p>
+              </div>
+              <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '12px' }}>
+                <div>
+                  <label style={{ display: 'block', fontSize: '0.78rem', fontWeight: 700, marginBottom: '4px' }}>Preferred Block</label>
+                  <select value={applyForm.preferredBlock} onChange={e => setApplyForm(p => ({ ...p, preferredBlock: e.target.value }))} style={{ width: '100%', padding: '9px 10px', borderRadius: '8px', border: '1px solid #cbd5e1' }}>
+                    <option value="Boys Hostel A">Boys Hostel A</option>
+                    <option value="Boys Hostel B">Boys Hostel B</option>
+                    <option value="Girls Hostel A">Girls Hostel A</option>
+                    <option value="Girls Hostel B">Girls Hostel B</option>
+                  </select>
+                </div>
+                <div>
+                  <label style={{ display: 'block', fontSize: '0.78rem', fontWeight: 700, marginBottom: '4px' }}>Room Preference</label>
+                  <select value={applyForm.roomType} onChange={e => setApplyForm(p => ({ ...p, roomType: e.target.value }))} style={{ width: '100%', padding: '9px 10px', borderRadius: '8px', border: '1px solid #cbd5e1' }}>
+                    <option value="Single">Single</option>
+                    <option value="2-Sharing">2-Sharing</option>
+                    <option value="3-Sharing">3-Sharing</option>
+                    <option value="4-Sharing">4-Sharing</option>
+                  </select>
+                </div>
+              </div>
+              <div>
+                <label style={{ display: 'block', fontSize: '0.78rem', fontWeight: 700, marginBottom: '4px' }}>Remarks / Special Requirements</label>
+                <textarea rows={2} placeholder="Any medical or accommodation notes..." value={applyForm.remarks} onChange={e => setApplyForm(p => ({ ...p, remarks: e.target.value }))} style={{ width: '100%', padding: '9px 10px', borderRadius: '8px', border: '1px solid #cbd5e1', boxSizing: 'border-box' }} />
+              </div>
+              <button type="submit" disabled={applyingHostel} className="btn-primary" style={{ padding: '10px 24px', fontSize: '0.9rem', borderRadius: '10px', alignSelf: 'center' }}>
+                {applyingHostel ? 'Submitting...' : 'Submit Hostel Request'}
+              </button>
+            </form>
+          )}
         </div>
       ) : (
         <div style={{ display: 'grid', gridTemplateColumns: '1fr', gap: '1.5rem' }}>
@@ -406,6 +494,35 @@ const StudentHostel = () => {
             border: '1px solid var(--border-color, #e2e8f0)',
             boxShadow: '0 1px 3px rgba(0,0,0,0.04)'
           }}>
+            {(() => {
+              const tenantId = sessionStorage.getItem('tenantId') || 'mock_college_id';
+              const today = new Date().toISOString().split('T')[0];
+              let todayRecord = null;
+              try {
+                const log = JSON.parse(localStorage.getItem(`erp_hostel_attendance_${tenantId}`) || '[]');
+                const sid = studentDetails?.id || studentDetails?.referenceId;
+                todayRecord = log.find(a => a.date === today && (a.studentId === sid || a.studentName === studentDetails?.name));
+              } catch {}
+              return (
+                <div style={{
+                  display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '8px',
+                  padding: '10px 14px', borderRadius: '10px', marginBottom: '1rem',
+                  background: todayRecord?.status === 'Present' ? '#f0fdf4' : todayRecord?.status === 'Absent' ? '#fef2f2' : '#f8fafc',
+                  border: `1px solid ${todayRecord?.status === 'Present' ? '#bbf7d0' : todayRecord?.status === 'Absent' ? '#fecaca' : '#e2e8f0'}`
+                }}>
+                  <span style={{ fontSize: '0.84rem', fontWeight: 700, color: '#0f172a' }}>
+                    Today&apos;s Hostel Night Attendance ({today}):
+                  </span>
+                  <span style={{
+                    padding: '3px 10px', borderRadius: '999px', fontSize: '0.76rem', fontWeight: 800,
+                    background: todayRecord?.status === 'Present' ? '#dcfce7' : todayRecord?.status === 'Absent' ? '#fee2e2' : '#e2e8f0',
+                    color: todayRecord?.status === 'Present' ? '#15803d' : todayRecord?.status === 'Absent' ? '#b91c1c' : '#475569'
+                  }}>
+                    {todayRecord ? `${todayRecord.status}${todayRecord.time ? ` (${todayRecord.time})` : ''}` : 'Not Marked Yet'}
+                  </span>
+                </div>
+              );
+            })()}
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1.5rem', flexWrap: 'wrap', gap: '0.75rem' }}>
               <div>
                 <h2 style={{ fontSize: '1.25rem', color: 'var(--text-main)', margin: 0, fontWeight: 800 }}>

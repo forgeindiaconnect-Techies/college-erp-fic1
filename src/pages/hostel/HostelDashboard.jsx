@@ -126,6 +126,7 @@ const HostelDashboard = ({ defaultTab = 'Dashboard' }) => {
 
   // Allocation Modal State
   const [showAllocateModal, setShowAllocateModal] = useState(false);
+  const [attendanceMarks, setAttendanceMarks] = useState({});
   const [allocForm, setAllocForm] = useState({
     studentId: '',
     hostelName: 'Boys Hostel A',
@@ -2361,8 +2362,8 @@ const HostelDashboard = ({ defaultTab = 'Dashboard' }) => {
 
       {/* ATTENDANCE ROLL CALL MODAL */}
       {selectedAttendanceBlock && (
-        <div className="modal-overlay" onClick={() => setSelectedAttendanceBlock(null)}>
-          <div className="modal-box" style={{ maxWidth: '650px' }} onClick={e => e.stopPropagation()}>
+        <div className="modal-overlay erp-ref-modal-overlay" onClick={() => setSelectedAttendanceBlock(null)}>
+          <div className="modal-box erp-ref-modal" style={{ maxWidth: '680px', width: '95%' }} onClick={e => e.stopPropagation()}>
             <div className="modal-hd">
               <div>
                 <h2>Night Attendance: {selectedAttendanceBlock.name}</h2>
@@ -2370,45 +2371,70 @@ const HostelDashboard = ({ defaultTab = 'Dashboard' }) => {
               </div>
               <button className="modal-close-btn" onClick={() => setSelectedAttendanceBlock(null)}><X size={20}/></button>
             </div>
-            <div className="modal-body">
+            <div className="modal-body" style={{ padding: '16px 20px' }}>
               {allocatedStudents.filter(s => s.hostelName === selectedAttendanceBlock.name || s.blockWing === selectedAttendanceBlock.name || s.block === selectedAttendanceBlock.name).length === 0 ? (
                 <div className="text-center p-8 text-muted">
                   <Users size={32} className="mx-auto mb-2 text-indigo-400" />
                   <p className="font-bold">No residents allocated to {selectedAttendanceBlock.name} yet.</p>
                 </div>
               ) : (
-                <table className="w-full text-left">
+                <table className="w-full text-left" style={{ borderCollapse: 'collapse', width: '100%' }}>
                   <thead>
-                    <tr className="border-b">
-                      <th className="p-2 font-bold text-xs">Student</th>
-                      <th className="p-2 font-bold text-xs">Room</th>
-                      <th className="p-2 font-bold text-xs">Duty Status</th>
-                      <th className="p-2 font-bold text-xs">Roll Call</th>
+                    <tr className="border-b" style={{ background: '#f8fafc' }}>
+                      <th className="p-2 font-bold text-xs" style={{ padding: '10px 12px' }}>STUDENT</th>
+                      <th className="p-2 font-bold text-xs" style={{ padding: '10px 12px' }}>ROOM</th>
+                      <th className="p-2 font-bold text-xs" style={{ padding: '10px 12px' }}>DUTY STATUS</th>
+                      <th className="p-2 font-bold text-xs" style={{ padding: '10px 12px', textAlign: 'right' }}>ROLL CALL</th>
                     </tr>
                   </thead>
                   <tbody>
                     {allocatedStudents
                       .filter(s => s.hostelName === selectedAttendanceBlock.name || s.blockWing === selectedAttendanceBlock.name || s.block === selectedAttendanceBlock.name)
                       .map((stud, idx) => {
+                        const sid = stud.id || stud.rollNo || stud._id || `stud-${idx}`;
                         const hasApprovedPass = gatePasses.some(p => p.status === 'Approved' && (p.studentId === stud.id || p.studentId === stud.rollNo || p.studentName === stud.name));
+                        const currentMark = attendanceMarks[sid] || (hasApprovedPass ? 'Absent' : 'Present');
                         return (
-                          <tr key={idx} className="border-b">
-                            <td className="p-2">
-                              <div className="font-medium">{stud.name}</div>
+                          <tr key={sid} className="border-b">
+                            <td className="p-2" style={{ padding: '10px 12px' }}>
+                              <div className="font-medium" style={{ fontWeight: 700, color: '#0f172a' }}>{stud.name}</div>
                               <div className="text-xs text-muted font-mono">{stud.id || stud.rollNo}</div>
                             </td>
-                            <td className="p-2 font-bold text-primary">{stud.roomNumber || 'A-101'}</td>
-                            <td className="p-2 text-xs">
+                            <td className="p-2 font-bold text-primary" style={{ padding: '10px 12px' }}>{stud.roomNumber || 'A-101'}</td>
+                            <td className="p-2 text-xs" style={{ padding: '10px 12px' }}>
                               {hasApprovedPass ? (
                                 <span className="text-amber-700 bg-amber-50 px-2 py-0.5 rounded font-bold">On Gate Pass</span>
                               ) : (
                                 <span className="text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded font-bold">In Hostel</span>
                               )}
                             </td>
-                            <td className="p-2">
-                              <span className={`text-[11px] font-bold px-2 py-0.5 rounded ${hasApprovedPass ? 'bg-amber-100 text-amber-800' : 'bg-green-100 text-green-700'}`}>
-                                {hasApprovedPass ? 'Out' : 'Present'}
-                              </span>
+                            <td className="p-2" style={{ padding: '10px 12px', textAlign: 'right', whiteSpace: 'nowrap' }}>
+                              <div style={{ display: 'inline-flex', gap: '6px' }}>
+                                <button
+                                  type="button"
+                                  onClick={() => setAttendanceMarks(prev => ({ ...prev, [sid]: 'Present' }))}
+                                  style={{
+                                    padding: '4px 10px', borderRadius: '6px', fontSize: '0.75rem', fontWeight: 700, cursor: 'pointer',
+                                    border: currentMark === 'Present' ? '1px solid #16a34a' : '1px solid #cbd5e1',
+                                    background: currentMark === 'Present' ? '#dcfce7' : '#ffffff',
+                                    color: currentMark === 'Present' ? '#15803d' : '#64748b'
+                                  }}
+                                >
+                                  Present
+                                </button>
+                                <button
+                                  type="button"
+                                  onClick={() => setAttendanceMarks(prev => ({ ...prev, [sid]: 'Absent' }))}
+                                  style={{
+                                    padding: '4px 10px', borderRadius: '6px', fontSize: '0.75rem', fontWeight: 700, cursor: 'pointer',
+                                    border: currentMark === 'Absent' ? '1px solid #dc2626' : '1px solid #cbd5e1',
+                                    background: currentMark === 'Absent' ? '#fee2e2' : '#ffffff',
+                                    color: currentMark === 'Absent' ? '#b91c1c' : '#64748b'
+                                  }}
+                                >
+                                  Absent
+                                </button>
+                              </div>
                             </td>
                           </tr>
                         );
@@ -2417,8 +2443,42 @@ const HostelDashboard = ({ defaultTab = 'Dashboard' }) => {
                 </table>
               )}
             </div>
-            <div className="modal-ft">
-              <button type="button" onClick={() => { alert(`Attendance verified and marked for students in ${selectedAttendanceBlock.name}.`); setSelectedAttendanceBlock(null); }} className="btn-primary">
+            <div className="modal-ft" style={{ padding: '14px 20px', borderTop: '1px solid #e2e8f0', display: 'flex', justifyContent: 'flex-end', gap: '10px' }}>
+              <button type="button" onClick={() => setSelectedAttendanceBlock(null)} className="btn-secondary">
+                Cancel
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  const tenantId = sessionStorage.getItem('tenantId') || 'mock_college_id';
+                  const today = new Date().toISOString().split('T')[0];
+                  const key = `erp_hostel_attendance_${tenantId}`;
+                  let existing = [];
+                  try { existing = JSON.parse(localStorage.getItem(key) || '[]'); } catch {}
+                  const blockStudents = allocatedStudents.filter(s => s.hostelName === selectedAttendanceBlock.name || s.blockWing === selectedAttendanceBlock.name || s.block === selectedAttendanceBlock.name);
+                  blockStudents.forEach((stud, idx) => {
+                    const sid = stud.id || stud.rollNo || stud._id || `stud-${idx}`;
+                    const hasApprovedPass = gatePasses.some(p => p.status === 'Approved' && (p.studentId === stud.id || p.studentId === stud.rollNo || p.studentName === stud.name));
+                    const status = attendanceMarks[sid] || (hasApprovedPass ? 'Absent' : 'Present');
+                    existing = existing.filter(a => !(a.studentId === sid && a.date === today));
+                    existing.push({
+                      studentId: sid,
+                      studentName: stud.name,
+                      block: selectedAttendanceBlock.name,
+                      room: stud.roomNumber || 'A-101',
+                      date: today,
+                      time: new Date().toLocaleTimeString(),
+                      status
+                    });
+                  });
+                  localStorage.setItem(key, JSON.stringify(existing));
+                  window.dispatchEvent(new Event('storage'));
+                  emitERPDataUpdate(['hostel', 'hostel-attendance'], 'updated');
+                  alert(`Attendance verified and saved for ${blockStudents.length} student(s) in ${selectedAttendanceBlock.name}.`);
+                  setSelectedAttendanceBlock(null);
+                }}
+                className="btn-primary"
+              >
                 Confirm Block Roll Call
               </button>
             </div>

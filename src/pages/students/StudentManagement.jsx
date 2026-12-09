@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useCallback } from 'react';
+import { createPortal } from 'react-dom';
 import { useNavigate } from 'react-router-dom';
 import {
   Plus, Search, Edit2, Trash2, Filter, X,
@@ -527,15 +528,16 @@ const StudentManagement = () => {
       </div>
 
       {/* ═══════════════ ADD / EDIT MODAL ═══════════════ */}
-      {modalOpen && (
+      {modalOpen && createPortal(
         <div 
-          className="modal-overlay" 
+          className="modal-overlay erp-ref-modal-overlay" 
           onMouseDown={(e) => {
             if (e.target === e.currentTarget) closeModal();
           }}
         >
           <div 
-            className="modal-box glass-card" 
+            className="modal-box glass-card erp-ref-modal" 
+            style={{ maxWidth: '680px' }}
             onMouseDown={e => e.stopPropagation()}
             onClick={e => e.stopPropagation()}
           >
@@ -795,7 +797,8 @@ const StudentManagement = () => {
               </div>
             </form>
           </div>
-        </div>
+        </div>,
+        document.body
       )}
     </div>
   );

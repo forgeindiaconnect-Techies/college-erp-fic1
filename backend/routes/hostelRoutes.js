@@ -6,6 +6,7 @@ import HostelStudent from '../models/HostelStudent.js';
 import HostelComplaint from '../models/HostelComplaint.js';
 import Student from '../models/Student.js';
 import HostelRequest from '../models/HostelRequest.js';
+import FeeStructure from '../models/FeeStructure.js';
 import User from '../models/User.js';
 import { protect, authorize, collegeScope } from '../middleware/authMiddleware.js';
 import { sendNotification } from '../utils/notificationHelper.js';
@@ -118,15 +119,72 @@ router.post('/rooms', protect, collegeScope, async (req, res) => {
   }
 });
 
+// Helper: Apply configured Hostel Fee Structure to approved student (never invents fake fees)
+const applyConfiguredHostelFee = async (hostelReq, collegeId) => {
+  try {
+    const student = hostelReq.student ? await Student.findById(hostelReq.student) : null;
+    const feePlans = await FeeStructure.find({
+      $or: [{ collegeId }, { tenantId: collegeId }]
+    }).lean().catch(() => []);
+
+    // Look for an actual configured hostel fee in FeeStructure
+    let configuredHostelFee = 0;
+    for (const plan of feePlans) {
+      if (Number(plan.hostelFee) > 0) {
+        configuredHostelFee = Number(plan.hostelFee);
+        break;
+      }
+      if (Array.isArray(plan.components)) {
+        const comp = plan.components.find(c => /hostel/i.test(c.name || c.title || '') && Number(c.amount) > 0);
+        if (comp) {
+          configuredHostelFee = Number(comp.amount);
+          break;
+        }
+      }
+    }
+
+    hostelReq.hostelFee = configuredHostelFee;
+    hostelReq.feeEligibilityAdded = true;
+
+    if (student) {
+      student.hostelRequired = true;
+      if (configuredHostelFee > 0) {
+        student.hostelFee = configuredHostelFee;
+        student.hostelFeeAmount = configuredHostelFee;
+        if (!student.hostelFeeStatus) student.hostelFeeStatus = 'Pending';
+      }
+      await student.save();
+    }
+
+    return configuredHostelFee > 0;
+  } catch (err) {
+    console.warn('applyConfiguredHostelFee warning:', err.message);
+    return false;
+  }
+};
+
 // @desc    Get all hostel requests
 // @route   GET /api/hostel/requests
 // @access  Private
 router.get('/requests', protect, collegeScope, async (req, res) => {
   try {
-    const requests = await HostelRequest.find({
-      collegeId: req.collegeId || req.user?.collegeId
-    }).sort({ createdAt: -1 });
+    const collegeId = req.collegeId || req.user?.collegeId || req.user?.tenantId;
+    const filter = (req.user?.role === 'Super Admin' && (!collegeId || collegeId === 'system'))
+      ? {}
+      : { $or: [{ collegeId }, { tenantId: collegeId }] };
 
+    if (req.user?.role === 'Student') {
+      const studentFilter = [];
+      if (req.user.referenceId) studentFilter.push({ studentId: req.user.referenceId });
+      if (req.user.email) studentFilter.push({ email: req.user.email });
+      if (req.user.name) studentFilter.push({ studentName: req.user.name });
+      if (studentFilter.length > 0) {
+        filter.$and = [{ $or: filter.$or || [{}] }, { $or: studentFilter }];
+        delete filter.$or;
+      }
+    }
+
+    const requests = await HostelRequest.find(filter).sort({ createdAt: -1 });
     res.json(requests);
   } catch (error) {
     console.error('Error fetching hostel requests:', error);
@@ -137,62 +195,320 @@ router.get('/requests', protect, collegeScope, async (req, res) => {
 // @desc    Create a hostel request for an existing student
 // @route   POST /api/hostel/requests
 // @access  Private
-router.post('/requests', protect, authorize('Admin', 'Sub Admin', 'Principal', 'Accounts', 'HOD', 'Hostel'), collegeScope, async (req, res) => {
+router.post('/requests', protect, authorize('Student', 'Admin', 'Sub Admin', 'Principal', 'Accounts', 'HOD', 'Hostel'), collegeScope, async (req, res) => {
   try {
-    const { studentId } = req.body;
+    const { studentId, preferredBlock, roomType, academicYear, remarks } = req.body;
+    const lookupId = studentId || req.user?.referenceId || req.user?.email || req.user?._id;
 
-    if (!studentId) {
+    if (!lookupId) {
       return res.status(400).json({ message: 'Student ID is required' });
     }
 
     let student = null;
-    if (mongoose.Types.ObjectId.isValid(studentId)) {
-      student = await Student.findById(studentId);
+    if (mongoose.Types.ObjectId.isValid(lookupId)) {
+      student = await Student.findById(lookupId);
     }
     if (!student) {
-      student = await Student.findOne({ id: studentId });
+      student = await Student.findOne({
+        $or: [{ id: lookupId }, { admissionNo: lookupId }, { email: lookupId }]
+      });
     }
 
     if (!student) {
       return res.status(404).json({ message: 'Student not found' });
     }
 
-    const collegeId = req.collegeId || req.user?.collegeId || req.user?.tenantId || '';
+    const collegeId = req.collegeId || student.collegeId || req.user?.collegeId || req.user?.tenantId || '';
 
     const existingRequest = await HostelRequest.findOne({
       student: student._id,
-      collegeId
+      collegeId,
+      status: { $nin: ['Rejected', 'Cancelled'] }
     });
 
     if (existingRequest) {
       return res.status(409).json({
-        message: 'Hostel request already exists for this student',
+        message: 'An active hostel request already exists for this student.',
         request: existingRequest
       });
     }
 
+    const requestId = `HREQ-${Date.now().toString().slice(-6)}`;
     const hostelRequest = await HostelRequest.create({
+      requestId,
       student: student._id,
-      studentId: student.id,
+      studentId: student.id || student.admissionNo || String(student._id),
       studentName: student.name,
+      email: student.email || req.user?.email || '',
+      phone: student.phone || student.mobile || '',
+      year: String(student.year || student.semester || ''),
       department: student.department || student.dept || '',
       course: student.course || '',
       semester: String(student.semester || student.sem || ''),
-      academicYear: student.academicYear || '',
+      academicYear: academicYear || student.academicYear || '',
       quotaName: student.quotaName || 'General Quota',
+      preferredBlock: preferredBlock || '',
+      roomType: roomType || '2-Sharing',
+      remarks: remarks || '',
       hostelRequired: true,
-      hostelFee: Number(student.hostelFee || student.hostelFeeAmount || 0),
-      hostelFeeStatus: student.hostelFeeStatus || 'Pending',
-      status: 'Pending',
-      collegeId
+      hostelFee: 0,
+      hostelFeeStatus: 'Pending',
+      status: 'Pending Hostel Approval',
+      currentStage: 'Hostel',
+      hostelApproval: { status: 'Pending' },
+      accountsApproval: { status: 'Pending' },
+      collegeId,
+      approvalHistory: [{
+        stage: 'Submission',
+        action: 'Submitted',
+        status: 'Pending Hostel Approval',
+        approverId: String(req.user?._id || ''),
+        approverName: req.user?.name || student.name,
+        approverRole: req.user?.role || 'Student',
+        department: 'Student',
+        remarks: remarks || 'Hostel accommodation application submitted.',
+        timestamp: new Date()
+      }]
     });
 
-    req.app.get('io')?.emit('dataUpdated', { module: 'hostel', action: 'request_created' });
+    const io = req.app.get('io');
+    if (io) {
+      io.emit('dataUpdated', { module: 'hostel', action: 'request_created', data: hostelRequest });
+      io.emit('dataUpdated', { module: 'hostel-requests', action: 'request_created', data: hostelRequest });
+      io.emit('dataUpdated', { module: 'accounts', action: 'request_created', data: hostelRequest });
+    }
 
     res.status(201).json(hostelRequest);
   } catch (error) {
     console.error('Error creating hostel request:', error);
     res.status(500).json({ message: 'Server Error creating hostel request' });
+  }
+});
+
+// @desc    Hostel department approval / rejection (Stage 1)
+// @route   PUT /api/hostel/requests/:id/hostel-action
+// @access  Private (Hostel / Admin)
+router.put('/requests/:id/hostel-action', protect, authorize('Hostel', 'Admin', 'Sub Admin', 'Principal', 'Super Admin'), collegeScope, async (req, res) => {
+  try {
+    const { action, remarks } = req.body;
+    if (!['Approved', 'Rejected'].includes(action)) {
+      return res.status(400).json({ message: 'Action must be Approved or Rejected' });
+    }
+
+    const collegeId = req.collegeId || req.user?.collegeId || req.user?.tenantId;
+    const hostelReq = await HostelRequest.findById(req.params.id);
+    if (!hostelReq) return res.status(404).json({ message: 'Hostel request not found' });
+    if (req.user?.role !== 'Super Admin' && collegeId && hostelReq.collegeId && hostelReq.collegeId !== collegeId) {
+      return res.status(403).json({ message: 'Access denied: request belongs to another college' });
+    }
+
+    if (hostelReq.status === 'Rejected' || hostelReq.hostelApproval?.status === 'Approved') {
+      return res.status(400).json({ message: `Cannot perform Hostel action on request with status "${hostelReq.status}".` });
+    }
+
+    hostelReq.hostelApproval = {
+      status: action,
+      approverId: String(req.user?._id || ''),
+      approverName: req.user?.name || 'Hostel Warden',
+      approverRole: req.user?.role || 'Hostel',
+      remarks: remarks || '',
+      timestamp: new Date()
+    };
+
+    if (action === 'Approved') {
+      hostelReq.status = 'Pending Accounts Approval';
+      hostelReq.currentStage = 'Accounts';
+    } else {
+      hostelReq.status = 'Rejected';
+      hostelReq.currentStage = 'Rejected';
+    }
+
+    hostelReq.approvalHistory = hostelReq.approvalHistory || [];
+    hostelReq.approvalHistory.push({
+      stage: 'Hostel Approval',
+      action,
+      status: hostelReq.status,
+      approverId: String(req.user?._id || ''),
+      approverName: req.user?.name || 'Hostel Warden',
+      approverRole: req.user?.role || 'Hostel',
+      department: 'Hostel',
+      remarks: remarks || (action === 'Approved' ? 'Approved by Hostel. Forwarded to Accounts.' : 'Rejected by Hostel.'),
+      timestamp: new Date()
+    });
+
+    await hostelReq.save();
+
+    const io = req.app.get('io');
+    if (io) {
+      io.emit('dataUpdated', { module: 'hostel', action: 'updated', data: hostelReq });
+      io.emit('dataUpdated', { module: 'hostel-requests', action: 'updated', data: hostelReq });
+      io.emit('dataUpdated', { module: 'accounts', action: 'updated', data: hostelReq });
+    }
+
+    res.json(hostelReq);
+  } catch (error) {
+    console.error('Error in hostel-action:', error);
+    res.status(500).json({ message: error.message || 'Server Error processing hostel action' });
+  }
+});
+
+// @desc    Accounts department approval / rejection (Stage 2) + Fee Structure Integration
+// @route   PUT /api/hostel/requests/:id/accounts-action
+// @access  Private (Accounts / Admin)
+router.put('/requests/:id/accounts-action', protect, authorize('Accounts', 'Admin', 'Sub Admin', 'Principal', 'Super Admin'), collegeScope, async (req, res) => {
+  try {
+    const { action, remarks } = req.body;
+    if (!['Approved', 'Rejected'].includes(action)) {
+      return res.status(400).json({ message: 'Action must be Approved or Rejected' });
+    }
+
+    const collegeId = req.collegeId || req.user?.collegeId || req.user?.tenantId;
+    const hostelReq = await HostelRequest.findById(req.params.id);
+    if (!hostelReq) return res.status(404).json({ message: 'Hostel request not found' });
+    if (req.user?.role !== 'Super Admin' && collegeId && hostelReq.collegeId && hostelReq.collegeId !== collegeId) {
+      return res.status(403).json({ message: 'Access denied: request belongs to another college' });
+    }
+
+    if (hostelReq.status === 'Rejected' || hostelReq.hostelApproval?.status !== 'Approved') {
+      return res.status(400).json({
+        message: 'Accounts cannot approve or act on a request before Hostel approval (or on a rejected request).'
+      });
+    }
+    if (hostelReq.accountsApproval?.status === 'Approved') {
+      return res.status(400).json({ message: 'Accounts has already approved this request.' });
+    }
+
+    hostelReq.accountsApproval = {
+      status: action,
+      approverId: String(req.user?._id || ''),
+      approverName: req.user?.name || 'Accounts Officer',
+      approverRole: req.user?.role || 'Accounts',
+      remarks: remarks || '',
+      timestamp: new Date()
+    };
+
+    let feeStructureConfigured = true;
+    if (action === 'Approved') {
+      hostelReq.status = 'Approved';
+      hostelReq.currentStage = 'Completed';
+      feeStructureConfigured = await applyConfiguredHostelFee(hostelReq, hostelReq.collegeId || collegeId);
+    } else {
+      hostelReq.status = 'Rejected';
+      hostelReq.currentStage = 'Rejected';
+    }
+
+    hostelReq.approvalHistory = hostelReq.approvalHistory || [];
+    hostelReq.approvalHistory.push({
+      stage: 'Accounts Approval',
+      action,
+      status: hostelReq.status,
+      approverId: String(req.user?._id || ''),
+      approverName: req.user?.name || 'Accounts Officer',
+      approverRole: req.user?.role || 'Accounts',
+      department: 'Accounts',
+      remarks: remarks || (action === 'Approved' ? 'Approved by Accounts. Hostel fee eligibility activated.' : 'Rejected by Accounts.'),
+      timestamp: new Date()
+    });
+
+    await hostelReq.save();
+
+    const io = req.app.get('io');
+    if (io) {
+      io.emit('dataUpdated', { module: 'hostel', action: 'updated', data: hostelReq });
+      io.emit('dataUpdated', { module: 'hostel-requests', action: 'updated', data: hostelReq });
+      io.emit('dataUpdated', { module: 'accounts', action: 'updated', data: hostelReq });
+      io.emit('dataUpdated', { module: 'fees', action: 'updated', data: hostelReq });
+    }
+
+    res.json({ ...hostelReq.toObject(), feeStructureConfigured });
+  } catch (error) {
+    console.error('Error in accounts-action:', error);
+    res.status(500).json({ message: error.message || 'Server Error processing accounts action' });
+  }
+});
+
+// @desc    Admin override action (recorded separately in audit history)
+// @route   PUT /api/hostel/requests/:id/admin-override
+// @access  Private (Admin / Principal / Super Admin)
+router.put('/requests/:id/admin-override', protect, authorize('Admin', 'Sub Admin', 'Principal', 'Super Admin'), collegeScope, async (req, res) => {
+  try {
+    const { action, remarks } = req.body;
+    if (!['Approved', 'Rejected'].includes(action)) {
+      return res.status(400).json({ message: 'Action must be Approved or Rejected' });
+    }
+
+    const collegeId = req.collegeId || req.user?.collegeId || req.user?.tenantId;
+    const hostelReq = await HostelRequest.findById(req.params.id);
+    if (!hostelReq) return res.status(404).json({ message: 'Hostel request not found' });
+    if (req.user?.role !== 'Super Admin' && collegeId && hostelReq.collegeId && hostelReq.collegeId !== collegeId) {
+      return res.status(403).json({ message: 'Access denied: request belongs to another college' });
+    }
+
+    hostelReq.adminOverride = {
+      overridden: true,
+      action,
+      approverId: String(req.user?._id || ''),
+      approverName: req.user?.name || 'Admin',
+      remarks: remarks || '',
+      timestamp: new Date()
+    };
+
+    if (action === 'Approved') {
+      if (hostelReq.hostelApproval?.status !== 'Approved') {
+        hostelReq.hostelApproval = {
+          status: 'Approved',
+          approverId: String(req.user?._id || ''),
+          approverName: `${req.user?.name || 'Admin'} (Override)`,
+          approverRole: req.user?.role || 'Admin',
+          remarks: remarks || 'Admin Override',
+          timestamp: new Date()
+        };
+      }
+      if (hostelReq.accountsApproval?.status !== 'Approved') {
+        hostelReq.accountsApproval = {
+          status: 'Approved',
+          approverId: String(req.user?._id || ''),
+          approverName: `${req.user?.name || 'Admin'} (Override)`,
+          approverRole: req.user?.role || 'Admin',
+          remarks: remarks || 'Admin Override',
+          timestamp: new Date()
+        };
+      }
+      hostelReq.status = 'Approved';
+      hostelReq.currentStage = 'Completed';
+      await applyConfiguredHostelFee(hostelReq, hostelReq.collegeId || collegeId);
+    } else {
+      hostelReq.status = 'Rejected';
+      hostelReq.currentStage = 'Rejected';
+    }
+
+    hostelReq.approvalHistory = hostelReq.approvalHistory || [];
+    hostelReq.approvalHistory.push({
+      stage: 'Admin Override',
+      action,
+      status: hostelReq.status,
+      approverId: String(req.user?._id || ''),
+      approverName: req.user?.name || 'Admin',
+      approverRole: req.user?.role || 'Admin',
+      department: 'Admin Override',
+      remarks: remarks || `Admin override: ${action}`,
+      timestamp: new Date()
+    });
+
+    await hostelReq.save();
+
+    const io = req.app.get('io');
+    if (io) {
+      io.emit('dataUpdated', { module: 'hostel', action: 'updated', data: hostelReq });
+      io.emit('dataUpdated', { module: 'hostel-requests', action: 'updated', data: hostelReq });
+      io.emit('dataUpdated', { module: 'accounts', action: 'updated', data: hostelReq });
+      io.emit('dataUpdated', { module: 'fees', action: 'updated', data: hostelReq });
+    }
+
+    res.json(hostelReq);
+  } catch (error) {
+    console.error('Error in admin-override:', error);
+    res.status(500).json({ message: error.message || 'Server Error processing admin override' });
   }
 });
 

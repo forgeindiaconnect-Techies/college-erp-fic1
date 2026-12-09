@@ -68,6 +68,7 @@ import TransportInchargeManagement from './pages/admin/TransportInchargeManageme
 import AdminWatchmanManagement from './pages/watchman/AdminWatchmanManagement';
 import AdminWatchmanTracking from './pages/watchman/AdminWatchmanTracking';
 import HostelManagement from './pages/hostel/HostelManagement';
+import HostelRequestsPage from './pages/hostel/HostelRequestsPage';
 import HostelDashboard from './pages/hostel/HostelDashboard';
 import HostelLayout from './hostel/components/HostelLayout';
 import PlacementManagement from './pages/placement/PlacementManagement';
@@ -512,6 +513,7 @@ function App() {
               <Route path="dashboard"     element={<Dashboard />} />
               <Route path="principal-management" element={<PrincipalManagement />} />
               <Route path="hostel-management" element={<HostelManagement />} />
+              <Route path="hostel-requests" element={<HostelRequestsPage mode="admin" />} />
               <Route path="user-management" element={<UserManagement />} />
               <Route path="departments"   element={<DepartmentManagement />} />
               <Route path="departments/:id" element={<DepartmentDashboard />} />
@@ -540,6 +542,7 @@ function App() {
               <Route path="leaves"        element={<LeavesManagement />} />
               <Route path="fees"          element={<FeesManagement />} />
               <Route path="fee-structure" element={<FeeStructure />} />
+              <Route path="hostel-requests" element={<HostelRequestsPage mode="accounts" />} />
               <Route path="quota-management" element={<QuotaManagement />} />
               <Route path="scholarship-management" element={<ScholarshipManagement />} />
               <Route
@@ -753,6 +756,7 @@ function App() {
               <Route path="dashboard" element={<AccountsDashboard />} />
               <Route path="document-tracker" element={<DocumentTracker />} />
               <Route path="fee-structure" element={<FeeStructure />} />
+              <Route path="hostel-requests" element={<HostelRequestsPage mode="accounts" />} />
               <Route path="quota-management" element={<QuotaManagement />} />
               <Route path="scholarship-management" element={<ScholarshipManagement />} />
               <Route path="student-registration" element={<StudentRegistration />} />
@@ -828,7 +832,7 @@ function App() {
               <Route path="blocks" element={<HostelDashboard defaultTab="Hostel Blocks" />} />
               <Route path="rooms" element={<HostelDashboard defaultTab="Rooms" />} />
               <Route path="allocations" element={<HostelDashboard defaultTab="Student Allocation" />} />
-              <Route path="requests" element={<Navigate to="/hostel/allocations" replace />} />
+              <Route path="requests" element={<HostelRequestsPage mode="hostel" />} />
               <Route path="gate-passes" element={<HostelDashboard defaultTab="Gate Passes" />} />
               <Route path="wardens" element={<HostelDashboard defaultTab="Wardens" />} />
               <Route path="mess-menu" element={<HostelDashboard defaultTab="Mess Menu" />} />

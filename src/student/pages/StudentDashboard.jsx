@@ -687,6 +687,71 @@ const StudentDashboard = () => {
         </div>
       </div>
 
+      {/* ── Hostel Night Attendance Status Banner ── */}
+      {(() => {
+        const tenantId = sessionStorage.getItem('tenantId') || 'mock_college_id';
+        const today = new Date().toISOString().split('T')[0];
+        let todayHostelAtt = null;
+        try {
+          const log = JSON.parse(localStorage.getItem(`erp_hostel_attendance_${tenantId}`) || '[]');
+          const sid = studentDetails?.id || studentDetails?.rollNo || studentSession?.referenceId;
+          const sname = studentDetails?.name || studentSession?.name;
+          todayHostelAtt = log.find(a =>
+            a.date === today &&
+            ((sid && a.studentId === sid) || (sname && String(a.studentName || '').toLowerCase() === String(sname).toLowerCase()))
+          );
+        } catch {}
+        if (!todayHostelAtt && !studentDetails?.hostelRequired && !studentDetails?.hostelName && !studentDetails?.blockWing) {
+          return null;
+        }
+        return (
+          <div
+            className="glass-card"
+            style={{
+              marginTop: '1.25rem',
+              padding: '14px 18px',
+              display: 'flex',
+              justifyContent: 'space-between',
+              alignItems: 'center',
+              flexWrap: 'wrap',
+              gap: '10px',
+              background: todayHostelAtt?.status === 'Present' ? '#f0fdf4' : todayHostelAtt?.status === 'Absent' ? '#fef2f2' : '#f8fafc',
+              border: `1px solid ${todayHostelAtt?.status === 'Present' ? '#bbf7d0' : todayHostelAtt?.status === 'Absent' ? '#fecaca' : '#e2e8f0'}`
+            }}
+          >
+            <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
+              <Building size={20} color={todayHostelAtt?.status === 'Present' ? '#15803d' : todayHostelAtt?.status === 'Absent' ? '#b91c1c' : '#2563eb'} />
+              <div>
+                <div style={{ fontWeight: 800, fontSize: '0.92rem', color: '#0f172a' }}>
+                  Hostel Night Attendance ({today})
+                </div>
+                <div style={{ fontSize: '0.78rem', color: '#64748b' }}>
+                  {todayHostelAtt
+                    ? `${todayHostelAtt.block || 'Hostel'} • Room ${todayHostelAtt.room || '—'}${todayHostelAtt.time ? ` • Marked at ${todayHostelAtt.time}` : ''}`
+                    : 'Roll call not marked yet for today.'}
+                </div>
+              </div>
+            </div>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
+              <span style={{
+                padding: '4px 12px', borderRadius: '999px', fontSize: '0.78rem', fontWeight: 800,
+                background: todayHostelAtt?.status === 'Present' ? '#dcfce7' : todayHostelAtt?.status === 'Absent' ? '#fee2e2' : '#e2e8f0',
+                color: todayHostelAtt?.status === 'Present' ? '#15803d' : todayHostelAtt?.status === 'Absent' ? '#b91c1c' : '#475569'
+              }}>
+                {todayHostelAtt ? todayHostelAtt.status : 'Not Marked'}
+              </span>
+              <button
+                type="button"
+                onClick={() => navigate('/student/hostel')}
+                style={{ padding: '6px 12px', borderRadius: '8px', border: '1px solid #cbd5e1', background: '#ffffff', fontSize: '0.78rem', fontWeight: 700, cursor: 'pointer', color: '#334155' }}
+              >
+                Hostel Details →
+              </button>
+            </div>
+          </div>
+        );
+      })()}
+
       {/* ── Document Tracker & Compliance Widget for Student ── */}
       <div style={{ marginTop: '1.5rem' }}>
         <MyDocumentChecklist title="Student Certificate & Document Compliance" category="Student" />

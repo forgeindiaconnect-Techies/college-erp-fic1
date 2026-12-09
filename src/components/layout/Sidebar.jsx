@@ -106,6 +106,7 @@ const Sidebar = ({ isOpen, onClose }) => {
         { name: 'Transport', path: '/admin/transport', icon: <Bus size={20} />, flag: 'transportEnabled' },
         { name: 'Bus Gate Tracking', path: '/admin/bus-tracking', icon: <Bus size={20} />, flag: 'transportEnabled' },
         { name: 'Hostel', path: '/admin/hostel', icon: <Building size={20} />, flag: 'hostelEnabled' },
+        { name: 'Hostel Requests', path: '/admin/hostel-requests', icon: <Inbox size={20} />, flag: 'hostelEnabled' },
         { name: 'Placement', path: '/admin/placement', icon: <Briefcase size={20} />, flag: 'placementEnabled' },
         { name: 'Delivery & Parcels', path: '/admin/parcels', icon: <Package size={20} /> },
         { name: 'Watchman Monitoring', path: '/admin/watchman-monitoring', icon: <ShieldCheck size={20} /> },
