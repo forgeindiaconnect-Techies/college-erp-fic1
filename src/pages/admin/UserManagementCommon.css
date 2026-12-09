@@ -700,3 +700,35 @@
     grid-template-columns: 1fr !important;
   }
 }
+
+/* ── Unified Accounts-Style Indigo Primary Buttons Across All User Management Tabs ── */
+.management-page .btn-primary,
+.um-btn-primary,
+.hod-management .btn-primary,
+.staff-management .btn-primary,
+.parents-management .btn-primary,
+.principal-management .btn-primary,
+.hostel-management .btn-primary,
+.driver-management .btn-primary,
+.librarian-management .btn-primary,
+.placement-management .btn-primary,
+.watchman-management .btn-primary {
+  background: linear-gradient(135deg, #4f46e5, #4338ca) !important;
+  border-color: #4338ca !important;
+  color: #ffffff !important;
+  box-shadow: 0 4px 12px rgba(79, 70, 229, 0.25) !important;
+}
+
+.management-page .btn-primary:hover,
+.um-btn-primary:hover,
+.hod-management .btn-primary:hover,
+.staff-management .btn-primary:hover,
+.parents-management .btn-primary:hover,
+.principal-management .btn-primary:hover,
+.hostel-management .btn-primary:hover,
+.driver-management .btn-primary:hover,
+.librarian-management .btn-primary:hover,
+.placement-management .btn-primary:hover,
+.watchman-management .btn-primary:hover {
+  background: linear-gradient(135deg, #4338ca, #3730a3) !important;
+}

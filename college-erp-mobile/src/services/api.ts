@@ -323,8 +323,8 @@ export async function loginUser(
     const cleanPwd = password.trim();
 
     // Rejection check if an unauthorized role tries to log in
-    if (lowerEmail === 'dhanush@gmail.com' || lowerEmail === 'vaidee@gmail.com' || lowerEmail.includes('admin') || lowerEmail.includes('superadmin') || lowerEmail.includes('principal') || lowerEmail.includes('hod') || lowerEmail.includes('accounts') || lowerEmail.includes('librarian')) {
-      throw new Error('Access Denied: The College ERP Mobile Application is strictly restricted to Staff, Student, Driver, Watchman, and Parent accounts. Your account role must log in using the Web Portal.');
+    if (lowerEmail === 'dhanush@gmail.com' || lowerEmail === 'vaidee@gmail.com' || lowerEmail.includes('admin') || lowerEmail.includes('superadmin') || lowerEmail.includes('principal') || lowerEmail.includes('accounts') || lowerEmail.includes('librarian')) {
+      throw new Error('Access Denied: The College ERP Mobile Application is strictly restricted to Staff, Student, Driver, Watchman, Parent, HOD, and Transport Incharge accounts. Your account role must log in using the Web Portal.');
     }
 
     if (lowerEmail === 'natrajan@gmail.com' && (cleanPwd === 'natrajan' || cleanPwd === 'password123')) {

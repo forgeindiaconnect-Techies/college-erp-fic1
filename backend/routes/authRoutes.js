@@ -155,14 +155,14 @@ router.post('/login', async (req, res) => {
 
     // 3. Password Check
     if (await user.matchPassword(password)) {
-      // Mobile Application RBAC: Only Staff, Student, Driver, Watchman, Parent are permitted
+      // Mobile Application RBAC: Only Staff, Student, Driver, Watchman, Parent, HOD, DriverIncharge are permitted
       const isMobileClient = req.headers['x-client-platform'] === 'mobile' || req.body.clientType === 'mobile' || req.body.platform === 'mobile';
-      const MOBILE_ALLOWED_ROLES = ['Staff', 'Student', 'Driver', 'Watchman', 'Parent'];
+      const MOBILE_ALLOWED_ROLES = ['Staff', 'Student', 'Driver', 'Watchman', 'Parent', 'HOD', 'DriverIncharge', 'Transport Incharge'];
       if (isMobileClient && !MOBILE_ALLOWED_ROLES.includes(user.role)) {
         console.warn(`[auth/login] Mobile login rejected: Role '${user.role}' is not permitted on mobile application.`);
         return res.status(403).json({
           success: false,
-          message: `Access Denied: The College ERP Mobile Application is accessible strictly to Staff, Student, Driver, Watchman, and Parent roles. Your account role (${user.role}) must use the Web Portal.`
+          message: `Access Denied: The College ERP Mobile Application is accessible strictly to Staff, Student, Driver, Watchman, Parent, HOD, and Transport Incharge roles. Your account role (${user.role}) must use the Web Portal.`
         });
       }
       // Async Activity Log

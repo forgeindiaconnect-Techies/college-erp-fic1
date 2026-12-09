@@ -295,15 +295,15 @@ const HodStudents = () => {
   return (
     <div className="student-management animate-fade-in">
       {/* Page Header */}
-      <div className="page-header">
+      <div className="page-header" style={{ background: '#ffffff', padding: '18px 22px', borderRadius: '14px', border: '1px solid #e2e8f0', boxShadow: '0 1px 3px rgba(0,0,0,0.03)' }}>
         <div>
-          <h1>Students Portal</h1>
-          <p className="text-muted">Manage students under <strong>{deptCode} ({HOD_DEPT})</strong> department.</p>
+          <h1 style={{ margin: 0, fontSize: '1.45rem', fontWeight: 800, color: '#0f172a' }}>Students Portal</h1>
+          <p className="text-muted" style={{ margin: '4px 0 0', fontSize: '0.86rem' }}>Manage students under <strong>{HOD_DEPT}</strong> department.</p>
         </div>
         <button 
           id="add-student-btn" 
           className="btn-primary" 
-          style={{ background: '#3730A5', border: 'none', boxShadow: '0 4px 15px -5px rgba(55, 48, 165, 0.4)' }}
+          style={{ background: 'linear-gradient(135deg, #4f46e5, #4338ca)', border: 'none', boxShadow: '0 4px 12px rgba(79, 70, 229, 0.28)', padding: '10px 18px', borderRadius: '10px', fontWeight: 700 }}
           onClick={openAdd}
         >
           <Plus size={18} /> Register Student
@@ -311,16 +311,16 @@ const HodStudents = () => {
       </div>
 
       {/* Summary Row */}
-      <div className="sm-summary-row">
+      <div className="sm-summary-row" style={{ gap: '14px' }}>
         {[
-          { label: 'Total Students', value: myStudents.length, cls: '' },
-          { label: 'Active Students', value: myStudents.filter(s => !s.status || s.status.toLowerCase() === 'active').length, cls: 'text-success' },
-          { label: 'High Attendance (≥90%)', value: myStudents.filter(s => parseFloat(s.attendance) >= 90).length, cls: 'gradient-text' },
-          { label: 'Low Attendance (<75%)', value: myStudents.filter(s => parseFloat(s.attendance) < 75).length, cls: 'text-danger' },
+          { label: 'Total Students', value: myStudents.length, cls: '', accent: '#4f46e5' },
+          { label: 'Active Students', value: myStudents.filter(s => !s.status || s.status.toLowerCase() === 'active').length, cls: 'text-success', accent: '#16a34a' },
+          { label: 'High Attendance (≥90%)', value: myStudents.filter(s => parseFloat(s.attendance) >= 90).length, cls: 'gradient-text', accent: '#0284c7' },
+          { label: 'Low Attendance (<75%)', value: myStudents.filter(s => parseFloat(s.attendance) < 75).length, cls: 'text-danger', accent: '#dc2626' },
         ].map((c, i) => (
-          <div key={i} className="sm-summary-card glass-card">
-            <span className="sm-summary-label">{c.label}</span>
-            <span className={`sm-summary-value ${c.cls}`}>{c.value}</span>
+          <div key={i} className="sm-summary-card glass-card" style={{ borderLeft: `4px solid ${c.accent}`, borderRadius: '12px', padding: '14px 18px', background: '#ffffff' }}>
+            <span className="sm-summary-label" style={{ fontSize: '0.72rem', fontWeight: 800, letterSpacing: '0.04em' }}>{c.label}</span>
+            <span className={`sm-summary-value ${c.cls}`} style={{ fontSize: '1.55rem', fontWeight: 800 }}>{c.value}</span>
           </div>
         ))}
       </div>
@@ -337,7 +337,7 @@ const HodStudents = () => {
             />
             {search && <button className="clear-btn" onClick={() => setSearch('')}><X size={14} /></button>}
           </div>
-          <div className="filter-group">
+          <div className="filter-group" style={{ background: 'transparent', border: 'none', padding: 0, display: 'flex', gap: '10px', flexWrap: 'wrap' }}>
             <div className="filter-select-wrapper">
               <Filter size={13} className="text-muted" />
               <select className="filter-select" value={yearFilter} onChange={e => setYearFilter(e.target.value)}>

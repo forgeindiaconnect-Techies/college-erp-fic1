@@ -656,7 +656,7 @@ const WatchmanDashboard = () => {
       </div>
 
       {/* ── 6 Real-Time Stat KPI Cards (Role Separated) ── */}
-      <div className="wmn-ov-grid" style={{ marginBottom: '1.5rem' }}>
+      <div className="wmn-ov-grid" style={{ marginBottom: '1.5rem', display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: '14px' }}>
         {/* 1. Students Inside Campus */}
         <div className="wmn-ov-card" style={{ '--accent-bar': '#2563eb' }}>
           <div className="wmn-ov-info">

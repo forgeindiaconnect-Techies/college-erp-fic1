@@ -33,6 +33,8 @@ import ParentDashboard from '../components/dashboards/ParentDashboard';
 import DriverDashboard from '../components/dashboards/DriverDashboard';
 import StaffDashboard from '../components/dashboards/StaffDashboard';
 import WatchmanDashboard from '../components/dashboards/WatchmanDashboard';
+import HodDashboard from '../components/dashboards/HodDashboard';
+import TransportInchargeDashboard from '../components/dashboards/TransportInchargeDashboard';
 
 // ── Screen and Image Scale Calculations for Exact 1:1 Reference ──
 const { width: SCREEN_WIDTH, height: SCREEN_HEIGHT } = Dimensions.get('window');
@@ -268,25 +270,35 @@ export default function MobileApp() {
     };
   }, [fadeAnim, pulseAnim]);
 
-  // Check saved session on mount
+  // Check saved session on mount (with strict timeout so startup never hangs on white screen)
   useEffect(() => {
     let isMounted = true;
+    const timeoutId = setTimeout(() => {
+      if (isMounted) setIsInitializing(false);
+    }, 2500);
+
     (async () => {
       try {
-        await getApiBaseUrl();
-        const saved = await getSavedUser();
+        // Resolve API base URL in background without blocking UI startup
+        getApiBaseUrl().catch(() => {});
+        const saved = await Promise.race([
+          getSavedUser(),
+          new Promise<null>((resolve) => setTimeout(() => resolve(null), 2000)),
+        ]);
         if (isMounted && saved) {
           setCurrentUser(saved);
         }
       } catch (err) {
         console.warn('Session load error:', err);
       } finally {
+        clearTimeout(timeoutId);
         if (isMounted) setIsInitializing(false);
       }
     })();
 
     return () => {
       isMounted = false;
+      clearTimeout(timeoutId);
     };
   }, []);
 
@@ -432,6 +444,16 @@ export default function MobileApp() {
             return <StaffDashboard user={currentUser} onLogout={handleLogout} />;
           }
 
+          // 6. HOD Dashboard
+          if (rawRole === 'hod') {
+            return <HodDashboard user={currentUser} onLogout={handleLogout} />;
+          }
+
+          // 7. Transport Incharge Dashboard
+          if (rawRole === 'driverincharge' || rawRole === 'transport incharge') {
+            return <TransportInchargeDashboard user={currentUser} onLogout={handleLogout} />;
+          }
+
           // 6. Super Admin / Admin Console View
           if (rawRole === 'super admin' || rawRole === 'admin') {
             return (
@@ -455,8 +477,8 @@ export default function MobileApp() {
 
                   <View style={styles.superAdminKpiCard}>
                     <Text style={styles.superAdminKpiLabel}>Mobile Ecosystem</Text>
-                    <Text style={[styles.superAdminKpiVal, { color: '#2563EB' }]}>5 Roles Live</Text>
-                    <Text style={styles.superAdminKpiHint}>Staff, Student, Driver, Watchman, Parent</Text>
+                    <Text style={[styles.superAdminKpiVal, { color: '#2563EB' }]}>7 Roles Live</Text>
+                    <Text style={styles.superAdminKpiHint}>Student, Parent, Staff, Driver, Watchman, HOD, Transport Incharge</Text>
                   </View>
                 </View>
 
@@ -492,7 +514,7 @@ export default function MobileApp() {
                 <Text style={styles.unsupportedBadgeText}>Detected Role: {currentUser.role}</Text>
               </View>
               <Text style={styles.unsupportedSubtext}>
-                The College ERP Mobile Application is accessible strictly to Staff, Student, Driver, Watchman, and Parent accounts. Accounts belonging to Admin, Super Admin, Principal, Accounts Officer, HOD, Librarian, Placement Officer, or any other role must use the Web Portal.
+                The College ERP Mobile Application is accessible strictly to Staff, Student, Driver, Watchman, Parent, HOD, and Transport Incharge accounts. Accounts belonging to Admin, Super Admin, Principal, Accounts Officer, Librarian, Placement Officer, or any other role must use the Web Portal.
               </Text>
 
               <TouchableOpacity

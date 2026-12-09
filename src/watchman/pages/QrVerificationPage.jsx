@@ -1316,7 +1316,7 @@ const QrVerificationPage = () => {
 
         <div style={{
           display: 'flex',
-          alignItems: 'center',
+          alignItems: 'flex-end',
           justifyContent: 'space-between',
           gap: '16px',
           flexWrap: 'wrap'
@@ -1749,17 +1749,18 @@ const QrVerificationPage = () => {
                       </div>
                     </div>
 
-                    <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+                    <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap', justifyContent: 'flex-end' }}>
                       <span style={{
                         fontFamily: 'monospace',
                         fontWeight: 800,
-                        fontSize: '0.92rem',
+                        fontSize: '0.86rem',
                         background: '#ffffff',
                         padding: '4px 10px',
                         borderRadius: '6px',
                         border: '1px solid #cbd5e1',
                         color: '#2563eb',
-                        display: 'block'
+                        display: 'inline-block',
+                        whiteSpace: 'nowrap'
                       }}>
                         {identifiedPerson.personId}
                       </span>
@@ -1775,9 +1776,10 @@ const QrVerificationPage = () => {
                           color: '#1e40af',
                           cursor: 'pointer',
                           fontWeight: 700,
-                          display: 'flex',
+                          display: 'inline-flex',
                           alignItems: 'center',
-                          gap: '4px'
+                          gap: '4px',
+                          whiteSpace: 'nowrap'
                         }}
                         title="View dedicated Digital Pass Card"
                       >
@@ -1882,7 +1884,7 @@ const QrVerificationPage = () => {
                       title={isInside ? 'Person is already inside campus. Must record Campus Out first.' : 'Record campus entry (Login)'}
                     >
                       <LogIn size={18} />
-                      <span>Login / Campus In</span>
+                      <span style={{ whiteSpace: 'nowrap' }}>Login / Campus In</span>
                     </button>
 
                     {/* Button 2: Campus Out (Logout) */}
@@ -1910,7 +1912,7 @@ const QrVerificationPage = () => {
                       title={!isInside ? 'Person is currently outside campus. Must record Campus In first.' : 'Record campus exit (Logout)'}
                     >
                       <LogOut size={18} />
-                      <span>Logout / Campus Out</span>
+                      <span style={{ whiteSpace: 'nowrap' }}>Logout / Campus Out</span>
                     </button>
                   </div>
 
@@ -2010,7 +2012,7 @@ const QrVerificationPage = () => {
       {/* MODE 2: VISITOR & PRE-VISITOR PASS SCANNER                           */}
       {/* ══════════════════════════════════════════════════════════════════════ */}
       {activeMode === 'visitor_scanner' && (
-        <div style={{ display: 'grid', gridTemplateColumns: '1.15fr 0.85fr', gap: '24px' }}>
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(380px, 1fr))', gap: '20px' }}>
           {/* Left Column: Registered Visitors Directory */}
           <div>
             <div className="wmn-card">

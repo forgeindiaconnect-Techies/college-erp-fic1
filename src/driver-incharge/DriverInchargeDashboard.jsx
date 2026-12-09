@@ -1588,28 +1588,51 @@ const DriverInchargeDashboard = ({ defaultSection = 'dashboard' }) => {
       {/* Driver Profile Modal */}
       {selectedDriver && createPortal(
         <div className="modal-overlay erp-ref-modal-overlay" onClick={() => setSelectedDriver(null)}>
-          <div className="modal-box glass-card erp-ref-modal" onClick={e => e.stopPropagation()}>
+          <div className="modal-box glass-card erp-ref-modal" style={{ maxWidth: '560px' }} onClick={e => e.stopPropagation()}>
             <div className="modal-hd">
-              <div>
-                <h2>{selectedDriver.name}</h2>
-                <p>{selectedDriver.driverId || 'Driver Profile'}</p>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
+                <div style={{
+                  width: '42px', height: '42px', borderRadius: '50%', background: '#eff6ff', color: '#2563eb',
+                  display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: 800, fontSize: '1rem', flexShrink: 0
+                }}>
+                  {(selectedDriver.name || 'D').slice(0, 2).toUpperCase()}
+                </div>
+                <div>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
+                    <h2 style={{ margin: 0 }}>{selectedDriver.name}</h2>
+                    <span style={{
+                      padding: '2px 8px', borderRadius: '999px', fontSize: '0.72rem', fontWeight: 700,
+                      background: (selectedDriver.status || 'Active') === 'Active' ? '#dcfce7' : '#fee2e2',
+                      color: (selectedDriver.status || 'Active') === 'Active' ? '#15803d' : '#b91c1c'
+                    }}>
+                      {selectedDriver.status || 'Active'}
+                    </span>
+                  </div>
+                  <p style={{ margin: '2px 0 0', fontFamily: 'monospace' }}>{selectedDriver.driverId || 'Driver Profile'}</p>
+                </div>
               </div>
               <button type="button" className="modal-close-btn" onClick={() => setSelectedDriver(null)}>
                 <X size={20} />
               </button>
             </div>
             <div className="modal-body">
-              <div style={{ display: 'grid', gap: '10px', fontSize: '0.88rem' }}>
-                <div><strong>Driver ID:</strong> {selectedDriver.driverId || '—'}</div>
-                <div><strong>Email:</strong> {selectedDriver.email || '—'}</div>
-                <div><strong>Phone:</strong> {selectedDriver.phone || '—'}</div>
-                <div><strong>License:</strong> {selectedDriver.license || '—'}</div>
-                <div><strong>License Expiry:</strong> {selectedDriver.licenseExpiryDate ? new Date(selectedDriver.licenseExpiryDate).toLocaleDateString() : '—'}</div>
-                <div><strong>Experience:</strong> {selectedDriver.experience || '—'}</div>
-                <div><strong>Assigned Vehicle:</strong> {selectedDriver.assignedVehicleName}</div>
-                <div><strong>Assigned Route:</strong> {selectedDriver.assignedRouteName}</div>
-                <div><strong>Added By:</strong> {selectedDriver.createdByName ? `${selectedDriver.createdByName} (${selectedDriver.createdByRole === 'DriverIncharge' ? 'Transport Incharge' : selectedDriver.createdByRole || 'Admin'})` : 'Admin'}</div>
-                <div><strong>Status:</strong> {selectedDriver.status || 'Active'}</div>
+              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(210px, 1fr))', gap: '10px' }}>
+                {[
+                  { label: 'Driver ID', value: selectedDriver.driverId || '—', mono: true },
+                  { label: 'Phone', value: selectedDriver.phone || '—' },
+                  { label: 'Email', value: selectedDriver.email || '—' },
+                  { label: 'Experience', value: selectedDriver.experience || '—' },
+                  { label: 'License Number', value: selectedDriver.license || '—', mono: true },
+                  { label: 'License Expiry', value: selectedDriver.licenseExpiryDate ? new Date(selectedDriver.licenseExpiryDate).toLocaleDateString() : '—' },
+                  { label: 'Assigned Vehicle', value: selectedDriver.assignedVehicleName || 'Unassigned' },
+                  { label: 'Assigned Route', value: selectedDriver.assignedRouteName || 'Unassigned' },
+                  { label: 'Added By', value: selectedDriver.createdByName ? `${selectedDriver.createdByName} (${selectedDriver.createdByRole === 'DriverIncharge' ? 'Transport Incharge' : selectedDriver.createdByRole || 'Admin'})` : 'Admin' }
+                ].map((item) => (
+                  <div key={item.label} style={{ padding: '10px 12px', background: '#f8fafc', borderRadius: '8px', border: '1px solid #e2e8f0' }}>
+                    <div style={{ fontSize: '0.7rem', fontWeight: 700, color: '#64748b', textTransform: 'uppercase', marginBottom: '3px' }}>{item.label}</div>
+                    <div style={{ fontSize: '0.86rem', fontWeight: 700, color: '#0f172a', fontFamily: item.mono ? 'monospace' : 'inherit', wordBreak: 'break-word' }}>{item.value}</div>
+                  </div>
+                ))}
               </div>
             </div>
             <div className="modal-ft">

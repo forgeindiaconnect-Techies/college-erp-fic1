@@ -194,12 +194,11 @@ const VisitorExitPage = () => {
             <thead>
               <tr>
                 <th>Pass #</th>
-                <th>Visitor Name & Phone</th>
-                <th>Purpose of Visit</th>
+                <th>Visitor &amp; Phone</th>
+                <th>Purpose</th>
                 <th>Host Met</th>
-                <th>Vehicle #</th>
-                <th>Entry Time</th>
-                <th style={{ textAlign: 'right' }}>Checkout Action</th>
+                <th>Entry &amp; Vehicle</th>
+                <th style={{ textAlign: 'right' }}>Actions</th>
               </tr>
             </thead>
             <tbody>
@@ -240,12 +239,12 @@ const VisitorExitPage = () => {
                       <span style={{ fontSize: '0.74rem', color: '#64748b' }}>{v.department}</span>
                     </td>
                     <td>
-                      <span style={{ fontFamily: 'monospace', fontSize: '0.82rem' }}>{v.vehicleNumber || '—'}</span>
-                    </td>
-                    <td>
                       <div style={{ display: 'flex', alignItems: 'center', gap: '5px', fontSize: '0.82rem', color: '#334155' }}>
                         <Clock size={13} style={{ color: '#64748b' }} />
                         <span>{new Date(v.entryTime).toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' })}</span>
+                      </div>
+                      <div style={{ fontFamily: 'monospace', fontSize: '0.75rem', color: '#64748b', marginTop: '2px' }}>
+                        {v.vehicleNumber || 'Pedestrian'}
                       </div>
                     </td>
                     <td style={{ textAlign: 'right' }}>

@@ -651,55 +651,19 @@ const LandingPage = () => {
 
           </div>
 
-          {/* Right Column: Floating Quick Login Card with Role Dropdown */}
+          {/* Right Column: Floating Login Card */}
           <div className="erp-hero-quick-login-card">
             
             <div className="quick-login-header">
-              <h3 className="quick-login-title">Quick Login</h3>
-              <p className="quick-login-subtitle">Choose your role to continue</p>
-            </div>
-
-            {/* Role Select Dropdown: "[ 👤 Select Role ▾ ]" */}
-            <div className="quick-login-role-selector-wrap" ref={roleSelectRef}>
-              <button
-                type="button"
-                className="quick-login-role-selector-btn"
-                onClick={() => setShowRoleSelector(prev => !prev)}
-              >
-                <div className="selector-left">
-                  <User size={16} className="selector-icon" />
-                  <span className={quickLoginRole === 'Select Role' ? 'placeholder' : 'selected-text'}>
-                    {quickLoginRole}
-                  </span>
-                </div>
-                <ChevronDown size={14} className="selector-chevron" />
-              </button>
-
-              {showRoleSelector && (
-                <div className="quick-login-role-dropdown-menu animate-fade-in">
-                  {ROLE_CARDS.map(r => (
-                    <button
-                      key={r.id}
-                      type="button"
-                      className="role-dropdown-item"
-                      onClick={() => {
-                        setQuickLoginRole(r.loginRole);
-                        setShowRoleSelector(false);
-                      }}
-                    >
-                      <span className="role-color-dot" style={{ backgroundColor: r.btnBg }}></span>
-                      <span>{r.title}</span>
-                    </button>
-                  ))}
-                </div>
-              )}
+              <h3 className="quick-login-title">Portal Login</h3>
+              <p className="quick-login-subtitle">Sign in to access your dashboard</p>
             </div>
 
             {/* Primary Blue Button: "Login Now →" */}
             <button
               type="button"
               className="quick-login-btn-primary"
-              onClick={handleQuickLoginSubmit}
+              onClick={() => navigate('/login')}
             >
               <span>Login Now</span>
               <ArrowRight size={16} />

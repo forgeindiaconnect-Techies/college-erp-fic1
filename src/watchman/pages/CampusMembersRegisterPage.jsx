@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useMemo, useRef, useCallback } from 'react';
+import { createPortal } from 'react-dom';
 import { useLocation, useNavigate } from 'react-router-dom';
 import {
   Users,
@@ -2098,9 +2099,23 @@ const CampusMembersRegisterPage = ({ defaultTab }) => {
       )}
 
       {/* ── MODAL: LOG MOVEMENT (STAFF, STUDENT, HOD) ── */}
-      {showLogModal && (
-        <div className="wmn-modal-overlay">
-          <div className="wmn-modal-content" style={{ maxWidth: '580px', width: '90%' }}>
+      {showLogModal && createPortal(
+        <div className="wmn-modal-overlay erp-ref-modal-overlay" onClick={() => !submittingMovement && setShowLogModal(false)}>
+          <div
+            className="wmn-modal-content erp-ref-modal"
+            style={{
+              maxWidth: '580px',
+              width: '94%',
+              background: '#ffffff',
+              borderRadius: '16px',
+              maxHeight: 'min(88dvh, 640px)',
+              display: 'flex',
+              flexDirection: 'column',
+              overflow: 'hidden',
+              boxShadow: '0 20px 50px rgba(15, 23, 42, 0.25)'
+            }}
+            onClick={e => e.stopPropagation()}
+          >
             <div style={{
               display: 'flex',
               alignItems: 'center',
@@ -2139,7 +2154,8 @@ const CampusMembersRegisterPage = ({ defaultTab }) => {
               </button>
             </div>
 
-            <form onSubmit={handleSubmitMovement} style={{ padding: '20px' }}>
+            <form onSubmit={handleSubmitMovement} style={{ display: 'flex', flexDirection: 'column', flex: 1, minHeight: 0, overflow: 'hidden' }}>
+              <div style={{ padding: '16px 20px', overflowY: 'auto', flex: 1, minHeight: 0 }}>
               {/* Role Switcher in Modal */}
               <div style={{ marginBottom: '16px' }}>
                 <label style={{ display: 'block', fontSize: '0.78rem', fontWeight: 800, color: '#334155', marginBottom: '6px' }}>
@@ -2443,9 +2459,10 @@ const CampusMembersRegisterPage = ({ defaultTab }) => {
                   placeholder="e.g. Regular college duty, Lab visit, Gate clearance..."
                 />
               </div>
+              </div>
 
               {/* Action Buttons */}
-              <div style={{ display: 'flex', gap: '10px', justifyContent: 'flex-end' }}>
+              <div style={{ display: 'flex', gap: '10px', justifyContent: 'flex-end', padding: '12px 20px', borderTop: '1px solid #e2e8f0', background: '#ffffff', flexShrink: 0 }}>
                 <button
                   type="button"
                   className="wmn-btn-sec"
@@ -2476,7 +2493,8 @@ const CampusMembersRegisterPage = ({ defaultTab }) => {
               </div>
             </form>
           </div>
-        </div>
+        </div>,
+        document.body
       )}
     </div>
   );
