@@ -1,7 +1,8 @@
 import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
-import { CheckSquare, Wrench, ShieldCheck, Clock, CheckCircle, AlertTriangle, ChevronRight, Check, ExternalLink, MessageSquare, AlertCircle, RefreshCw } from 'lucide-react';
+import { CheckSquare, Wrench, ShieldCheck, Clock, CheckCircle, AlertTriangle, ChevronRight, Check, ExternalLink, MessageSquare, AlertCircle, RefreshCw, Play } from 'lucide-react';
 import { getTransportMaintenance, updateTransportMaintenance, getTransportComplaints, updateTransportComplaint, getTransportRoutes } from '../../api/index';
+import useRealtimeSync, { emitERPDataUpdate } from '../../hooks/useRealtimeSync';
 
 const DAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
 
@@ -11,6 +12,8 @@ const DriverTasks = () => {
   const [complaintTasks, setComplaintTasks] = useState([]);
   const [driverInfo, setDriverInfo] = useState({});
   const [liveTime, setLiveTime] = useState(new Date());
+  const [resolveNotes, setResolveNotes] = useState({});
+  const [updatingTaskId, setUpdatingTaskId] = useState(null);
 
   useEffect(() => {
     const timer = setInterval(() => setLiveTime(new Date()), 1000);
@@ -123,6 +126,44 @@ const DriverTasks = () => {
   useEffect(() => {
     fetchData();
   }, []);
+
+  useRealtimeSync(fetchData, ['transport', 'transport-complaints']);
+
+  const handleTaskStageUpdate = async (task, nextStatus) => {
+    const taskId = task._id || task.complaintId;
+    const note = (resolveNotes[taskId] || '').trim();
+    const isSafety = /brake|tire|tyre|steering|suspension|engine|safety/i.test(task.complaintType || '') ||
+                     /brake|tire|tyre|steering|suspension|engine|safety/i.test(task.description || '');
+
+    if (nextStatus === 'Resolved' && isSafety && note.length < 5) {
+      alert('Safety-critical task (Brakes/Tires): Please enter a brief rectification note (at least 5 characters) before marking Resolved.');
+      return;
+    }
+
+    try {
+      setUpdatingTaskId(taskId);
+      const payload = {
+        status: nextStatus,
+        updatedBy: driverInfo.name || 'Driver',
+        role: 'Driver'
+      };
+      if (nextStatus === 'Resolved') {
+        payload.resolutionNote = note || `Rectified and resolved by Driver ${driverInfo.name || ''}`.trim();
+        payload.notes = payload.resolutionNote;
+      }
+
+      const res = await updateTransportComplaint(taskId, payload);
+      const updatedTask = res?.data || { ...task, ...payload };
+
+      setComplaintTasks(prev => prev.map(c => ((c._id === taskId || c.complaintId === taskId) ? { ...c, ...updatedTask } : c)));
+      emitERPDataUpdate(['transport', 'transport-complaints'], 'updated', updatedTask);
+      await fetchData();
+    } catch (err) {
+      alert(err?.response?.data?.message || 'Failed to update task stage.');
+    } finally {
+      setUpdatingTaskId(null);
+    }
+  };
 
   const handleUpdateMaintenance = async (id, status) => {
     try {
@@ -388,10 +429,43 @@ const DriverTasks = () => {
                       "{task.description}"
                     </div>
 
-                    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontSize: '0.72rem', color: '#475569', marginBottom: '0.5rem' }}>
-                      <span>Assigned: <strong>{task.assignedTo || 'Pending Assignment'}</strong></span>
+                    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontSize: '0.72rem', color: '#475569', marginBottom: '0.5rem', flexWrap: 'wrap', gap: '6px' }}>
+                      <span>Assigned to: <strong>{task.assignedTo || 'Pending Assignment'}</strong></span>
                       {task.priority && <span>Priority: <strong>{task.priority}</strong></span>}
                     </div>
+
+                    {(() => {
+                      const assignedEvent = Array.isArray(task.timeline)
+                        ? [...task.timeline].reverse().find(t => t.action === 'Assigned' || t.action === 'Created')
+                        : null;
+                      const rawRole = String(task.assignedByRole || assignedEvent?.role || '').toLowerCase();
+                      const rawBy = task.assignedBy || assignedEvent?.user || '';
+                      if (!rawRole && !rawBy) return null;
+                      const isIncharge = rawRole.includes('driverincharge') || rawRole.includes('transport incharge') || rawRole === 'transport';
+                      const isAdminAssigner = rawRole.includes('admin') || rawRole.includes('super') || rawRole.includes('principal');
+                      const label = isIncharge
+                        ? `Assigned by Transport Incharge${rawBy ? ` (${rawBy})` : ''}`
+                        : isAdminAssigner
+                          ? `Assigned by Admin${rawBy ? ` (${rawBy})` : ''}`
+                          : `Assigned by ${rawBy || 'Transport Office'}`;
+                      return (
+                        <div style={{
+                          fontSize: '0.73rem',
+                          fontWeight: 700,
+                          padding: '5px 9px',
+                          borderRadius: '6px',
+                          marginBottom: '0.5rem',
+                          display: 'inline-flex',
+                          alignItems: 'center',
+                          gap: '5px',
+                          background: isIncharge ? '#eff6ff' : '#f5f3ff',
+                          color: isIncharge ? '#1d4ed8' : '#6d28d9',
+                          border: `1px solid ${isIncharge ? '#bfdbfe' : '#ddd6fe'}`
+                        }}>
+                          {label}
+                        </div>
+                      );
+                    })()}
 
                     {/* Admin Resolution Notes */}
                     {task.resolutionNote && (
@@ -413,8 +487,71 @@ const DriverTasks = () => {
                       </div>
                     )}
 
+                    {/* Step-by-Step Progress Stepper */}
+                    {(() => {
+                      const stLower = String(task.status || 'Pending').toLowerCase();
+                      const stepIdx = (stLower === 'resolved' || stLower === 'closed') ? 3 : stLower === 'in progress' ? 2 : 1;
+                      const steps = ['Assigned', 'In Progress', 'Resolved'];
+                      return (
+                        <div style={{ display: 'flex', alignItems: 'center', gap: '6px', margin: '0.5rem 0 0.65rem', padding: '6px 8px', background: '#f8fafc', borderRadius: '6px', border: '1px solid #e2e8f0' }}>
+                          {steps.map((label, idx) => {
+                            const active = stepIdx >= idx + 1;
+                            const isDone = stepIdx > idx + 1 || stepIdx === 3;
+                            return (
+                              <React.Fragment key={label}>
+                                <div style={{ display: 'flex', alignItems: 'center', gap: '4px', fontSize: '0.7rem', fontWeight: active ? 800 : 600, color: isDone ? '#15803d' : active ? '#1d4ed8' : '#94a3b8' }}>
+                                  <span style={{
+                                    width: '16px', height: '16px', borderRadius: '50%', display: 'inline-flex', alignItems: 'center', justifyContent: 'center', fontSize: '0.65rem',
+                                    background: isDone ? '#dcfce7' : active ? '#dbeafe' : '#e2e8f0',
+                                    color: isDone ? '#15803d' : active ? '#1d4ed8' : '#64748b'
+                                  }}>
+                                    {isDone ? '✓' : idx + 1}
+                                  </span>
+                                  {label}
+                                </div>
+                                {idx < 2 && <div style={{ flex: 1, height: '2px', background: stepIdx > idx + 1 ? '#16a34a' : '#e2e8f0' }} />}
+                              </React.Fragment>
+                            );
+                          })}
+                        </div>
+                      );
+                    })()}
+
+                    {/* Resolution Note input when In Progress */}
+                    {!isResolved && String(task.status || '').toLowerCase() === 'in progress' && (
+                      <div style={{ marginBottom: '0.5rem' }}>
+                        <input
+                          type="text"
+                          placeholder="Enter rectification / work done note..."
+                          value={resolveNotes[task._id || task.complaintId] || ''}
+                          onChange={e => setResolveNotes(p => ({ ...p, [task._id || task.complaintId]: e.target.value }))}
+                          style={{ width: '100%', padding: '6px 10px', borderRadius: '6px', border: '1px solid #cbd5e1', fontSize: '0.78rem', background: '#ffffff', boxSizing: 'border-box' }}
+                        />
+                      </div>
+                    )}
+
                     {/* Action buttons */}
-                    <div style={{ display: 'flex', gap: '0.4rem', marginTop: '0.4rem' }}>
+                    <div style={{ display: 'flex', gap: '0.4rem', marginTop: '0.4rem', flexWrap: 'wrap' }}>
+                      {!isResolved && String(task.status || '').toLowerCase() !== 'in progress' && (
+                        <button
+                          type="button"
+                          disabled={updatingTaskId === (task._id || task.complaintId)}
+                          onClick={() => handleTaskStageUpdate(task, 'In Progress')}
+                          style={{ flex: 1, padding: '0.4rem 0.65rem', background: '#2563eb', color: '#ffffff', border: 'none', borderRadius: '4px', fontWeight: 700, fontSize: '0.75rem', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '4px' }}
+                        >
+                          <Play size={12} /> {updatingTaskId === (task._id || task.complaintId) ? 'Updating...' : 'Step 1: Start Work (In Progress)'}
+                        </button>
+                      )}
+                      {!isResolved && String(task.status || '').toLowerCase() === 'in progress' && (
+                        <button
+                          type="button"
+                          disabled={updatingTaskId === (task._id || task.complaintId)}
+                          onClick={() => handleTaskStageUpdate(task, 'Resolved')}
+                          style={{ flex: 1, padding: '0.4rem 0.65rem', background: '#16a34a', color: '#ffffff', border: 'none', borderRadius: '4px', fontWeight: 700, fontSize: '0.75rem', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '4px' }}
+                        >
+                          <Check size={12} /> {updatingTaskId === (task._id || task.complaintId) ? 'Resolving...' : 'Step 2: Mark Resolved'}
+                        </button>
+                      )}
                       {isResolved && !task.acknowledgedByDriver && (
                         <button 
                           onClick={() => handleAcknowledgeComplaint(task._id || task.complaintId)}

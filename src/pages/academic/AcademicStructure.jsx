@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
+import { createPortal } from 'react-dom';
 import { useNavigate } from 'react-router-dom';
-import { BookOpen, Layers, Calendar, Settings, Plus, Edit2, Trash2, ChevronDown, ChevronRight, Hash, Award, Clock, User } from 'lucide-react';
+import { BookOpen, Layers, Calendar, Settings, Plus, Edit2, Trash2, ChevronDown, ChevronRight, Hash, Award, Clock, User, X } from 'lucide-react';
 import {
   getDepartments,
   getStaff,
@@ -963,92 +964,144 @@ const AcademicStructure = () => {
               </button>
             </div>
 
-            {showCourseForm && (
-              <form
-                className="course-form"
-                onSubmit={handleCreateCourse}
-                style={{
-                  display: "grid",
-                  gap: "12px",
-                  marginTop: "16px"
+            {showCourseForm && createPortal(
+              <div
+                className="modal-overlay erp-ref-modal-overlay"
+                onMouseDown={(e) => {
+                  if (e.target === e.currentTarget) setShowCourseForm(false);
                 }}
               >
-                <input
-                  type="text"
-                  name="name"
-                  value={courseForm.name}
-                  onChange={handleCourseInput}
-                  placeholder="Course name"
-                  required
-                />
-
-                <input
-                  type="text"
-                  name="code"
-                  value={courseForm.code}
-                  onChange={handleCourseInput}
-                  placeholder="Course code"
-                  required
-                />
-
-                <select
-                  name="departmentId"
-                  value={courseForm.departmentId}
-                  onChange={handleCourseInput}
-                  required
+                <div
+                  className="modal-card erp-ref-modal"
+                  onMouseDown={(e) => e.stopPropagation()}
+                  onClick={(e) => e.stopPropagation()}
                 >
-                  <option value="">Select Department</option>
+                  <div className="modal-header">
+                    <div>
+                      <h2>Add New Course</h2>
+                      <p>Create and configure a degree program under a department.</p>
+                    </div>
+                    <button
+                      type="button"
+                      className="btn-icon"
+                      onClick={() => setShowCourseForm(false)}
+                      style={{ background: 'transparent', border: 'none', color: 'var(--text-muted)', cursor: 'pointer' }}
+                    >
+                      <X size={20} />
+                    </button>
+                  </div>
 
-                  {departments
-                    .filter((department) => typeof department !== "string")
-                    .map((department) => (
-                      <option
-                        key={department.id}
-                        value={department.id}
+                  <form onSubmit={handleCreateCourse}>
+                    <div className="modal-body">
+                      <div className="form-grid">
+                        <div className="form-group">
+                          <label>Course Name *</label>
+                          <input
+                            type="text"
+                            name="name"
+                            value={courseForm.name}
+                            onChange={handleCourseInput}
+                            placeholder="Course name"
+                            required
+                          />
+                        </div>
+
+                        <div className="form-group">
+                          <label>Course Code *</label>
+                          <input
+                            type="text"
+                            name="code"
+                            value={courseForm.code}
+                            onChange={handleCourseInput}
+                            placeholder="Course code"
+                            required
+                          />
+                        </div>
+
+                        <div className="form-group">
+                          <label>Department *</label>
+                          <select
+                            name="departmentId"
+                            value={courseForm.departmentId}
+                            onChange={handleCourseInput}
+                            required
+                          >
+                            <option value="">Select Department</option>
+
+                            {departments
+                              .filter((department) => typeof department !== "string")
+                              .map((department) => (
+                                <option
+                                  key={department.id}
+                                  value={department.id}
+                                >
+                                  {department.name}
+                                </option>
+                              ))}
+                          </select>
+                        </div>
+
+                        <div className="form-group">
+                          <label>Degree Type *</label>
+                          <select
+                            name="degreeType"
+                            value={courseForm.degreeType}
+                            onChange={handleCourseInput}
+                            required
+                          >
+                            <option value="UG">Undergraduate</option>
+                            <option value="PG">Postgraduate</option>
+                            <option value="Diploma">Diploma</option>
+                            <option value="Certificate">Certificate</option>
+                          </select>
+                        </div>
+
+                        <div className="form-group">
+                          <label>Duration (Years) *</label>
+                          <input
+                            type="number"
+                            name="durationYears"
+                            value={courseForm.durationYears}
+                            onChange={handleCourseInput}
+                            min="1"
+                            max="6"
+                            placeholder="Duration in years"
+                            required
+                          />
+                        </div>
+
+                        <div className="form-group">
+                          <label>Total Semesters *</label>
+                          <input
+                            type="number"
+                            name="totalSemesters"
+                            value={courseForm.totalSemesters}
+                            onChange={handleCourseInput}
+                            min="1"
+                            max="12"
+                            placeholder="Total semesters"
+                            required
+                          />
+                        </div>
+                      </div>
+                    </div>
+
+                    <div className="modal-actions">
+                      <button
+                        type="button"
+                        className="btn-ghost"
+                        onClick={() => setShowCourseForm(false)}
                       >
-                        {department.name}
-                      </option>
-                    ))}
-                </select>
-
-                <select
-                  name="degreeType"
-                  value={courseForm.degreeType}
-                  onChange={handleCourseInput}
-                  required
-                >
-                  <option value="UG">Undergraduate</option>
-                  <option value="PG">Postgraduate</option>
-                  <option value="Diploma">Diploma</option>
-                  <option value="Certificate">Certificate</option>
-                </select>
-
-                <input
-                  type="number"
-                  name="durationYears"
-                  value={courseForm.durationYears}
-                  onChange={handleCourseInput}
-                  min="1"
-                  max="6"
-                  placeholder="Duration in years"
-                  required
-                />
-
-                <input
-                  type="number"
-                  name="totalSemesters"
-                  value={courseForm.totalSemesters}
-                  onChange={handleCourseInput}
-                  min="1"
-                  max="12"
-                  placeholder="Total semesters"
-                  required
-                />
-
-                <button type="submit" className="btn-primary">
-                  Save Course
-                </button>
-              </form>
+                        Cancel
+                      </button>
+                      <button type="submit" className="btn-primary">
+                        Save Course
+                      </button>
+                    </div>
+                  </form>
+                </div>
+              </div>,
+              document.body
             )}
 
             <div className="management-count">
@@ -1131,99 +1184,156 @@ const AcademicStructure = () => {
               </button>
             </div>
 
-            {showSemesterForm && (
-              <form
-                className="course-form"
-                onSubmit={handleCreateSemester}
+            {showSemesterForm && createPortal(
+              <div
+                className="modal-overlay erp-ref-modal-overlay"
+                onMouseDown={(e) => {
+                  if (e.target === e.currentTarget) setShowSemesterForm(false);
+                }}
               >
-                <select
-                  name="courseId"
-                  value={semesterForm.courseId}
-                  onChange={handleSemesterInput}
-                  required
+                <div
+                  className="modal-card erp-ref-modal"
+                  onMouseDown={(e) => e.stopPropagation()}
+                  onClick={(e) => e.stopPropagation()}
                 >
-                  <option value="">Select Course</option>
-
-                  {courses
-                    .filter((course) => course.status !== "Inactive")
-                    .map((course) => (
-                      <option
-                        key={course.id}
-                        value={course.id}
-                      >
-                        {course.name} ({course.code})
-                      </option>
-                    ))}
-                </select>
-
-                <select
-                  name="academicYearId"
-                  value={semesterForm.academicYearId}
-                  onChange={handleSemesterInput}
-                  required
-                >
-                  <option value="">Select Academic Year</option>
-
-                  {academicYears.map((academicYear) => (
-                    <option
-                      key={academicYear._id}
-                      value={academicYear._id}
+                  <div className="modal-header">
+                    <div>
+                      <h2>Add New Semester</h2>
+                      <p>Create and schedule a semester under a selected course.</p>
+                    </div>
+                    <button
+                      type="button"
+                      className="btn-icon"
+                      onClick={() => setShowSemesterForm(false)}
+                      style={{ background: 'transparent', border: 'none', color: 'var(--text-muted)', cursor: 'pointer' }}
                     >
-                      {academicYear.year}
-                      {academicYear.isActive ? " (Active)" : ""}
-                    </option>
-                  ))}
-                </select>
+                      <X size={20} />
+                    </button>
+                  </div>
 
-                <select
-                  name="semesterNumber"
-                  value={semesterForm.semesterNumber}
-                  onChange={handleSemesterInput}
-                  required
-                >
-                  <option value="1">Semester 1</option>
-                  <option value="2">Semester 2</option>
-                  <option value="3">Semester 3</option>
-                  <option value="4">Semester 4</option>
-                  <option value="5">Semester 5</option>
-                  <option value="6">Semester 6</option>
-                  <option value="7">Semester 7</option>
-                  <option value="8">Semester 8</option>
-                  <option value="9">Semester 9</option>
-                  <option value="10">Semester 10</option>
-                  <option value="11">Semester 11</option>
-                  <option value="12">Semester 12</option>
-                </select>
+                  <form onSubmit={handleCreateSemester}>
+                    <div className="modal-body">
+                      <div className="form-grid">
+                        <div className="form-group">
+                          <label>Course *</label>
+                          <select
+                            name="courseId"
+                            value={semesterForm.courseId}
+                            onChange={handleSemesterInput}
+                            required
+                          >
+                            <option value="">Select Course</option>
 
-                <select
-                  name="status"
-                  value={semesterForm.status}
-                  onChange={handleSemesterInput}
-                >
-                  <option value="Upcoming">Upcoming</option>
-                  <option value="Active">Active</option>
-                  <option value="Completed">Completed</option>
-                  <option value="Inactive">Inactive</option>
-                </select>
+                            {courses
+                              .filter((course) => course.status !== "Inactive")
+                              .map((course) => (
+                                <option
+                                  key={course.id}
+                                  value={course.id}
+                                >
+                                  {course.name} ({course.code})
+                                </option>
+                              ))}
+                          </select>
+                        </div>
 
-                <input
-                  type="date"
-                  name="startDate"
-                  value={semesterForm.startDate}
-                  onChange={handleSemesterInput}
-                />
+                        <div className="form-group">
+                          <label>Academic Year *</label>
+                          <select
+                            name="academicYearId"
+                            value={semesterForm.academicYearId}
+                            onChange={handleSemesterInput}
+                            required
+                          >
+                            <option value="">Select Academic Year</option>
 
-                <input
-                  type="date"
-                  name="endDate"
-                  value={semesterForm.endDate}
-                  onChange={handleSemesterInput}
-                />
+                            {academicYears.map((academicYear) => (
+                              <option
+                                key={academicYear._id}
+                                value={academicYear._id}
+                              >
+                                {academicYear.year}
+                                {academicYear.isActive ? " (Active)" : ""}
+                              </option>
+                            ))}
+                          </select>
+                        </div>
 
-                <button type="submit" className="btn-primary">
-                  Save Semester
-                </button>
-              </form>
+                        <div className="form-group">
+                          <label>Semester *</label>
+                          <select
+                            name="semesterNumber"
+                            value={semesterForm.semesterNumber}
+                            onChange={handleSemesterInput}
+                            required
+                          >
+                            <option value="1">Semester 1</option>
+                            <option value="2">Semester 2</option>
+                            <option value="3">Semester 3</option>
+                            <option value="4">Semester 4</option>
+                            <option value="5">Semester 5</option>
+                            <option value="6">Semester 6</option>
+                            <option value="7">Semester 7</option>
+                            <option value="8">Semester 8</option>
+                            <option value="9">Semester 9</option>
+                            <option value="10">Semester 10</option>
+                            <option value="11">Semester 11</option>
+                            <option value="12">Semester 12</option>
+                          </select>
+                        </div>
+
+                        <div className="form-group">
+                          <label>Status</label>
+                          <select
+                            name="status"
+                            value={semesterForm.status}
+                            onChange={handleSemesterInput}
+                          >
+                            <option value="Upcoming">Upcoming</option>
+                            <option value="Active">Active</option>
+                            <option value="Completed">Completed</option>
+                            <option value="Inactive">Inactive</option>
+                          </select>
+                        </div>
+
+                        <div className="form-group">
+                          <label>Start Date</label>
+                          <input
+                            type="date"
+                            name="startDate"
+                            value={semesterForm.startDate}
+                            onChange={handleSemesterInput}
+                          />
+                        </div>
+
+                        <div className="form-group">
+                          <label>End Date</label>
+                          <input
+                            type="date"
+                            name="endDate"
+                            value={semesterForm.endDate}
+                            onChange={handleSemesterInput}
+                          />
+                        </div>
+                      </div>
+                    </div>
+
+                    <div className="modal-actions">
+                      <button
+                        type="button"
+                        className="btn-ghost"
+                        onClick={() => setShowSemesterForm(false)}
+                      >
+                        Cancel
+                      </button>
+                      <button type="submit" className="btn-primary">
+                        Save Semester
+                      </button>
+                    </div>
+                  </form>
+                </div>
+              </div>,
+              document.body
             )}
 
             <div className="management-count">
@@ -1314,125 +1424,182 @@ const AcademicStructure = () => {
               </button>
             </div>
 
-            {showSectionForm && (
-              <form
-                className="course-form"
-                onSubmit={handleCreateSection}
+            {showSectionForm && createPortal(
+              <div
+                className="modal-overlay erp-ref-modal-overlay"
+                onMouseDown={(e) => {
+                  if (e.target === e.currentTarget) setShowSectionForm(false);
+                }}
               >
-                <select
-                  name="courseId"
-                  value={sectionForm.courseId}
-                  onChange={handleSectionInput}
-                  required
+                <div
+                  className="modal-card erp-ref-modal"
+                  onMouseDown={(e) => e.stopPropagation()}
+                  onClick={(e) => e.stopPropagation()}
                 >
-                  <option value="">Select Course</option>
+                  <div className="modal-header">
+                    <div>
+                      <h2>Add New Section</h2>
+                      <p>Assign a class section, room number, capacity, and class teacher.</p>
+                    </div>
+                    <button
+                      type="button"
+                      className="btn-icon"
+                      onClick={() => setShowSectionForm(false)}
+                      style={{ background: 'transparent', border: 'none', color: 'var(--text-muted)', cursor: 'pointer' }}
+                    >
+                      <X size={20} />
+                    </button>
+                  </div>
 
-                  {courses
-                    .filter((course) => course.status !== "Inactive")
-                    .map((course) => (
-                      <option
-                        key={course.id}
-                        value={course.id}
+                  <form onSubmit={handleCreateSection}>
+                    <div className="modal-body">
+                      <div className="form-grid">
+                        <div className="form-group">
+                          <label>Course *</label>
+                          <select
+                            name="courseId"
+                            value={sectionForm.courseId}
+                            onChange={handleSectionInput}
+                            required
+                          >
+                            <option value="">Select Course</option>
+
+                            {courses
+                              .filter((course) => course.status !== "Inactive")
+                              .map((course) => (
+                                <option
+                                  key={course.id}
+                                  value={course.id}
+                                >
+                                  {course.name} ({course.code})
+                                </option>
+                              ))}
+                          </select>
+                        </div>
+
+                        <div className="form-group">
+                          <label>Semester *</label>
+                          <select
+                            name="semesterId"
+                            value={sectionForm.semesterId}
+                            onChange={handleSectionInput}
+                            required
+                            disabled={!sectionForm.courseId}
+                          >
+                            <option value="">Select Semester</option>
+
+                            {semesters
+                              .filter(
+                                (semester) =>
+                                  semester.courseId === sectionForm.courseId &&
+                                  semester.status !== "Inactive"
+                              )
+                              .map((semester) => (
+                                <option
+                                  key={semester.id}
+                                  value={semester.id}
+                                >
+                                  {semester.name}
+                                </option>
+                              ))}
+                          </select>
+                        </div>
+
+                        <div className="form-group">
+                          <label>Class Teacher</label>
+                          <select
+                            name="classTeacherId"
+                            value={sectionForm.classTeacherId}
+                            onChange={handleSectionInput}
+                          >
+                            <option value="">Select Class Teacher</option>
+
+                            {staff
+                              .filter((staffMember) => {
+                                const selectedDepartment = departments.find(
+                                  (department) =>
+                                    typeof department !== "string" &&
+                                    department.id === sectionForm.departmentId
+                                );
+
+                                if (!selectedDepartment) return false;
+
+                                const sameDepartment =
+                                  staffMember.dept === selectedDepartment.name ||
+                                  staffMember.deptCode === selectedDepartment.code;
+
+                                const isActive =
+                                  !staffMember.status ||
+                                  staffMember.status === "Active";
+
+                                return sameDepartment && isActive;
+                              })
+                              .map((staffMember) => (
+                                <option
+                                  key={staffMember.id}
+                                  value={staffMember.id}
+                                >
+                                  {staffMember.name} —{" "}
+                                  {staffMember.designation || staffMember.role}
+                                </option>
+                              ))}
+                          </select>
+                        </div>
+
+                        <div className="form-group">
+                          <label>Section Name *</label>
+                          <input
+                            type="text"
+                            name="name"
+                            value={sectionForm.name}
+                            onChange={handleSectionInput}
+                            placeholder="Section name, for example A"
+                            required
+                          />
+                        </div>
+
+                        <div className="form-group">
+                          <label>Room Number</label>
+                          <input
+                            type="text"
+                            name="roomNumber"
+                            value={sectionForm.roomNumber}
+                            onChange={handleSectionInput}
+                            placeholder="Room number"
+                          />
+                        </div>
+
+                        <div className="form-group">
+                          <label>Maximum Students *</label>
+                          <input
+                            type="number"
+                            name="maximumStudents"
+                            value={sectionForm.maximumStudents}
+                            onChange={handleSectionInput}
+                            min="1"
+                            placeholder="Maximum students"
+                            required
+                          />
+                        </div>
+                      </div>
+                    </div>
+
+                    <div className="modal-actions">
+                      <button
+                        type="button"
+                        className="btn-ghost"
+                        onClick={() => setShowSectionForm(false)}
                       >
-                        {course.name} ({course.code})
-                      </option>
-                    ))}
-                </select>
-
-                <select
-                  name="semesterId"
-                  value={sectionForm.semesterId}
-                  onChange={handleSectionInput}
-                  required
-                  disabled={!sectionForm.courseId}
-                >
-                  <option value="">Select Semester</option>
-
-                  {semesters
-                    .filter(
-                      (semester) =>
-                        semester.courseId === sectionForm.courseId &&
-                        semester.status !== "Inactive"
-                    )
-                    .map((semester) => (
-                      <option
-                        key={semester.id}
-                        value={semester.id}
-                      >
-                        {semester.name}
-                      </option>
-                    ))}
-                </select>
-
-                <select
-                  name="classTeacherId"
-                  value={sectionForm.classTeacherId}
-                  onChange={handleSectionInput}
-                >
-                  <option value="">Select Class Teacher</option>
-
-                  {staff
-                    .filter((staffMember) => {
-                      const selectedDepartment = departments.find(
-                        (department) =>
-                          typeof department !== "string" &&
-                          department.id === sectionForm.departmentId
-                      );
-
-                      if (!selectedDepartment) return false;
-
-                      const sameDepartment =
-                        staffMember.dept === selectedDepartment.name ||
-                        staffMember.deptCode === selectedDepartment.code;
-
-                      const isActive =
-                        !staffMember.status ||
-                        staffMember.status === "Active";
-
-                      return sameDepartment && isActive;
-                    })
-                    .map((staffMember) => (
-                      <option
-                        key={staffMember.id}
-                        value={staffMember.id}
-                      >
-                        {staffMember.name} —{" "}
-                        {staffMember.designation || staffMember.role}
-                      </option>
-                    ))}
-                </select>
-
-                <input
-                  type="text"
-                  name="name"
-                  value={sectionForm.name}
-                  onChange={handleSectionInput}
-                  placeholder="Section name, for example A"
-                  required
-                />
-
-                <input
-                  type="text"
-                  name="roomNumber"
-                  value={sectionForm.roomNumber}
-                  onChange={handleSectionInput}
-                  placeholder="Room number"
-                />
-
-                <input
-                  type="number"
-                  name="maximumStudents"
-                  value={sectionForm.maximumStudents}
-                  onChange={handleSectionInput}
-                  min="1"
-                  placeholder="Maximum students"
-                  required
-                />
-
-                <button type="submit" className="btn-primary">
-                  Save Section
-                </button>
-              </form>
+                        Cancel
+                      </button>
+                      <button type="submit" className="btn-primary">
+                        Save Section
+                      </button>
+                    </div>
+                  </form>
+                </div>
+              </div>,
+              document.body
             )}
 
             <div className="management-count">

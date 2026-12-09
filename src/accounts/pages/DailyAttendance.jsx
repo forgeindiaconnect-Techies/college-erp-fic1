@@ -1774,15 +1774,16 @@ const DailyAttendance = () => {
                             alignItems: 'center',
                             justifyContent: 'center',
                             fontWeight: 800,
-                            fontSize: '0.85rem'
+                            fontSize: '0.85rem',
+                            flexShrink: 0
                           }}>
                             {(emp.name || 'E').charAt(0).toUpperCase()}
                           </div>
-                          <div>
+                          <div style={{ minWidth: 0, flex: 1 }}>
                             <div style={{ fontWeight: 800, color: '#0f172a', fontSize: '0.9rem' }}>
                               {emp.name || 'Employee'}
                             </div>
-                            <div style={{ fontSize: '0.75rem', color: '#64748b', fontFamily: 'monospace', fontWeight: 600 }}>
+                            <div style={{ fontSize: '0.75rem', color: '#64748b', fontFamily: 'monospace', fontWeight: 600, whiteSpace: 'normal', wordBreak: 'break-word', overflowWrap: 'anywhere', lineHeight: 1.35 }}>
                               ID: {emp.referenceId || emp._id || 'N/A'} • {emp.email || 'No email'}
                             </div>
                           </div>

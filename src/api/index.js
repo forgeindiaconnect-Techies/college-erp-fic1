@@ -420,6 +420,8 @@ export const updateTransportDriver = (id, data) => api.put(`/transport/drivers/$
 export const deleteTransportDriver = (id) => api.delete(`/transport/drivers/${id}`);
 export const getDriverIncharges = () => api.get('/transport/driver-incharges');
 export const createDriverIncharge = (data) => api.post('/transport/driver-incharges', data);
+export const updateDriverIncharge = (id, data) => api.put(`/transport/driver-incharges/${id}`, data);
+export const toggleDriverInchargeStatus = (id, status) => api.patch(`/transport/driver-incharges/${id}/status`, { status });
 export const deleteDriverIncharge = (id) => api.delete(`/transport/driver-incharges/${id}`);
 export const getTransportStudents = (params) => api.get('/transport/students', { params });
 export const getTransportStudentById = (id) => api.get(`/transport/students/${id}`);

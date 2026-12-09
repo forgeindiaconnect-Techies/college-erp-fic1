@@ -134,27 +134,29 @@ router.post('/checkin', protect, collegeScope, async (req, res) => {
     // Also sync TransportDriverAttendance if driver
     if (req.user.role === 'Driver') {
       try {
+        const todayStr = now.toISOString().split('T')[0];
         const driverDoc = await TransportDriver.findOne({
-          $or: [{ userId: req.user._id }, { email: req.user.email }]
-        });
-        if (driverDoc) {
-          await TransportDriverAttendance.findOneAndUpdate(
-            {
-              driverId: driverDoc._id,
-              date: today
-            },
-            {
-              tenantId: req.collegeId || req.user.tenantId || 'unassigned_college',
-              collegeId: req.collegeId || req.user.collegeId || 'unassigned_college',
-              driverId: driverDoc._id,
-              date: today,
-              status: 'Present',
-              inTime: checkInTime.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
-              remarks: `Duty Check-In at ${checkInTime.toLocaleTimeString()}`
-            },
-            { upsert: true, new: true }
-          );
-        }
+          $or: [{ userId: req.user._id }, { email: req.user.email }, { driverId: req.user.referenceId }]
+        }).setOptions({ bypassTenant: true, skipTenant: true });
+        const resolvedDriverId = driverDoc?.driverId || req.user.referenceId || String(driverDoc?._id || req.user._id);
+        const resolvedCid = driverDoc?.collegeId || driverDoc?.tenantId || req.collegeId || req.user.collegeId || req.user.tenantId || 'unassigned_college';
+        await TransportDriverAttendance.findOneAndUpdate(
+          {
+            driverId: resolvedDriverId,
+            date: todayStr
+          },
+          {
+            collegeId: resolvedCid,
+            driverId: resolvedDriverId,
+            driverName: driverDoc?.name || req.user.name,
+            date: todayStr,
+            status: targetStatus,
+            checkInTime: checkInTime.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
+            remarks: `Duty Check-In at ${checkInTime.toLocaleTimeString()}`
+          },
+          { upsert: true, new: true }
+        );
+        req.app.get('io')?.emit('dataUpdated', { module: 'transport', action: 'attendance', date: todayStr });
       } catch (err) {
         console.error('Driver attendance sync on checkin error:', err);
       }
@@ -198,6 +200,27 @@ router.post('/checkin', protect, collegeScope, async (req, res) => {
     }
 
     // Emit real-time synchronization update to all portals
+    if (req.user.role === 'Driver') {
+      try {
+        const todayStr = new Date().toISOString().split('T')[0];
+        const driverDoc = await TransportDriver.findOne({
+          $or: [{ userId: req.user._id }, { email: req.user.email }, { driverId: req.user.referenceId }]
+        }).setOptions({ bypassTenant: true, skipTenant: true });
+        const resolvedDriverId = driverDoc?.driverId || req.user.referenceId || String(driverDoc?._id || req.user._id);
+        const outTimeStr = (record.checkOut || new Date()).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+        await TransportDriverAttendance.updateMany(
+          {
+            driverId: { $in: [resolvedDriverId, String(driverDoc?._id || ''), String(req.user._id)].filter(Boolean) },
+            date: todayStr
+          },
+          { $set: { checkOutTime: outTimeStr } }
+        );
+        req.app.get('io')?.emit('dataUpdated', { module: 'transport', action: 'attendance', date: todayStr });
+      } catch (err) {
+        console.error('Driver attendance sync on checkout error:', err);
+      }
+    }
+
     req.app.get('io')?.emit('dataUpdated', {
       module: 'employee-attendance',
       action: 'checkin',
@@ -294,6 +317,27 @@ const handleEmployeeCheckout = async (req, res) => {
         );
       } catch (err) {
         console.error('Watchman attendance sync on checkout error:', err);
+      }
+    }
+
+    if (req.user.role === 'Driver') {
+      try {
+        const todayStr = new Date().toISOString().split('T')[0];
+        const driverDoc = await TransportDriver.findOne({
+          $or: [{ userId: req.user._id }, { email: req.user.email }, { driverId: req.user.referenceId }]
+        }).setOptions({ bypassTenant: true, skipTenant: true });
+        const resolvedDriverId = driverDoc?.driverId || req.user.referenceId || String(driverDoc?._id || req.user._id);
+        const outTimeStr = (record.checkOut || new Date()).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+        await TransportDriverAttendance.updateMany(
+          {
+            driverId: { $in: [resolvedDriverId, String(driverDoc?._id || ''), String(req.user._id)].filter(Boolean) },
+            date: todayStr
+          },
+          { $set: { checkOutTime: outTimeStr } }
+        );
+        req.app.get('io')?.emit('dataUpdated', { module: 'transport', action: 'attendance', date: todayStr });
+      } catch (err) {
+        console.error('Driver attendance sync on checkout error:', err);
       }
     }
 

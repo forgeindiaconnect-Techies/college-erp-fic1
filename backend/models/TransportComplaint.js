@@ -9,7 +9,9 @@ const transportComplaintSchema = new mongoose.Schema({
   complaintType: { type: String, required: true },
   description: { type: String, required: true },
   status: { type: String, default: 'Pending' }, // Pending, Assigned, In Progress, Resolved, Closed
-  assignedTo: { type: String }, // Staff/Admin assigned to resolve
+  assignedTo: { type: String }, // Staff/Admin/Driver assigned to resolve
+  assignedBy: { type: String }, // Name of Admin or Transport Incharge who assigned it
+  assignedByRole: { type: String }, // Role of assigner (Admin / DriverIncharge)
   department: { type: String }, // Assigned Department based on category
   priority: { type: String, default: 'Medium' },
   resolutionNote: { type: String }, // Note left by staff upon resolution

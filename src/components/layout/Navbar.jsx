@@ -85,7 +85,7 @@ const Navbar = ({ role = 'Admin', onMenuToggle }) => {
             <span className="welcome-prefix">Welcome back, </span>{userName}! 👋
           </h3>
           <span className="navbar-date-subtitle" style={{ fontSize: '0.8rem', color: '#dbe8f1', fontWeight: 500, marginTop: '2px' }}>
-            {userRole} Portal • {new Date().toLocaleDateString('en-US', { weekday: 'long', month: 'short', day: 'numeric', year: 'numeric' })}
+            {userRole === 'DriverIncharge' ? 'Transport Incharge' : userRole} Portal • {new Date().toLocaleDateString('en-US', { weekday: 'long', month: 'short', day: 'numeric', year: 'numeric' })}
           </span>
         </div>
       </div>
@@ -144,7 +144,7 @@ const Navbar = ({ role = 'Admin', onMenuToggle }) => {
             <img src={`https://ui-avatars.com/api/?name=${encodeURIComponent(userName)}&background=4f46e5&color=fff`} alt="Profile" className="profile-img" />
             <div className="profile-info">
               <span className="profile-name">{userName}</span>
-              <span className="profile-role">{userRole}</span>
+              <span className="profile-role">{userRole === 'DriverIncharge' ? 'Transport Incharge' : userRole}</span>
             </div>
             <ChevronDown size={16} className="text-muted" />
           </div>
@@ -155,6 +155,7 @@ const Navbar = ({ role = 'Admin', onMenuToggle }) => {
                 setShowProfileDropdown(false);
                 const r = (role || '').toLowerCase().replace(/\s+/g, '');
                 if (r === 'watchman') navigate('/watchman/profile');
+                else if (r === 'driverincharge') navigate('/driver-incharge/profile');
                 else if (r === 'driver') navigate('/driver/dashboard');
                 else if (r === 'parent') navigate('/parent/dashboard');
                 else navigate(`/${r}/settings`);
@@ -165,6 +166,7 @@ const Navbar = ({ role = 'Admin', onMenuToggle }) => {
                 setShowProfileDropdown(false);
                 const r = (role || '').toLowerCase().replace(/\s+/g, '');
                 if (r === 'watchman') navigate('/watchman/profile');
+                else if (r === 'driverincharge') navigate('/driver-incharge/profile');
                 else if (r === 'driver') navigate('/driver/dashboard');
                 else if (r === 'parent') navigate('/parent/dashboard');
                 else navigate(`/${r}/settings`);

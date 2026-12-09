@@ -64,6 +64,7 @@ import TransportManagement from './pages/transport/TransportManagement';
 import ResolveComplaintPage from './pages/transport/ResolveComplaintPage';
 import AdminBusTrackingPage from './pages/transport/AdminBusTrackingPage';
 import DriverManagement from './pages/admin/DriverManagement';
+import TransportInchargeManagement from './pages/admin/TransportInchargeManagement';
 import AdminWatchmanManagement from './pages/watchman/AdminWatchmanManagement';
 import AdminWatchmanTracking from './pages/watchman/AdminWatchmanTracking';
 import HostelManagement from './pages/hostel/HostelManagement';
@@ -554,6 +555,7 @@ function App() {
               <Route path="bus-tracking"  element={<AdminBusTrackingPage />} />
               <Route path="buses"         element={<AdminBusTrackingPage />} />
               <Route path="drivers"       element={<DriverManagement />} />
+              <Route path="transport-incharge" element={<TransportInchargeManagement />} />
               <Route path="hostel"        element={<HostelDashboard />} />
               <Route path="hostel-dashboard" element={<HostelDashboard />} />
               <Route path="placement"     element={<PlacementManagement />} />
@@ -808,6 +810,7 @@ function App() {
               <Route path="inactive-drivers" element={<DriverInchargeDashboard defaultSection="inactive" />} />
               <Route path="expiring-licenses" element={<DriverInchargeDashboard defaultSection="expiring" />} />
               <Route path="profiles" element={<DriverInchargeDashboard defaultSection="profiles" />} />
+              <Route path="buses" element={<AdminBusTrackingPage />} />
               <Route path="vehicles" element={<DriverInchargeDashboard defaultSection="vehicles" />} />
               <Route path="routes" element={<DriverInchargeDashboard defaultSection="routes" />} />
               <Route path="trips" element={<DriverInchargeDashboard defaultSection="trips" />} />

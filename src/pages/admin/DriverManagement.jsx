@@ -1,17 +1,13 @@
 import React, { useState, useEffect } from 'react';
-import { createPortal } from 'react-dom';
 import { 
   Search, Plus, Filter, Edit2, Trash2, Mail, Phone, 
-  Clock, AlertTriangle, CheckCircle, Bus, Users, X, Eye, EyeOff, 
-  ShieldCheck, XCircle, FileText, User
+  Clock, AlertTriangle, CheckCircle, Users, X, XCircle
 } from 'lucide-react';
 import { 
-  getTransportDrivers, createTransportDriver, updateTransportDriver, 
-  deleteTransportDriver, getTransportVehicles, getTransportRoutes,
-  getDriverIncharges, createDriverIncharge, deleteDriverIncharge
+  getTransportDrivers, deleteTransportDriver, getTransportVehicles, getTransportRoutes
 } from '../../api/index';
 import useRealtimeSync, { emitERPDataUpdate } from '../../hooks/useRealtimeSync';
-import { cleanPhoneInput, cleanEmailInput, getMobileValidationError, getEmailValidationError } from '../../utils/validationHelper';
+import DriverFormModal from './DriverFormModal';
 import './DriverManagement.css';
 
 const EMPTY_FORM = { 
@@ -45,65 +41,6 @@ const DriverManagement = () => {
 
   const [vehicles, setVehicles] = useState([]);
   const [routes, setRoutes] = useState([]);
-  const [incharges, setIncharges] = useState([]);
-  const [inchargeModalOpen, setInchargeModalOpen] = useState(false);
-  const [inchargeForm, setInchargeForm] = useState({ name: '', email: '', password: '', phone: '', employeeId: '', status: 'Active' });
-  const [showInchargePwd, setShowInchargePwd] = useState(false);
-  const [submittingIncharge, setSubmittingIncharge] = useState(false);
-  const [inchargeError, setInchargeError] = useState('');
-
-  const loadInchargeMeta = async () => {
-    try {
-      const incRes = await getDriverIncharges().catch(() => ({ data: [] }));
-      setIncharges(Array.isArray(incRes?.data) ? incRes.data : []);
-    } catch {}
-  };
-
-  useEffect(() => {
-    loadInchargeMeta();
-  }, []);
-
-  const handleCreateIncharge = async (e) => {
-    e.preventDefault();
-    setInchargeError('');
-    if (!inchargeForm.name.trim() || !inchargeForm.email.trim() || !inchargeForm.password.trim()) {
-      const msg = 'Name, Email, and Password are required.';
-      setInchargeError(msg);
-      showToast(msg, 'warning');
-      return;
-    }
-    const emailErr = getEmailValidationError(inchargeForm.email, 'Login Email');
-    if (emailErr) { setInchargeError(emailErr); showToast(emailErr, 'warning'); return; }
-    if (inchargeForm.phone && inchargeForm.phone.trim()) {
-      const phoneErr = getMobileValidationError(inchargeForm.phone, 'Contact Phone', false);
-      if (phoneErr) { setInchargeError(phoneErr); showToast(phoneErr, 'warning'); return; }
-    }
-    try {
-      setSubmittingIncharge(true);
-      await createDriverIncharge(inchargeForm);
-      showToast('Driver Incharge created successfully!');
-      setInchargeModalOpen(false);
-      setInchargeForm({ name: '', email: '', password: '', phone: '', employeeId: '', status: 'Active' });
-      loadInchargeMeta();
-    } catch (err) {
-      const msg = err?.response?.data?.message || err?.message || 'Failed to create Driver Incharge';
-      setInchargeError(msg);
-      showToast(msg, 'warning');
-    } finally {
-      setSubmittingIncharge(false);
-    }
-  };
-
-  const handleDeleteIncharge = async (inc) => {
-    if (!window.confirm(`Remove Driver Incharge "${inc.name}"?`)) return;
-    try {
-      await deleteDriverIncharge(inc._id);
-      showToast('Driver Incharge removed.');
-      loadInchargeMeta();
-    } catch (err) {
-      showToast(err?.response?.data?.message || 'Failed to remove Driver Incharge', 'warning');
-    }
-  };
 
   const getCachedDrivers = (tenant) => {
     try {
@@ -117,8 +54,8 @@ const DriverManagement = () => {
     }
   };
 
-  const fetchData = async () => {
-    setLoading(true);
+  const fetchData = async (showLoading = true) => {
+    if (showLoading) setLoading(true);
     try {
       const activeTenant = sessionStorage.getItem('tenantId') || (JSON.parse(sessionStorage.getItem('admin_session') || '{}').tenantId) || 'mock_college_id';
       const [drRes, vehRes, routeRes] = await Promise.all([
@@ -128,31 +65,9 @@ const DriverManagement = () => {
       ]);
 
       const backendDrivers = (Array.isArray(drRes?.data) ? drRes.data : (Array.isArray(drRes) ? drRes : [])).filter(Boolean);
-      const cachedDrivers = getCachedDrivers(activeTenant);
-
-      // Merge backend and local cache strictly for this tenant
-      const mergedMap = new Map();
-
-      // 1. Seed cached drivers
-      cachedDrivers.forEach(d => {
-        if (!d) return;
-        const key = d.driverId || d.email || d._id;
-        if (key) mergedMap.set(String(key).toUpperCase(), d);
-      });
-
-      // 2. Overlay backend drivers
-      backendDrivers.forEach(d => {
-        if (!d) return;
-        const key = d.driverId || d.email || d._id;
-        if (key) mergedMap.set(String(key).toUpperCase(), d);
-      });
-
-      const finalDrivers = Array.from(mergedMap.values());
+      const finalDrivers = backendDrivers;
       setDrivers(finalDrivers);
-
-      if (finalDrivers.length > 0) {
-        localStorage.setItem(`erp_transport_drivers_${activeTenant}`, JSON.stringify(finalDrivers));
-      }
+      localStorage.setItem(`erp_transport_drivers_${activeTenant}`, JSON.stringify(finalDrivers));
 
       setVehicles(Array.isArray(vehRes.data) ? vehRes.data : []);
       setRoutes(Array.isArray(routeRes.data) ? routeRes.data : []);
@@ -170,7 +85,7 @@ const DriverManagement = () => {
     fetchData();
   }, []);
 
-  useRealtimeSync(fetchData, ['transport-drivers', 'drivers', 'transport']);
+  useRealtimeSync(() => fetchData(false), ['transport', 'drivers', 'transport-drivers', 'users']);
 
   const filtered = drivers.filter(Boolean).filter(d => {
     const q = search.toLowerCase();
@@ -205,6 +120,7 @@ const DriverManagement = () => {
       password: '',
       phone: driver.phone || '',
       license: driver.license || '',
+      licenseExpiryDate: driver.licenseExpiryDate || '',
       experience: driver.experience || '',
       status: driver.status || 'Active'
     });
@@ -320,19 +236,6 @@ const DriverManagement = () => {
           <button id="add-driver-btn" className="btn-primary shadow-glow" onClick={openAdd}>
             <Plus size={18} /> Add New Driver
           </button>
-          <button
-            type="button"
-            id="add-driver-incharge-btn"
-            className="btn-secondary"
-            style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', background: '#0f766e', color: '#ffffff', border: 'none', padding: '0.65rem 1.15rem', borderRadius: '10px', fontWeight: 600 }}
-            onClick={() => {
-              setInchargeError('');
-              setInchargeForm({ name: '', email: '', password: '', phone: '', employeeId: '', status: 'Active' });
-              setInchargeModalOpen(true);
-            }}
-          >
-            <ShieldCheck size={18} /> Add Driver Incharge
-          </button>
         </div>
       </div>
 
@@ -421,6 +324,7 @@ const DriverManagement = () => {
                 <th>Driver Profile</th>
                 <th>Contact Info</th>
                 <th>Experience & License</th>
+                <th>Added By</th>
                 <th>Status</th>
                 <th style={{ textAlign: 'center' }}>Actions</th>
               </tr>
@@ -429,7 +333,7 @@ const DriverManagement = () => {
               {loading ? (
                 Array.from({ length: 4 }).map((_, i) => (
                   <tr key={i}>
-                    {Array.from({ length: 6 }).map((_, j) => (
+                    {Array.from({ length: 7 }).map((_, j) => (
                       <td key={j}>
                         <div className="skeleton" style={{ height: 16, borderRadius: 4, width: j === 1 ? 160 : 90 }}></div>
                       </td>
@@ -438,7 +342,7 @@ const DriverManagement = () => {
                 ))
               ) : filtered.length === 0 ? (
                 <tr>
-                  <td colSpan={6} style={{ textAlign: 'center', padding: '3rem 1rem', color: 'var(--text-muted)' }}>
+                  <td colSpan={7} style={{ textAlign: 'center', padding: '3rem 1rem', color: 'var(--text-muted)' }}>
                     <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '0.5rem' }}>
                       <Bus size={40} style={{ opacity: 0.3 }} />
                       <p style={{ margin: 0, fontWeight: 600 }}>No drivers found matching your search or filters.</p>
@@ -495,6 +399,23 @@ const DriverManagement = () => {
                       </div>
                     </td>
                     <td>
+                      <div style={{ fontSize: '0.8rem', fontWeight: 600, color: 'var(--text-main)' }}>
+                        {d.createdByName || 'Admin'}
+                      </div>
+                      <span style={{
+                        display: 'inline-block',
+                        marginTop: '2px',
+                        padding: '1px 7px',
+                        borderRadius: '999px',
+                        fontSize: '0.68rem',
+                        fontWeight: 700,
+                        background: d.createdByRole === 'DriverIncharge' ? 'rgba(15, 118, 110, 0.12)' : 'rgba(79, 70, 229, 0.1)',
+                        color: d.createdByRole === 'DriverIncharge' ? '#0f766e' : '#4f46e5'
+                      }}>
+                        {d.createdByRole === 'DriverIncharge' ? 'Transport Incharge' : (d.createdByRole || 'Admin')}
+                      </span>
+                    </td>
+                    <td>
                       <span className={`status-badge ${d.status === 'Active' ? 'badge-active' : 'badge-inactive'}`}>
                         <span className="status-dot"></span>
                         {d.status || 'Active'}
@@ -542,262 +463,20 @@ const DriverManagement = () => {
         )}
       </div>
 
-      {/* ── Driver Incharge Accounts ── */}
-      {incharges.length > 0 && (
-        <div className="glass-card table-wrapper" style={{ marginTop: '1.5rem' }}>
-          <div style={{ padding: '1rem 1.4rem', borderBottom: '1px solid var(--border-color, #e2e8f0)', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-            <div>
-              <h3 style={{ margin: 0, fontSize: '1.05rem', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-                <ShieldCheck size={18} color="#0f766e" /> Driver Incharge Accounts ({incharges.length})
-              </h3>
-              <p className="text-muted" style={{ margin: '2px 0 0', fontSize: '0.82rem' }}>Dedicated Driver Incharges for your college fleet portal.</p>
-            </div>
-          </div>
-          <div className="table-container">
-            <table>
-              <thead>
-                <tr>
-                  <th style={{ width: 45, textAlign: 'center' }}>#</th>
-                  <th>Name & Employee ID</th>
-                  <th>Login Email</th>
-                  <th>Phone</th>
-                  <th>Status</th>
-                  <th style={{ textAlign: 'center' }}>Actions</th>
-                </tr>
-              </thead>
-              <tbody>
-                {incharges.map((inc, idx) => (
-                  <tr key={inc._id || idx}>
-                    <td style={{ textAlign: 'center', fontWeight: 600, color: 'var(--text-muted)' }}>{idx + 1}</td>
-                    <td>
-                      <p style={{ margin: 0, fontWeight: 700 }}>{inc.name}</p>
-                      <span className="code-badge">{inc.referenceId || 'DIN'}</span>
-                    </td>
-                    <td>{inc.email}</td>
-                    <td>{inc.phone || 'N/A'}</td>
-                    <td>
-                      <span className={`status-badge ${(inc.status || 'Active') === 'Active' ? 'badge-active' : 'badge-inactive'}`}>
-                        <span className="status-dot"></span>
-                        {inc.status || 'Active'}
-                      </span>
-                    </td>
-                    <td style={{ textAlign: 'center' }}>
-                      <button className="act-btn act-delete" title="Remove Driver Incharge" onClick={() => handleDeleteIncharge(inc)}>
-                        <Trash2 size={15} />
-                      </button>
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        </div>
-      )}
-
-      {/* ── Add / Edit Driver Modal ── */}
-      {modalOpen && createPortal(
-        <div className="modal-overlay erp-ref-modal-overlay" onClick={closeModal}>
-          <div className="modal-box glass-card erp-ref-modal" onClick={(e) => e.stopPropagation()}>
-            <div className="modal-hd">
-              <div>
-                <h2>{form._id ? 'Edit Driver Details' : 'Register New Driver'}</h2>
-                <p className="text-muted" style={{ fontSize: '0.82rem', marginTop: '2px' }}>
-                  {form._id ? 'Update driver profile, license credentials, and phone numbers.' : 'Fill in the details to register a driver and generate system credentials.'}
-                </p>
-              </div>
-              <button className="modal-close-btn" onClick={closeModal}><X size={20} /></button>
-            </div>
-
-            <form onSubmit={handleSubmit} noValidate>
-              <div className="modal-body">
-                <div className="form-grid">
-                  
-                  {/* Full Name */}
-                  <div className="fld" style={{ gridColumn: '1 / -1' }}>
-                    <label><User size={13} /> Driver Full Name <span className="req">*</span></label>
-                    <input
-                      type="text"
-                      placeholder="e.g. Ramesh Kumar"
-                      value={form.name}
-                      onChange={(e) => setForm(prev => ({ ...prev, name: e.target.value }))}
-                      required
-                    />
-                  </div>
-
-                  {/* Email */}
-                  <div className="fld">
-                    <label><Mail size={13} /> Login Email <span className="req">*</span></label>
-                    <input
-                      type="email"
-                      placeholder="e.g. driver@college.edu"
-                      value={form.email}
-                      onChange={(e) => setForm(prev => ({ ...prev, email: cleanEmailInput(e.target.value) }))}
-                        autoCapitalize="none"
-                        style={{ textTransform: 'lowercase' }}
-                      required
-                    />
-                  </div>
-
-                  {/* Password */}
-                  <div className="fld">
-                    <label>🔑 Portal Password {form._id ? '(Leave blank to keep current)' : <span className="req">*</span>}</label>
-                    <div style={{ position: 'relative', display: 'flex', alignItems: 'center' }}>
-                      <input
-                        type={showPassword ? 'text' : 'password'}
-                        placeholder={form._id ? '••••••••' : 'Enter login password'}
-                        value={form.password}
-                        onChange={(e) => setForm(prev => ({ ...prev, password: e.target.value }))}
-                        required={!form._id}
-                        style={{ paddingRight: '2.5rem' }}
-                      />
-                      <button
-                        type="button"
-                        onClick={() => setShowPassword(prev => !prev)}
-                        style={{ position: 'absolute', right: '8px', top: '50%', transform: 'translateY(-50%)', background: 'transparent', border: 'none', cursor: 'pointer', color: 'var(--text-muted)' }}
-                      >
-                        {showPassword ? <EyeOff size={16} /> : <Eye size={16} />}
-                      </button>
-                    </div>
-                  </div>
-
-                  {/* Contact Phone */}
-                  <div className="fld">
-                    <label><Phone size={13} /> Contact Phone <span className="req">*</span></label>
-                    <input
-                      type="text"
-                      placeholder="e.g. 9876543210"
-                      value={form.phone}
-                      onChange={(e) => setForm(prev => ({ ...prev, phone: cleanPhoneInput(e.target.value) }))}
-                        maxLength={10}
-                        inputMode="numeric"
-                      required
-                    />
-                  </div>
-
-                  {/* License Number */}
-                  <div className="fld">
-                    <label><ShieldCheck size={13} /> License Number <span className="req">*</span></label>
-                    <input
-                      type="text"
-                      placeholder="e.g. TN-38-20180001234"
-                      value={form.license}
-                      onChange={(e) => setForm(prev => ({ ...prev, license: e.target.value }))}
-                      required
-                    />
-                  </div>
-
-                  {/* Experience */}
-                  <div className="fld">
-                    <label><Clock size={13} /> Experience Level</label>
-                    <input
-                      type="text"
-                      placeholder="e.g. 5 Years"
-                      value={form.experience}
-                      onChange={(e) => setForm(prev => ({ ...prev, experience: e.target.value }))}
-                    />
-                  </div>
-
-                  {/* Status Toggle */}
-                  <div className="fld">
-                    <label><CheckCircle size={13} /> Account Status</label>
-                    <div className="status-toggle-row">
-                      {['Active', 'Inactive'].map(opt => (
-                        <label key={opt} className={`status-toggle-opt ${form.status === opt ? 'selected' : ''}`}>
-                          <input 
-                            type="radio" 
-                            name="driverStatus" 
-                            value={opt} 
-                            checked={form.status === opt}
-                            onChange={() => setForm(f => ({ ...f, status: opt }))} 
-                            style={{ display: 'none' }} 
-                          />
-                          {opt}
-                        </label>
-                      ))}
-                    </div>
-                  </div>
-
-                </div>
-              </div>
-
-              <div className="modal-ft">
-                <button type="button" className="btn-ghost" onClick={closeModal}>
-                  Cancel
-                </button>
-                <button type="submit" className="btn-primary shadow-glow">
-                  {form._id ? 'Save Changes' : 'Create Driver Profile'}
-                </button>
-              </div>
-            </form>
-          </div>
-        </div>,
-        document.body
-      )}
-
-      {/* Modal: Register Driver Incharge */}
-      {inchargeModalOpen && createPortal(
-        <div className="modal-overlay erp-ref-modal-overlay" onClick={() => setInchargeModalOpen(false)}>
-          <div className="modal-box glass-card erp-ref-modal" onClick={e => e.stopPropagation()}>
-            <div className="modal-hd">
-              <div>
-                <h2>Add Driver Incharge</h2>
-                <p className="text-muted" style={{ fontSize: '0.84rem', marginTop: '2px' }}>Create a dedicated Driver Incharge account scoped to a college.</p>
-              </div>
-              <button className="modal-close-btn" onClick={() => setInchargeModalOpen(false)}><X size={20} /></button>
-            </div>
-            <form onSubmit={handleCreateIncharge}>
-              <div className="modal-body">
-                {inchargeError && (
-                  <div style={{ marginBottom: '12px', padding: '10px 12px', borderRadius: '8px', background: '#fef2f2', border: '1px solid #fecaca', color: '#b91c1c', fontSize: '0.85rem', fontWeight: 600 }}>
-                    {inchargeError}
-                  </div>
-                )}
-                <div className="form-grid">
-                  <div className="fld" style={{ gridColumn: '1 / -1' }}>
-                    <label>Full Name <span className="req">*</span></label>
-                    <input type="text" required placeholder="e.g. Karthik M" value={inchargeForm.name} onChange={e => setInchargeForm(p => ({ ...p, name: e.target.value }))} />
-                  </div>
-                  <div className="fld">
-                    <label>Login Email <span className="req">*</span></label>
-                    <input type="email" required placeholder="incharge@college.edu" value={inchargeForm.email} onChange={e => setInchargeForm(p => ({ ...p, email: cleanEmailInput(e.target.value) }))} />
-                  </div>
-                  <div className="fld">
-                    <label>Portal Password <span className="req">*</span></label>
-                    <div style={{ position: 'relative', display: 'flex', alignItems: 'center' }}>
-                      <input type={showInchargePwd ? 'text' : 'password'} required placeholder="Enter password" value={inchargeForm.password} onChange={e => setInchargeForm(p => ({ ...p, password: e.target.value }))} style={{ paddingRight: '2.5rem' }} />
-                      <button type="button" onClick={() => setShowInchargePwd(v => !v)} style={{ position: 'absolute', right: '8px', background: 'transparent', border: 'none', cursor: 'pointer' }}>
-                        {showInchargePwd ? <EyeOff size={16} /> : <Eye size={16} />}
-                      </button>
-                    </div>
-                  </div>
-                  <div className="fld">
-                    <label>Contact Phone</label>
-                    <input type="tel" maxLength={10} inputMode="numeric" placeholder="10-digit mobile number" value={inchargeForm.phone} onChange={e => setInchargeForm(p => ({ ...p, phone: cleanPhoneInput(e.target.value) }))} />
-                  </div>
-                  <div className="fld">
-                    <label>Employee ID</label>
-                    <input type="text" placeholder="e.g. DIN-001" value={inchargeForm.employeeId} onChange={e => setInchargeForm(p => ({ ...p, employeeId: e.target.value }))} />
-                  </div>
-                  <div className="fld" style={{ gridColumn: '1 / -1' }}>
-                    <label>Account Status</label>
-                    <select value={inchargeForm.status} onChange={e => setInchargeForm(p => ({ ...p, status: e.target.value }))}>
-                      <option value="Active">Active</option>
-                      <option value="Inactive">Inactive</option>
-                    </select>
-                  </div>
-                </div>
-              </div>
-              <div className="modal-ft" style={{ padding: '14px 24px 20px', display: 'flex', justifyContent: 'flex-end', gap: '12px' }}>
-                <button type="button" className="btn-ghost" onClick={() => setInchargeModalOpen(false)}>Cancel</button>
-                <button type="submit" className="btn-primary shadow-glow" disabled={submittingIncharge}>
-                  {submittingIncharge ? 'Creating...' : 'Create Driver Incharge'}
-                </button>
-              </div>
-            </form>
-          </div>
-        </div>,
-        document.body
-      )}
+      {/* ── Add / Edit Driver Modal (Shared Component) ── */}
+      <DriverFormModal
+        open={modalOpen}
+        initialDriver={form?._id ? form : null}
+        onClose={closeModal}
+        onSuccess={(saved, isEdit) => {
+          showToast(
+            isEdit
+              ? `Successfully updated driver ${saved?.name || form.name}`
+              : `Successfully registered driver ${saved?.name || form.name}`
+          );
+          fetchData();
+        }}
+      />
 
       {/* Toast Notification */}
       {toast.show && (

@@ -9,6 +9,7 @@ import TransportVehicleMaintenance from '../models/TransportVehicleMaintenance.j
 import TransportComplaint from '../models/TransportComplaint.js';
 import TransportTrip from '../models/TransportTrip.js';
 import TransportDriverAttendance from '../models/TransportDriverAttendance.js';
+import EmployeeAttendance from '../models/EmployeeAttendance.js';
 import TransportStudentAttendance from '../models/TransportStudentAttendance.js';
 import TransportNotification from '../models/TransportNotification.js';
 import { protect, authorize, collegeScope } from '../middleware/authMiddleware.js';
@@ -43,8 +44,9 @@ router.get('/routes', protect, collegeScope, async (req, res) => {
 // @access  Private
 router.post('/routes', protect, collegeScope, async (req, res) => {
   try {
+    const cid = req.collegeId || req.user?.tenantId || req.user?.collegeId || 'unassigned_college';
     const { routeId, name, vehicle, driver, capacity, points } = req.body;
-    let route = await TransportRoute.findOne({ routeId });
+    let route = await TransportRoute.findOne({ routeId, $or: [{ collegeId: cid }, { tenantId: cid }] });
     if (route) {
       route.name = name || route.name;
       route.vehicle = vehicle || route.vehicle;
@@ -60,7 +62,9 @@ router.post('/routes', protect, collegeScope, async (req, res) => {
         driver,
         capacity: capacity || 50,
         occupied: 0,
-        points: points || []
+        points: points || [],
+        collegeId: cid,
+        tenantId: cid
       });
     }
     res.status(201).json(route);
@@ -106,6 +110,7 @@ router.delete('/routes/:id', protect, collegeScope, async (req, res) => {
 // @access  Private
 router.get('/drivers', protect, collegeScope, async (req, res) => {
   try {
+    res.set('Cache-Control', 'no-store, no-cache, must-revalidate, proxy-revalidate');
     const effectiveTenantId = req.collegeId || req.user?.tenantId || req.user?.collegeId;
 
     // 1. Fetch TransportDriver records strictly for this tenant
@@ -203,10 +208,32 @@ router.get('/drivers', protect, collegeScope, async (req, res) => {
 // @desc    Create a new transport driver
 // @route   POST /api/transport/drivers
 // @access  Private
-router.post('/drivers', protect, collegeScope, async (req, res) => {
+router.post('/drivers', protect, authorize('Super Admin', 'Admin', 'DriverIncharge'), collegeScope, async (req, res) => {
   try {
     let { driverId, ...driverData } = req.body;
     const targetCid = req.collegeId || req.user?.tenantId || req.user?.collegeId || 'unassigned_college';
+
+    // Prevent duplicate driver creation within the same college (email or license)
+    const dupConditions = [];
+    if (driverData.email && String(driverData.email).trim()) {
+      dupConditions.push({ email: String(driverData.email).trim().toLowerCase() });
+    }
+    if (driverData.license && String(driverData.license).trim()) {
+      dupConditions.push({ license: String(driverData.license).trim() });
+    }
+    if (dupConditions.length > 0) {
+      const existingDup = await TransportDriver.findOne({
+        $and: [
+          { $or: [{ collegeId: targetCid }, { tenantId: targetCid }] },
+          { $or: dupConditions }
+        ]
+      }).setOptions({ bypassTenant: true, skipTenant: true });
+      if (existingDup) {
+        return res.status(400).json({
+          message: 'A driver with this email or driving license number already exists in your college.'
+        });
+      }
+    }
 
     if (!driverId) {
       // Find all existing driver IDs globally to avoid any duplicate key collisions
@@ -236,6 +263,13 @@ router.post('/drivers', protect, collegeScope, async (req, res) => {
       }
     }
 
+    const creatorMeta = {
+      createdBy: req.user?._id || null,
+      createdByName: req.user?.name || '',
+      createdByRole: req.user?.role || '',
+      createdByEmployeeId: req.user?.referenceId || ''
+    };
+
     let driver = await TransportDriver.findOne({ 
       $or: [
         { driverId },
@@ -253,6 +287,7 @@ router.post('/drivers', protect, collegeScope, async (req, res) => {
       driver = await TransportDriver.create({
         driverId,
         ...driverData,
+        ...creatorMeta,
         status: driverData.status || 'Active',
         collegeId: targetCid,
         tenantId: targetCid
@@ -283,6 +318,7 @@ router.post('/drivers', protect, collegeScope, async (req, res) => {
           existingUser.referenceId = driverId;
           existingUser.tenantId = targetCid;
           existingUser.collegeId = targetCid;
+          existingUser.status = driverData.status || 'Active';
           if (driverData.phone) existingUser.phone = driverData.phone;
           await existingUser.save();
         }
@@ -306,49 +342,114 @@ router.post('/drivers', protect, collegeScope, async (req, res) => {
 // @desc    Update a transport driver
 // @route   PUT /api/transport/drivers/:id
 // @access  Private
-router.put('/drivers/:id', protect, collegeScope, async (req, res) => {
+router.put('/drivers/:id', protect, authorize('Super Admin', 'Admin', 'DriverIncharge'), collegeScope, async (req, res) => {
   try {
-    let driver = await TransportDriver.findByIdAndUpdate(
-      req.params.id,
-      req.body,
-      { new: true, runValidators: true }
-    );
+    const cid = req.collegeId || req.user?.tenantId || req.user?.collegeId;
+    const isObjectId = mongoose.Types.ObjectId.isValid(req.params.id);
 
-    if (!driver) {
-      // Check if it's a User id
-      const userDriver = await User.findById(req.params.id);
-      if (userDriver) {
-        if (req.body.name) userDriver.name = req.body.name;
-        if (req.body.email) userDriver.email = req.body.email.trim();
-        if (req.body.phone) userDriver.phone = req.body.phone;
-        if (req.body.password) userDriver.password = req.body.password.trim();
-        await userDriver.save();
-        driver = {
-          _id: userDriver._id.toString(),
-          driverId: userDriver.referenceId || `DRV-${userDriver._id.toString().slice(-4).toUpperCase()}`,
-          name: userDriver.name,
-          email: userDriver.email,
-          phone: userDriver.phone,
-          status: req.body.status || 'Active',
-          license: req.body.license || 'DL-VERIFIED',
-          experience: req.body.experience || '3 Years'
-        };
+    const existingRecord = isObjectId
+      ? await TransportDriver.findById(req.params.id).setOptions({ bypassTenant: true, skipTenant: true })
+      : await TransportDriver.findOne({ driverId: req.params.id }).setOptions({ bypassTenant: true, skipTenant: true });
+
+    if (existingRecord && req.user?.role !== 'Super Admin') {
+      const recCid = existingRecord.collegeId || existingRecord.tenantId;
+      if (recCid && cid && recCid !== cid) {
+        return res.status(403).json({ message: 'Access denied: driver belongs to another college.' });
       }
     }
 
-    if (driver && req.body.email) {
-      try {
-        const trimmedEmail = req.body.email.trim();
-        let existingUser = await User.findOne({ email: { $regex: new RegExp(`^${trimmedEmail}$`, 'i') } });
+    // Preserve immutable identity, creator, and tenant fields; avoid overwriting with empty/undefined
+    const safeUpdate = {};
+    const allowedFields = [
+      'name', 'email', 'phone', 'license', 'licenseClass', 'licenseIssueDate',
+      'licenseExpiryDate', 'experience', 'status', 'vehicleId', 'routeId',
+      'shift', 'address', 'city', 'state', 'pinCode', 'bloodGroup',
+      'emergencyContactName', 'emergencyContactNumber', 'relationship'
+    ];
+    allowedFields.forEach((field) => {
+      if (req.body[field] !== undefined) {
+        safeUpdate[field] = req.body[field];
+      }
+    });
+    if (safeUpdate.email) safeUpdate.email = String(safeUpdate.email).trim().toLowerCase();
+
+    const oldEmail = existingRecord?.email ? String(existingRecord.email).trim().toLowerCase() : null;
+
+    let driver = existingRecord
+      ? await TransportDriver.findByIdAndUpdate(
+          existingRecord._id,
+          { $set: safeUpdate },
+          { new: true, runValidators: true }
+        ).setOptions({ bypassTenant: true, skipTenant: true })
+      : null;
+
+    if (!driver && isObjectId) {
+      // Check if this is a User-synthesized driver without a TransportDriver doc yet
+      const userDriver = await User.findById(req.params.id).setOptions({ skipTenant: true });
+      if (userDriver && userDriver.role === 'Driver') {
+        if (req.user?.role !== 'Super Admin') {
+          const uCid = userDriver.collegeId || userDriver.tenantId;
+          if (uCid && cid && uCid !== cid) {
+            return res.status(403).json({ message: 'Access denied: driver belongs to another college.' });
+          }
+        }
+        if (safeUpdate.name) userDriver.name = safeUpdate.name;
+        if (safeUpdate.email) userDriver.email = safeUpdate.email;
+        if (safeUpdate.phone) userDriver.phone = safeUpdate.phone;
+        if (safeUpdate.status) userDriver.status = safeUpdate.status;
+        if (req.body.password && String(req.body.password).trim()) userDriver.password = String(req.body.password).trim();
+        await userDriver.save();
+
+        const targetCid = userDriver.collegeId || userDriver.tenantId || cid || 'unassigned_college';
+        const resolvedDriverId = userDriver.referenceId || `DRV-${userDriver._id.toString().slice(-4).toUpperCase()}`;
+
+        driver = await TransportDriver.findOneAndUpdate(
+          { $or: [{ driverId: resolvedDriverId }, { email: userDriver.email }] },
+          {
+            $set: {
+              driverId: resolvedDriverId,
+              name: userDriver.name,
+              email: userDriver.email,
+              phone: userDriver.phone || safeUpdate.phone || '9876543210',
+              license: safeUpdate.license || 'DL-VERIFIED',
+              licenseExpiryDate: safeUpdate.licenseExpiryDate || null,
+              experience: safeUpdate.experience || '3 Years',
+              status: safeUpdate.status || 'Active',
+              collegeId: targetCid,
+              tenantId: targetCid
+            }
+          },
+          { upsert: true, new: true }
+        ).setOptions({ bypassTenant: true, skipTenant: true });
+      }
+    }
+
+    if (!driver) {
+      return res.status(404).json({ message: 'Driver not found.' });
+    }
+
+    // Sync User credentials & status (match by referenceId, old email, or new email)
+    try {
+      const userMatchConds = [];
+      if (driver.driverId) userMatchConds.push({ referenceId: driver.driverId });
+      if (oldEmail) userMatchConds.push({ email: { $regex: new RegExp(`^${oldEmail}$`, 'i') } });
+      if (driver.email) userMatchConds.push({ email: { $regex: new RegExp(`^${driver.email}$`, 'i') } });
+
+      if (userMatchConds.length > 0) {
+        const existingUser = await User.findOne({ $or: userMatchConds }).setOptions({ skipTenant: true });
         if (existingUser) {
-          if (req.body.password) existingUser.password = req.body.password.trim();
-          if (req.body.name) existingUser.name = req.body.name;
+          if (req.body.password && String(req.body.password).trim()) existingUser.password = String(req.body.password).trim();
+          if (driver.name) existingUser.name = driver.name;
+          if (driver.email) existingUser.email = driver.email;
           existingUser.role = 'Driver';
           existingUser.referenceId = driver.driverId;
-          if (req.body.phone) existingUser.phone = req.body.phone;
+          if (driver.phone) existingUser.phone = driver.phone;
+          if (driver.status) existingUser.status = driver.status;
           await existingUser.save();
         }
-      } catch (e) {}
+      }
+    } catch (e) {
+      console.warn('Driver User update sync warning:', e.message);
     }
 
     req.app.get('io')?.emit('dataUpdated', { module: 'transport-drivers', action: 'updated', data: driver });
@@ -365,10 +466,17 @@ router.put('/drivers/:id', protect, collegeScope, async (req, res) => {
 // @desc    Delete a transport driver
 // @route   DELETE /api/transport/drivers/:id
 // @access  Private
-router.delete('/drivers/:id', protect, collegeScope, async (req, res) => {
+router.delete('/drivers/:id', protect, authorize('Super Admin', 'Admin', 'DriverIncharge'), collegeScope, async (req, res) => {
   try {
-    const driver = await TransportDriver.findById(req.params.id);
+    const cid = req.collegeId || req.user?.tenantId || req.user?.collegeId;
+    const driver = await TransportDriver.findById(req.params.id).setOptions({ bypassTenant: true, skipTenant: true });
     if (driver) {
+      if (req.user?.role !== 'Super Admin') {
+        const recCid = driver.collegeId || driver.tenantId;
+        if (recCid && cid && recCid !== cid) {
+          return res.status(403).json({ message: 'Access denied: driver belongs to another college.' });
+        }
+      }
       if (driver.email) {
         await User.deleteOne({ email: driver.email.trim().toLowerCase() }).catch(() => {});
       }
@@ -376,6 +484,12 @@ router.delete('/drivers/:id', protect, collegeScope, async (req, res) => {
     } else {
       const u = await User.findById(req.params.id);
       if (u && u.role === 'Driver') {
+        if (req.user?.role !== 'Super Admin') {
+          const uCid = u.collegeId || u.tenantId;
+          if (uCid && cid && uCid !== cid) {
+            return res.status(403).json({ message: 'Access denied: driver belongs to another college.' });
+          }
+        }
         await User.findByIdAndDelete(req.params.id);
       }
     }
@@ -633,7 +747,11 @@ router.delete('/students/:id', protect, collegeScope, async (req, res) => {
 // @access  Private
 router.get('/vehicles', protect, collegeScope, async (req, res) => {
   try {
-    const vehicles = await TransportVehicle.find({}).sort({ createdAt: -1 });
+    const cid = req.collegeId || req.user?.tenantId || req.user?.collegeId;
+    const filter = (req.user?.role === 'Super Admin' && (!cid || cid === 'system'))
+      ? {}
+      : (cid ? { $or: [{ collegeId: cid }, { tenantId: cid }, { collegeId: { $exists: false } }] } : { collegeId: '__BLOCKED__' });
+    const vehicles = await TransportVehicle.find(filter).sort({ createdAt: -1 });
     res.json(vehicles);
   } catch (error) {
     res.status(500).json({ message: 'Server Error fetching vehicles' });
@@ -645,7 +763,8 @@ router.get('/vehicles', protect, collegeScope, async (req, res) => {
 // @access  Private
 router.post('/vehicles', protect, collegeScope, async (req, res) => {
   try {
-    const vehicle = await TransportVehicle.create(req.body);
+    const cid = req.collegeId || req.user?.tenantId || req.user?.collegeId || 'unassigned_college';
+    const vehicle = await TransportVehicle.create({ ...req.body, collegeId: cid, tenantId: cid });
     res.status(201).json(vehicle);
   } catch (error) {
     res.status(500).json({ message: error.message || 'Server Error creating vehicle' });
@@ -689,29 +808,97 @@ router.delete('/vehicles/:id', protect, collegeScope, async (req, res) => {
 // @access  Private
 router.get('/attendance', protect, collegeScope, async (req, res) => {
   try {
-    const filter = {};
-    if (req.query.driverId) filter.driverId = req.query.driverId;
-    if (req.query.date) filter.date = req.query.date;
-    const records = await TransportDriverAttendance.find(filter).sort({ date: -1 }).lean();
+    const cid = req.collegeId || req.user?.tenantId || req.user?.collegeId;
+    const driverScopeFilter = (req.user?.role === 'Super Admin' && (!cid || cid === 'system'))
+      ? {}
+      : (cid ? { $or: [{ collegeId: cid }, { tenantId: cid }] } : { collegeId: '__BLOCKED__' });
 
     const [drivers, users] = await Promise.all([
-      TransportDriver.find({}).lean().catch(() => []),
-      User.find({ role: 'Driver' }).lean().catch(() => [])
+      TransportDriver.find(driverScopeFilter).lean().catch(() => []),
+      User.find({ role: 'Driver', ...driverScopeFilter }).lean().catch(() => [])
     ]);
 
-    const enriched = records.map(r => {
+    const collegeDriverIds = new Set();
+    drivers.forEach(d => {
+      if (d.driverId) collegeDriverIds.add(String(d.driverId));
+      if (d._id) collegeDriverIds.add(String(d._id));
+    });
+    users.forEach(u => {
+      if (u.referenceId) collegeDriverIds.add(String(u.referenceId));
+      if (u._id) collegeDriverIds.add(String(u._id));
+    });
+
+    const filter = (req.user?.role === 'Super Admin' && (!cid || cid === 'system'))
+      ? {}
+      : (cid
+          ? { $or: [{ collegeId: cid }, { driverId: { $in: Array.from(collegeDriverIds) } }] }
+          : { collegeId: '__BLOCKED__' });
+    if (req.query.driverId) filter.driverId = req.query.driverId;
+    if (req.query.date) filter.date = req.query.date;
+
+    const records = await TransportDriverAttendance.find(filter).sort({ date: -1 }).lean();
+
+    const normalizeDateStr = (dVal) => {
+      if (!dVal) return '';
+      const s = String(dVal);
+      if (/^\d{4}-\d{2}-\d{2}/.test(s)) return s.slice(0, 10);
+      const parsed = new Date(dVal);
+      return isNaN(parsed.getTime()) ? s : parsed.toISOString().split('T')[0];
+    };
+
+    const enrichedMap = new Map();
+    records.forEach(r => {
       const match = drivers.find(d => d.driverId === r.driverId || d._id.toString() === r.driverId) ||
                     users.find(u => u._id.toString() === r.driverId || u.referenceId === r.driverId);
       const isHex = /^[0-9a-fA-F]{24}$/.test(r.driverId || '');
-      return {
+      const canonicalId = match?.driverId || match?.referenceId || (isHex ? `DRV-${r.driverId.slice(-4).toUpperCase()}` : r.driverId || 'DRV-001');
+      const dateStr = normalizeDateStr(r.date);
+      const key = `${canonicalId}__${dateStr}`;
+      enrichedMap.set(key, {
         ...r,
+        driverId: canonicalId,
+        date: dateStr,
         driverName: (r.driverName && !/^[0-9a-fA-F]{24}$/.test(r.driverName)) ? r.driverName : (match ? match.name : 'Bus Driver'),
-        displayDriverId: match?.driverId || match?.referenceId || (isHex ? `DRV-${r.driverId.slice(-4).toUpperCase()}` : r.driverId || 'DRV-001'),
+        displayDriverId: canonicalId,
         phone: match?.phone || ''
-      };
+      });
     });
 
-    res.json(enriched);
+    // Also merge EmployeeAttendance records for Drivers in this college (e.g. Daily Duty Attendance Punch-In)
+    const userIds = users.map(u => u._id);
+    if (userIds.length > 0) {
+      const empAtt = await EmployeeAttendance.find({
+        employeeId: { $in: userIds }
+      }).sort({ date: -1 }).lean().catch(() => []);
+
+      empAtt.forEach(ea => {
+        const u = users.find(usr => String(usr._id) === String(ea.employeeId));
+        if (!u) return;
+        const drv = drivers.find(d =>
+          (d.email && u.email && d.email.toLowerCase() === u.email.toLowerCase()) ||
+          (d.driverId && u.referenceId && d.driverId === u.referenceId)
+        );
+        const canonicalId = drv?.driverId || u.referenceId || String(u._id);
+        const dateStr = normalizeDateStr(ea.date);
+        const key = `${canonicalId}__${dateStr}`;
+        if (!enrichedMap.has(key)) {
+          enrichedMap.set(key, {
+            _id: String(ea._id),
+            driverId: canonicalId,
+            displayDriverId: canonicalId,
+            driverName: drv?.name || u.name || 'Bus Driver',
+            date: dateStr,
+            status: ea.status || 'Present',
+            checkInTime: ea.checkIn ? new Date(ea.checkIn).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) : '',
+            checkOutTime: ea.checkOut ? new Date(ea.checkOut).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) : '',
+            remarks: ea.remarks || '',
+            phone: drv?.phone || u.phone || ''
+          });
+        }
+      });
+    }
+
+    res.json(Array.from(enrichedMap.values()));
   } catch (error) {
     res.status(500).json({ message: 'Server Error fetching driver attendance' });
   }
@@ -722,34 +909,39 @@ router.get('/attendance', protect, collegeScope, async (req, res) => {
 // @access  Private
 router.post('/attendance', protect, collegeScope, async (req, res) => {
   try {
+    const cid = req.collegeId || req.user?.tenantId || req.user?.collegeId;
     const items = Array.isArray(req.body.records) ? req.body.records : (Array.isArray(req.body) ? req.body : [req.body]);
     const results = [];
 
     for (const item of items) {
       const { driverId, date, status, checkInTime, checkOutTime, remarks, driverName } = item;
       if (!driverId) continue;
-      let record = await TransportDriverAttendance.findOne({ driverId, date: date || new Date().toISOString().split('T')[0] });
+      const targetDate = date || new Date().toISOString().split('T')[0];
+      let record = await TransportDriverAttendance.findOne({ driverId, date: targetDate });
       if (record) {
         if (status) record.status = status;
-        if (checkInTime) record.checkInTime = checkInTime;
-        if (checkOutTime) record.checkOutTime = checkOutTime;
-        if (remarks) record.remarks = remarks;
+        if (checkInTime !== undefined) record.checkInTime = checkInTime;
+        if (checkOutTime !== undefined) record.checkOutTime = checkOutTime;
+        if (remarks !== undefined) record.remarks = remarks;
         if (driverName) record.driverName = driverName;
+        if (cid && !record.collegeId) record.collegeId = cid;
         await record.save();
         results.push(record);
       } else {
         record = await TransportDriverAttendance.create({
           driverId,
           driverName,
-          date: date || new Date().toISOString().split('T')[0],
+          date: targetDate,
           status: status || 'Present',
-          checkInTime: checkInTime || new Date().toLocaleTimeString(),
+          checkInTime: status === 'Present' ? (checkInTime || new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })) : (checkInTime || ''),
           checkOutTime,
-          remarks
+          remarks,
+          collegeId: cid
         });
         results.push(record);
       }
     }
+    req.app.get('io')?.emit('dataUpdated', { module: 'transport', action: 'attendance', date: req.body?.date });
     res.status(201).json(results.length === 1 ? results[0] : results);
   } catch (error) {
     res.status(500).json({ message: error.message || 'Server Error marking attendance' });
@@ -889,20 +1081,14 @@ ensureDefaultComplaints();
 // @access  Private
 router.get('/complaints', protect, collegeScope, async (req, res) => {
   try {
-    let errDetail = null;
-    try {
-      await ensureDefaultComplaints();
-    } catch (e) {
-      errDetail = e.message;
-    }
-    const filter = {};
+    const cid = req.collegeId || req.user?.tenantId || req.user?.collegeId;
+    const filter = (req.user?.role === 'Super Admin' && (!cid || cid === 'system'))
+      ? {}
+      : (cid ? { collegeId: cid } : { collegeId: '__BLOCKED__' });
     if (req.query.studentId) filter.studentId = req.query.studentId;
     if (req.query.reporterType) filter.reporterType = req.query.reporterType;
     if (req.query.status) filter.status = req.query.status;
     const complaints = await TransportComplaint.find(filter).setOptions({ bypassTenant: true }).sort({ createdAt: -1 });
-    if (req.query.debug) {
-      return res.json({ count: complaints.length, complaints, errDetail, readyState: mongoose.connection.readyState });
-    }
     res.json(complaints);
   } catch (error) {
     res.status(500).json({ message: 'Server Error fetching complaints: ' + error.message });
@@ -935,18 +1121,31 @@ router.get('/complaints/:id', protect, collegeScope, async (req, res) => {
 // @access  Private
 router.post('/complaints', protect, collegeScope, async (req, res) => {
   try {
+    const cid = req.collegeId || req.user?.tenantId || req.user?.collegeId;
     const complaintId = req.body.complaintId || `COMP-${Date.now().toString().slice(-6)}`;
+    const assignerName = req.body.assignedBy || req.user?.name || 'Authorized Personnel';
+    const assignerRole = req.body.assignedByRole || req.user?.role || 'Driver';
     const newComplaint = await TransportComplaint.create({
       ...req.body,
       complaintId,
+      assignedBy: req.body.assignedTo ? assignerName : (req.body.assignedBy || ''),
+      assignedByRole: req.body.assignedTo ? assignerRole : (req.body.assignedByRole || ''),
+      collegeId: req.body.collegeId || cid || 'unassigned_college',
       timeline: [{
-        action: 'Created',
-        details: req.body.description || 'Complaint registered',
+        action: req.body.assignedTo ? 'Assigned' : 'Created',
+        details: req.body.assignedTo
+          ? `Assigned to ${req.body.assignedTo} by ${assignerName} (${assignerRole})`
+          : (req.body.description || 'Complaint registered'),
         user: req.body.name || req.user?.name || 'Driver',
         role: req.body.reporterType || req.user?.role || 'Driver',
         timestamp: new Date()
       }]
     });
+    const io = req.app.get('io');
+    if (io) {
+      io.emit('dataUpdated', { module: 'transport', action: 'created', data: newComplaint });
+      io.emit('dataUpdated', { module: 'transport-complaints', action: 'created', data: newComplaint });
+    }
     res.status(201).json(newComplaint);
   } catch (error) {
     res.status(500).json({ message: error.message || 'Server Error creating complaint' });
@@ -989,6 +1188,11 @@ router.post('/complaints/:id/reply', protect, collegeScope, async (req, res) => 
       timestamp: new Date()
     });
     await complaint.save();
+    const io = req.app.get('io');
+    if (io) {
+      io.emit('dataUpdated', { module: 'transport', action: 'updated', data: complaint });
+      io.emit('dataUpdated', { module: 'transport-complaints', action: 'updated', data: complaint });
+    }
     res.json(complaint);
   } catch (error) {
     res.status(500).json({ message: error.message || 'Server Error adding reply' });
@@ -1060,6 +1264,8 @@ router.put('/complaints/:id', protect, collegeScope, async (req, res) => {
 
     if (assignedTo && assignedTo !== complaint.assignedTo) {
       complaint.assignedTo = assignedTo;
+      complaint.assignedBy = req.user?.name || req.body.assignedBy || updaterName;
+      complaint.assignedByRole = req.user?.role || req.body.assignedByRole || updaterRole;
       if (complaint.status === 'Pending') {
         complaint.status = 'Assigned';
       }
@@ -1100,6 +1306,11 @@ router.put('/complaints/:id', protect, collegeScope, async (req, res) => {
     });
 
     await complaint.save();
+    const io = req.app.get('io');
+    if (io) {
+      io.emit('dataUpdated', { module: 'transport', action: 'updated', data: complaint });
+      io.emit('dataUpdated', { module: 'transport-complaints', action: 'updated', data: complaint });
+    }
     res.json(complaint);
   } catch (error) {
     res.status(500).json({ message: error.message || 'Server Error updating complaint' });
@@ -1874,8 +2085,30 @@ router.get('/driver-incharges', protect, authorize('Super Admin', 'Admin'), coll
     if (req.user?.role !== 'Super Admin' && cid && cid !== 'system') {
       filter.$or = [{ collegeId: cid }, { tenantId: cid }];
     }
-    const list = await User.find(filter).select('-password').sort({ createdAt: -1 });
-    res.json(list);
+    const list = await User.find(filter).select('-password').sort({ createdAt: -1 }).lean();
+
+    // Attach drivers created by each Transport Incharge (strictly within same college)
+    const driverFilter = (req.user?.role === 'Super Admin' && (!cid || cid === 'system'))
+      ? {}
+      : { $or: [{ collegeId: cid }, { tenantId: cid }] };
+    const collegeDrivers = await TransportDriver.find(driverFilter)
+      .select('driverId name phone license status createdBy createdByName createdByRole createdAt')
+      .lean()
+      .catch(() => []);
+
+    const enriched = list.map((inc) => {
+      const incIdStr = String(inc._id);
+      const createdDrivers = collegeDrivers.filter(
+        (d) => (d.createdBy && String(d.createdBy) === incIdStr)
+      );
+      return {
+        ...inc,
+        driversCount: createdDrivers.length,
+        driversCreated: createdDrivers
+      };
+    });
+
+    res.json(enriched);
   } catch (error) {
     res.status(500).json({ message: 'Failed to load Driver Incharge accounts', error: error.message });
   }
@@ -1933,6 +2166,79 @@ router.post('/driver-incharges', protect, authorize('Super Admin', 'Admin'), col
     });
   } catch (error) {
     res.status(500).json({ message: error.message || 'Failed to create Driver Incharge' });
+  }
+});
+
+router.put('/driver-incharges/:id', protect, authorize('Super Admin', 'Admin'), collegeScope, async (req, res) => {
+  try {
+    const filter = { _id: req.params.id, role: 'DriverIncharge' };
+    if (req.user?.role !== 'Super Admin') {
+      const cid = req.collegeId || req.user?.tenantId || req.user?.collegeId;
+      filter.$or = [{ collegeId: cid }, { tenantId: cid }];
+    }
+    const incharge = await User.findOne(filter).setOptions({ skipTenant: true });
+    if (!incharge) return res.status(404).json({ message: 'Transport Incharge not found' });
+
+    const { name, email, password, phone, employeeId, status } = req.body;
+    if (name && name.trim()) incharge.name = name.trim();
+    if (email && email.trim()) {
+      const emailCheck = validateEmail(email, 'Login Email', true);
+      if (!emailCheck.isValid) return res.status(400).json({ message: emailCheck.message });
+      const dup = await User.findOne({ email: emailCheck.normalized, _id: { $ne: incharge._id } }).setOptions({ skipTenant: true });
+      if (dup) return res.status(400).json({ message: `User with email '${emailCheck.normalized}' already exists.` });
+      incharge.email = emailCheck.normalized;
+    }
+    if (phone !== undefined) {
+      if (phone && String(phone).trim()) {
+        const phoneCheck = validateMobileNumber(phone, 'Contact Phone', false);
+        if (!phoneCheck.isValid) return res.status(400).json({ message: phoneCheck.message });
+        incharge.phone = String(phone).trim();
+      } else {
+        incharge.phone = null;
+      }
+    }
+    if (employeeId !== undefined) incharge.referenceId = employeeId ? String(employeeId).trim() : incharge.referenceId;
+    if (status && ['Active', 'Inactive'].includes(status)) incharge.status = status;
+    if (password && String(password).trim()) incharge.password = String(password).trim();
+
+    await incharge.save();
+    res.json({
+      message: 'Transport Incharge updated successfully.',
+      user: {
+        _id: incharge._id,
+        name: incharge.name,
+        email: incharge.email,
+        phone: incharge.phone,
+        referenceId: incharge.referenceId,
+        role: incharge.role,
+        status: incharge.status,
+        collegeId: incharge.collegeId,
+        tenantId: incharge.tenantId
+      }
+    });
+  } catch (error) {
+    res.status(500).json({ message: error.message || 'Failed to update Transport Incharge' });
+  }
+});
+
+router.patch('/driver-incharges/:id/status', protect, authorize('Super Admin', 'Admin'), collegeScope, async (req, res) => {
+  try {
+    const filter = { _id: req.params.id, role: 'DriverIncharge' };
+    if (req.user?.role !== 'Super Admin') {
+      const cid = req.collegeId || req.user?.tenantId || req.user?.collegeId;
+      filter.$or = [{ collegeId: cid }, { tenantId: cid }];
+    }
+    const incharge = await User.findOne(filter).setOptions({ skipTenant: true });
+    if (!incharge) return res.status(404).json({ message: 'Transport Incharge not found' });
+
+    const nextStatus = req.body?.status && ['Active', 'Inactive'].includes(req.body.status)
+      ? req.body.status
+      : (incharge.status === 'Inactive' ? 'Active' : 'Inactive');
+    incharge.status = nextStatus;
+    await incharge.save();
+    res.json({ message: `Transport Incharge marked ${nextStatus}.`, status: nextStatus, _id: incharge._id });
+  } catch (error) {
+    res.status(500).json({ message: error.message || 'Failed to toggle Transport Incharge status' });
   }
 });
 

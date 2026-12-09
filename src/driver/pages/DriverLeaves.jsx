@@ -95,7 +95,7 @@ const DriverLeaves = () => {
       };
 
       await applyLeave(payload);
-      setSuccessMsg('Leave request submitted successfully. Forwarded to Central Admin for approval.');
+      setSuccessMsg('Leave request submitted! Step 1: Sent to Transport Incharge for approval. Step 2: Central Admin gives final approval.');
       setReason('');
       setSubstituteDriver('');
       fetchLeaves();
@@ -161,9 +161,9 @@ const DriverLeaves = () => {
         </div>
 
         <div style={{ background: '#fff', padding: '16px 20px', borderRadius: '14px', border: '1px solid #e2e8f0', borderLeft: '4px solid #f59e0b', boxShadow: '0 2px 4px rgba(0,0,0,0.02)' }}>
-          <div style={{ fontSize: '0.72rem', fontWeight: 800, color: '#d97706', textTransform: 'uppercase' }}>Pending Admin Review</div>
+          <div style={{ fontSize: '0.72rem', fontWeight: 800, color: '#d97706', textTransform: 'uppercase' }}>Pending Approval</div>
           <div style={{ fontSize: '1.6rem', fontWeight: 800, color: '#b45309', margin: '4px 0' }}>{pendingCount}</div>
-          <div style={{ fontSize: '0.75rem', color: '#d97706' }}>Awaiting Admin authorization</div>
+          <div style={{ fontSize: '0.75rem', color: '#d97706' }}>Transport Incharge → Admin</div>
         </div>
 
         <div style={{ background: '#fff', padding: '16px 20px', borderRadius: '14px', border: '1px solid #e2e8f0', borderLeft: '4px solid #10b981', boxShadow: '0 2px 4px rgba(0,0,0,0.02)' }}>
@@ -360,29 +360,43 @@ const DriverLeaves = () => {
                       {/* Status Badge */}
                       {isApproved ? (
                         <span style={{ fontSize: '0.72rem', fontWeight: 800, padding: '4px 10px', borderRadius: '20px', background: '#dcfce7', color: '#15803d', border: '1px solid #bbf7d0', display: 'flex', alignItems: 'center', gap: '4px' }}>
-                          <CheckCircle2 size={12} /> Approved
+                          <CheckCircle2 size={12} /> Approved (Incharge &amp; Admin)
                         </span>
                       ) : isRejected ? (
                         <span style={{ fontSize: '0.72rem', fontWeight: 800, padding: '4px 10px', borderRadius: '20px', background: '#fee2e2', color: '#b91c1c', border: '1px solid #fecaca', display: 'flex', alignItems: 'center', gap: '4px' }}>
                           <XCircle size={12} /> Rejected
                         </span>
+                      ) : status === 'Transport Incharge Approved – Pending Admin Approval' ? (
+                        <span style={{ fontSize: '0.72rem', fontWeight: 800, padding: '4px 10px', borderRadius: '20px', background: '#eff6ff', color: '#1d4ed8', border: '1px solid #bfdbfe', display: 'flex', alignItems: 'center', gap: '4px' }}>
+                          <Clock size={12} /> Incharge Approved • Pending Admin
+                        </span>
                       ) : (
                         <span style={{ fontSize: '0.72rem', fontWeight: 800, padding: '4px 10px', borderRadius: '20px', background: '#fef3c7', color: '#b45309', border: '1px solid #fde68a', display: 'flex', alignItems: 'center', gap: '4px' }}>
-                          <Clock size={12} /> Pending Admin Approval
+                          <Clock size={12} /> Pending Transport Incharge Approval
                         </span>
                       )}
                     </div>
 
                     <div style={{ fontSize: '0.82rem', color: '#475569', background: '#ffffff', padding: '10px 12px', borderRadius: '8px', border: '1px solid #f1f5f9', marginTop: '6px' }}>
                       <div style={{ fontWeight: 600, color: '#334155' }}>{l.reason || l.description}</div>
+                      {!isApproved && !isRejected && status !== 'Transport Incharge Approved – Pending Admin Approval' && (
+                        <div style={{ marginTop: '6px', color: '#b45309', fontSize: '0.74rem', fontWeight: 700, background: '#fffbeb', padding: '5px 8px', borderRadius: '6px', border: '1px solid #fde68a' }}>
+                          Strict Approval Flow: Transport Incharge must approve first, followed by Admin final approval.
+                        </div>
+                      )}
+                      {status === 'Transport Incharge Approved – Pending Admin Approval' && (
+                        <div style={{ marginTop: '6px', color: '#1d4ed8', fontSize: '0.74rem', fontWeight: 700, background: '#eff6ff', padding: '5px 8px', borderRadius: '6px', border: '1px solid #bfdbfe' }}>
+                          Step 1 Complete: Approved by Transport Incharge{l.hodApprovedBy ? ` (${l.hodApprovedBy})` : ''}. Awaiting final Admin approval.
+                        </div>
+                      )}
                       {isRejected && l.rejectionReason && (
                         <div style={{ marginTop: '6px', color: '#dc2626', fontSize: '0.76rem', fontWeight: 700 }}>
-                          Reason for rejection: {l.rejectionReason}
+                          Reason for rejection: {l.rejectionReason}{l.rejectedBy ? ` (by ${l.rejectedBy})` : ''}
                         </div>
                       )}
                       {isApproved && l.approvedBy && (
                         <div style={{ marginTop: '6px', color: '#16a34a', fontSize: '0.74rem', fontWeight: 700 }}>
-                          Authorized by: {l.approvedBy}
+                          Authorized by: {l.hodApprovedBy ? `Transport Incharge (${l.hodApprovedBy}) → ` : ''}Admin ({l.approvedBy})
                         </div>
                       )}
                     </div>

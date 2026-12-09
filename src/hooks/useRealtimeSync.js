@@ -125,10 +125,28 @@ export const useRealtimeSync = (param1, param2 = null) => {
     window.addEventListener('erp-data-updated', handleCustomEvent);
     window.addEventListener('storage', handleStorageEvent);
 
+    // Automatic sync fallback when switching windows/tabs or when Socket.IO is disconnected
+    const handleVisibilityOrFocus = () => {
+      if (document.visibilityState === 'visible' && callbackRef.current) {
+        callbackRef.current({ module: 'sync-focus', action: 'refetch' });
+      }
+    };
+    window.addEventListener('focus', handleVisibilityOrFocus);
+    document.addEventListener('visibilitychange', handleVisibilityOrFocus);
+
+    const pollInterval = setInterval(() => {
+      if (document.visibilityState === 'visible' && (!sharedSocket || !sharedSocket.connected) && callbackRef.current) {
+        callbackRef.current({ module: 'sync-poll', action: 'refetch' });
+      }
+    }, 12000);
+
     return () => {
       socket.off('dataUpdated', handleSocketEvent);
       window.removeEventListener('erp-data-updated', handleCustomEvent);
       window.removeEventListener('storage', handleStorageEvent);
+      window.removeEventListener('focus', handleVisibilityOrFocus);
+      document.removeEventListener('visibilitychange', handleVisibilityOrFocus);
+      clearInterval(pollInterval);
       subscriberCount--;
       // Only disconnect when no components are listening
       if (subscriberCount <= 0 && sharedSocket) {

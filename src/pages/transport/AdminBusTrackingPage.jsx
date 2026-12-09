@@ -10,6 +10,7 @@ import {
   getBusMovementLogs, getBusTrackingStats
 } from '../../api/index';
 import useRealtimeSync, { emitERPDataUpdate } from '../../hooks/useRealtimeSync';
+import { cleanPhoneInput, getMobileValidationError } from '../../utils/validationHelper';
 import './TransportManagement.css';
 
 const AdminBusTrackingPage = () => {
@@ -121,6 +122,11 @@ const AdminBusTrackingPage = () => {
     e.preventDefault();
     if (!busForm.busNumber.trim() || !busForm.ownerName.trim() || !busForm.driverName.trim() || !busForm.contactNumber.trim() || !busForm.route.trim()) {
       showToast('Please fill in all mandatory fields', 'error');
+      return;
+    }
+    const phoneErr = getMobileValidationError(busForm.contactNumber, 'Contact Number', true);
+    if (phoneErr) {
+      showToast(phoneErr, 'error');
       return;
     }
 
@@ -405,24 +411,26 @@ const AdminBusTrackingPage = () => {
 
         {/* Inside Campus (Arrived) */}
         <div style={{
-          background: 'linear-gradient(135deg, #065f46 0%, #047857 100%)',
-          color: '#ffffff',
+          background: 'var(--bg-card, #ffffff)',
+          border: '1px solid var(--border-color, #e2e8f0)',
           borderRadius: '12px',
           padding: '16px',
-          boxShadow: '0 4px 14px rgba(4, 120, 87, 0.25)',
+          boxShadow: '0 2px 4px rgba(0,0,0,0.02)',
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'space-between'
         }}>
           <div>
-            <div style={{ fontSize: '0.82rem', color: '#a7f3d0', fontWeight: 600 }}>Currently Inside Campus</div>
-            <div style={{ fontSize: '1.75rem', fontWeight: 800, color: '#ffffff', margin: '4px 0 2px' }}>
+            <div style={{ fontSize: '0.82rem', color: '#64748b', fontWeight: 600 }}>Currently Inside Campus</div>
+            <div style={{ fontSize: '1.75rem', fontWeight: 800, color: '#0f172a', margin: '4px 0 2px' }}>
               {stats.insideCampus}
             </div>
-            <div style={{ fontSize: '0.78rem', color: '#d1fae5' }}>Active at parking / bay</div>
+            <div style={{ fontSize: '0.78rem', color: '#059669' }}>Active at parking / bay</div>
           </div>
           <div style={{
-            background: 'rgba(255,255,255,0.2)',
+            background: '#ecfdf5',
+            border: '1px solid #a7f3d0',
+            color: '#059669',
             padding: '12px',
             borderRadius: '12px'
           }}>
@@ -432,24 +440,26 @@ const AdminBusTrackingPage = () => {
 
         {/* Departed Today */}
         <div style={{
-          background: 'linear-gradient(135deg, #1e3a8a 0%, #2563eb 100%)',
-          color: '#ffffff',
+          background: 'var(--bg-card, #ffffff)',
+          border: '1px solid var(--border-color, #e2e8f0)',
           borderRadius: '12px',
           padding: '16px',
-          boxShadow: '0 4px 14px rgba(37, 99, 235, 0.25)',
+          boxShadow: '0 2px 4px rgba(0,0,0,0.02)',
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'space-between'
         }}>
           <div>
-            <div style={{ fontSize: '0.82rem', color: '#bfdbfe', fontWeight: 600 }}>Departed Today</div>
-            <div style={{ fontSize: '1.75rem', fontWeight: 800, color: '#ffffff', margin: '4px 0 2px' }}>
+            <div style={{ fontSize: '0.82rem', color: '#64748b', fontWeight: 600 }}>Departed Today</div>
+            <div style={{ fontSize: '1.75rem', fontWeight: 800, color: '#0f172a', margin: '4px 0 2px' }}>
               {stats.departedToday}
             </div>
-            <div style={{ fontSize: '0.78rem', color: '#dbeafe' }}>Exited gate safely</div>
+            <div style={{ fontSize: '0.78rem', color: '#2563eb' }}>Exited gate safely</div>
           </div>
           <div style={{
-            background: 'rgba(255,255,255,0.2)',
+            background: '#eff6ff',
+            border: '1px solid #bfdbfe',
+            color: '#2563eb',
             padding: '12px',
             borderRadius: '12px'
           }}>
@@ -1410,11 +1420,20 @@ const AdminBusTrackingPage = () => {
                     Contact Number *
                   </label>
                   <input
-                    type="text"
+                    type="tel"
+                    maxLength={10}
+                    inputMode="numeric"
+                    pattern="[6-9][0-9]{9}"
                     required
-                    placeholder="e.g. +91 98401 23456"
+                    placeholder="e.g. 9840123456"
                     value={busForm.contactNumber}
-                    onChange={(e) => setBusForm({ ...busForm, contactNumber: e.target.value })}
+                    onChange={(e) => {
+                      let val = cleanPhoneInput(e.target.value);
+                      if (val.length > 0 && !/^[6-9]/.test(val)) {
+                        val = val.replace(/^[^6-9]+/, '');
+                      }
+                      setBusForm({ ...busForm, contactNumber: val });
+                    }}
                     style={{
                       width: '100%',
                       padding: '9px 12px',

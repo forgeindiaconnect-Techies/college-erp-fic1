@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { createPortal } from 'react-dom';
 import { Plus, Search, Edit2, Trash2, X, BookOpen, User, Hash, Percent, Award, Clock } from 'lucide-react';
 import {
   getStaff,
@@ -392,23 +393,27 @@ const SubjectsManagement = () => {
         {!loading && <div className="table-footer">Showing {filtered.length} of {subjects.length} courses</div>}
       </div>
 
-      {modalOpen && (
+      {modalOpen && createPortal(
         <div 
-          className="modal-overlay" 
+          className="modal-overlay erp-ref-modal-overlay" 
           onMouseDown={(e) => {
             if (e.target === e.currentTarget) closeModal();
           }}
         >
           <div 
-            className="modal-card glass-card" 
+            className="modal-card glass-card erp-ref-modal" 
             onMouseDown={e => e.stopPropagation()}
             onClick={e => e.stopPropagation()}
           >
             <div className="modal-header">
-              <h2>{editTarget ? 'Edit Subject Curriculum' : 'Add Subject'}</h2>
-              <button className="btn-icon" onClick={closeModal}><X size={20} /></button>
+              <div>
+                <h2>{editTarget ? 'Edit Subject Curriculum' : 'Add Subject'}</h2>
+                <p>Configure subject curriculum, department mapping, credits, and instructor.</p>
+              </div>
+              <button className="btn-icon" type="button" onClick={closeModal}><X size={20} /></button>
             </div>
             <form onSubmit={handleSubmit} className="modal-form">
+              <div className="modal-body">
               <div className="form-grid">
 
                 <div className="form-group">
@@ -654,6 +659,7 @@ const SubjectsManagement = () => {
                   <input type="number" min="1" max="10" value={form.workload} onChange={e => setForm({ ...form, workload: e.target.value })} />
                 </div>
               </div>
+              </div>
               
               <div className="modal-actions">
                 <button type="button" className="btn-ghost" onClick={closeModal}>Cancel</button>
@@ -661,7 +667,8 @@ const SubjectsManagement = () => {
               </div>
             </form>
           </div>
-        </div>
+        </div>,
+        document.body
       )}
     </div>
   );

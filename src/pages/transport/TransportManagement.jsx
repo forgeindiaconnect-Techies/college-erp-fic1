@@ -1184,15 +1184,12 @@ const TransportManagement = ({ initialTab = 'Dashboard' }) => {
               </button>
             </div>
             <div className="tm-table-container">
-              <table className="tm-table">
+              <table className="tm-table" style={{ width: '100%', tableLayout: 'auto' }}>
                 <thead>
                   <tr>
-                    <th>Complaint ID</th>
-                    <th>Student ID</th>
-                    <th>Name</th>
+                    <th>ID &amp; Reporter</th>
                     <th>Bus / Route</th>
-                    <th>Task/Complaint Type</th>
-                    <th>Description</th>
+                    <th>Task &amp; Description</th>
                     <th>Assigned To</th>
                     <th>Status</th>
                     <th style={{ textAlign: 'center' }}>Actions</th>
@@ -1201,23 +1198,32 @@ const TransportManagement = ({ initialTab = 'Dashboard' }) => {
                 <tbody>
                   {complaints.map(comp => (
                     <tr key={comp._id || comp.complaintId}>
-                      <td style={{ fontFamily: 'monospace', fontSize: '0.78rem' }}>{comp.complaintId}</td>
-                      <td style={{ fontFamily: 'monospace', fontWeight: '700' }}>{comp.studentId}</td>
-                      <td style={{ fontWeight: '600' }}>{comp.name}</td>
-                      <td>
-                        <span className="tm-badge" style={{ background: '#f1f5f9', color: '#334155', marginRight: '4px' }}>Bus: {comp.busNumber || 'N/A'}</span>
-                        <span className="tm-badge tm-badge-route">Route: {comp.routeId || 'N/A'}</span>
+                      <td style={{ whiteSpace: 'normal' }}>
+                        <div style={{ fontFamily: 'monospace', fontSize: '0.75rem', color: '#64748b' }}>{comp.complaintId}</div>
+                        <div style={{ fontWeight: '700', fontSize: '0.84rem', color: '#0f172a' }}>{comp.name}</div>
+                        <div style={{ fontFamily: 'monospace', fontSize: '0.74rem', color: '#475569' }}>{comp.studentId}</div>
                       </td>
-                      <td style={{ fontWeight: '700', fontSize: '0.78rem' }}>{comp.complaintType}</td>
-                      <td style={{ fontSize: '0.84rem', maxWidth: '240px' }}>
-                        <div style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }} title={comp.description}>{comp.description}</div>
+                      <td>
+                        <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-start', gap: '4px' }}>
+                          <span className="tm-badge" style={{ background: '#f1f5f9', color: '#334155', fontSize: '0.72rem' }}>Bus: {comp.busNumber || 'N/A'}</span>
+                          <span className="tm-badge tm-badge-route" style={{ fontSize: '0.72rem' }}>Route: {comp.routeId || 'N/A'}</span>
+                        </div>
+                      </td>
+                      <td style={{ fontSize: '0.82rem', maxWidth: '240px', whiteSpace: 'normal', wordBreak: 'break-word' }}>
+                        <div style={{ fontWeight: '700', fontSize: '0.76rem', color: '#334155', marginBottom: '2px' }}>{comp.complaintType}</div>
+                        <div style={{ color: '#0f172a', lineHeight: 1.35 }} title={comp.description}>{comp.description}</div>
                         {comp.resolutionNote && (
-                          <div style={{ fontSize: '0.72rem', color: '#166534', background: '#dcfce7', padding: '0.15rem 0.4rem', borderRadius: '4px', marginTop: '4px', fontWeight: 600 }}>
+                          <div style={{ fontSize: '0.72rem', color: '#166534', background: '#dcfce7', padding: '0.2rem 0.45rem', borderRadius: '4px', marginTop: '4px', fontWeight: 600, whiteSpace: 'normal', wordBreak: 'break-word', lineHeight: 1.35 }}>
                             Note: {comp.resolutionNote}
                           </div>
                         )}
                       </td>
-                      <td><span style={{ fontWeight: '700', color: '#2563eb' }}>{comp.assignedTo || 'Unassigned'}</span></td>
+                      <td style={{ whiteSpace: 'normal' }}>
+                        <span style={{ fontWeight: '700', color: '#2563eb' }}>{comp.assignedTo || 'Unassigned'}</span>
+                        {comp.assignedBy && (
+                          <div style={{ fontSize: '0.72rem', color: '#64748b', marginTop: '2px' }}>By: {comp.assignedBy}</div>
+                        )}
+                      </td>
                       <td>
                         <span className={`tm-badge ${comp.status === 'Resolved' || comp.status === 'Closed' ? 'tm-badge-paid' :
                           comp.status === 'In Progress' || comp.status === 'Assigned' ? 'tm-badge-route' : 'tm-badge-pending'
@@ -1225,12 +1231,12 @@ const TransportManagement = ({ initialTab = 'Dashboard' }) => {
                           {comp.status}
                         </span>
                       </td>
-                      <td style={{ textAlign: 'center', whiteSpace: 'nowrap' }}>
-                        <div style={{ display: 'inline-flex', alignItems: 'center', gap: '0.35rem' }}>
+                      <td style={{ textAlign: 'center' }}>
+                        <div style={{ display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: '0.35rem', flexWrap: 'wrap' }}>
                           <button
                             type="button"
                             className="tm-btn tm-btn-secondary"
-                            style={{ padding: '0.25rem 0.55rem', fontSize: '0.72rem', fontWeight: 600, display: 'inline-flex', alignItems: 'center', gap: '3px' }}
+                            style={{ padding: '0.25rem 0.5rem', fontSize: '0.72rem', fontWeight: 600, display: 'inline-flex', alignItems: 'center', gap: '3px', whiteSpace: 'nowrap' }}
                             onClick={() => handleOpenAssignComplaint(comp)}
                             title="Assign to Maintenance Team or Transport Officer"
                           >
@@ -1239,17 +1245,17 @@ const TransportManagement = ({ initialTab = 'Dashboard' }) => {
                           <button
                             type="button"
                             className="tm-btn tm-btn-secondary"
-                            style={{ padding: '0.25rem 0.55rem', fontSize: '0.72rem', fontWeight: 600, display: 'inline-flex', alignItems: 'center', gap: '3px' }}
+                            style={{ padding: '0.25rem 0.5rem', fontSize: '0.72rem', fontWeight: 600, display: 'inline-flex', alignItems: 'center', gap: '3px', whiteSpace: 'nowrap' }}
                             onClick={() => handleOpenStatusComplaint(comp)}
                             title="Update Status"
                           >
-                            <Clock size={12} /> Update Status
+                            <Clock size={12} /> Status
                           </button>
                           {comp.status !== 'Resolved' && comp.status !== 'Closed' && (
                             <button
                               type="button"
                               className="tm-btn tm-btn-primary"
-                              style={{ padding: '0.25rem 0.55rem', fontSize: '0.72rem', fontWeight: 600, background: '#16a34a', borderColor: '#16a34a', display: 'inline-flex', alignItems: 'center', gap: '3px' }}
+                              style={{ padding: '0.25rem 0.5rem', fontSize: '0.72rem', fontWeight: 600, background: '#16a34a', borderColor: '#16a34a', display: 'inline-flex', alignItems: 'center', gap: '3px', whiteSpace: 'nowrap' }}
                               onClick={() => handleOpenResolveComplaint(comp)}
                               title="Resolve Complaint"
                             >
@@ -1259,10 +1265,10 @@ const TransportManagement = ({ initialTab = 'Dashboard' }) => {
                           <Link
                             to={`/admin/transport/complaints/${comp.complaintId || comp._id}`}
                             className="tm-btn tm-btn-secondary"
-                            style={{ padding: '0.25rem 0.45rem', fontSize: '0.72rem', display: 'inline-flex', alignItems: 'center' }}
+                            style={{ padding: '0.25rem 0.5rem', fontSize: '0.72rem', fontWeight: 600, display: 'inline-flex', alignItems: 'center', gap: '3px', whiteSpace: 'nowrap', textDecoration: 'none' }}
                             title="View Full Details & Discussion"
                           >
-                            <ExternalLink size={12} />
+                            <ExternalLink size={12} /> View
                           </Link>
                         </div>
                       </td>
@@ -1270,7 +1276,7 @@ const TransportManagement = ({ initialTab = 'Dashboard' }) => {
                   ))}
                   {complaints.length === 0 && (
                     <tr>
-                      <td colSpan="9" style={{ textAlign: 'center', padding: '2rem', color: '#64748b' }}>No driver tasks or complaints logged.</td>
+                      <td colSpan="6" style={{ textAlign: 'center', padding: '2rem', color: '#64748b' }}>No driver tasks or complaints logged.</td>
                     </tr>
                   )}
                 </tbody>

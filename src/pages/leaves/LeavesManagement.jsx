@@ -106,12 +106,6 @@ const LeavesManagement = () => {
 
   // Handle Approve / Reject
   const handleAction = async (id, newStatus) => {
-    const tenantId = sessionStorage.getItem('tenantId') || 'mock_college_id';
-    const updated = leaves.map(l => (l.id === id || l._id === id) ? { ...l, status: newStatus, approvedBy: newStatus === 'Approved' ? 'Central Admin' : l.approvedBy } : l);
-    setLeaves(updated);
-    localStorage.setItem(`erp_leave_requests_${tenantId}`, JSON.stringify(updated));
-    window.dispatchEvent(new Event('storage'));
-
     try {
       const res = await updateLeaveStatus(id, {
         action: newStatus === 'Approved' ? 'approve' : 'reject',
@@ -119,9 +113,11 @@ const LeavesManagement = () => {
         remarks: newStatus === 'Approved' ? 'Final approval confirmed by Central Admin' : 'Declined by Central Admin'
       });
       emitERPDataUpdate(['leaves', 'staffSupportUpdated'], 'updated', res?.data || { id, status: newStatus });
+      await fetchLeaves();
       fetchAttendanceStats();
     } catch (err) {
-      console.warn('Failed to update leave status on server:', err.message);
+      alert(err?.response?.data?.message || 'Failed to update leave status.');
+      fetchLeaves();
     }
   };
 
@@ -152,6 +148,8 @@ const LeavesManagement = () => {
       matchesRole = role === 'Watchman';
     } else if (selectedRoleFilter === 'Driver') {
       matchesRole = role === 'Driver';
+    } else if (selectedRoleFilter === 'DriverIncharge') {
+      matchesRole = role === 'DriverIncharge' || role === 'Transport Incharge';
     } else if (selectedRoleFilter === 'Faculty / Staff') {
       matchesRole = role === 'Staff' || role === 'Faculty';
     } else if (selectedRoleFilter === 'HOD') {
@@ -190,6 +188,13 @@ const LeavesManagement = () => {
       return (
         <span style={{ fontWeight: 800, fontSize: '0.72rem', padding: '3px 9px', borderRadius: '12px', background: '#ecfeff', color: '#0891b2', border: '1px solid #a5f3fc', display: 'inline-flex', alignItems: 'center', gap: '4px' }}>
           <Shield size={12} /> Watchman
+        </span>
+      );
+    }
+    if (role === 'DriverIncharge' || role === 'Transport Incharge') {
+      return (
+        <span style={{ fontWeight: 800, fontSize: '0.72rem', padding: '3px 9px', borderRadius: '12px', background: '#fef3c7', color: '#92400e', border: '1px solid #fde68a', display: 'inline-flex', alignItems: 'center', gap: '4px', whiteSpace: 'nowrap' }}>
+          <Bus size={12} /> Transport Incharge
         </span>
       );
     }
@@ -314,7 +319,7 @@ const LeavesManagement = () => {
         </div>
 
         {/* 6 Real Database KPI Metric Statistics Cards */}
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(170px, 1fr))', gap: '14px' }}>
+        <div className="leaves-kpi-grid">
           
           {/* 1. Total Employees */}
           <div style={{ padding: '14px 18px', borderRadius: '12px', background: '#f8fafc', border: '1px solid #e2e8f0', borderLeft: '4px solid #3b82f6' }}>
@@ -433,6 +438,7 @@ const LeavesManagement = () => {
                 <option value="All">All Applicant Roles</option>
                 <option value="Watchman">Watchman Requests Only</option>
                 <option value="Driver">Driver Requests Only</option>
+                <option value="DriverIncharge">Transport Incharge</option>
                 <option value="Faculty / Staff">Faculty / Staff</option>
                 <option value="HOD">Department HODs</option>
                 <option value="Students">Student Scholars</option>
@@ -440,7 +446,7 @@ const LeavesManagement = () => {
               </select>
             </div>
 
-            <div style={{ display: 'flex', alignItems: 'center', gap: '8px', background: '#f8fafc', border: '1px solid #cbd5e1', borderRadius: '10px', padding: '7px 12px', minWidth: '280px' }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '8px', background: '#f8fafc', border: '1px solid #cbd5e1', borderRadius: '10px', padding: '7px 12px', flex: '1 1 210px', minWidth: '180px', maxWidth: '300px' }}>
               <Search size={16} color="#64748b" />
               <input 
                 type="text" 
@@ -454,31 +460,28 @@ const LeavesManagement = () => {
         </div>
 
         {/* Real-time Institutional Leaves Table */}
-        <div style={{ overflowX: 'auto' }}>
-          <table style={{ width: '100%', minWidth: '880px', borderCollapse: 'separate', borderSpacing: '0 8px' }}>
+        <div className="leaves-table-scroll">
+          <table className="leaves-console-table">
             <thead>
-              <tr style={{ color: '#64748b', fontSize: '0.74rem', textTransform: 'uppercase', letterSpacing: '0.05em' }}>
-                <th style={{ textAlign: 'left', padding: '10px 14px', fontWeight: 800 }}>Employee / Student</th>
-                <th style={{ textAlign: 'left', padding: '10px 14px', fontWeight: 800 }}>Role</th>
-                <th style={{ textAlign: 'left', padding: '10px 14px', fontWeight: 800 }}>ID & College</th>
-                <th style={{ textAlign: 'left', padding: '10px 14px', fontWeight: 800 }}>Department</th>
-                <th style={{ textAlign: 'left', padding: '10px 14px', fontWeight: 800 }}>Leave Category</th>
-                <th style={{ textAlign: 'left', padding: '10px 14px', fontWeight: 800 }}>Dates & Duration</th>
-                <th style={{ textAlign: 'left', padding: '10px 14px', fontWeight: 800 }}>Reason / Description</th>
-                <th style={{ textAlign: 'left', padding: '10px 14px', fontWeight: 800 }}>Status</th>
-                <th style={{ textAlign: 'center', padding: '10px 14px', fontWeight: 800 }}>Actions</th>
+              <tr>
+                <th>Employee / Student</th>
+                <th>Role &amp; Dept</th>
+                <th>Leave &amp; Dates</th>
+                <th>Reason</th>
+                <th>Status</th>
+                <th style={{ textAlign: 'center' }}>Actions</th>
               </tr>
             </thead>
             <tbody>
               {loading ? (
                 Array.from({ length: 3 }).map((_, i) => (
                   <tr key={i}>
-                    <td colSpan={9} style={{ padding: '12px' }}><div className="skeleton" style={{ height: '36px', borderRadius: '8px' }}></div></td>
+                    <td colSpan={6} style={{ padding: '12px' }}><div className="skeleton" style={{ height: '36px', borderRadius: '8px' }}></div></td>
                   </tr>
                 ))
               ) : filtered.length === 0 ? (
                 <tr>
-                  <td colSpan={9} style={{ textAlign: 'center', padding: '48px 20px', background: '#f8fafc', borderRadius: '12px', color: '#94a3b8' }}>
+                  <td colSpan={6} style={{ textAlign: 'center', padding: '48px 20px', background: '#f8fafc', borderRadius: '12px', color: '#94a3b8' }}>
                     <Clock size={36} color="#94a3b8" style={{ marginBottom: '8px' }} />
                     <div style={{ fontWeight: 700, color: '#334155', fontSize: '0.92rem' }}>No leave applications found in this view</div>
                     <p style={{ margin: '4px 0 0', fontSize: '0.8rem' }}>Submitted Watchman, Driver, and Staff requests will appear here with live action controls.</p>
@@ -492,42 +495,43 @@ const LeavesManagement = () => {
                   const college = l.collegeId || 'COL001';
                   const isParent = role === 'Parent' || !!l.parentName || (l.description && l.description.includes('Parent Request'));
                   const status = l.status || 'Pending';
-                  const dept = l.dept || l.department || (role === 'Watchman' ? 'Campus Security & Safety' : role === 'Driver' ? 'Transport Division' : 'General');
+                  const dept = l.dept || l.department || (role === 'Watchman' ? 'Campus Security' : (role === 'Driver' || role === 'DriverIncharge') ? 'Transport' : 'General');
                   const isApproved = status === 'Approved';
                   const isRejected = status === 'Rejected';
                   const isPending = !isApproved && !isRejected && status !== 'Cancelled';
                   const studentName = l.studentName || (isParent && l.description && l.description.match(/Ward:\s*([^|(]+)/i)?.[1]?.trim()) || '';
                   const studentId = l.studentId || (isParent && l.description && l.description.match(/\(([^)]+)\)/)?.[1]?.trim()) || '';
-                  
+
                   return (
                     <tr key={l.id || l._id} style={{ background: '#f8fafc', borderRadius: '10px', boxShadow: '0 1px 2px rgba(0,0,0,0.02)' }}>
-                      
+
                       {/* 1. Applicant Details */}
-                      <td style={{ padding: '12px 14px', borderRadius: '10px 0 0 10px' }}>
+                      <td style={{ borderRadius: '10px 0 0 10px', minWidth: '170px' }}>
                         <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-                          <div style={{ 
-                            width: '36px', 
-                            height: '36px', 
-                            borderRadius: '50%', 
-                            background: role === 'Watchman' ? '#cffafe' : role === 'Driver' ? '#fef3c7' : isParent ? '#d1fae5' : '#e0e7ff', 
-                            display: 'flex', 
-                            alignItems: 'center', 
-                            justifyContent: 'center', 
-                            color: role === 'Watchman' ? '#0891b2' : role === 'Driver' ? '#b45309' : isParent ? '#065f46' : '#4338ca', 
-                            fontWeight: 800, 
-                            fontSize: '0.86rem' 
+                          <div style={{
+                            width: '34px',
+                            height: '34px',
+                            flexShrink: 0,
+                            borderRadius: '50%',
+                            background: role === 'Watchman' ? '#cffafe' : (role === 'Driver' || role === 'DriverIncharge') ? '#fef3c7' : isParent ? '#d1fae5' : '#e0e7ff',
+                            display: 'flex',
+                            alignItems: 'center',
+                            justifyContent: 'center',
+                            color: role === 'Watchman' ? '#0891b2' : (role === 'Driver' || role === 'DriverIncharge') ? '#b45309' : isParent ? '#065f46' : '#4338ca',
+                            fontWeight: 800,
+                            fontSize: '0.84rem'
                           }}>
-                            {role === 'Watchman' ? '🛡️' : role === 'Driver' ? '🚌' : (name.charAt(0).toUpperCase())}
+                            {role === 'Watchman' ? '🛡️' : (role === 'Driver' || role === 'DriverIncharge') ? '🚌' : (name.charAt(0).toUpperCase())}
                           </div>
-                          <div>
-                            <div style={{ fontWeight: 800, color: '#0f172a', fontSize: '0.88rem' }}>
+                          <div style={{ minWidth: 0 }}>
+                            <div style={{ fontWeight: 800, color: '#0f172a', fontSize: '0.86rem', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
                               {isParent ? (l.parentName || name) : name}
                             </div>
                             <div style={{ fontSize: '0.72rem', color: '#64748b' }}>
-                              Submitted: {l.createdAt || l.startDate}
+                              {empId} • {l.createdAt || l.startDate}
                             </div>
                             {isParent && (
-                              <div style={{ fontSize: '0.74rem', color: '#2563eb', fontWeight: 700, marginTop: '2px' }}>
+                              <div style={{ fontSize: '0.72rem', color: '#2563eb', fontWeight: 700, marginTop: '2px' }}>
                                 Ward: {studentName || 'Student'} ({studentId})
                               </div>
                             )}
@@ -535,115 +539,115 @@ const LeavesManagement = () => {
                         </div>
                       </td>
 
-                      {/* 2. Role */}
-                      <td style={{ padding: '12px 14px' }}>
-                        {renderRoleBadge(role, isParent)}
-                      </td>
-
-                      {/* 3. Employee ID & College */}
-                      <td style={{ padding: '12px 14px' }}>
-                        <div style={{ fontWeight: 800, fontSize: '0.82rem', color: '#0f172a' }}>{empId}</div>
-                        <div style={{ fontSize: '0.7rem', color: '#64748b', fontWeight: 600 }}>{college}</div>
-                      </td>
-
-                      {/* 4. Department */}
-                      <td style={{ padding: '12px 14px', fontSize: '0.82rem', color: '#475569', fontWeight: 600 }}>
-                        {dept}
-                      </td>
-
-                      {/* 5. Leave Category */}
-                      <td style={{ padding: '12px 14px', fontWeight: 700, fontSize: '0.84rem', color: '#1e293b' }}>
-                        {l.type || l.leaveType}
-                      </td>
-
-                      {/* 6. Dates & Duration */}
-                      <td style={{ padding: '12px 14px' }}>
-                        <div style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: '0.8rem', color: '#334155', fontWeight: 600 }}>
-                          <Calendar size={13} color="#64748b" />
-                          {l.startDate} to {l.endDate}
+                      {/* 2. Role & Department */}
+                      <td>
+                        <div style={{ marginBottom: '4px' }}>{renderRoleBadge(role, isParent)}</div>
+                        <div style={{ fontSize: '0.74rem', color: '#475569', fontWeight: 600 }}>
+                          {dept} <span style={{ color: '#94a3b8' }}>({college})</span>
                         </div>
-                        {l.daysCount && (
-                          <div style={{ fontSize: '0.72rem', color: '#2563eb', fontWeight: 700, marginTop: '2px' }}>
-                            {l.daysCount} Day{l.daysCount > 1 ? 's' : ''}
-                          </div>
-                        )}
                       </td>
 
-                      {/* 7. Reason / Handover */}
-                      <td style={{ padding: '12px 14px', maxWidth: '220px' }}>
+                      {/* 3. Leave Category & Dates */}
+                      <td style={{ whiteSpace: 'nowrap' }}>
+                        <div style={{ fontWeight: 700, fontSize: '0.82rem', color: '#1e293b', marginBottom: '2px' }}>
+                          {l.type || l.leaveType}
+                        </div>
+                        <div style={{ display: 'flex', alignItems: 'center', gap: '5px', fontSize: '0.76rem', color: '#334155', fontWeight: 600 }}>
+                          <Calendar size={12} color="#64748b" />
+                          {l.startDate} → {l.endDate}
+                          {l.daysCount ? <span style={{ color: '#2563eb', fontWeight: 700 }}>({l.daysCount}d)</span> : null}
+                        </div>
+                      </td>
+
+                      {/* 4. Reason */}
+                      <td style={{ maxWidth: '170px' }}>
                         <div style={{ fontSize: '0.8rem', color: '#475569', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }} title={l.reason || l.description}>
                           <FileText size={13} color="#64748b" style={{ display: 'inline', marginRight: '4px', verticalAlign: 'middle' }} />
                           {l.reason || l.description}
                         </div>
                       </td>
 
-                      {/* 8. Status */}
-                      <td style={{ padding: '12px 14px' }}>
+                      {/* 5. Status */}
+                      <td style={{ whiteSpace: 'nowrap' }}>
                         {isApproved ? (
-                          <span style={{ fontSize: '0.74rem', fontWeight: 800, padding: '4px 10px', borderRadius: '20px', display: 'inline-flex', alignItems: 'center', gap: '4px', background: '#dcfce7', color: '#15803d', border: '1px solid #bbf7d0' }}>
-                            <CheckCircle2 size={13} /> Approved
+                          <span style={{ fontSize: '0.72rem', fontWeight: 800, padding: '4px 9px', borderRadius: '20px', display: 'inline-flex', alignItems: 'center', gap: '4px', background: '#dcfce7', color: '#15803d', border: '1px solid #bbf7d0' }}>
+                            <CheckCircle2 size={12} /> Approved
                           </span>
                         ) : isRejected ? (
-                          <span style={{ fontSize: '0.74rem', fontWeight: 800, padding: '4px 10px', borderRadius: '20px', display: 'inline-flex', alignItems: 'center', gap: '4px', background: '#fee2e2', color: '#b91c1c', border: '1px solid #fecaca' }}>
-                            <AlertCircle size={13} /> Rejected
+                          <span style={{ fontSize: '0.72rem', fontWeight: 800, padding: '4px 9px', borderRadius: '20px', display: 'inline-flex', alignItems: 'center', gap: '4px', background: '#fee2e2', color: '#b91c1c', border: '1px solid #fecaca' }}>
+                            <AlertCircle size={12} /> Rejected
+                          </span>
+                        ) : status === 'Pending Transport Incharge Approval' ? (
+                          <span style={{ fontSize: '0.72rem', fontWeight: 800, padding: '4px 9px', borderRadius: '20px', display: 'inline-flex', alignItems: 'center', gap: '4px', background: '#fffbeb', color: '#b45309', border: '1px solid #fde68a' }}>
+                            <Clock size={12} /> Awaiting Transport Incharge
+                          </span>
+                        ) : status === 'Transport Incharge Approved – Pending Admin Approval' ? (
+                          <span style={{ fontSize: '0.72rem', fontWeight: 800, padding: '4px 9px', borderRadius: '20px', display: 'inline-flex', alignItems: 'center', gap: '4px', background: '#eff6ff', color: '#1d4ed8', border: '1px solid #bfdbfe' }}>
+                            <Clock size={12} /> Incharge Approved
                           </span>
                         ) : status === 'Pending Admin Approval' ? (
-                          <span style={{ fontSize: '0.74rem', fontWeight: 800, padding: '4px 10px', borderRadius: '20px', display: 'inline-flex', alignItems: 'center', gap: '4px', background: '#fdf4ff', color: '#86198f', border: '1px solid #f5d0fe' }}>
-                            <Clock size={13} /> Pending Admin Review
+                          <span style={{ fontSize: '0.72rem', fontWeight: 800, padding: '4px 9px', borderRadius: '20px', display: 'inline-flex', alignItems: 'center', gap: '4px', background: '#fdf4ff', color: '#86198f', border: '1px solid #f5d0fe' }}>
+                            <Clock size={12} /> Pending Admin
                           </span>
                         ) : status === 'HOD Approved – Pending Admin Approval' ? (
-                          <span style={{ fontSize: '0.74rem', fontWeight: 800, padding: '4px 10px', borderRadius: '20px', display: 'inline-flex', alignItems: 'center', gap: '4px', background: '#eff6ff', color: '#1d4ed8', border: '1px solid #bfdbfe' }}>
-                            <Clock size={13} /> HOD Approved – Awaiting Admin
+                          <span style={{ fontSize: '0.72rem', fontWeight: 800, padding: '4px 9px', borderRadius: '20px', display: 'inline-flex', alignItems: 'center', gap: '4px', background: '#eff6ff', color: '#1d4ed8', border: '1px solid #bfdbfe' }}>
+                            <Clock size={12} /> HOD Approved
                           </span>
                         ) : (
-                          <span style={{ fontSize: '0.74rem', fontWeight: 800, padding: '4px 10px', borderRadius: '20px', display: 'inline-flex', alignItems: 'center', gap: '4px', background: '#fef3c7', color: '#b45309', border: '1px solid #fde68a' }}>
-                            <Clock size={13} /> Pending Review
+                          <span style={{ fontSize: '0.72rem', fontWeight: 800, padding: '4px 9px', borderRadius: '20px', display: 'inline-flex', alignItems: 'center', gap: '4px', background: '#fef3c7', color: '#b45309', border: '1px solid #fde68a' }}>
+                            <Clock size={12} /> Pending
                           </span>
                         )}
                       </td>
 
-                      {/* 9. Action Buttons */}
-                      <td style={{ padding: '12px 14px', borderRadius: '0 10px 10px 0', textAlign: 'center' }}>
+                      {/* 6. Action Buttons */}
+                      <td style={{ borderRadius: '0 10px 10px 0', textAlign: 'center', whiteSpace: 'nowrap' }}>
                         {isPending ? (
-                          <div style={{ display: 'flex', gap: '6px', justifyContent: 'center' }}>
-                            <button 
+                          role === 'Driver' && status === 'Pending Transport Incharge Approval' ? (
+                            <span style={{ fontSize: '0.72rem', fontWeight: 700, color: '#b45309', background: '#fffbeb', padding: '4px 8px', borderRadius: '6px', border: '1px solid #fde68a', display: 'inline-block' }}>
+                              Transport Incharge Must Approve First
+                            </span>
+                          ) : (
+                          <div style={{ display: 'inline-flex', gap: '6px', justifyContent: 'center' }}>
+                            <button
                               onClick={() => handleAction(l.id || l._id, 'Approved')}
                               style={{
-                                padding: '6px 12px',
-                                borderRadius: '8px',
+                                padding: '5px 10px',
+                                borderRadius: '7px',
                                 border: 'none',
                                 background: '#16a34a',
                                 color: '#ffffff',
                                 fontWeight: 800,
-                                fontSize: '0.76rem',
+                                fontSize: '0.74rem',
                                 cursor: 'pointer',
-                                display: 'flex',
+                                display: 'inline-flex',
                                 alignItems: 'center',
                                 gap: '4px',
-                                boxShadow: '0 2px 4px rgba(22,163,74,0.2)'
+                                boxShadow: '0 1px 3px rgba(22,163,74,0.2)'
                               }}
                             >
-                              <Check size={13} /> Approve
+                              <Check size={12} /> Approve
                             </button>
-                            <button 
+                            <button
                               onClick={() => handleAction(l.id || l._id, 'Rejected')}
                               style={{
-                                padding: '6px 12px',
-                                borderRadius: '8px',
+                                padding: '5px 10px',
+                                borderRadius: '7px',
                                 border: '1px solid #fecaca',
                                 background: '#fef2f2',
                                 color: '#dc2626',
                                 fontWeight: 800,
-                                fontSize: '0.76rem',
+                                fontSize: '0.74rem',
                                 cursor: 'pointer',
-                                display: 'flex',
+                                display: 'inline-flex',
                                 alignItems: 'center',
                                 gap: '4px'
                               }}
                             >
-                              <X size={13} /> Reject
+                              <X size={12} /> Reject
                             </button>
                           </div>
+                          )
                         ) : (
                           <span style={{ fontSize: '0.74rem', fontWeight: 700, color: isApproved ? '#15803d' : '#b91c1c' }}>
                             {isApproved ? `Approved by ${l.approvedBy || 'Admin'}` : (l.rejectionReason || 'Declined')}

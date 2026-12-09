@@ -146,6 +146,13 @@ router.post('/login', async (req, res) => {
       }
     }
 
+    if (user.status === 'Inactive') {
+      return res.status(403).json({
+        success: false,
+        message: 'Your account has been deactivated. Please contact your institution administrator.'
+      });
+    }
+
     // 3. Password Check
     if (await user.matchPassword(password)) {
       // Mobile Application RBAC: Only Staff, Student, Driver, Watchman, Parent are permitted

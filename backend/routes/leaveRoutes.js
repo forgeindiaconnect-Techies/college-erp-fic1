@@ -352,6 +352,12 @@ router.get('/', async (req, res) => {
         query.$and = [{ $or: query.$or }, { $or: parentFilter }];
         delete query.$or;
       }
+    } else if (role === 'driverincharge' || role === 'transport incharge') {
+      query.$and = [
+        { $or: query.$or },
+        { role: { $in: ['Driver', 'driver', 'DriverIncharge', 'driverincharge', 'Transport Incharge'] } }
+      ];
+      delete query.$or;
     } else if (role === 'hod' && req.user.department) {
       const deptPattern = new RegExp(req.user.department.trim(), 'i');
       query.$and = [
@@ -460,7 +466,16 @@ router.post('/', async (req, res) => {
       requestType: 'Leave',
       startDate: sDate,
       endDate: eDate,
-      status: { $in: ['Pending', 'Pending HOD Approval', 'Pending Admin Approval', 'HOD Approved – Pending Admin Approval'] },
+      status: {
+        $in: [
+          'Pending',
+          'Pending HOD Approval',
+          'Pending Transport Incharge Approval',
+          'Pending Admin Approval',
+          'HOD Approved – Pending Admin Approval',
+          'Transport Incharge Approved – Pending Admin Approval'
+        ]
+      },
       $or: [
         { staffName: applicantName },
         ...(req.user?.referenceId ? [{ staffId: req.user.referenceId }] : []),
@@ -488,9 +503,12 @@ router.post('/', async (req, res) => {
     } else if (normRole === 'hod') {
       initialStatus = 'Pending Admin Approval';
       initialNote = `HOD leave application submitted (${leaveCategory}). Forwarded directly to Admin for approval.`;
-    } else if (normRole === 'watchman' || normRole === 'driver') {
+    } else if (normRole === 'driver') {
+      initialStatus = 'Pending Transport Incharge Approval';
+      initialNote = `Driver leave application submitted (${leaveCategory}). Awaiting Transport Incharge approval first.`;
+    } else if (normRole === 'watchman' || normRole === 'driverincharge' || normRole === 'transport incharge') {
       initialStatus = 'Pending Admin Approval';
-      initialNote = `${applicantRole} leave application submitted (${leaveCategory}). Awaiting Central Admin approval.`;
+      initialNote = `${applicantRole === 'DriverIncharge' ? 'Transport Incharge' : applicantRole} leave application submitted (${leaveCategory}). Awaiting Central Admin approval.`;
     } else if (normRole === 'student') {
       initialStatus = 'Pending HOD Approval';
       initialNote = `Student leave application submitted (${leaveCategory}). Awaiting Department HOD review.`;
@@ -532,15 +550,23 @@ router.post('/', async (req, res) => {
     // If HOD or Parent -> Notify Admin
     try {
       let targetRoles = ['HOD'];
-      if (initialStatus === 'Pending Admin Approval') {
+      let targetLink = '/hod/leaves';
+      let notifTitle = 'New Leave (HOD Action Required)';
+      if (initialStatus === 'Pending Transport Incharge Approval') {
+        targetRoles = ['DriverIncharge'];
+        targetLink = '/driver-incharge/leaves';
+        notifTitle = 'New Driver Leave (Transport Incharge Action Required)';
+      } else if (initialStatus === 'Pending Admin Approval') {
         targetRoles = ['Admin', 'Principal', 'Superadmin'];
+        targetLink = '/admin/leaves';
+        notifTitle = 'New Leave (Admin Action Required)';
       }
       await new Notification({
         targetRoles,
-        title: initialStatus === 'Pending Admin Approval' ? 'New Leave (Admin Action Required)' : 'New Leave (HOD Action Required)',
+        title: notifTitle,
         message: `${applicantName} (${applicantDept}) applied for ${leaveCategory} (${sDate} to ${eDate}). Status: ${initialStatus}.`,
         type: 'Info',
-        link: initialStatus === 'Pending Admin Approval' ? '/admin/leaves' : '/hod/leaves',
+        link: targetLink,
         collegeId: tenantId,
         tenantId: tenantId
       }).save();
@@ -566,6 +592,7 @@ const handleStatusUpdate = async (req, res) => {
     const userRole = normalizeRole(req.user?.role);
     const isAdmin = ['admin', 'superadmin', 'super admin', 'sub admin', 'principal'].includes(userRole);
     const isHOD = userRole === 'hod';
+    const isDriverIncharge = ['driverincharge', 'transport incharge'].includes(userRole);
     const reviewerName = req.user?.name || req.user?.role || 'Authority';
     const todayStr = new Date().toISOString().split('T')[0];
 
@@ -582,6 +609,7 @@ const handleStatusUpdate = async (req, res) => {
       action === 'approve' ||
       status === 'Approved' ||
       status === 'HOD Approved – Pending Admin Approval' ||
+      status === 'Transport Incharge Approved – Pending Admin Approval' ||
       (status && String(status).toLowerCase().includes('approve'))
     ) {
       isApproving = true;
@@ -696,10 +724,83 @@ const handleStatusUpdate = async (req, res) => {
       }
 
     // ─────────────────────────────────────────────────────────────
-    // 2. ADMIN / PRINCIPAL PERMISSION RULES (Final Approver)
+    // 2. TRANSPORT INCHARGE PERMISSION RULES (Driver Leaves Step 1)
+    // ─────────────────────────────────────────────────────────────
+    } else if (isDriverIncharge) {
+      if (applicantRole !== 'driver') {
+        return res.status(403).json({
+          success: false,
+          message: 'Permission Denied: Transport Incharge can only review Driver leave requests.'
+        });
+      }
+
+      if (isApproving) {
+        if (leave.status === 'Approved' || leave.status === 'Transport Incharge Approved – Pending Admin Approval') {
+          return res.status(400).json({ success: false, message: 'Leave request is already approved by Transport Incharge.' });
+        }
+
+        leave.status = 'Transport Incharge Approved – Pending Admin Approval';
+        leave.hodApprovedBy = reviewerName;
+        leave.hodApprovedAt = new Date();
+        const note = remarks || `Approved by Transport Incharge (${reviewerName}). Forwarded to Admin for final confirmation.`;
+        leave.timeline = leave.timeline || [];
+        leave.timeline.push({ date: todayStr, text: note });
+
+        try {
+          await new Notification({
+            targetRoles: ['Admin', 'Principal', 'Superadmin'],
+            title: 'Driver Leave Pending Admin Confirmation',
+            message: `Transport Incharge ${reviewerName} approved ${leave.staffName}'s leave. Final Admin authorization required.`,
+            type: 'Info',
+            link: '/admin/leaves',
+            collegeId: leave.collegeId,
+            tenantId: leave.collegeId
+          }).save();
+        } catch {}
+
+        try {
+          await new Notification({
+            targetUsers: [leave.staffId].filter(Boolean),
+            title: 'Transport Incharge Approved Leave',
+            message: `Your leave request has been approved by Transport Incharge (${reviewerName}) and forwarded to Admin for final review.`,
+            type: 'Info',
+            link: '/driver/leaves',
+            collegeId: leave.collegeId,
+            tenantId: leave.collegeId
+          }).save();
+        } catch {}
+      } else if (isRejecting) {
+        leave.status = 'Rejected';
+        leave.rejectedBy = reviewerName;
+        leave.rejectionReason = remarks || reason || 'Declined by Transport Incharge';
+        const note = remarks || `Rejected by Transport Incharge (${reviewerName}): ${leave.rejectionReason}`;
+        leave.timeline = leave.timeline || [];
+        leave.timeline.push({ date: todayStr, text: note });
+
+        try {
+          await new Notification({
+            targetUsers: [leave.staffId].filter(Boolean),
+            title: 'Leave Request Rejected by Transport Incharge',
+            message: `Your leave request for ${leave.startDate} was rejected by Transport Incharge (${reviewerName}). Reason: ${leave.rejectionReason}`,
+            type: 'Warning',
+            link: '/driver/leaves',
+            collegeId: leave.collegeId,
+            tenantId: leave.collegeId
+          }).save();
+        } catch {}
+      }
+
+    // ─────────────────────────────────────────────────────────────
+    // 3. ADMIN / PRINCIPAL PERMISSION RULES (Final Approver)
     // ─────────────────────────────────────────────────────────────
     } else if (isAdmin) {
       if (isApproving) {
+        if (applicantRole === 'driver' && leave.status === 'Pending Transport Incharge Approval') {
+          return res.status(403).json({
+            success: false,
+            message: 'Strict Workflow: Transport Incharge must approve this Driver leave request first before Admin final approval.'
+          });
+        }
         // Staff or Student leave: Only after Admin confirms approval should it receive final Approved status
         leave.status = 'Approved';
         leave.approvedBy = reviewerName || 'Admin Office';

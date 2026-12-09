@@ -74,6 +74,12 @@ const transportDriverSchema = new mongoose.Schema({
   trainingDate: { type: Date },
   nextTrainingDue: { type: Date },
 
+  // Creator & Tenant Tracking
+  createdBy: { type: mongoose.Schema.Types.ObjectId, ref: 'User', default: null },
+  createdByName: { type: String, trim: true, default: '' },
+  createdByRole: { type: String, trim: true, default: '' },
+  createdByEmployeeId: { type: String, trim: true, default: '' },
+
   // HR Links (Placeholders for 9, 10, 11)
   attendanceRef: { type: mongoose.Schema.Types.ObjectId, ref: 'Attendance' },
   payrollRef: { type: mongoose.Schema.Types.ObjectId, ref: 'Payroll' },
