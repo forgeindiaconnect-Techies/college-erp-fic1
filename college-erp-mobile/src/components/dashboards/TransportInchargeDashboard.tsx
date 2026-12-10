@@ -2,7 +2,9 @@ import React, { useState, useEffect, useCallback, useMemo } from 'react';
 import {
   ActivityIndicator,
   Alert,
+  KeyboardAvoidingView,
   Modal,
+  Platform,
   RefreshControl,
   ScrollView,
   StyleSheet,
@@ -470,7 +472,10 @@ export default function TransportInchargeDashboard({ user, onLogout }: Props) {
   };
 
   return (
-    <View style={styles.container}>
+    <KeyboardAvoidingView
+      style={styles.container}
+      behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
+    >
       <View style={styles.header}>
         <TouchableOpacity style={styles.menuBtn} onPress={() => setMenuOpen(true)}>
           <Text style={styles.menuBtnText}>☰</Text>
@@ -499,6 +504,7 @@ export default function TransportInchargeDashboard({ user, onLogout }: Props) {
       <ScrollView
         style={styles.scroll}
         contentContainerStyle={styles.scrollContent}
+        keyboardShouldPersistTaps="handled"
         refreshControl={<RefreshControl refreshing={refreshing} onRefresh={() => loadAll(true)} />}
       >
         {renderContent()}
@@ -541,7 +547,7 @@ export default function TransportInchargeDashboard({ user, onLogout }: Props) {
           </View>
         </View>
       </Modal>
-    </View>
+    </KeyboardAvoidingView>
   );
 }
 

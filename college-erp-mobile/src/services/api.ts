@@ -304,12 +304,10 @@ export async function loginUser(
     headers: {
       'Content-Type': 'application/json',
       Accept: 'application/json',
-      'X-Client-Platform': 'mobile',
     },
     body: JSON.stringify({
       email: email.trim(),
       password: password.trim(),
-      clientType: 'mobile',
     }),
   });
 
@@ -397,6 +395,28 @@ export async function loginUser(
       localStorage.removeItem('active_role');
       localStorage.removeItem('role');
     } catch {}
+  }
+
+  if (!data.token) {
+    throw new Error(data.message || 'Authentication failed: No access token received.');
+  }
+
+  const normalizedRole = (data.role || '').trim().toLowerCase();
+  const ALLOWED_MOBILE_ROLES = [
+    'student',
+    'staff',
+    'parent',
+    'driver',
+    'watchman',
+    'security',
+    'hod',
+    'driverincharge',
+    'transport incharge',
+  ];
+  if (!ALLOWED_MOBILE_ROLES.includes(normalizedRole)) {
+    throw new Error(
+      `Access Denied: The College ERP Mobile Application is accessible strictly to Student, Staff, Parent, Driver, Watchman, HOD, and Transport Incharge roles. Your account role (${data.role}) must use the Web Portal.`
+    );
   }
 
   await storage.setItem('mobile_erp_token', data.token);

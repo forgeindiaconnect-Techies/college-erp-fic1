@@ -2,7 +2,9 @@ import React, { useState, useEffect, useCallback, useMemo } from 'react';
 import {
   ActivityIndicator,
   Alert,
+  KeyboardAvoidingView,
   Modal,
+  Platform,
   RefreshControl,
   ScrollView,
   StyleSheet,
@@ -547,7 +549,10 @@ export default function HodDashboard({ user, onLogout }: Props) {
   };
 
   return (
-    <View style={styles.container}>
+    <KeyboardAvoidingView
+      style={styles.container}
+      behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
+    >
       {/* Top Bar */}
       <View style={styles.header}>
         <TouchableOpacity style={styles.menuBtn} onPress={() => setMenuOpen(true)}>
@@ -583,6 +588,7 @@ export default function HodDashboard({ user, onLogout }: Props) {
       <ScrollView
         style={styles.scroll}
         contentContainerStyle={styles.scrollContent}
+        keyboardShouldPersistTaps="handled"
         refreshControl={<RefreshControl refreshing={refreshing} onRefresh={() => loadAll(true)} />}
       >
         {renderContent()}
@@ -645,7 +651,7 @@ export default function HodDashboard({ user, onLogout }: Props) {
           </View>
         </View>
       </Modal>
-    </View>
+    </KeyboardAvoidingView>
   );
 }
 

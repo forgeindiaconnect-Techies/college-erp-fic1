@@ -3378,5 +3378,71 @@ tbody tr:hover td {
   background: linear-gradient(135deg, #4338ca, #3730a3) !important;
 }
 
+/* ==========================================================================
+   UNIVERSAL CROSS-DEVICE RESPONSIVE FOUNDATION (320px -> 1920px+)
+   ========================================================================== */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html, body, #root {
+  max-width: 100%;
+  overflow-x: hidden;
+}
+
+.layout-container,
+.main-wrapper,
+.main-content,
+.glass-card,
+.wmn-card,
+.tm-panel,
+.table-wrapper,
+.table-container,
+.tm-table-container {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.table-wrapper,
+.table-container,
+.tm-table-container {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+img, svg, video, canvas {
+  max-width: 100%;
+  height: auto;
+}
+
+/* Tablet & Small Laptop (<= 1023px) */
+@media (max-width: 1023px) {
+  .main-content {
+    padding: 1rem !important;
+  }
+  .page-header {
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+}
+
+/* Mobile (<= 600px) */
+@media (max-width: 600px) {
+  .main-content {
+    padding: 0.75rem !important;
+  }
+  .erp-ref-modal {
+    width: calc(100vw - 20px) !important;
+    max-width: calc(100vw - 20px) !important;
+    max-height: 90dvh !important;
+  }
+  .form-grid,
+  .sm-summary-row,
+  .mgmt-kpi-grid,
+  .mgmt-kpi-grid-4 {
+    grid-template-columns: 1fr !important;
+  }
+}
+
 
 
