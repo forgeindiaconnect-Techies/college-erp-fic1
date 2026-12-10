@@ -335,10 +335,10 @@ export default function MobileApp() {
       if (!user.role) {
         throw new Error('Authenticated account does not have a designated campus role. Please contact administration.');
       }
-      const MOBILE_ALLOWED_ROLES = ['Staff', 'Student', 'Driver', 'Watchman', 'Parent', 'Super Admin', 'Admin'];
+      const MOBILE_ALLOWED_ROLES = ['Staff', 'Student', 'Driver', 'Watchman', 'Parent', 'HOD', 'DriverIncharge', 'Transport Incharge', 'Super Admin', 'Admin'];
       if (!MOBILE_ALLOWED_ROLES.map(r => r.toLowerCase()).includes(user.role.toLowerCase())) {
         await logoutUser();
-        throw new Error(`Access Denied: The Mobile Application is strictly restricted to Staff, Student, Driver, Watchman, Parent, and Super Admin accounts. Your role (${user.role}) is not authorized on mobile. Please log in via the Web Portal.`);
+        throw new Error(`Access Denied: The Mobile Application is strictly restricted to Student, Staff, Parent, Driver, Watchman, HOD, and Transport Incharge accounts. Your role (${user.role}) is not authorized on mobile. Please log in via the Web Portal.`);
       }
 
       // 3. Set authenticated state (triggers automatic role-based navigation)

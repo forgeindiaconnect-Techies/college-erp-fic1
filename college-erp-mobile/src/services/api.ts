@@ -238,13 +238,12 @@ export async function testApiConnection(testUrl?: string): Promise<{ ok: boolean
 /**
  * Universal fetch connecting reliably to backend
  */
-async function fetchWithFailover(
+export async function fetchWithFailover(
   path: string,
-  init: RequestInit,
+  init: RequestInit = {},
 ): Promise<Response> {
   const primaryUrl = await getApiBaseUrl();
   const cleanPath = path.replace(/^\/+/, '');
-  init.headers = { ...init.headers, 'X-Client-Platform': 'mobile' };
 
   try {
     const controller = new AbortController();
@@ -368,10 +367,10 @@ export async function loginUser(
     throw new Error('Authentication error: The server response is missing a valid security token or role.');
   }
 
-  // Strict Mobile Role Verification: only Staff, Student, Driver, Watchman, Parent are allowed
-  const MOBILE_ALLOWED_ROLES = ['Staff', 'Student', 'Driver', 'Watchman', 'Parent'];
+  // Strict Mobile Role Verification: only Staff, Student, Driver, Watchman, Parent, HOD, Transport Incharge are allowed
+  const MOBILE_ALLOWED_ROLES = ['Staff', 'Student', 'Driver', 'Watchman', 'Parent', 'HOD', 'DriverIncharge', 'Transport Incharge'];
   if (!MOBILE_ALLOWED_ROLES.includes(data.role)) {
-    throw new Error(`Access Denied: The College ERP Mobile Application is strictly restricted to Staff, Student, Driver, Watchman, and Parent accounts. Your role (${data.role}) must log in using the Web Portal.`);
+    throw new Error(`Access Denied: The College ERP Mobile Application is strictly restricted to Staff, Student, Driver, Watchman, Parent, HOD, and Transport Incharge accounts. Your role (${data.role}) must log in using the Web Portal.`);
   }
 
   // Purge any stale tokens before writing new credentials
