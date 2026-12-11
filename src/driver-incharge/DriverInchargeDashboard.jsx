@@ -191,8 +191,8 @@ const DriverInchargeDashboard = ({ defaultSection = 'dashboard' }) => {
       );
       return {
         ...d,
-        assignedRouteName: assignedRoute?.name || assignedRoute?.routeId || 'Unassigned',
-        assignedVehicleName: assignedVehicle?.vehicleNumber || assignedVehicle?.regNo || assignedRoute?.vehicle || 'Unassigned'
+        assignedRouteName: assignedRoute?.name || assignedRoute?.routeId || d.assignedRoute || 'Unassigned',
+        assignedVehicleName: assignedVehicle?.vehicleNumber || assignedVehicle?.regNo || assignedRoute?.vehicle || d.assignedVehicle || 'Unassigned'
       };
     });
   }, [drivers, routes, vehicles]);
@@ -1705,6 +1705,8 @@ const DriverInchargeDashboard = ({ defaultSection = 'dashboard' }) => {
       <DriverFormModal
         open={driverModalOpen}
         initialDriver={editDriverTarget}
+        vehicles={vehicles}
+        routes={routes}
         onClose={closeDriverModal}
         onSuccess={() => {
           loadData();

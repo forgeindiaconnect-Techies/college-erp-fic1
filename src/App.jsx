@@ -641,7 +641,8 @@ function App() {
             {/* ── HOD ROUTES ── */}
             <Route path="/hod" element={<HodGuard><GlobalLockdown><HodLayout /></GlobalLockdown></HodGuard>}>
               <Route index element={<HodDashboard />} />
-              <Route path="students"      element={<HodStudents />} />
+              <Route path="students"      element={<StudentRegistration />} />
+              <Route path="student-registration" element={<StudentRegistration />} />
               <Route path="staff"         element={<HodStaff />} />
               <Route path="attendance"    element={<AttendanceManagement />} />
               <Route path="marks"         element={<HodMarks />} />

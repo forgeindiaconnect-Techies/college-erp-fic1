@@ -163,6 +163,9 @@ export default function HodDashboard({ user, onLogout }: Props) {
   const [supportStatusFilter, setSupportStatusFilter] = useState<string>('All');
   const [assignStatusFilter, setAssignStatusFilter] = useState<string>('All');
   const [leaveTabFilter, setLeaveTabFilter] = useState<'All' | 'Pending' | 'Approved' | 'Rejected'>('All');
+  const [parcelTypeFilter, setParcelTypeFilter] = useState<'All' | 'Delivery' | 'Parcel'>('All');
+  const [parcelStatusFilter, setParcelStatusFilter] = useState<'All' | 'Pending Collection' | 'Collected'>('All');
+  const [collectingParcelId, setCollectingParcelId] = useState<string | null>(null);
   const [viewingAssignment, setViewingAssignment] = useState<any>(null);
   const [assignSubs, setAssignSubs] = useState<any[]>([]);
   const [assignSubsLoading, setAssignSubsLoading] = useState(false);
@@ -239,7 +242,7 @@ export default function HodDashboard({ user, onLogout }: Props) {
         safeGet('/placement/interviews'), safeGet('/placement/selections'),
         safeGet('/library/books'), safeGet('/library/transactions'), safeGet('/library/my-transactions'),
         safeGet('/library/return-requests'),
-        safeGet('/parcels'), safeGet('/substitutions'), safeGet('/salaries/my'), safeGet('/faculty-allocation'),
+        safeGet('/parcels?my=true'), safeGet('/substitutions'), safeGet('/salaries/my'), safeGet('/faculty-allocation'),
         safeGet('/hod-support'),
       ]);
 
@@ -1613,22 +1616,6 @@ export default function HodDashboard({ user, onLogout }: Props) {
           </View>
         );
       }
-      case 'parcels':
-        return parcels.length === 0 ? renderEmpty('No gate deliveries found.') : parcels.map((p, idx) => (
-          <View key={p._id || idx} style={styles.whiteCard}>
-            <View style={styles.rowBetween}>
-              <Text style={styles.itemTitle}>{p.recipientName || p.title || 'Parcel'}</Text>
-              <Text style={p.status === 'Collected' ? styles.pillGreen : styles.pillAmber}>{p.status || 'At Gate'}</Text>
-            </View>
-            {p._id && p.status !== 'Collected' && (
-              <View style={styles.actionRow}>
-                <TouchableOpacity style={styles.approveBtn} onPress={() => handleCollectParcel(p._id)}>
-                  <Text style={styles.whiteBtnText}>Mark Collected</Text>
-                </TouchableOpacity>
-              </View>
-            )}
-          </View>
-        ));
       case 'payroll':
         return salaries.length === 0 ? renderEmpty('No payroll records found.') : salaries.slice(0, 20).map((s, idx) => {
           const basic = Number(s.basicPay || 0);
@@ -1696,6 +1683,148 @@ export default function HodDashboard({ user, onLogout }: Props) {
             ))}
           </View>
         );
+      case 'parcels': {
+        const isPendingParcel = (p: any) => {
+          const st = String(p.status || '').trim().toLowerCase();
+          return st !== 'collected' && st !== 'handed over' && st !== 'delivered';
+        };
+        const pendingCnt = parcels.filter(isPendingParcel).length;
+        const collectedCnt = parcels.length - pendingCnt;
+        const filteredParcels = parcels.filter((p) => {
+          const pType = p.type || 'Parcel';
+          const matchType = parcelTypeFilter === 'All' || pType === parcelTypeFilter;
+          const pending = isPendingParcel(p);
+          const matchStatus = parcelStatusFilter === 'All' || (parcelStatusFilter === 'Pending Collection' ? pending : !pending);
+          const matchQ = !q || `${p.parcelId || ''} ${p.trackingNumber || ''} ${p.deliveryCompany || ''} ${p.senderName || ''} ${p.parcelDetails || ''} ${p.gate || ''}`.toLowerCase().includes(q);
+          return matchType && matchStatus && matchQ;
+        });
+
+        const handleConfirmParcelCollection = async (parcel: any) => {
+          const id = parcel._id || parcel.id;
+          if (!id) return;
+          try {
+            setCollectingParcelId(id);
+            await apiFetch(`/parcels/${id}/collect`, {
+              method: 'PATCH',
+              body: JSON.stringify({ collectedBy: user.name || 'HOD' }),
+            });
+            Alert.alert('Confirmed', 'Collection confirmed! Security gate ledger has been updated.');
+            loadAll(true);
+          } catch (err: any) {
+            Alert.alert('Error', err?.message || 'Failed to confirm collection.');
+          } finally {
+            setCollectingParcelId(null);
+          }
+        };
+
+        return (
+          <View style={{ gap: 10 }}>
+            <View style={[styles.whiteCard, { backgroundColor: '#EFF6FF', borderColor: '#BFDBFE', gap: 6 }]}>
+              <Text style={{ fontSize: 10, fontWeight: '800', color: '#1D4ED8', letterSpacing: 0.6 }}>INSTITUTION LOGISTICS &amp; GATE DESK</Text>
+              <Text style={styles.sectionTitle}>📦 My Deliveries &amp; Parcels</Text>
+              <Text style={styles.mutedText}>
+                Track and acknowledge incoming courier deliveries, food drops, and packages received for {user.name} ({user.department || 'Department'}) at the campus security gate.
+              </Text>
+            </View>
+
+            <View style={styles.whiteCard}>
+              <View style={styles.statBar}>
+                <View style={styles.statCell}>
+                  <Text style={[styles.statVal, { color: '#2563EB' }]}>{parcels.length}</Text>
+                  <Text style={styles.statLbl}>ASSIGNED</Text>
+                </View>
+                <View style={styles.statCell}>
+                  <Text style={[styles.statVal, { color: '#D97706' }]}>{pendingCnt}</Text>
+                  <Text style={styles.statLbl}>READY</Text>
+                </View>
+                <View style={styles.statCell}>
+                  <Text style={[styles.statVal, { color: '#059669' }]}>{collectedCnt}</Text>
+                  <Text style={styles.statLbl}>COLLECTED</Text>
+                </View>
+              </View>
+            </View>
+
+            <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: 6 }}>
+              {(['All', 'Delivery', 'Parcel'] as const).map((t) => {
+                const active = parcelTypeFilter === t;
+                return (
+                  <TouchableOpacity
+                    key={t}
+                    style={[styles.pillBlue, { paddingHorizontal: 11, paddingVertical: 7, backgroundColor: active ? '#0F172A' : '#FFFFFF', borderWidth: 1, borderColor: active ? '#0F172A' : '#CBD5E1' }]}
+                    onPress={() => setParcelTypeFilter(t)}
+                  >
+                    <Text style={{ fontSize: 11, fontWeight: '700', color: active ? '#FFFFFF' : '#334155' }}>
+                      {t === 'All' ? 'All Types' : t === 'Delivery' ? '🚚 Deliveries' : '📦 Parcels'}
+                    </Text>
+                  </TouchableOpacity>
+                );
+              })}
+              {(['All', 'Pending Collection', 'Collected'] as const).map((st) => {
+                const active = parcelStatusFilter === st;
+                return (
+                  <TouchableOpacity
+                    key={st}
+                    style={[styles.pillBlue, { paddingHorizontal: 11, paddingVertical: 7, backgroundColor: active ? '#2563EB' : '#FFFFFF', borderWidth: 1, borderColor: active ? '#2563EB' : '#CBD5E1' }]}
+                    onPress={() => setParcelStatusFilter(st)}
+                  >
+                    <Text style={{ fontSize: 11, fontWeight: '700', color: active ? '#FFFFFF' : '#334155' }}>
+                      {st === 'All' ? 'All Status' : st}
+                    </Text>
+                  </TouchableOpacity>
+                );
+              })}
+            </ScrollView>
+
+            {filteredParcels.length === 0 ? renderEmpty('No deliveries or parcels found at security gate.') : filteredParcels.map((p, idx) => {
+              const pending = isPendingParcel(p);
+              const receivedAt = p.createdAt ? new Date(p.createdAt).toLocaleString([], { day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' }) : '—';
+              const isBusy = collectingParcelId === (p._id || p.id);
+              return (
+                <View key={p._id || p.parcelId || idx} style={[styles.whiteCard, { gap: 10 }]}>
+                  <View style={styles.rowBetween}>
+                    <View style={{ flex: 1 }}>
+                      <Text style={styles.itemTitle}>
+                        {p.type === 'Delivery' ? '🚚' : '📦'} {p.deliveryCompany || p.senderName || 'Campus Delivery'}
+                      </Text>
+                      <Text style={{ fontSize: 11, color: '#64748B', fontFamily: 'monospace', marginTop: 2 }}>
+                        {p.parcelId || p.trackingNumber || 'LOG'}
+                      </Text>
+                    </View>
+                    <Text style={pending ? styles.pillAmber : styles.pillGreen}>
+                      {pending ? 'Pending Collection' : (p.status || 'Collected')}
+                    </Text>
+                  </View>
+
+                  <View style={{ flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'space-between', gap: 8 }}>
+                    <View style={{ width: '48.5%', backgroundColor: '#F8FAFC', borderRadius: 10, padding: 9, borderWidth: 1, borderColor: '#E2E8F0' }}>
+                      <Text style={{ fontSize: 10, fontWeight: '700', color: '#64748B', textTransform: 'uppercase' }}>Gate Location</Text>
+                      <Text style={{ fontSize: 12, fontWeight: '700', color: '#0F172A', marginTop: 2 }}>📍 {p.gate || 'Main Gate'}</Text>
+                    </View>
+                    <View style={{ width: '48.5%', backgroundColor: '#F8FAFC', borderRadius: 10, padding: 9, borderWidth: 1, borderColor: '#E2E8F0' }}>
+                      <Text style={{ fontSize: 10, fontWeight: '700', color: '#64748B', textTransform: 'uppercase' }}>Received At</Text>
+                      <Text style={{ fontSize: 12, fontWeight: '700', color: '#0F172A', marginTop: 2 }}>{receivedAt}</Text>
+                    </View>
+                    <View style={{ width: '100%', backgroundColor: '#F8FAFC', borderRadius: 10, padding: 9, borderWidth: 1, borderColor: '#E2E8F0' }}>
+                      <Text style={{ fontSize: 10, fontWeight: '700', color: '#64748B', textTransform: 'uppercase' }}>Package / Notes</Text>
+                      <Text style={{ fontSize: 12, color: '#334155', marginTop: 2 }}>{p.parcelDetails || p.notes || p.senderName || '—'}</Text>
+                    </View>
+                  </View>
+
+                  {pending && (
+                    <TouchableOpacity
+                      style={[styles.approveBtn, isBusy && { opacity: 0.6 }]}
+                      disabled={isBusy}
+                      onPress={() => handleConfirmParcelCollection(p)}
+                    >
+                      <Text style={styles.whiteBtnText}>{isBusy ? 'Confirming...' : '✓ Confirm Collection'}</Text>
+                    </TouchableOpacity>
+                  )}
+                </View>
+              );
+            })}
+          </View>
+        );
+      }
       case 'support': {
         const filteredTickets = tickets.filter((t) => {
           const st = String(t.status || 'Submitted');
@@ -1999,7 +2128,7 @@ export default function HodDashboard({ user, onLogout }: Props) {
                 </View>
                 <TextInput
                   style={styles.searchInput}
-                  placeholder="Search records..."
+                  placeholder={activeModule === 'parcels' ? 'Search tracking #, courier, item, gate...' : 'Search records...'}
                   value={search}
                   onChangeText={setSearch}
                   placeholderTextColor="#94A3B8"

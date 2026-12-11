@@ -92,19 +92,24 @@ export default function TransportInchargeDashboard({ user, onLogout }: Props) {
   const [savingDriver, setSavingDriver] = useState(false);
 
   const [vehicleModal, setVehicleModal] = useState(false);
-  const [vehicleForm, setVehicleForm] = useState({ vehicleNumber: '', model: '', driver: '' });
+  const [vehicleForm, setVehicleForm] = useState({ vehicleNumber: '', model: 'College Bus', capacity: '50', driver: '' });
 
   const [routeModal, setRouteModal] = useState(false);
-  const [routeForm, setRouteForm] = useState({ name: '', routeId: '', vehicle: '', driver: '' });
+  const [routeForm, setRouteForm] = useState({ name: '', routeId: '', vehicle: '', driver: '', points: '' });
 
   const [tripModal, setTripModal] = useState(false);
   const [tripForm, setTripForm] = useState({ routeId: '', vehicleNumber: '', tripType: 'Morning' });
 
   const [taskModal, setTaskModal] = useState(false);
-  const [taskForm, setTaskForm] = useState({ description: '', assignedTo: '', busNumber: '' });
+  const [taskForm, setTaskForm] = useState({ description: '', assignedTo: '', assignedDriverId: '', busNumber: '', complaintType: 'Route Duty', priority: 'Medium' });
+  const [selectedTaskChat, setSelectedTaskChat] = useState<any | null>(null);
+  const [taskReplyText, setTaskReplyText] = useState('');
+  const [assignTaskTarget, setAssignTaskTarget] = useState<any | null>(null);
 
   const [leaveModal, setLeaveModal] = useState(false);
   const [leaveForm, setLeaveForm] = useState({ type: 'Casual Leave', startDate: '', endDate: '', reason: '' });
+  const [attendanceDate, setAttendanceDate] = useState(() => new Date().toISOString().split('T')[0]);
+  const [leaveFilter, setLeaveFilter] = useState<'All' | 'Pending' | 'Approved' | 'Rejected'>('All');
 
   const initials = useMemo(() => {
     const parts = (user.name || 'TI').trim().split(/\s+/);
@@ -153,9 +158,10 @@ export default function TransportInchargeDashboard({ user, onLogout }: Props) {
       };
       setApiError(null);
 
+      const todayIso = new Date().toISOString().split('T')[0];
       const [drv, veh, rt, busesNew, busesOld, busLogsRes, trp, att, lv, cmp] = await Promise.all([
         safeGet('/transport/drivers'), safeGet('/transport/vehicles'), safeGet('/transport/routes'),
-        safeGet('/buses'), safeGet('/college-buses'), safeGet('/buses/logs'),
+        safeGet('/buses'), safeGet('/college-buses'), safeGet(`/buses/logs?date=${todayIso}`),
         safeGet('/transport/trips'), safeGet('/transport/attendance'),
         safeGet('/leaves'), safeGet('/transport/complaints'),
       ]);
@@ -175,8 +181,18 @@ export default function TransportInchargeDashboard({ user, onLogout }: Props) {
 
       const mergedRt = [...rt];
       buses.forEach((b: any) => {
-        if (b.routeName && !mergedRt.some((r) => r.name === b.routeName)) {
-          mergedRt.push({ _id: b._id, routeId: b.busCode || 'BUS', name: b.routeName, vehicle: b.busNumber || '—', driver: b.driverName || 'Unassigned' });
+        const rName = b.route || b.routeName;
+        if (rName && !mergedRt.some((r) => String(r.name || '').toLowerCase() === String(rName).toLowerCase())) {
+          mergedRt.push({
+            _id: b._id,
+            routeId: b.busNumber || b.busCode || 'BUS',
+            name: rName,
+            vehicle: b.busNumber || '—',
+            driver: b.driverName || 'Unassigned',
+            capacity: b.capacity || 50,
+            occupied: 0,
+            points: [],
+          });
         }
       });
       setRoutes(mergedRt);
@@ -212,6 +228,10 @@ export default function TransportInchargeDashboard({ user, onLogout }: Props) {
       Alert.alert('Validation', 'Driving License must be 10–16 characters (e.g. TN0120200012345).');
       return;
     }
+    if (!drvForm.password.trim() || drvForm.password.trim().length < 4) {
+      Alert.alert('Validation', 'Portal password (at least 4 characters) is required for driver login.');
+      return;
+    }
     try {
       setSavingDriver(true);
       await apiFetch('/transport/drivers', {
@@ -223,7 +243,7 @@ export default function TransportInchargeDashboard({ user, onLogout }: Props) {
           license: cleanLicense,
           licenseExpiryDate: drvForm.licenseExpiryDate.trim() || undefined,
           experience: drvForm.experience.trim() || '1 Year',
-          password: drvForm.password.trim() || '123456',
+          password: drvForm.password.trim(),
           status: 'Active',
         }),
       });
@@ -238,14 +258,26 @@ export default function TransportInchargeDashboard({ user, onLogout }: Props) {
     }
   };
 
-  const handleMarkAttendance = async (driver: any, status: 'Present' | 'Absent') => {
+  const handleMarkAttendance = async (driver: any, status: 'Present' | 'Absent' | 'Leave', isCheckOut = false) => {
     try {
-      const today = new Date().toISOString().split('T')[0];
+      const targetDate = attendanceDate || new Date().toISOString().split('T')[0];
+      const existing = attendance.find(
+        (a) => (a.driverId === driver.driverId || a.driverId === driver._id || a.displayDriverId === driver.driverId) &&
+               String(a.date || '').slice(0, 10) === targetDate
+      );
+      const nowTime = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
       await apiFetch('/transport/attendance', {
         method: 'POST',
-        body: JSON.stringify({ driverId: driver.driverId || driver._id, driverName: driver.name, date: today, status }),
+        body: JSON.stringify({
+          driverId: driver.driverId || driver._id,
+          driverName: driver.name,
+          date: targetDate,
+          status: isCheckOut ? (existing?.status || 'Present') : status,
+          checkInTime: isCheckOut ? (existing?.checkInTime || nowTime) : (status === 'Present' ? (existing?.checkInTime || nowTime) : ''),
+          checkOutTime: isCheckOut ? nowTime : (existing?.checkOutTime || ''),
+        }),
       });
-      Alert.alert('Saved', `${driver.name} marked ${status} for ${today}.`);
+      Alert.alert('Saved', isCheckOut ? `${driver.name} checked out at ${nowTime}.` : `${driver.name} marked ${status} for ${targetDate}.`);
       loadAll(true);
     } catch (err: any) {
       Alert.alert('Error', err?.message || 'Failed to mark attendance.');
@@ -294,13 +326,14 @@ export default function TransportInchargeDashboard({ user, onLogout }: Props) {
         body: JSON.stringify({
           vehicleNumber: vehicleForm.vehicleNumber.trim().toUpperCase(),
           model: vehicleForm.model.trim() || 'College Bus',
+          capacity: Number(vehicleForm.capacity) || 50,
           driver: vehicleForm.driver.trim() || 'Unassigned',
           status: 'Active',
         }),
       });
       setVehicleModal(false);
-      setVehicleForm({ vehicleNumber: '', model: '', driver: '' });
-      Alert.alert('Success', 'Vehicle added.');
+      setVehicleForm({ vehicleNumber: '', model: 'College Bus', capacity: '50', driver: '' });
+      Alert.alert('Success', 'Vehicle added & assigned.');
       loadAll(true);
     } catch (err: any) {
       Alert.alert('Error', err?.message || 'Failed to add vehicle.');
@@ -317,14 +350,15 @@ export default function TransportInchargeDashboard({ user, onLogout }: Props) {
         method: 'POST',
         body: JSON.stringify({
           name: routeForm.name.trim(),
-          routeId: routeForm.routeId.trim() || `RT-${Date.now().toString().slice(-4)}`,
+          routeId: routeForm.routeId.trim() || undefined,
           vehicle: routeForm.vehicle.trim() || 'Unassigned',
           driver: routeForm.driver.trim() || 'Unassigned',
+          points: routeForm.points ? routeForm.points.split(',').map((s) => s.trim()).filter(Boolean) : [],
         }),
       });
       setRouteModal(false);
-      setRouteForm({ name: '', routeId: '', vehicle: '', driver: '' });
-      Alert.alert('Success', 'Route added.');
+      setRouteForm({ name: '', routeId: '', vehicle: '', driver: '', points: '' });
+      Alert.alert('Success', 'Route allocated.');
       loadAll(true);
     } catch (err: any) {
       Alert.alert('Error', err?.message || 'Failed to add route.');
@@ -357,7 +391,7 @@ export default function TransportInchargeDashboard({ user, onLogout }: Props) {
 
   const handleAddTask = async () => {
     if (!taskForm.description.trim()) {
-      Alert.alert('Validation', 'Task description is required.');
+      Alert.alert('Validation', 'Task instructions are required.');
       return;
     }
     try {
@@ -366,12 +400,19 @@ export default function TransportInchargeDashboard({ user, onLogout }: Props) {
         body: JSON.stringify({
           description: taskForm.description.trim(),
           assignedTo: taskForm.assignedTo.trim() || 'Unassigned',
+          assignedDriverId: taskForm.assignedDriverId || '',
           busNumber: taskForm.busNumber.trim(),
+          complaintType: taskForm.complaintType || 'Route Duty',
+          priority: taskForm.priority || 'Medium',
+          assignedBy: user.name || 'Transport Incharge',
+          assignedByRole: 'Transport Incharge',
+          name: user.name || 'Transport Incharge',
+          reporterType: 'Transport Incharge',
           status: 'Assigned',
         }),
       });
       setTaskModal(false);
-      setTaskForm({ description: '', assignedTo: '', busNumber: '' });
+      setTaskForm({ description: '', assignedTo: '', assignedDriverId: '', busNumber: '', complaintType: 'Route Duty', priority: 'Medium' });
       Alert.alert('Success', 'Driver task assigned.');
       loadAll(true);
     } catch (err: any) {
@@ -379,16 +420,60 @@ export default function TransportInchargeDashboard({ user, onLogout }: Props) {
     }
   };
 
-  const handleResolveTask = async (id: string) => {
+  const handleUpdateTaskStatus = async (id: string, nextStatus: 'In Progress' | 'Closed') => {
     try {
       await apiFetch(`/transport/complaints/${id}`, {
-        method: 'PATCH',
-        body: JSON.stringify({ status: 'Resolved' }),
+        method: 'PUT',
+        body: JSON.stringify({ status: nextStatus }),
       });
-      Alert.alert('Success', 'Task marked as resolved.');
+      Alert.alert('Updated', `Task marked as ${nextStatus === 'Closed' ? 'Resolved' : nextStatus}.`);
       loadAll(true);
     } catch (err: any) {
       Alert.alert('Error', err?.message || 'Failed to update task.');
+    }
+  };
+
+  const handleAssignDriverToTask = async (task: any, drv: any) => {
+    try {
+      await apiFetch(`/transport/complaints/${task._id}`, {
+        method: 'PUT',
+        body: JSON.stringify({
+          assignedTo: drv.name,
+          assignedDriverId: drv.driverId || drv._id,
+          status: task.status === 'Pending' || !task.status ? 'Assigned' : task.status,
+        }),
+      });
+      setAssignTaskTarget(null);
+      Alert.alert('Assigned', `Task assigned to ${drv.name}.`);
+      loadAll(true);
+    } catch (err: any) {
+      Alert.alert('Error', err?.message || 'Failed to assign driver.');
+    }
+  };
+
+  const handleSendTaskReply = async () => {
+    if (!selectedTaskChat?._id || !taskReplyText.trim()) return;
+    try {
+      const updated = await apiFetch(`/transport/complaints/${selectedTaskChat._id}/reply`, {
+        method: 'POST',
+        body: JSON.stringify({
+          sender: user.name || 'Transport Incharge',
+          role: 'Transport Incharge',
+          message: taskReplyText.trim(),
+        }),
+      });
+      setTaskReplyText('');
+      if (updated && updated._id) {
+        setSelectedTaskChat(updated);
+      } else {
+        setSelectedTaskChat((prev: any) => prev ? {
+          ...prev,
+          replies: [...(prev.replies || []), { sender: user.name || 'Transport Incharge', role: 'Transport Incharge', message: taskReplyText.trim(), timestamp: new Date().toISOString() }],
+        } : null);
+      }
+      loadAll(true);
+    } catch (err: any) {
+      Alert.alert('Error', err?.message || 'Failed to send reply.');
     }
   };
 
@@ -677,6 +762,7 @@ export default function TransportInchargeDashboard({ user, onLogout }: Props) {
         const getBusRoute = (b: any) => b.route || b.routeName || '—';
         const getBusPhone = (b: any) => b.contactNumber || b.driverPhone || '';
         const formatGateTime = (val: any) => (val ? new Date(val).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) : '—');
+        const formatGateDate = (val: any) => (val ? new Date(val).toLocaleDateString() : '');
 
         const insideCount = collegeBuses.filter((b) => getBusStatus(b) === 'Inside Campus').length;
         const departedCount = collegeBuses.filter((b) => getBusStatus(b) === 'Departed').length;
@@ -700,6 +786,7 @@ export default function TransportInchargeDashboard({ user, onLogout }: Props) {
               body: JSON.stringify({
                 busNumber: busForm.busNumber.trim().toUpperCase(),
                 ownerName: 'College',
+                collegeName: 'Main Campus',
                 capacity: Number(busForm.capacity) || 50,
                 driverName: busForm.driverName.trim() || 'Unassigned',
                 contactNumber: busForm.driverPhone.trim() || '9999999999',
@@ -725,6 +812,14 @@ export default function TransportInchargeDashboard({ user, onLogout }: Props) {
           }
         };
 
+        const renderInfoTile = (label: string, value: string, sub?: string, accent?: string) => (
+          <View style={{ width: '48.5%', backgroundColor: '#F8FAFC', borderRadius: 10, padding: 9, borderWidth: 1, borderColor: '#E2E8F0' }}>
+            <Text style={{ fontSize: 10, fontWeight: '700', color: '#64748B', textTransform: 'uppercase', letterSpacing: 0.4 }}>{label}</Text>
+            <Text style={{ fontSize: 13, fontWeight: '700', color: accent || '#0F172A', marginTop: 2 }} numberOfLines={1}>{value}</Text>
+            {!!sub && <Text style={{ fontSize: 11, color: '#475569', marginTop: 1 }} numberOfLines={1}>{sub}</Text>}
+          </View>
+        );
+
         return (
           <View style={{ gap: 10 }}>
             <TouchableOpacity style={styles.primaryBtn} onPress={() => setBusModal(true)}>
@@ -747,7 +842,7 @@ export default function TransportInchargeDashboard({ user, onLogout }: Props) {
                 </View>
                 <View style={styles.statCell}>
                   <Text style={[styles.statVal, { color: '#D97706' }]}>{notArrivedCount}</Text>
-                  <Text style={styles.statLbl}>EN ROUTE</Text>
+                  <Text style={styles.statLbl}>NOT ARRIVED</Text>
                 </View>
               </View>
             </View>
@@ -792,24 +887,43 @@ export default function TransportInchargeDashboard({ user, onLogout }: Props) {
                   const st = getBusStatus(b);
                   const routeLabel = getBusRoute(b);
                   const phone = getBusPhone(b);
+                  const arrival = b.todayArrival || b.lastEntryTime;
+                  const departure = b.todayDeparture || b.lastExitTime;
+                  const stay = b.todayDuration && b.todayDuration !== '-' ? b.todayDuration : '—';
+                  const guard = b.entryWatchmanName || 'Gate Security';
                   return (
-                    <View key={b._id || idx} style={styles.whiteCard}>
+                    <View key={b._id || idx} style={[styles.whiteCard, { gap: 10 }]}>
                       <View style={styles.rowBetween}>
                         <View style={{ flex: 1 }}>
                           <Text style={styles.itemTitle}>🚍 {b.busNumber || b.vehicleNumber}</Text>
-                          <Text style={styles.mutedText}>{b.capacity || 50} Seats • 📍 {routeLabel}</Text>
+                          <Text style={styles.mutedText}>{b.capacity || 50} Seats • {b.ownerName || 'College'}</Text>
                         </View>
-                        <Text style={st === 'Inside Campus' ? styles.pillGreen : st === 'Departed' ? styles.pillBlue : styles.pillAmber}>{st}</Text>
+                        <Text style={st === 'Inside Campus' ? styles.pillGreen : st === 'Departed' ? styles.pillBlue : styles.pillAmber}>
+                          {st === 'Inside Campus' ? 'Arrived (Inside)' : st}
+                        </Text>
                       </View>
-                      <Text style={styles.mutedText}>
-                        🏢 {b.ownerName || 'College'} • {b.collegeName || b.collegeId || 'Main Campus'}
-                      </Text>
-                      <Text style={styles.mutedText}>
-                        👤 {b.driverName || 'Unassigned'}{phone ? ` • 📞 ${phone}` : ''}
-                      </Text>
-                      <Text style={styles.mutedText}>
-                        🕒 Arrival: {formatGateTime(b.lastEntryTime)} • Departure: {formatGateTime(b.lastExitTime)}
-                      </Text>
+
+                      <View style={{ flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'space-between', gap: 8 }}>
+                        {renderInfoTile('Owner & Campus', b.ownerName || 'College', b.collegeName || b.collegeId || 'Main Campus')}
+                        {renderInfoTile('Assigned Route', `📍 ${routeLabel}`, `${b.capacity || 50} Passengers`, '#0F172A')}
+                        {renderInfoTile('Driver & Contact', b.driverName || 'Unassigned', phone ? `📞 ${phone}` : 'No phone', '#1D4ED8')}
+                        {renderInfoTile('Campus Stay', stay, `🛡️ ${guard}`, st === 'Inside Campus' ? '#047857' : '#0F172A')}
+                        {renderInfoTile('Arrival Time', formatGateTime(arrival), formatGateDate(arrival) || 'Not arrived', arrival ? '#047857' : '#64748B')}
+                        {renderInfoTile('Departure Time', formatGateTime(departure), formatGateDate(departure) || 'Still inside / pending', departure ? '#1D4ED8' : '#64748B')}
+                        {(b.todayLog?.odometerReading || b.todayLog?.studentCount != null || b.todayLog?.notes) && (
+                          <View style={{ width: '100%', backgroundColor: '#EFF6FF', borderRadius: 10, padding: 9, borderWidth: 1, borderColor: '#BFDBFE' }}>
+                            <Text style={{ fontSize: 10, fontWeight: '700', color: '#1E40AF', textTransform: 'uppercase' }}>Watchman Gate Log</Text>
+                            <Text style={{ fontSize: 12, fontWeight: '700', color: '#0F172A', marginTop: 2 }}>
+                              {[
+                                b.todayLog?.odometerReading ? `🛣️ ${b.todayLog.odometerReading}` : '',
+                                b.todayLog?.studentCount != null ? `👥 ${b.todayLog.studentCount} Students` : '',
+                              ].filter(Boolean).join(' • ') || 'Recorded'}
+                            </Text>
+                            {!!b.todayLog?.notes && <Text style={{ fontSize: 11, color: '#334155', marginTop: 2 }}>📝 {b.todayLog.notes}</Text>}
+                          </View>
+                        )}
+                      </View>
+
                       {b._id && (
                         <View style={styles.actionRow}>
                           <TouchableOpacity style={styles.approveBtn} onPress={() => handleGateAction(b._id, 'entry')}>
@@ -829,33 +943,64 @@ export default function TransportInchargeDashboard({ user, onLogout }: Props) {
             {busTab === 'fleet' && (
               filteredBuses.length === 0 ? renderEmpty('No college buses registered.') : filteredBuses.map((b, idx) => {
                 const phone = getBusPhone(b);
+                const fleetStatus = b.status || 'Active';
                 return (
-                  <View key={b._id || idx} style={styles.whiteCard}>
+                  <View key={b._id || idx} style={[styles.whiteCard, { gap: 10 }]}>
                     <View style={styles.rowBetween}>
-                      <Text style={styles.itemTitle}>🚍 {b.busNumber || b.vehicleNumber}</Text>
-                      <Text style={styles.pillGreen}>{b.capacity || 50} Seats</Text>
+                      <View style={{ flex: 1 }}>
+                        <Text style={styles.itemTitle}>🚍 {b.busNumber || b.vehicleNumber}</Text>
+                        <Text style={styles.mutedText}>{b.capacity || 50} Passengers • {b.collegeName || b.collegeId || 'Main Campus'}</Text>
+                      </View>
+                      <Text style={fleetStatus === 'Active' ? styles.pillGreen : styles.pillAmber}>{fleetStatus}</Text>
                     </View>
-                    <Text style={styles.mutedText}>📍 Route: {getBusRoute(b)} • 🏢 {b.ownerName || 'College'}</Text>
-                    <Text style={styles.mutedText}>👤 Driver: {b.driverName || 'Unassigned'}{phone ? ` • 📞 ${phone}` : ''}</Text>
+                    <View style={{ flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'space-between', gap: 8 }}>
+                      {renderInfoTile('Owner Name', b.ownerName || 'College', b.collegeName || 'Main Campus')}
+                      {renderInfoTile('Assigned Route', `📍 ${getBusRoute(b)}`, `${b.capacity || 50} Seats`)}
+                      {renderInfoTile('Driver Name', b.driverName || 'Unassigned', 'Assigned Driver')}
+                      {renderInfoTile('Contact Number', phone || '—', 'Driver Mobile', '#2563EB')}
+                    </View>
                   </View>
                 );
               })
             )}
 
             {busTab === 'history' && (
-              busLogs.length === 0 ? renderEmpty('No gate entry/exit logs recorded today.') : busLogs.slice(0, 30).map((lg, idx) => (
-                <View key={lg._id || idx} style={styles.whiteCard}>
-                  <View style={styles.rowBetween}>
-                    <Text style={styles.itemTitle}>🚍 {lg.busNumber || lg.bus?.busNumber || 'Bus'}</Text>
-                    <Text style={lg.action === 'entry' || lg.type === 'Entry' ? styles.pillGreen : styles.pillBlue}>
-                      {lg.action || lg.type || 'Logged'}
-                    </Text>
+              busLogs.length === 0 ? renderEmpty('No gate entry/exit logs recorded today.') : busLogs.slice(0, 30).map((lg, idx) => {
+                const lgStatus = lg.status || lg.action || lg.type || 'Arrived';
+                const isIn = String(lgStatus).toLowerCase().includes('arriv') || String(lgStatus).toLowerCase() === 'entry';
+                return (
+                  <View key={lg._id || lg.movementId || idx} style={[styles.whiteCard, { gap: 10 }]}>
+                    <View style={styles.rowBetween}>
+                      <View style={{ flex: 1 }}>
+                        <Text style={styles.itemTitle}>🚍 {lg.busNumber || lg.bus?.busNumber || 'Bus'}</Text>
+                        <Text style={{ fontSize: 11, color: '#64748B', fontFamily: 'monospace', marginTop: 2 }}>
+                          {lg.movementId || `LOG-${idx + 1}`}
+                        </Text>
+                      </View>
+                      <Text style={isIn ? styles.pillGreen : styles.pillBlue}>{lgStatus}</Text>
+                    </View>
+                    <View style={{ flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'space-between', gap: 8 }}>
+                      {renderInfoTile('Driver & Owner', lg.driverName || 'Unassigned', lg.ownerName || 'College')}
+                      {renderInfoTile('Route', `📍 ${lg.route || lg.routeName || '—'}`, lg.durationFormatted || '—')}
+                      {renderInfoTile('Arrival Time', formatGateTime(lg.entryTime || lg.timestamp || lg.createdAt), formatGateDate(lg.entryTime || lg.createdAt), '#047857')}
+                      {renderInfoTile('Departure Time', formatGateTime(lg.exitTime), `🛡️ ${lg.entryWatchmanName || 'Gate Security'}`, lg.exitTime ? '#1D4ED8' : '#64748B')}
+                      {(lg.odometerReading || lg.exitOdometerReading || lg.studentCount != null || lg.notes) && (
+                        <View style={{ width: '100%', backgroundColor: '#EFF6FF', borderRadius: 10, padding: 9, borderWidth: 1, borderColor: '#BFDBFE' }}>
+                          <Text style={{ fontSize: 10, fontWeight: '700', color: '#1E40AF', textTransform: 'uppercase' }}>Gate Metrics & Notes</Text>
+                          <Text style={{ fontSize: 12, fontWeight: '700', color: '#0F172A', marginTop: 2 }}>
+                            {[
+                              lg.odometerReading ? `🛣️ IN: ${lg.odometerReading}` : '',
+                              lg.exitOdometerReading ? `OUT: ${lg.exitOdometerReading}` : '',
+                              lg.studentCount != null ? `👥 ${lg.studentCount} Students` : '',
+                            ].filter(Boolean).join(' • ') || 'Recorded'}
+                          </Text>
+                          {!!lg.notes && <Text style={{ fontSize: 11, color: '#334155', marginTop: 2 }}>📝 {lg.notes}</Text>}
+                        </View>
+                      )}
+                    </View>
                   </View>
-                  <Text style={styles.mutedText}>
-                    📅 {lg.timestamp || lg.createdAt ? new Date(lg.timestamp || lg.createdAt).toLocaleString() : '—'}
-                  </Text>
-                </View>
-              ))
+                );
+              })
             )}
 
             <Modal visible={busModal} transparent animationType="fade" onRequestClose={() => setBusModal(false)}>
@@ -880,16 +1025,35 @@ export default function TransportInchargeDashboard({ user, onLogout }: Props) {
       case 'vehicles':
         return (
           <View style={{ gap: 10 }}>
-            <TouchableOpacity style={styles.primaryBtn} onPress={() => setVehicleModal(true)}>
-              <Text style={styles.whiteBtnText}>+ Add Vehicle</Text>
-            </TouchableOpacity>
+            <View style={[styles.whiteCard, { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 10 }]}>
+              <View style={{ flex: 1 }}>
+                <Text style={styles.sectionTitle}>Fleet Vehicles ({vehicles.length})</Text>
+                <Text style={styles.mutedText}>Assign vehicles to college drivers or add a new bus.</Text>
+              </View>
+              <TouchableOpacity style={[styles.primaryBtn, { paddingHorizontal: 14, paddingVertical: 10 }]} onPress={() => setVehicleModal(true)}>
+                <Text style={styles.whiteBtnText}>+ Add / Assign</Text>
+              </TouchableOpacity>
+            </View>
             {vehicles.length === 0 ? renderEmpty('No vehicles found.') : vehicles.map((v, idx) => (
-              <View key={v._id || idx} style={styles.whiteCard}>
+              <View key={v._id || idx} style={[styles.whiteCard, { gap: 10 }]}>
                 <View style={styles.rowBetween}>
-                  <Text style={styles.itemTitle}>{v.vehicleNumber || v.regNo}</Text>
+                  <Text style={styles.itemTitle}>🚌 {v.vehicleNumber || v.regNo}</Text>
                   <Text style={styles.pillGreen}>{v.status || 'Active'}</Text>
                 </View>
-                <Text style={styles.mutedText}>{v.model || 'College Bus'} • Driver: {v.driver || 'Unassigned'}</Text>
+                <View style={{ flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'space-between', gap: 8 }}>
+                  <View style={{ width: '48.5%', backgroundColor: '#F8FAFC', borderRadius: 10, padding: 9, borderWidth: 1, borderColor: '#E2E8F0' }}>
+                    <Text style={{ fontSize: 10, fontWeight: '700', color: '#64748B', textTransform: 'uppercase' }}>Model / Type</Text>
+                    <Text style={{ fontSize: 13, fontWeight: '700', color: '#0F172A', marginTop: 2 }}>{v.model || v.type || 'College Bus'}</Text>
+                  </View>
+                  <View style={{ width: '48.5%', backgroundColor: '#F8FAFC', borderRadius: 10, padding: 9, borderWidth: 1, borderColor: '#E2E8F0' }}>
+                    <Text style={{ fontSize: 10, fontWeight: '700', color: '#64748B', textTransform: 'uppercase' }}>Capacity</Text>
+                    <Text style={{ fontSize: 13, fontWeight: '700', color: '#0F172A', marginTop: 2 }}>{v.capacity || 50} Seats</Text>
+                  </View>
+                  <View style={{ width: '100%', backgroundColor: '#EFF6FF', borderRadius: 10, padding: 9, borderWidth: 1, borderColor: '#BFDBFE' }}>
+                    <Text style={{ fontSize: 10, fontWeight: '700', color: '#1E40AF', textTransform: 'uppercase' }}>Assigned Driver</Text>
+                    <Text style={{ fontSize: 13, fontWeight: '700', color: '#0F172A', marginTop: 2 }}>👤 {v.driver || 'Unassigned'}</Text>
+                  </View>
+                </View>
               </View>
             ))}
           </View>
@@ -897,70 +1061,485 @@ export default function TransportInchargeDashboard({ user, onLogout }: Props) {
       case 'routes':
         return (
           <View style={{ gap: 10 }}>
-            <TouchableOpacity style={styles.primaryBtn} onPress={() => setRouteModal(true)}>
-              <Text style={styles.whiteBtnText}>+ Add Route</Text>
-            </TouchableOpacity>
+            <View style={[styles.whiteCard, { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 10 }]}>
+              <View style={{ flex: 1 }}>
+                <Text style={styles.sectionTitle}>Route Allocations ({routes.length})</Text>
+                <Text style={styles.mutedText}>Configured routes, assigned buses, and drivers.</Text>
+              </View>
+              <TouchableOpacity style={[styles.primaryBtn, { paddingHorizontal: 14, paddingVertical: 10 }]} onPress={() => setRouteModal(true)}>
+                <Text style={styles.whiteBtnText}>+ Add Route</Text>
+              </TouchableOpacity>
+            </View>
             {routes.length === 0 ? renderEmpty('No transport routes found.') : routes.map((r, idx) => (
-              <View key={r._id || idx} style={styles.whiteCard}>
+              <View key={r._id || idx} style={[styles.whiteCard, { gap: 10 }]}>
                 <View style={styles.rowBetween}>
-                  <Text style={styles.itemTitle}>{r.name}</Text>
+                  <Text style={styles.itemTitle}>🗺️ {r.name}</Text>
                   <Text style={styles.pillBlue}>{r.routeId || 'ROUTE'}</Text>
                 </View>
-                <Text style={styles.mutedText}>Vehicle: {r.vehicle || 'Unassigned'} • Driver: {r.driver || 'Unassigned'}</Text>
+                <View style={{ flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'space-between', gap: 8 }}>
+                  <View style={{ width: '48.5%', backgroundColor: '#F8FAFC', borderRadius: 10, padding: 9, borderWidth: 1, borderColor: '#E2E8F0' }}>
+                    <Text style={{ fontSize: 10, fontWeight: '700', color: '#64748B', textTransform: 'uppercase' }}>Vehicle</Text>
+                    <Text style={{ fontSize: 13, fontWeight: '700', color: '#0F172A', marginTop: 2 }}>🚌 {r.vehicle || 'Unassigned'}</Text>
+                  </View>
+                  <View style={{ width: '48.5%', backgroundColor: '#F8FAFC', borderRadius: 10, padding: 9, borderWidth: 1, borderColor: '#E2E8F0' }}>
+                    <Text style={{ fontSize: 10, fontWeight: '700', color: '#64748B', textTransform: 'uppercase' }}>Assigned Driver</Text>
+                    <Text style={{ fontSize: 13, fontWeight: '700', color: '#0F172A', marginTop: 2 }}>👤 {r.driver || 'Unassigned'}</Text>
+                  </View>
+                  <View style={{ width: '100%', backgroundColor: '#F8FAFC', borderRadius: 10, padding: 9, borderWidth: 1, borderColor: '#E2E8F0' }}>
+                    <Text style={{ fontSize: 10, fontWeight: '700', color: '#64748B', textTransform: 'uppercase' }}>Stops / Occupancy</Text>
+                    <Text style={{ fontSize: 12, fontWeight: '700', color: '#334155', marginTop: 2 }}>
+                      {Array.isArray(r.points) ? r.points.length : 0} stops • {r.occupied || 0}/{r.capacity || 50}
+                    </Text>
+                  </View>
+                </View>
               </View>
             ))}
           </View>
         );
-      case 'trips':
+      case 'trips': {
+        const completedCnt = trips.filter((t) => (t.status || 'Scheduled') === 'Completed').length;
+        const activeCnt = trips.filter((t) => (t.status || 'Scheduled') === 'Started').length;
         return (
           <View style={{ gap: 10 }}>
-            <TouchableOpacity style={styles.primaryBtn} onPress={() => setTripModal(true)}>
-              <Text style={styles.whiteBtnText}>+ Schedule Trip</Text>
-            </TouchableOpacity>
-            {trips.length === 0 ? renderEmpty('No trip logs found.') : trips.map((t, idx) => (
-              <View key={t._id || idx} style={styles.whiteCard}>
-                <Text style={styles.itemTitle}>{t.routeId || 'Route'} — {t.tripType || 'Trip'}</Text>
-                <Text style={styles.mutedText}>Vehicle: {t.vehicleNumber || '—'} • Status: {t.status || 'Scheduled'}</Text>
+            <View style={[styles.whiteCard, { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 10 }]}>
+              <View style={{ flex: 1 }}>
+                <Text style={styles.sectionTitle}>Trip Operations ({trips.length})</Text>
+                <Text style={styles.mutedText}>Completed: {completedCnt} • Active: {activeCnt}</Text>
               </View>
-            ))}
+              <TouchableOpacity style={[styles.primaryBtn, { paddingHorizontal: 14, paddingVertical: 10 }]} onPress={() => setTripModal(true)}>
+                <Text style={styles.whiteBtnText}>+ Schedule</Text>
+              </TouchableOpacity>
+            </View>
+            {trips.length === 0 ? renderEmpty('No trip logs found.') : trips.map((t, idx) => {
+              const matchedDrv = drivers.find((d) => d.driverId === t.driverId || String(d._id) === String(t.driverId));
+              const drvName = t.driverName || t.driver || matchedDrv?.name || t.driverId || 'Unassigned';
+              const drvCode = matchedDrv?.driverId || (t.driverId && t.driverId !== drvName ? t.driverId : '');
+              const vehNum = t.vehicleNumber || t.vehicle || t.vehicleId || '—';
+              const routeLabel = t.routeName || t.routeId || 'Route';
+              const st = t.status || 'Scheduled';
+              const timeStr = t.startTime ? `${t.startTime}${t.endTime ? ` → ${t.endTime}` : ''}` : '—';
+              return (
+                <View key={t._id || idx} style={[styles.whiteCard, { gap: 10 }]}>
+                  <View style={styles.rowBetween}>
+                    <View style={{ flex: 1 }}>
+                      <Text style={styles.itemTitle}>🧭 {routeLabel} • {t.tripType || 'Regular'}</Text>
+                      <Text style={styles.mutedText}>📅 Duty Date: {t.date ? String(t.date).slice(0, 10) : '—'}</Text>
+                    </View>
+                    <Text style={st === 'Completed' ? styles.pillGreen : st === 'Started' ? styles.pillBlue : styles.pillAmber}>{st}</Text>
+                  </View>
+                  <View style={{ flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'space-between', gap: 8 }}>
+                    <View style={{ width: '48.5%', backgroundColor: '#EFF6FF', borderRadius: 10, padding: 9, borderWidth: 1, borderColor: '#BFDBFE' }}>
+                      <Text style={{ fontSize: 10, fontWeight: '700', color: '#1E40AF', textTransform: 'uppercase' }}>Operating Vehicle</Text>
+                      <Text style={{ fontSize: 13, fontWeight: '700', color: '#1D4ED8', marginTop: 2 }}>🚌 {vehNum}</Text>
+                    </View>
+                    <View style={{ width: '48.5%', backgroundColor: '#F8FAFC', borderRadius: 10, padding: 9, borderWidth: 1, borderColor: '#E2E8F0' }}>
+                      <Text style={{ fontSize: 10, fontWeight: '700', color: '#64748B', textTransform: 'uppercase' }}>Driver</Text>
+                      <Text style={{ fontSize: 13, fontWeight: '700', color: '#0F172A', marginTop: 2 }}>👤 {drvName}</Text>
+                      {!!drvCode && <Text style={{ fontSize: 10, color: '#64748B', marginTop: 1 }}>{drvCode}</Text>}
+                    </View>
+                    <View style={{ width: '100%', backgroundColor: '#F8FAFC', borderRadius: 10, padding: 9, borderWidth: 1, borderColor: '#E2E8F0' }}>
+                      <Text style={{ fontSize: 10, fontWeight: '700', color: '#64748B', textTransform: 'uppercase' }}>Departure / Arrival</Text>
+                      <Text style={{ fontSize: 13, fontWeight: '700', color: '#0F172A', marginTop: 2 }}>🕒 {timeStr}</Text>
+                    </View>
+                  </View>
+                </View>
+              );
+            })}
           </View>
         );
+      }
       case 'tasks':
         return (
           <View style={{ gap: 10 }}>
-            <TouchableOpacity style={styles.primaryBtn} onPress={() => setTaskModal(true)}>
-              <Text style={styles.whiteBtnText}>+ Assign Driver Task</Text>
-            </TouchableOpacity>
-            {tasks.length === 0 ? renderEmpty('No driver tasks found.') : tasks.map((t, idx) => (
-              <View key={t._id || idx} style={styles.whiteCard}>
-                <View style={styles.rowBetween}>
-                  <Text style={styles.itemTitle}>{t.description || t.complaintType}</Text>
-                  <Text style={styles.pillBlue}>{t.status || 'Assigned'}</Text>
-                </View>
-                <Text style={styles.mutedText}>Driver: {t.assignedTo || 'Unassigned'} • Bus: {t.busNumber || '—'}</Text>
-                {t._id && t.status !== 'Resolved' && (
-                  <View style={styles.actionRow}>
-                    <TouchableOpacity style={styles.approveBtn} onPress={() => handleResolveTask(t._id)}>
-                      <Text style={styles.whiteBtnText}>Mark Resolved</Text>
-                    </TouchableOpacity>
-                  </View>
-                )}
+            <View style={[styles.whiteCard, { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 10 }]}>
+              <View style={{ flex: 1 }}>
+                <Text style={styles.sectionTitle}>Driver Tasks ({tasks.length})</Text>
+                <Text style={styles.mutedText}>Assign tasks, reply to drivers, and update statuses.</Text>
               </View>
-            ))}
+              <TouchableOpacity style={[styles.primaryBtn, { paddingHorizontal: 14, paddingVertical: 10 }]} onPress={() => setTaskModal(true)}>
+                <Text style={styles.whiteBtnText}>+ Assign Task</Text>
+              </TouchableOpacity>
+            </View>
+            {tasks.length === 0 ? renderEmpty('No driver tasks found.') : tasks.map((t, idx) => {
+              const st = t.status || 'Pending';
+              const isResolved = st === 'Resolved' || st === 'Closed';
+              const replies = Array.isArray(t.replies) ? t.replies : [];
+              const lastReply = replies.length > 0 ? replies[replies.length - 1] : null;
+              const isUnassigned = !t.assignedTo || t.assignedTo === 'Unassigned';
+              return (
+                <View key={t._id || idx} style={[styles.whiteCard, { gap: 10 }]}>
+                  <View style={styles.rowBetween}>
+                    <View style={{ flex: 1 }}>
+                      <Text style={styles.itemTitle}>🛠️ {t.description || t.complaintType || 'Task'}</Text>
+                      <Text style={styles.mutedText}>By: {t.name || t.assignedBy || 'Staff'}</Text>
+                    </View>
+                    <Text style={isResolved ? styles.pillGreen : (st === 'Assigned' || st === 'In Progress') ? styles.pillBlue : styles.pillAmber}>
+                      {st === 'Closed' ? 'Resolved' : st}
+                    </Text>
+                  </View>
+
+                  <View style={{ flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'space-between', gap: 8 }}>
+                    <TouchableOpacity
+                      disabled={isResolved || !t._id}
+                      onPress={() => setAssignTaskTarget(t)}
+                      style={{ width: '48.5%', backgroundColor: isUnassigned ? '#FFFBEB' : '#F8FAFC', borderRadius: 10, padding: 9, borderWidth: 1, borderColor: isUnassigned ? '#FDE68A' : '#E2E8F0' }}
+                    >
+                      <Text style={{ fontSize: 10, fontWeight: '700', color: '#64748B', textTransform: 'uppercase' }}>
+                        Assigned Driver {!isResolved ? '✎' : ''}
+                      </Text>
+                      <Text style={{ fontSize: 13, fontWeight: '700', color: isUnassigned ? '#D97706' : '#0F172A', marginTop: 2 }}>
+                        👤 {t.assignedTo || 'Unassigned'}
+                      </Text>
+                      {!isResolved && (
+                        <Text style={{ fontSize: 10, color: '#2563EB', fontWeight: '600', marginTop: 1 }}>
+                          {isUnassigned ? 'Tap to assign' : 'Tap to change'}
+                        </Text>
+                      )}
+                    </TouchableOpacity>
+                    <View style={{ width: '48.5%', backgroundColor: '#F8FAFC', borderRadius: 10, padding: 9, borderWidth: 1, borderColor: '#E2E8F0' }}>
+                      <Text style={{ fontSize: 10, fontWeight: '700', color: '#64748B', textTransform: 'uppercase' }}>Bus / Route</Text>
+                      <Text style={{ fontSize: 13, fontWeight: '700', color: '#0F172A', marginTop: 2 }}>
+                        🚌 {t.busNumber || t.routeId || 'Unassigned'}
+                      </Text>
+                    </View>
+                    <View style={{ width: '48.5%', backgroundColor: '#F8FAFC', borderRadius: 10, padding: 9, borderWidth: 1, borderColor: '#E2E8F0' }}>
+                      <Text style={{ fontSize: 10, fontWeight: '700', color: '#64748B', textTransform: 'uppercase' }}>Category</Text>
+                      <Text style={{ fontSize: 12, fontWeight: '700', color: '#334155', marginTop: 2 }}>{t.complaintType || t.category || 'General'}</Text>
+                    </View>
+                    <View style={{ width: '48.5%', backgroundColor: '#F8FAFC', borderRadius: 10, padding: 9, borderWidth: 1, borderColor: '#E2E8F0' }}>
+                      <Text style={{ fontSize: 10, fontWeight: '700', color: '#64748B', textTransform: 'uppercase' }}>Priority</Text>
+                      <Text style={{ fontSize: 12, fontWeight: '700', color: t.priority === 'Urgent' || t.priority === 'High' ? '#DC2626' : '#334155', marginTop: 2 }}>
+                        {t.priority || 'Medium'}
+                      </Text>
+                    </View>
+                  </View>
+
+                  {lastReply && (
+                    <View style={{ backgroundColor: '#EFF6FF', borderRadius: 8, padding: 8, borderWidth: 1, borderColor: '#BFDBFE' }}>
+                      <Text style={{ fontSize: 11, color: '#1E40AF', fontWeight: '600' }} numberOfLines={2}>
+                        💬 {lastReply.sender || 'Driver'}: {lastReply.message}
+                      </Text>
+                    </View>
+                  )}
+
+                  {t._id && (
+                    <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8 }}>
+                      <TouchableOpacity
+                        style={{ flex: 1, minWidth: 95, backgroundColor: '#F1F5F9', borderRadius: 10, paddingVertical: 9, alignItems: 'center', borderWidth: 1, borderColor: '#CBD5E1' }}
+                        onPress={() => { setTaskReplyText(''); setSelectedTaskChat(t); }}
+                      >
+                        <Text style={{ color: '#0F172A', fontWeight: '700', fontSize: 12 }}>💬 Messages ({replies.length})</Text>
+                      </TouchableOpacity>
+                      {!isResolved && (
+                        <TouchableOpacity
+                          style={{ flex: 1, minWidth: 95, backgroundColor: '#EFF6FF', borderRadius: 10, paddingVertical: 9, alignItems: 'center', borderWidth: 1, borderColor: '#BFDBFE' }}
+                          onPress={() => setAssignTaskTarget(t)}
+                        >
+                          <Text style={{ color: '#1D4ED8', fontWeight: '700', fontSize: 12 }}>
+                            {isUnassigned ? '+ Assign Driver' : 'Change Driver'}
+                          </Text>
+                        </TouchableOpacity>
+                      )}
+                      {!isResolved && st !== 'In Progress' && (
+                        <TouchableOpacity
+                          style={{ flex: 1, minWidth: 75, backgroundColor: '#FEF3C7', borderRadius: 10, paddingVertical: 9, alignItems: 'center', borderWidth: 1, borderColor: '#FDE68A' }}
+                          onPress={() => handleUpdateTaskStatus(t._id, 'In Progress')}
+                        >
+                          <Text style={{ color: '#B45309', fontWeight: '700', fontSize: 12 }}>Start</Text>
+                        </TouchableOpacity>
+                      )}
+                      {!isResolved && (
+                        <TouchableOpacity
+                          style={[styles.approveBtn, { flex: 1, minWidth: 85 }]}
+                          onPress={() => handleUpdateTaskStatus(t._id, 'Closed')}
+                        >
+                          <Text style={styles.whiteBtnText}>Complete</Text>
+                        </TouchableOpacity>
+                      )}
+                    </View>
+                  )}
+                </View>
+              );
+            })}
           </View>
         );
-      case 'reports':
+      case 'reports': {
+        const inactiveDrivers = Math.max(0, drivers.length - activeDrivers);
+        const expiringCount = drivers.filter((d) => {
+          if (!d.licenseExpiryDate) return false;
+          const ms = new Date(d.licenseExpiryDate).getTime();
+          return !Number.isNaN(ms) && ms <= Date.now() + 30 * 24 * 60 * 60 * 1000;
+        }).length;
+        const pendingLeavesCount = leaves.filter((l) => String(l.status || 'Pending').toLowerCase().includes('pending')).length;
+        const metrics = [
+          { label: 'Total Drivers', val: drivers.length, clr: '#4F46E5', bg: '#EEF2FF', icon: '🧑‍✈️' },
+          { label: 'Active Drivers', val: activeDrivers, clr: '#059669', bg: '#ECFDF5', icon: '✅' },
+          { label: 'Inactive Drivers', val: inactiveDrivers, clr: '#DC2626', bg: '#FEF2F2', icon: '⛔' },
+          { label: 'Expiring Licenses', val: expiringCount, clr: '#D97706', bg: '#FFFBEB', icon: '🪪' },
+          { label: 'College Buses', val: collegeBuses.length, clr: '#2563EB', bg: '#EFF6FF', icon: '🚍' },
+          { label: 'Vehicles', val: vehicles.length, clr: '#0284C7', bg: '#F0F9FF', icon: '🚌' },
+          { label: 'Routes', val: routes.length, clr: '#0F766E', bg: '#F0FDFA', icon: '🗺️' },
+          { label: 'Trips Logged', val: trips.length, clr: '#7C3AED', bg: '#F5F3FF', icon: '🧭' },
+          { label: 'Driver Tasks', val: tasks.length, clr: '#B45309', bg: '#FFFBEB', icon: '🛠️' },
+          { label: 'Pending Leaves', val: pendingLeavesCount, clr: '#E11D48', bg: '#FFF1F2', icon: '📋' },
+        ];
         return (
-          <View style={styles.whiteCard}>
-            <Text style={styles.sectionTitle}>Transport Summary</Text>
-            <Text style={styles.bodyText}>Total Drivers: {drivers.length} (Active: {activeDrivers})</Text>
-            <Text style={styles.bodyText}>Vehicles: {vehicles.length} • Routes: {routes.length}</Text>
-            <Text style={styles.bodyText}>Trips: {trips.length} • Tasks: {tasks.length}</Text>
+          <View style={{ gap: 10 }}>
+            <View style={styles.whiteCard}>
+              <Text style={styles.sectionTitle}>Transport Operations Summary</Text>
+              <Text style={styles.mutedText}>Live database metrics across drivers, fleet, routes, and operations.</Text>
+            </View>
+            <View style={{ flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'space-between', gap: 10 }}>
+              {metrics.map((m) => (
+                <View key={m.label} style={{ width: '48.5%', backgroundColor: '#FFFFFF', borderRadius: 14, padding: 13, borderWidth: 1, borderColor: '#E2E8F0', gap: 6 }}>
+                  <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' }}>
+                    <Text style={{ fontSize: 11, fontWeight: '700', color: '#64748B', flex: 1 }}>{m.label}</Text>
+                    <View style={{ width: 28, height: 28, borderRadius: 8, backgroundColor: m.bg, alignItems: 'center', justifyContent: 'center' }}>
+                      <Text style={{ fontSize: 14 }}>{m.icon}</Text>
+                    </View>
+                  </View>
+                  <Text style={{ fontSize: 22, fontWeight: '800', color: m.clr }}>{m.val}</Text>
+                </View>
+              ))}
+            </View>
           </View>
         );
+      }
+      case 'attendance':
+        return renderDriverAttendanceSection();
+      case 'leaves':
+        return renderLeaveRequestsSection();
+      case 'profile':
+        return renderProfileSection();
       default:
         return null;
     }
+  };
+
+  const renderProfileSection = () => (
+    <View style={{ gap: 12 }}>
+      <View style={[styles.whiteCard, { backgroundColor: '#EFF6FF', borderColor: '#BFDBFE' }]}>
+        <View style={styles.profileRow}>
+          <View style={[styles.profileAvatar, { width: 58, height: 58, borderRadius: 29, backgroundColor: '#2563EB' }]}>
+            <Text style={[styles.profileAvatarText, { fontSize: 20 }]}>{initials}</Text>
+          </View>
+          <View style={{ flex: 1 }}>
+            <Text style={styles.profileName}>{user.name}</Text>
+            <Text style={{ fontSize: 12, fontWeight: '700', color: '#2563EB', marginTop: 1 }}>Transport Incharge</Text>
+            <View style={[styles.badgeRow, { marginTop: 6 }]}>
+              <Text style={styles.pillGreen}>● Active</Text>
+              <Text style={styles.pillGray}>{user.collegeId || 'COL'}</Text>
+            </View>
+          </View>
+        </View>
+      </View>
+
+      <View style={styles.whiteCard}>
+        <Text style={styles.sectionTitle}>Account &amp; Contact Details</Text>
+        {[
+          { icon: '👤', label: 'Full Name', val: user.name || '—' },
+          { icon: '📧', label: 'Email Address', val: user.email || '—' },
+          { icon: '📱', label: 'Phone', val: (user as any).phone || 'Not Provided' },
+          { icon: '🪪', label: 'Reference ID', val: user.referenceId || 'DIN' },
+          { icon: '🏫', label: 'College / Tenant ID', val: user.collegeId || '—' },
+        ].map((item) => (
+          <View key={item.label} style={[styles.rowBetween, { borderTopWidth: 1, borderTopColor: '#F1F5F9', paddingTop: 8 }]}>
+            <Text style={styles.mutedText}>{item.icon} {item.label}</Text>
+            <Text style={[styles.bodyText, { fontWeight: '700' }]}>{item.val}</Text>
+          </View>
+        ))}
+      </View>
+
+      <View style={styles.whiteCard}>
+        <Text style={styles.sectionTitle}>Fleet &amp; Driver Oversight</Text>
+        <View style={{ flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'space-between', gap: 8, marginTop: 4 }}>
+          {[
+            { label: 'Total Drivers', val: drivers.length, clr: '#4F46E5' },
+            { label: 'Active Drivers', val: activeDrivers, clr: '#059669' },
+            { label: 'Vehicles', val: vehicles.length, clr: '#2563EB' },
+            { label: 'Routes', val: routes.length, clr: '#0F766E' },
+          ].map((stat) => (
+            <View key={stat.label} style={{ width: '48.5%', backgroundColor: '#F8FAFC', borderRadius: 10, padding: 10, borderWidth: 1, borderColor: '#E2E8F0' }}>
+              <Text style={{ fontSize: 10, fontWeight: '700', color: '#64748B', textTransform: 'uppercase' }}>{stat.label}</Text>
+              <Text style={{ fontSize: 18, fontWeight: '800', color: stat.clr, marginTop: 2 }}>{stat.val}</Text>
+            </View>
+          ))}
+        </View>
+      </View>
+
+      <TouchableOpacity style={[styles.rejectBtn, { paddingVertical: 13 }]} onPress={onLogout}>
+        <Text style={[styles.rejectBtnText, { fontSize: 14 }]}>🚪 Sign Out</Text>
+      </TouchableOpacity>
+    </View>
+  );
+
+  const renderDriverAttendanceSection = () => {
+    const q = search.trim().toLowerCase();
+    const targetDate = attendanceDate || new Date().toISOString().split('T')[0];
+    const filteredAttDrivers = drivers.filter((d) =>
+      !q || `${d.name || ''} ${d.driverId || ''}`.toLowerCase().includes(q)
+    );
+    const shiftAttDate = (delta: number) => {
+      const [y, m, d] = targetDate.split('-').map(Number);
+      const next = new Date(Date.UTC(y, (m || 1) - 1, (d || 1) + delta));
+      setAttendanceDate(next.toISOString().split('T')[0]);
+    };
+    const presentCount = filteredAttDrivers.filter((d) => {
+      const rec = attendance.find((a) => (a.driverId === d.driverId || a.driverId === d._id || a.displayDriverId === d.driverId) && String(a.date || '').slice(0, 10) === targetDate);
+      return rec?.status === 'Present';
+    }).length;
+
+    return (
+      <View style={{ gap: 10 }}>
+        <View style={[styles.whiteCard, { gap: 10 }]}>
+          <View style={styles.rowBetween}>
+            <View>
+              <Text style={styles.sectionTitle}>Driver Attendance</Text>
+              <Text style={styles.mutedText}>Present: {presentCount} / {filteredAttDrivers.length} drivers</Text>
+            </View>
+            <TouchableOpacity style={[styles.pillBlue, { paddingHorizontal: 10, paddingVertical: 6 }]} onPress={() => setAttendanceDate(new Date().toISOString().split('T')[0])}>
+              <Text style={{ fontSize: 11, fontWeight: '700', color: '#1D4ED8' }}>Today</Text>
+            </TouchableOpacity>
+          </View>
+          <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', backgroundColor: '#F8FAFC', borderRadius: 10, padding: 8, borderWidth: 1, borderColor: '#E2E8F0' }}>
+            <TouchableOpacity onPress={() => shiftAttDate(-1)} style={{ paddingHorizontal: 12, paddingVertical: 6, backgroundColor: '#FFFFFF', borderRadius: 8, borderWidth: 1, borderColor: '#CBD5E1' }}>
+              <Text style={{ fontWeight: '700', color: '#334155', fontSize: 12 }}>◀ Prev</Text>
+            </TouchableOpacity>
+            <Text style={{ fontWeight: '800', color: '#0F172A', fontSize: 13 }}>📅 {targetDate}</Text>
+            <TouchableOpacity onPress={() => shiftAttDate(1)} style={{ paddingHorizontal: 12, paddingVertical: 6, backgroundColor: '#FFFFFF', borderRadius: 8, borderWidth: 1, borderColor: '#CBD5E1' }}>
+              <Text style={{ fontWeight: '700', color: '#334155', fontSize: 12 }}>Next ▶</Text>
+            </TouchableOpacity>
+          </View>
+        </View>
+
+        {filteredAttDrivers.length === 0 ? renderEmpty('No drivers found.') : filteredAttDrivers.map((d, idx) => {
+          const rec = attendance.find((a) => (a.driverId === d.driverId || a.driverId === d._id || a.displayDriverId === d.driverId) && String(a.date || '').slice(0, 10) === targetDate);
+          const st = rec?.status || 'Not Marked';
+          return (
+            <View key={d._id || idx} style={[styles.whiteCard, { gap: 10 }]}>
+              <View style={styles.rowBetween}>
+                <View style={{ flex: 1 }}>
+                  <Text style={styles.itemTitle}>🧑‍✈️ {d.name}</Text>
+                  <Text style={styles.mutedText}>{d.driverId || 'DRV'} • {targetDate}</Text>
+                </View>
+                <Text style={st === 'Present' ? styles.pillGreen : st === 'Absent' ? styles.pillRed : st === 'Leave' ? styles.pillAmber : styles.pillBlue}>
+                  {st}
+                </Text>
+              </View>
+              <View style={{ flexDirection: 'row', justifyContent: 'space-between', gap: 8 }}>
+                <View style={{ flex: 1, backgroundColor: '#F8FAFC', borderRadius: 10, padding: 8, borderWidth: 1, borderColor: '#E2E8F0' }}>
+                  <Text style={{ fontSize: 10, fontWeight: '700', color: '#64748B', textTransform: 'uppercase' }}>Check In</Text>
+                  <Text style={{ fontSize: 13, fontWeight: '700', color: rec?.checkInTime ? '#047857' : '#64748B', marginTop: 2 }}>{rec?.checkInTime || '—'}</Text>
+                </View>
+                <View style={{ flex: 1, backgroundColor: '#F8FAFC', borderRadius: 10, padding: 8, borderWidth: 1, borderColor: '#E2E8F0' }}>
+                  <Text style={{ fontSize: 10, fontWeight: '700', color: '#64748B', textTransform: 'uppercase' }}>Check Out</Text>
+                  <Text style={{ fontSize: 13, fontWeight: '700', color: rec?.checkOutTime ? '#1D4ED8' : '#64748B', marginTop: 2 }}>{rec?.checkOutTime || '—'}</Text>
+                </View>
+              </View>
+              <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8 }}>
+                <TouchableOpacity style={[styles.approveBtn, { flex: 1, minWidth: 70 }]} onPress={() => handleMarkAttendance(d, 'Present')}>
+                  <Text style={styles.whiteBtnText}>Present</Text>
+                </TouchableOpacity>
+                <TouchableOpacity style={[styles.rejectBtn, { flex: 1, minWidth: 70 }]} onPress={() => handleMarkAttendance(d, 'Absent')}>
+                  <Text style={styles.rejectBtnText}>Absent</Text>
+                </TouchableOpacity>
+                <TouchableOpacity style={{ flex: 1, minWidth: 70, backgroundColor: '#FEF3C7', borderRadius: 10, paddingVertical: 10, alignItems: 'center', borderWidth: 1, borderColor: '#FDE68A' }} onPress={() => handleMarkAttendance(d, 'Leave')}>
+                  <Text style={{ color: '#B45309', fontWeight: '700', fontSize: 12 }}>Leave</Text>
+                </TouchableOpacity>
+                {st === 'Present' && !rec?.checkOutTime && (
+                  <TouchableOpacity style={{ width: '100%', backgroundColor: '#EFF6FF', borderRadius: 10, paddingVertical: 9, alignItems: 'center', borderWidth: 1, borderColor: '#BFDBFE' }} onPress={() => handleMarkAttendance(d, 'Present', true)}>
+                    <Text style={{ color: '#1D4ED8', fontWeight: '700', fontSize: 12 }}>🕒 Mark Check Out</Text>
+                  </TouchableOpacity>
+                )}
+              </View>
+            </View>
+          );
+        })}
+      </View>
+    );
+  };
+
+  const renderLeaveRequestsSection = () => {
+    const filteredLeaves = leaves.filter((l) => {
+      const st = String(l.status || 'Pending').toLowerCase();
+      if (leaveFilter === 'All') return true;
+      if (leaveFilter === 'Pending') return st.includes('pending');
+      if (leaveFilter === 'Approved') return st.includes('approved') && !st.includes('pending');
+      if (leaveFilter === 'Rejected') return st.includes('reject');
+      return true;
+    });
+
+    return (
+      <View style={{ gap: 10 }}>
+        <View style={[styles.whiteCard, { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 10 }]}>
+          <View style={{ flex: 1 }}>
+            <Text style={styles.sectionTitle}>Leave Requests ({leaves.length})</Text>
+            <Text style={styles.mutedText}>Driver & Transport Incharge leave applications.</Text>
+          </View>
+          <TouchableOpacity style={[styles.primaryBtn, { paddingHorizontal: 14, paddingVertical: 10 }]} onPress={() => setLeaveModal(true)}>
+            <Text style={styles.whiteBtnText}>+ Request Leave</Text>
+          </TouchableOpacity>
+        </View>
+
+        <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: 6 }}>
+          {(['All', 'Pending', 'Approved', 'Rejected'] as const).map((f) => {
+            const active = leaveFilter === f;
+            return (
+              <TouchableOpacity
+                key={f}
+                style={[styles.pillBlue, { paddingHorizontal: 12, paddingVertical: 7, backgroundColor: active ? '#0F172A' : '#FFFFFF', borderWidth: 1, borderColor: active ? '#0F172A' : '#CBD5E1' }]}
+                onPress={() => setLeaveFilter(f)}
+              >
+                <Text style={{ fontSize: 11, fontWeight: '700', color: active ? '#FFFFFF' : '#334155' }}>{f}</Text>
+              </TouchableOpacity>
+            );
+          })}
+        </ScrollView>
+
+        {filteredLeaves.length === 0 ? renderEmpty('No leave requests found.') : filteredLeaves.map((l, idx) => {
+          const st = String(l.status || 'Pending');
+          const stLow = st.toLowerCase();
+          const isDriverLeave = String(l.role || '').toLowerCase() === 'driver';
+          const canAct = ['Pending', 'Pending Transport Incharge Approval'].includes(st) && isDriverLeave;
+          const badgeStyle = stLow.includes('reject') ? styles.pillRed : stLow.includes('pending') ? styles.pillAmber : styles.pillGreen;
+          return (
+            <View key={l._id || idx} style={[styles.whiteCard, { gap: 10 }]}>
+              <View style={styles.rowBetween}>
+                <View style={{ flex: 1 }}>
+                  <Text style={styles.itemTitle}>👤 {l.staffName || l.name || 'Applicant'}</Text>
+                  <Text style={styles.mutedText}>{l.role || 'Staff'}</Text>
+                </View>
+                <Text style={badgeStyle}>{st}</Text>
+              </View>
+              <View style={{ flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'space-between', gap: 8 }}>
+                <View style={{ width: '48.5%', backgroundColor: '#F8FAFC', borderRadius: 10, padding: 9, borderWidth: 1, borderColor: '#E2E8F0' }}>
+                  <Text style={{ fontSize: 10, fontWeight: '700', color: '#64748B', textTransform: 'uppercase' }}>Leave Type</Text>
+                  <Text style={{ fontSize: 13, fontWeight: '700', color: '#0F172A', marginTop: 2 }}>{l.leaveType || l.type || 'Casual Leave'}</Text>
+                </View>
+                <View style={{ width: '48.5%', backgroundColor: '#F8FAFC', borderRadius: 10, padding: 9, borderWidth: 1, borderColor: '#E2E8F0' }}>
+                  <Text style={{ fontSize: 10, fontWeight: '700', color: '#64748B', textTransform: 'uppercase' }}>Dates</Text>
+                  <Text style={{ fontSize: 12, fontWeight: '700', color: '#0F172A', marginTop: 2 }}>{l.startDate} → {l.endDate}</Text>
+                </View>
+                <View style={{ width: '100%', backgroundColor: '#F8FAFC', borderRadius: 10, padding: 9, borderWidth: 1, borderColor: '#E2E8F0' }}>
+                  <Text style={{ fontSize: 10, fontWeight: '700', color: '#64748B', textTransform: 'uppercase' }}>Reason</Text>
+                  <Text style={{ fontSize: 12, color: '#334155', marginTop: 2 }}>{l.reason || '—'}</Text>
+                </View>
+              </View>
+              {canAct && l._id && (
+                <View style={styles.actionRow}>
+                  <TouchableOpacity style={styles.approveBtn} onPress={() => handleLeaveAction(l._id, 'approve')}>
+                    <Text style={styles.whiteBtnText}>Approve</Text>
+                  </TouchableOpacity>
+                  <TouchableOpacity style={styles.rejectBtn} onPress={() => handleLeaveAction(l._id, 'reject')}>
+                    <Text style={styles.rejectBtnText}>Reject</Text>
+                  </TouchableOpacity>
+                </View>
+              )}
+            </View>
+          );
+        })}
+      </View>
+    );
   };
 
   return (
@@ -1099,7 +1678,7 @@ export default function TransportInchargeDashboard({ user, onLogout }: Props) {
                   </TouchableOpacity>
                   <Text style={styles.sectionTitle}>{ALL_MODULES.find((m) => m.key === activeModule)?.label || 'Module'}</Text>
                 </View>
-                {['all-drivers', 'active-drivers', 'inactive-drivers', 'expiring-licenses', 'profiles', 'college-buses'].includes(activeModule) && (
+                {['all-drivers', 'active-drivers', 'inactive-drivers', 'expiring-licenses', 'profiles', 'college-buses', 'attendance'].includes(activeModule) && (
                   <TextInput
                     style={styles.searchInput}
                     placeholder={activeModule === 'college-buses' ? 'Search bus number, driver, route...' : 'Search driver by name or ID...'}
@@ -1114,107 +1693,11 @@ export default function TransportInchargeDashboard({ user, onLogout }: Props) {
           </>
         )}
 
-        {activeTab === 'attendance' && (() => {
-          const today = new Date().toISOString().split('T')[0];
-          return (
-            <>
-              <Text style={styles.sectionTitle}>Driver Attendance ({today})</Text>
-              {drivers.length === 0 ? renderEmpty('No drivers found.') : drivers.map((d, idx) => {
-                const rec = attendance.find((a) => (a.driverId === d.driverId || a.driverId === d._id) && String(a.date || '').startsWith(today));
-                return (
-                  <View key={d._id || idx} style={styles.whiteCard}>
-                    <View style={styles.rowBetween}>
-                      <Text style={styles.itemTitle}>{d.name}</Text>
-                      <Text style={styles.pillBlue}>{rec?.status || 'Not Marked'}</Text>
-                    </View>
-                    <View style={styles.actionRow}>
-                      <TouchableOpacity style={styles.approveBtn} onPress={() => handleMarkAttendance(d, 'Present')}>
-                        <Text style={styles.whiteBtnText}>Present</Text>
-                      </TouchableOpacity>
-                      <TouchableOpacity style={styles.rejectBtn} onPress={() => handleMarkAttendance(d, 'Absent')}>
-                        <Text style={styles.rejectBtnText}>Absent</Text>
-                      </TouchableOpacity>
-                    </View>
-                  </View>
-                );
-              })}
-            </>
-          );
-        })()}
+        {activeTab === 'attendance' && renderDriverAttendanceSection()}
 
-        {activeTab === 'leaves' && (
-          <>
-            <View style={styles.rowBetween}>
-              <Text style={styles.sectionTitle}>Driver Leave Requests ({leaves.length})</Text>
-              <TouchableOpacity style={styles.approveBtn} onPress={() => setLeaveModal(true)}>
-                <Text style={styles.whiteBtnText}>+ Apply Leave</Text>
-              </TouchableOpacity>
-            </View>
-            {leaves.length === 0 ? renderEmpty('No leave requests found.') : leaves.map((l, idx) => {
-              const st = String(l.status || 'Pending');
-              const canAct = ['Pending', 'Pending Transport Incharge Approval'].includes(st) && String(l.role || '').toLowerCase() === 'driver';
-              return (
-                <View key={l._id || idx} style={styles.whiteCard}>
-                  <View style={styles.rowBetween}>
-                    <Text style={styles.itemTitle}>{l.staffName || l.name}</Text>
-                    <Text style={styles.pillAmber}>{st}</Text>
-                  </View>
-                  <Text style={styles.mutedText}>{l.leaveType || l.type} • {l.startDate} → {l.endDate}</Text>
-                  <Text style={styles.bodyText}>{l.reason}</Text>
-                  {canAct && l._id && (
-                    <View style={styles.actionRow}>
-                      <TouchableOpacity style={styles.approveBtn} onPress={() => handleLeaveAction(l._id, 'approve')}>
-                        <Text style={styles.whiteBtnText}>Approve</Text>
-                      </TouchableOpacity>
-                      <TouchableOpacity style={styles.rejectBtn} onPress={() => handleLeaveAction(l._id, 'reject')}>
-                        <Text style={styles.rejectBtnText}>Reject</Text>
-                      </TouchableOpacity>
-                    </View>
-                  )}
-                </View>
-              );
-            })}
-          </>
-        )}
+        {activeTab === 'leaves' && renderLeaveRequestsSection()}
 
-        {activeTab === 'profile' && (
-          <View style={{ gap: 12 }}>
-            <View style={styles.whiteCard}>
-              <View style={styles.profileRow}>
-                <View style={[styles.profileAvatar, { width: 58, height: 58, borderRadius: 29 }]}>
-                  <Text style={[styles.profileAvatarText, { fontSize: 20 }]}>{initials}</Text>
-                </View>
-                <View style={{ flex: 1 }}>
-                  <Text style={styles.profileName}>{user.name}</Text>
-                  <Text style={styles.mutedText}>Transport Incharge</Text>
-                  <View style={styles.badgeRow}>
-                    <Text style={styles.pillGreen}>Fleet Operations</Text>
-                    <Text style={styles.pillGray}>{user.collegeId || 'COL'}</Text>
-                  </View>
-                </View>
-              </View>
-            </View>
-
-            <View style={styles.whiteCard}>
-              <Text style={styles.sectionTitle}>Account Information</Text>
-              {[
-                { icon: '📧', label: 'Email', val: user.email || '—' },
-                { icon: '🚌', label: 'Role', val: 'Transport Incharge' },
-                { icon: '🪪', label: 'Reference ID', val: user.referenceId || 'TI' },
-                { icon: '🏫', label: 'College ID', val: user.collegeId || '—' },
-              ].map((item) => (
-                <View key={item.label} style={[styles.rowBetween, { borderTopWidth: 1, borderTopColor: '#F1F5F9', paddingTop: 8 }]}>
-                  <Text style={styles.mutedText}>{item.icon} {item.label}</Text>
-                  <Text style={[styles.bodyText, { fontWeight: '700' }]}>{item.val}</Text>
-                </View>
-              ))}
-            </View>
-
-            <TouchableOpacity style={[styles.rejectBtn, { paddingVertical: 13 }]} onPress={onLogout}>
-              <Text style={[styles.rejectBtnText, { fontSize: 14 }]}>🚪 Sign Out</Text>
-            </TouchableOpacity>
-          </View>
-        )}
+        {activeTab === 'profile' && renderProfileSection()}
       </ScrollView>
 
       {/* Matching White Bottom Navigation Bar */}
@@ -1247,13 +1730,36 @@ export default function TransportInchargeDashboard({ user, onLogout }: Props) {
       <Modal visible={vehicleModal} transparent animationType="fade" onRequestClose={() => setVehicleModal(false)}>
         <View style={styles.modalBackdrop}>
           <View style={styles.modalCard}>
-            <Text style={styles.sectionTitle}>Add Vehicle</Text>
-            <TextInput style={styles.input} placeholder="Vehicle Number (e.g. TN01AB1234) *" autoCapitalize="characters" value={vehicleForm.vehicleNumber} onChangeText={(v) => setVehicleForm((p) => ({ ...p, vehicleNumber: v }))} />
-            <TextInput style={styles.input} placeholder="Model (e.g. Ashok Leyland)" value={vehicleForm.model} onChangeText={(v) => setVehicleForm((p) => ({ ...p, model: v }))} />
-            <TextInput style={styles.input} placeholder="Assigned Driver Name" value={vehicleForm.driver} onChangeText={(v) => setVehicleForm((p) => ({ ...p, driver: v }))} />
+            <Text style={styles.sectionTitle}>Add / Assign Vehicle</Text>
+            <TextInput style={styles.input} placeholder="Vehicle Number (e.g. TN-01-AB-1234) *" autoCapitalize="characters" value={vehicleForm.vehicleNumber} onChangeText={(v) => setVehicleForm((p) => ({ ...p, vehicleNumber: v }))} />
+            <TextInput style={styles.input} placeholder="Model / Type (e.g. College Bus)" value={vehicleForm.model} onChangeText={(v) => setVehicleForm((p) => ({ ...p, model: v }))} />
+            <TextInput style={styles.input} placeholder="Seating Capacity (default: 50)" keyboardType="numeric" value={vehicleForm.capacity} onChangeText={(v) => setVehicleForm((p) => ({ ...p, capacity: v.replace(/\D/g, '') }))} />
+            <Text style={{ fontSize: 11, fontWeight: '700', color: '#475569', marginTop: 2 }}>Assign Driver</Text>
+            <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: 6, paddingVertical: 4 }}>
+              <TouchableOpacity
+                style={[styles.pillBlue, { paddingHorizontal: 10, paddingVertical: 6, backgroundColor: !vehicleForm.driver ? '#0F172A' : '#F1F5F9' }]}
+                onPress={() => setVehicleForm((p) => ({ ...p, driver: '' }))}
+              >
+                <Text style={{ fontSize: 11, fontWeight: '700', color: !vehicleForm.driver ? '#FFFFFF' : '#334155' }}>Unassigned</Text>
+              </TouchableOpacity>
+              {drivers.map((d, idx) => {
+                const selected = vehicleForm.driver === d.name;
+                return (
+                  <TouchableOpacity
+                    key={d._id || idx}
+                    style={[styles.pillBlue, { paddingHorizontal: 10, paddingVertical: 6, backgroundColor: selected ? '#2563EB' : '#EFF6FF' }]}
+                    onPress={() => setVehicleForm((p) => ({ ...p, driver: d.name }))}
+                  >
+                    <Text style={{ fontSize: 11, fontWeight: '700', color: selected ? '#FFFFFF' : '#1D4ED8' }}>
+                      {d.name} ({d.driverId || 'DRV'})
+                    </Text>
+                  </TouchableOpacity>
+                );
+              })}
+            </ScrollView>
             <View style={styles.actionRow}>
               <TouchableOpacity style={styles.rejectBtn} onPress={() => setVehicleModal(false)}><Text style={styles.rejectBtnText}>Cancel</Text></TouchableOpacity>
-              <TouchableOpacity style={styles.approveBtn} onPress={handleAddVehicle}><Text style={styles.whiteBtnText}>Save</Text></TouchableOpacity>
+              <TouchableOpacity style={styles.approveBtn} onPress={handleAddVehicle}><Text style={styles.whiteBtnText}>Save Vehicle</Text></TouchableOpacity>
             </View>
           </View>
         </View>
@@ -1262,14 +1768,46 @@ export default function TransportInchargeDashboard({ user, onLogout }: Props) {
       <Modal visible={routeModal} transparent animationType="fade" onRequestClose={() => setRouteModal(false)}>
         <View style={styles.modalBackdrop}>
           <View style={styles.modalCard}>
-            <Text style={styles.sectionTitle}>Add Route</Text>
-            <TextInput style={styles.input} placeholder="Route Name *" value={routeForm.name} onChangeText={(v) => setRouteForm((p) => ({ ...p, name: v }))} />
-            <TextInput style={styles.input} placeholder="Route ID (e.g. RT01)" value={routeForm.routeId} onChangeText={(v) => setRouteForm((p) => ({ ...p, routeId: v }))} />
-            <TextInput style={styles.input} placeholder="Vehicle Number" value={routeForm.vehicle} onChangeText={(v) => setRouteForm((p) => ({ ...p, vehicle: v }))} />
-            <TextInput style={styles.input} placeholder="Driver Name" value={routeForm.driver} onChangeText={(v) => setRouteForm((p) => ({ ...p, driver: v }))} />
+            <Text style={styles.sectionTitle}>Add / Allocate Route</Text>
+            <TextInput style={styles.input} placeholder="Route ID (Optional, e.g. R-01)" value={routeForm.routeId} onChangeText={(v) => setRouteForm((p) => ({ ...p, routeId: v }))} />
+            <TextInput style={styles.input} placeholder="Route Name * (e.g. HOSUR)" value={routeForm.name} onChangeText={(v) => setRouteForm((p) => ({ ...p, name: v }))} />
+            <Text style={{ fontSize: 11, fontWeight: '700', color: '#475569', marginTop: 2 }}>Select Vehicle</Text>
+            <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: 6, paddingVertical: 4 }}>
+              {vehicles.map((v, idx) => {
+                const num = v.vehicleNumber || v.regNo;
+                const selected = routeForm.vehicle === num;
+                return (
+                  <TouchableOpacity
+                    key={v._id || idx}
+                    style={[styles.pillBlue, { paddingHorizontal: 10, paddingVertical: 6, backgroundColor: selected ? '#2563EB' : '#EFF6FF' }]}
+                    onPress={() => setRouteForm((p) => ({ ...p, vehicle: num }))}
+                  >
+                    <Text style={{ fontSize: 11, fontWeight: '700', color: selected ? '#FFFFFF' : '#1D4ED8' }}>{num}</Text>
+                  </TouchableOpacity>
+                );
+              })}
+            </ScrollView>
+            <Text style={{ fontSize: 11, fontWeight: '700', color: '#475569', marginTop: 2 }}>Assign Driver</Text>
+            <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: 6, paddingVertical: 4 }}>
+              {drivers.map((d, idx) => {
+                const selected = routeForm.driver === d.name;
+                return (
+                  <TouchableOpacity
+                    key={d._id || idx}
+                    style={[styles.pillBlue, { paddingHorizontal: 10, paddingVertical: 6, backgroundColor: selected ? '#2563EB' : '#EFF6FF' }]}
+                    onPress={() => setRouteForm((p) => ({ ...p, driver: d.name }))}
+                  >
+                    <Text style={{ fontSize: 11, fontWeight: '700', color: selected ? '#FFFFFF' : '#1D4ED8' }}>
+                      {d.name} ({d.driverId || 'DRV'})
+                    </Text>
+                  </TouchableOpacity>
+                );
+              })}
+            </ScrollView>
+            <TextInput style={styles.input} placeholder="Stops (comma separated)" value={routeForm.points} onChangeText={(v) => setRouteForm((p) => ({ ...p, points: v }))} />
             <View style={styles.actionRow}>
               <TouchableOpacity style={styles.rejectBtn} onPress={() => setRouteModal(false)}><Text style={styles.rejectBtnText}>Cancel</Text></TouchableOpacity>
-              <TouchableOpacity style={styles.approveBtn} onPress={handleAddRoute}><Text style={styles.whiteBtnText}>Save</Text></TouchableOpacity>
+              <TouchableOpacity style={styles.approveBtn} onPress={handleAddRoute}><Text style={styles.whiteBtnText}>Save Route</Text></TouchableOpacity>
             </View>
           </View>
         </View>
@@ -1294,12 +1832,113 @@ export default function TransportInchargeDashboard({ user, onLogout }: Props) {
         <View style={styles.modalBackdrop}>
           <View style={styles.modalCard}>
             <Text style={styles.sectionTitle}>Assign Driver Task</Text>
-            <TextInput style={[styles.input, { height: 70 }]} multiline placeholder="Task Description *" value={taskForm.description} onChangeText={(v) => setTaskForm((p) => ({ ...p, description: v }))} />
-            <TextInput style={styles.input} placeholder="Assign to Driver Name" value={taskForm.assignedTo} onChangeText={(v) => setTaskForm((p) => ({ ...p, assignedTo: v }))} />
-            <TextInput style={styles.input} placeholder="Bus / Vehicle Number" value={taskForm.busNumber} onChangeText={(v) => setTaskForm((p) => ({ ...p, busNumber: v }))} />
+            <Text style={{ fontSize: 11, fontWeight: '700', color: '#475569' }}>Assign to Driver</Text>
+            <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: 6, paddingVertical: 4 }}>
+              {drivers.map((d, idx) => {
+                const selected = taskForm.assignedTo === d.name;
+                return (
+                  <TouchableOpacity
+                    key={d._id || idx}
+                    style={[styles.pillBlue, { paddingHorizontal: 10, paddingVertical: 6, backgroundColor: selected ? '#2563EB' : '#EFF6FF' }]}
+                    onPress={() => setTaskForm((p) => ({ ...p, assignedTo: d.name, assignedDriverId: d.driverId || d._id || '' }))}
+                  >
+                    <Text style={{ fontSize: 11, fontWeight: '700', color: selected ? '#FFFFFF' : '#1D4ED8' }}>
+                      {d.name} ({d.driverId || 'DRV'})
+                    </Text>
+                  </TouchableOpacity>
+                );
+              })}
+            </ScrollView>
+            <Text style={{ fontSize: 11, fontWeight: '700', color: '#475569' }}>Category & Priority</Text>
+            <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: 6, paddingVertical: 2 }}>
+              {['Route Duty', 'Vehicle Check', 'Maintenance', 'Safety Inspection', 'General'].map((cat) => (
+                <TouchableOpacity
+                  key={cat}
+                  style={[styles.pillBlue, { paddingHorizontal: 10, paddingVertical: 5, backgroundColor: taskForm.complaintType === cat ? '#0F172A' : '#F1F5F9' }]}
+                  onPress={() => setTaskForm((p) => ({ ...p, complaintType: cat }))}
+                >
+                  <Text style={{ fontSize: 11, fontWeight: '700', color: taskForm.complaintType === cat ? '#FFFFFF' : '#334155' }}>{cat}</Text>
+                </TouchableOpacity>
+              ))}
+            </ScrollView>
+            <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: 6, paddingVertical: 2 }}>
+              {['Low', 'Medium', 'High', 'Urgent'].map((prio) => (
+                <TouchableOpacity
+                  key={prio}
+                  style={[styles.pillBlue, { paddingHorizontal: 10, paddingVertical: 5, backgroundColor: taskForm.priority === prio ? '#2563EB' : '#F1F5F9' }]}
+                  onPress={() => setTaskForm((p) => ({ ...p, priority: prio }))}
+                >
+                  <Text style={{ fontSize: 11, fontWeight: '700', color: taskForm.priority === prio ? '#FFFFFF' : '#334155' }}>{prio}</Text>
+                </TouchableOpacity>
+              ))}
+            </ScrollView>
+            <TextInput style={styles.input} placeholder="Bus / Vehicle Number (e.g. TN-01-AB-1234)" autoCapitalize="characters" value={taskForm.busNumber} onChangeText={(v) => setTaskForm((p) => ({ ...p, busNumber: v }))} />
+            <TextInput style={[styles.input, { height: 75 }]} multiline placeholder="Task Instructions *" value={taskForm.description} onChangeText={(v) => setTaskForm((p) => ({ ...p, description: v }))} />
             <View style={styles.actionRow}>
               <TouchableOpacity style={styles.rejectBtn} onPress={() => setTaskModal(false)}><Text style={styles.rejectBtnText}>Cancel</Text></TouchableOpacity>
-              <TouchableOpacity style={styles.approveBtn} onPress={handleAddTask}><Text style={styles.whiteBtnText}>Assign</Text></TouchableOpacity>
+              <TouchableOpacity style={styles.approveBtn} onPress={handleAddTask}><Text style={styles.whiteBtnText}>Assign Task</Text></TouchableOpacity>
+            </View>
+          </View>
+        </View>
+      </Modal>
+
+      <Modal visible={!!assignTaskTarget} transparent animationType="fade" onRequestClose={() => setAssignTaskTarget(null)}>
+        <View style={styles.modalBackdrop}>
+          <View style={styles.modalCard}>
+            <Text style={styles.sectionTitle}>Assign Driver to Task</Text>
+            <Text style={styles.mutedText}>{assignTaskTarget?.description || 'Select a driver below'}</Text>
+            <View style={{ gap: 8, maxHeight: 260 }}>
+              <ScrollView>
+                {drivers.map((d, idx) => (
+                  <TouchableOpacity
+                    key={d._id || idx}
+                    style={{ padding: 12, borderRadius: 10, backgroundColor: '#F8FAFC', borderWidth: 1, borderColor: '#E2E8F0', marginBottom: 6, flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' }}
+                    onPress={() => assignTaskTarget && handleAssignDriverToTask(assignTaskTarget, d)}
+                  >
+                    <Text style={{ fontWeight: '700', color: '#0F172A' }}>👤 {d.name}</Text>
+                    <Text style={styles.pillBlue}>{d.driverId || 'DRV'}</Text>
+                  </TouchableOpacity>
+                ))}
+              </ScrollView>
+            </View>
+            <View style={styles.actionRow}>
+              <TouchableOpacity style={styles.rejectBtn} onPress={() => setAssignTaskTarget(null)}>
+                <Text style={styles.rejectBtnText}>Cancel</Text>
+              </TouchableOpacity>
+            </View>
+          </View>
+        </View>
+      </Modal>
+
+      <Modal visible={!!selectedTaskChat} transparent animationType="fade" onRequestClose={() => setSelectedTaskChat(null)}>
+        <View style={styles.modalBackdrop}>
+          <View style={styles.modalCard}>
+            <Text style={styles.sectionTitle}>Task Discussion & Messages</Text>
+            <Text style={styles.mutedText}>
+              {selectedTaskChat?.complaintType || 'Task'} • Driver: {selectedTaskChat?.assignedTo || 'Unassigned'}
+            </Text>
+            <View style={{ backgroundColor: '#F8FAFC', borderRadius: 10, padding: 10, borderWidth: 1, borderColor: '#E2E8F0' }}>
+              <Text style={{ fontSize: 12, color: '#0F172A' }}>{selectedTaskChat?.description}</Text>
+            </View>
+            <ScrollView style={{ maxHeight: 190 }}>
+              {(!selectedTaskChat?.replies || selectedTaskChat.replies.length === 0) ? (
+                <Text style={[styles.mutedText, { textAlign: 'center', paddingVertical: 14 }]}>No messages yet.</Text>
+              ) : (
+                selectedTaskChat.replies.map((rep: any, i: number) => (
+                  <View key={i} style={{ padding: 9, borderRadius: 10, backgroundColor: '#F1F5F9', borderWidth: 1, borderColor: '#E2E8F0', marginBottom: 6 }}>
+                    <View style={styles.rowBetween}>
+                      <Text style={{ fontSize: 11, fontWeight: '700', color: '#334155' }}>{rep.sender || 'User'} ({rep.role || 'Staff'})</Text>
+                      <Text style={{ fontSize: 10, color: '#64748B' }}>{rep.timestamp ? new Date(rep.timestamp).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) : ''}</Text>
+                    </View>
+                    <Text style={{ fontSize: 12, color: '#0F172A', marginTop: 3 }}>{rep.message}</Text>
+                  </View>
+                ))
+              )}
+            </ScrollView>
+            <TextInput style={styles.input} placeholder="Send reply to driver..." value={taskReplyText} onChangeText={setTaskReplyText} />
+            <View style={styles.actionRow}>
+              <TouchableOpacity style={styles.rejectBtn} onPress={() => setSelectedTaskChat(null)}><Text style={styles.rejectBtnText}>Close</Text></TouchableOpacity>
+              <TouchableOpacity style={styles.approveBtn} onPress={handleSendTaskReply}><Text style={styles.whiteBtnText}>Send Reply</Text></TouchableOpacity>
             </View>
           </View>
         </View>

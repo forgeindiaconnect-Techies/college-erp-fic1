@@ -4,7 +4,7 @@ import { useNavigate } from 'react-router-dom';
 import {
   Plus, Search, Edit2, Trash2, Filter, X,
   User, BookOpen, Hash, Percent, DollarSign,
-  Phone, Mail, ChevronUp, ChevronDown, CheckCircle, Building
+  Phone, Mail, ChevronUp, ChevronDown, CheckCircle, Building, Eye, EyeOff, Lock
 } from 'lucide-react';
 import { getStudents, createStudent, updateStudent, deleteStudent, getDepartments } from '../../api/index';
 import useRealtimeSync from '../../hooks/useRealtimeSync';
@@ -15,7 +15,7 @@ const SEMESTERS  = ['Sem 1','Sem 2','Sem 3','Sem 4','Sem 5','Sem 6','Sem 7','Sem
 const FEE_STATUS = ['Paid', 'Pending', 'Partial', 'Waived'];
 
 const EMPTY_FORM = {
-  name:'', email:'', password:'', phone:'', dept:'', sem:'',
+  name:'', email:'', password:'', confirmPassword:'', phone:'', dept:'', sem:'',
   cgpa:'', attendance:'', status:'Active', feeStatus:'Pending',
   admissionStatus:'Applied',
   idNumber: '', dob: '', academicYear: '', section: '', batch: '',
@@ -74,6 +74,8 @@ const StudentManagement = () => {
   const [form,        setForm]        = useState(EMPTY_FORM);
   const [formErrors,  setFormErrors]  = useState({});
   const [saved,       setSaved]       = useState(false); // success flash
+  const [showPass,    setShowPass]    = useState(false);
+  const [showConfirm, setShowConfirm] = useState(false);
 
   useEffect(() => {
     fetchStudents();
@@ -172,6 +174,14 @@ const StudentManagement = () => {
     if (!form.name || !form.name.trim())       e.name       = 'Name is required';
     const emailErr = getEmailValidationError(form.email, 'Student Email');
     if (emailErr) e.email = emailErr;
+    if (!editTarget && (!form.password || !form.password.trim())) {
+      e.password = 'Login password is required';
+    } else if (form.password && form.password.trim().length < 6) {
+      e.password = 'Password must be at least 6 characters';
+    }
+    if (form.password && form.password !== form.confirmPassword) {
+      e.confirmPassword = 'Passwords do not match';
+    }
     if (form.phone && form.phone.trim()) {
       const phoneErr = getMobileValidationError(form.phone, 'Mobile number');
       if (phoneErr) e.phone = phoneErr;
@@ -210,13 +220,15 @@ const StudentManagement = () => {
     if (Object.keys(errors).length) { setFormErrors(errors); return; }
 
     try {
+      const { confirmPassword, ...restForm } = form;
       if (editTarget) {
-        const payload = { ...form, cgpa: +form.cgpa, attendance: +form.attendance };
+        const payload = { ...restForm, cgpa: +form.cgpa, attendance: +form.attendance };
+        if (!payload.password || !payload.password.trim()) delete payload.password;
         await updateStudent(editTarget, payload);
         setStudents(prev => prev.map(s => s.id === editTarget ? { ...s, ...payload } : s));
       } else {
         const newId = generateRegNo(form.dept, students);
-        const payload = { id: newId, ...form, cgpa: +form.cgpa, attendance: +form.attendance };
+        const payload = { id: newId, ...restForm, cgpa: +form.cgpa, attendance: +form.attendance };
         const res = await createStudent(payload);
         setStudents(prev => [res.data, ...prev]);
       }
@@ -560,7 +572,7 @@ const StudentManagement = () => {
               </div>
             )}
 
-            <form onSubmit={handleSubmit} noValidate>
+            <form onSubmit={handleSubmit} noValidate autoComplete="off">
               <div className="modal-body">
                 <div className="form-grid">
                   <div className="sm-form-section-title">Personal Information</div>
@@ -584,18 +596,69 @@ const StudentManagement = () => {
                     <span className="field-hint">Generated from Department + Year + Sequence</span>
                   </div>
 
+                  <div className="sm-form-section-title">Student Login Credentials</div>
+
                   {/* Email */}
-                  <div className={`fld ${formErrors.email ? 'fld-error' : ''}`}>
-                    <label><Mail size={13}/> Email Address <span className="req">*</span></label>
-                    <input type="email" placeholder="student@college.edu" autoCapitalize="none" style={{ textTransform: 'lowercase' }} {...field('email')} />
+                  <div className={`fld ${formErrors.email ? 'fld-error' : ''}`} style={{ gridColumn: '1 / -1' }}>
+                    <label><Mail size={13}/> Student Login Email Address <span className="req">*</span></label>
+                    <input
+                      type="email"
+                      name="student_login_email"
+                      autoComplete="off"
+                      placeholder="student@college.edu"
+                      autoCapitalize="none"
+                      style={{ textTransform: 'lowercase' }}
+                      {...field('email')}
+                    />
                     {formErrors.email && <span className="err-msg">{formErrors.email}</span>}
                   </div>
 
                   {/* Password */}
-                  <div className="fld">
-                    <label>🔑 Login Password <span className="req">*</span></label>
-                    <input type="text" placeholder="e.g. securePass123" {...field('password')} />
-                    <span className="field-hint">Used for student dashboard login</span>
+                  <div className={`fld ${formErrors.password ? 'fld-error' : ''}`}>
+                    <label><Lock size={13}/> Student Login Password {!editTarget && <span className="req">*</span>}</label>
+                    <div style={{ position: 'relative', display: 'flex', alignItems: 'center' }}>
+                      <input
+                        type={showPass ? 'text' : 'password'}
+                        name="student_login_password"
+                        autoComplete="new-password"
+                        placeholder={editTarget ? 'Leave blank to keep existing' : 'Min 6 characters'}
+                        style={{ paddingRight: '2.4rem' }}
+                        {...field('password')}
+                      />
+                      <button
+                        type="button"
+                        onClick={() => setShowPass(p => !p)}
+                        style={{ position: 'absolute', right: '8px', background: 'transparent', border: 'none', cursor: 'pointer', color: 'var(--text-muted)' }}
+                        aria-label={showPass ? 'Hide password' : 'Show password'}
+                      >
+                        {showPass ? <EyeOff size={16} /> : <Eye size={16} />}
+                      </button>
+                    </div>
+                    {formErrors.password && <span className="err-msg">{formErrors.password}</span>}
+                  </div>
+
+                  {/* Confirm Password */}
+                  <div className={`fld ${formErrors.confirmPassword ? 'fld-error' : ''}`}>
+                    <label><Lock size={13}/> Confirm Password {!editTarget && <span className="req">*</span>}</label>
+                    <div style={{ position: 'relative', display: 'flex', alignItems: 'center' }}>
+                      <input
+                        type={showConfirm ? 'text' : 'password'}
+                        name="student_confirm_password"
+                        autoComplete="new-password"
+                        placeholder="Re-enter password"
+                        style={{ paddingRight: '2.4rem' }}
+                        {...field('confirmPassword')}
+                      />
+                      <button
+                        type="button"
+                        onClick={() => setShowConfirm(p => !p)}
+                        style={{ position: 'absolute', right: '8px', background: 'transparent', border: 'none', cursor: 'pointer', color: 'var(--text-muted)' }}
+                        aria-label={showConfirm ? 'Hide password' : 'Show password'}
+                      >
+                        {showConfirm ? <EyeOff size={16} /> : <Eye size={16} />}
+                      </button>
+                    </div>
+                    {formErrors.confirmPassword && <span className="err-msg">{formErrors.confirmPassword}</span>}
                   </div>
 
                   {/* Phone */}

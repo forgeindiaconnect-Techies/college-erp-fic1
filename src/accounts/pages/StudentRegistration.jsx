@@ -27,7 +27,9 @@ import {
   Check,
   Award,
   Sparkles,
-  Calculator
+  Calculator,
+  EyeOff,
+  Lock
 } from 'lucide-react';
 import {
   createStudent,
@@ -140,6 +142,8 @@ const EMPTY_FORM = {
   // Address
   phone: '',
   email: '',
+  password: '',
+  confirmPassword: '',
   address: '',
   city: '',
   district: '',
@@ -207,6 +211,8 @@ const StudentRegistration = () => {
   // Form State
   const [form, setForm] = useState({ ...EMPTY_FORM });
   const [selectedStudentId, setSelectedStudentId] = useState(null);
+  const [showLoginPassword, setShowLoginPassword] = useState(false);
+  const [showConfirmPassword, setShowConfirmPassword] = useState(false);
 
   // Directory Search
   const [dirSearch, setDirSearch] = useState('');
@@ -232,7 +238,17 @@ const StudentRegistration = () => {
         : [];
       setSectionsList(loadedSections);
 
-      const fetchedStudents = Array.isArray(stuRes?.data) ? stuRes.data : (stuRes?.data?.students || []);
+      const rawFetchedStudents = Array.isArray(stuRes?.data) ? stuRes.data : (stuRes?.data?.students || []);
+      let hodDeptFilter = '';
+      if (location.pathname.startsWith('/hod')) {
+        try {
+          const hodSession = JSON.parse(sessionStorage.getItem('hod_session') || '{}');
+          hodDeptFilter = String(hodSession?.department || hodSession?.dept || '').trim().toLowerCase();
+        } catch {}
+      }
+      const fetchedStudents = hodDeptFilter
+        ? rawFetchedStudents.filter((s) => String(s.dept || s.department || '').trim().toLowerCase() === hodDeptFilter)
+        : rawFetchedStudents;
       setStudentsList(fetchedStudents);
 
       let loadedDepts = [];
@@ -242,6 +258,10 @@ const StudentRegistration = () => {
         loadedDepts = deptRes.data.departments;
       } else if (deptRes?.data?.data && Array.isArray(deptRes.data.data)) {
         loadedDepts = deptRes.data.data;
+      }
+      if (hodDeptFilter) {
+        const scopedDepts = loadedDepts.filter((d) => String(d.name || d.department || '').trim().toLowerCase() === hodDeptFilter);
+        if (scopedDepts.length > 0) loadedDepts = scopedDepts;
       }
       setDepartmentsList(loadedDepts);
 
@@ -724,10 +744,41 @@ const StudentRegistration = () => {
         return;
       }
     }
-    if (form.email && form.email.trim()) {
-      const emailErr = getEmailValidationError(form.email, 'Student Email');
-      if (emailErr) {
-        setErrorMsg(emailErr);
+    if (!form.email || !form.email.trim()) {
+      setErrorMsg('Student Login Email Address is required.');
+      setActiveStep(1);
+      return;
+    }
+    const emailErr = getEmailValidationError(form.email, 'Student Email');
+    if (emailErr) {
+      setErrorMsg(emailErr);
+      setActiveStep(1);
+      return;
+    }
+    if (!selectedStudentId) {
+      if (!form.password || !form.password.trim()) {
+        setErrorMsg('Student Login Password is required.');
+        setActiveStep(1);
+        return;
+      }
+      if (form.password.trim().length < 6) {
+        setErrorMsg('Student Login Password must be at least 6 characters.');
+        setActiveStep(1);
+        return;
+      }
+      if (form.password !== form.confirmPassword) {
+        setErrorMsg('Student Login Password and Confirm Password do not match.');
+        setActiveStep(1);
+        return;
+      }
+    } else if (form.password && form.password.trim()) {
+      if (form.password.trim().length < 6) {
+        setErrorMsg('Student Login Password must be at least 6 characters.');
+        setActiveStep(1);
+        return;
+      }
+      if (form.password !== form.confirmPassword) {
+        setErrorMsg('Student Login Password and Confirm Password do not match.');
         setActiveStep(1);
         return;
       }
@@ -751,7 +802,12 @@ const StudentRegistration = () => {
       const paidRealized = Number(form.amountPaid || 0);
       const balanceDue = Math.max(0, netAssessed - paidRealized);
 
-      const { _id: formObjectId, ...cleanFormData } = form;
+      const { _id: formObjectId, confirmPassword, ...cleanFormData } = form;
+      if (!cleanFormData.password || !cleanFormData.password.trim()) {
+        delete cleanFormData.password;
+      } else {
+        cleanFormData.password = cleanFormData.password.trim();
+      }
       const payload = {
         ...cleanFormData,
         id: autoId,
@@ -1478,6 +1534,83 @@ const StudentRegistration = () => {
               </div>
             </div>
 
+            {/* Section 4: Student Login Credentials */}
+            <div className="erp-section-box">
+              <div className="erp-section-title">
+                <Lock size={16} />
+                <span>4. Student Login Credentials</span>
+              </div>
+
+              <div className="erp-form-grid-3">
+                <div className="erp-field">
+                  <label className="erp-field-label">Student Login Email Address *</label>
+                  <input
+                    type="email"
+                    name="reg_student_login_email"
+                    autoComplete="off"
+                    className="erp-input"
+                    placeholder="student@college.edu"
+                    autoCapitalize="none"
+                    style={{ textTransform: 'lowercase' }}
+                    value={form.email}
+                    onChange={(e) => handleChange('email', cleanEmailInput(e.target.value))}
+                  />
+                </div>
+
+                <div className="erp-field">
+                  <label className="erp-field-label">
+                    Student Login Password {selectedStudentId ? '(Optional)' : '*'}
+                  </label>
+                  <div style={{ position: 'relative', display: 'flex', alignItems: 'center' }}>
+                    <input
+                      type={showLoginPassword ? 'text' : 'password'}
+                      name="reg_student_login_password"
+                      autoComplete="new-password"
+                      className="erp-input"
+                      placeholder={selectedStudentId ? 'Leave blank to keep existing' : 'Min 6 characters'}
+                      style={{ paddingRight: '2.4rem', width: '100%' }}
+                      value={form.password}
+                      onChange={(e) => handleChange('password', e.target.value)}
+                    />
+                    <button
+                      type="button"
+                      onClick={() => setShowLoginPassword((p) => !p)}
+                      style={{ position: 'absolute', right: '8px', background: 'transparent', border: 'none', cursor: 'pointer', color: '#64748b' }}
+                      aria-label={showLoginPassword ? 'Hide password' : 'Show password'}
+                    >
+                      {showLoginPassword ? <EyeOff size={16} /> : <Eye size={16} />}
+                    </button>
+                  </div>
+                </div>
+
+                <div className="erp-field">
+                  <label className="erp-field-label">
+                    Confirm Password {selectedStudentId ? '(Optional)' : '*'}
+                  </label>
+                  <div style={{ position: 'relative', display: 'flex', alignItems: 'center' }}>
+                    <input
+                      type={showConfirmPassword ? 'text' : 'password'}
+                      name="reg_student_confirm_password"
+                      autoComplete="new-password"
+                      className="erp-input"
+                      placeholder="Re-enter password"
+                      style={{ paddingRight: '2.4rem', width: '100%' }}
+                      value={form.confirmPassword}
+                      onChange={(e) => handleChange('confirmPassword', e.target.value)}
+                    />
+                    <button
+                      type="button"
+                      onClick={() => setShowConfirmPassword((p) => !p)}
+                      style={{ position: 'absolute', right: '8px', background: 'transparent', border: 'none', cursor: 'pointer', color: '#64748b' }}
+                      aria-label={showConfirmPassword ? 'Hide password' : 'Show password'}
+                    >
+                      {showConfirmPassword ? <EyeOff size={16} /> : <Eye size={16} />}
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
             {/* Wizard Footer */}
             <div className="erp-wizard-footer">
               <div></div>
@@ -2142,7 +2275,7 @@ const StudentRegistration = () => {
             </div>
 
             <div className="erp-wizard-footer">
-              <button className="erp-btn-header-primary" type="button" onClick={handleBlankForm}>
+              <button className="erp-btn-header erp-btn-header-primary" style={{ padding: '10px 18px', borderRadius: '8px', display: 'inline-flex', alignItems: 'center', gap: '8px' }} type="button" onClick={handleBlankForm}>
                 <Plus size={15} />
                 <span>Register Another Student</span>
               </button>

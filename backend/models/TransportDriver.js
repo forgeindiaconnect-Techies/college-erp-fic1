@@ -61,6 +61,8 @@ const transportDriverSchema = new mongoose.Schema({
   // 6, 7, 8. Assignment
   vehicleId: { type: mongoose.Schema.Types.ObjectId, ref: 'TransportVehicle' },
   routeId: { type: mongoose.Schema.Types.ObjectId, ref: 'TransportRoute' },
+  assignedVehicle: { type: String, trim: true, default: '' },
+  assignedRoute: { type: String, trim: true, default: '' },
   shift: { type: String },
   effectiveFrom: { type: Date },
   reportingManager: { type: String },

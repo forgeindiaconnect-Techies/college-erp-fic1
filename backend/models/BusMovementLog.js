@@ -86,6 +86,24 @@ const busMovementLogSchema = new mongoose.Schema({
     type: String,
     default: ''
   },
+  odometerReading: {
+    type: String,
+    default: '',
+    trim: true
+  },
+  exitOdometerReading: {
+    type: String,
+    default: '',
+    trim: true
+  },
+  studentCount: {
+    type: Number,
+    default: null
+  },
+  exitStudentCount: {
+    type: Number,
+    default: null
+  },
   collegeId: {
     type: String,
     default: 'COL001'

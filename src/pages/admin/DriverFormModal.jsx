@@ -22,12 +22,16 @@ const EMPTY_FORM = {
   license: '',
   licenseExpiryDate: '',
   experience: '',
+  assignedVehicle: '',
+  assignedRoute: '',
   status: 'Active'
 };
 
 const DriverFormModal = ({
   open,
   initialDriver = null,
+  vehicles = [],
+  routes = [],
   onClose,
   onSuccess
 }) => {
@@ -51,6 +55,8 @@ const DriverFormModal = ({
           ? String(initialDriver.licenseExpiryDate).split('T')[0]
           : '',
         experience: initialDriver.experience || '',
+        assignedVehicle: initialDriver.assignedVehicle || (initialDriver.assignedVehicleName && initialDriver.assignedVehicleName !== 'Unassigned' ? initialDriver.assignedVehicleName : ''),
+        assignedRoute: initialDriver.assignedRoute || (initialDriver.assignedRouteName && initialDriver.assignedRouteName !== 'Unassigned' ? initialDriver.assignedRouteName : ''),
         status: initialDriver.status || 'Active'
       });
     } else {
@@ -101,6 +107,8 @@ const DriverFormModal = ({
         phone: form.phone.trim(),
         license: form.license.trim(),
         experience: form.experience ? form.experience.trim() : '1 Year',
+        assignedVehicle: form.assignedVehicle || '',
+        assignedRoute: form.assignedRoute || '',
         status: form.status || 'Active'
       };
       if (form.licenseExpiryDate) {
@@ -156,7 +164,7 @@ const DriverFormModal = ({
           </button>
         </div>
 
-        <form onSubmit={handleSubmit} noValidate>
+        <form onSubmit={handleSubmit} noValidate autoComplete="off">
           <div className="modal-body">
             {errorMsg && (
               <div
@@ -199,9 +207,15 @@ const DriverFormModal = ({
                 </label>
                 <input
                   type="email"
+                  name="driver_register_email"
+                  autoComplete="off"
+                  data-lpignore="true"
+                  data-form-type="other"
                   placeholder="e.g. driver@college.edu"
                   value={form.email}
                   onChange={(e) => setForm((prev) => ({ ...prev, email: cleanEmailInput(e.target.value) }))}
+                  onFocus={(e) => e.target.removeAttribute('readonly')}
+                  readOnly={!form._id && !form.email}
                   autoCapitalize="none"
                   style={{ textTransform: 'lowercase' }}
                   required
@@ -215,9 +229,15 @@ const DriverFormModal = ({
                 <div style={{ position: 'relative', display: 'flex', alignItems: 'center' }}>
                   <input
                     type={showPassword ? 'text' : 'password'}
+                    name="driver_register_password"
+                    autoComplete="new-password"
+                    data-lpignore="true"
+                    data-form-type="other"
                     placeholder={form._id ? '••••••••' : 'Enter login password'}
                     value={form.password}
                     onChange={(e) => setForm((prev) => ({ ...prev, password: e.target.value }))}
+                    onFocus={(e) => e.target.removeAttribute('readonly')}
+                    readOnly={!form._id && !form.password}
                     required={!form._id}
                     style={{ paddingRight: '2.5rem' }}
                   />
@@ -291,7 +311,7 @@ const DriverFormModal = ({
                 />
               </div>
 
-              <div className="fld" style={{ gridColumn: '1 / -1' }}>
+              <div className="fld">
                 <label>
                   <CheckCircle size={13} /> Account Status
                 </label>
@@ -301,6 +321,44 @@ const DriverFormModal = ({
                 >
                   <option value="Active">Active</option>
                   <option value="Inactive">Inactive</option>
+                </select>
+              </div>
+
+              <div className="fld">
+                <label>Assigned Vehicle</label>
+                <select
+                  value={form.assignedVehicle}
+                  onChange={(e) => setForm((prev) => ({ ...prev, assignedVehicle: e.target.value }))}
+                >
+                  <option value="">— Unassigned —</option>
+                  {vehicles.map((v, idx) => {
+                    const num = v.vehicleNumber || v.busNumber || v.regNo;
+                    if (!num) return null;
+                    return (
+                      <option key={v._id || idx} value={num}>
+                        {num}{v.model ? ` (${v.model})` : ''}
+                      </option>
+                    );
+                  })}
+                </select>
+              </div>
+
+              <div className="fld" style={{ gridColumn: '1 / -1' }}>
+                <label>Assigned Route</label>
+                <select
+                  value={form.assignedRoute}
+                  onChange={(e) => setForm((prev) => ({ ...prev, assignedRoute: e.target.value }))}
+                >
+                  <option value="">— Unassigned —</option>
+                  {routes.map((r, idx) => {
+                    const rName = r.name || r.routeId;
+                    if (!rName) return null;
+                    return (
+                      <option key={r._id || idx} value={rName}>
+                        {rName}
+                      </option>
+                    );
+                  })}
                 </select>
               </div>
             </div>

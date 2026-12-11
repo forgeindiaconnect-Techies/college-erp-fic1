@@ -46,17 +46,27 @@ router.post('/routes', protect, collegeScope, async (req, res) => {
   try {
     const cid = req.collegeId || req.user?.tenantId || req.user?.collegeId || 'unassigned_college';
     const { routeId, name, vehicle, driver, capacity, points } = req.body;
-    let route = await TransportRoute.findOne({ routeId, $or: [{ collegeId: cid }, { tenantId: cid }] });
+    const requestedId = routeId ? String(routeId).trim() : '';
+
+    let route = requestedId
+      ? await TransportRoute.findOne({ routeId: requestedId, $or: [{ collegeId: cid }, { tenantId: cid }] })
+      : null;
+
     if (route) {
       route.name = name || route.name;
-      route.vehicle = vehicle || route.vehicle;
-      route.driver = driver || route.driver;
+      route.vehicle = vehicle !== undefined ? vehicle : route.vehicle;
+      route.driver = driver !== undefined ? driver : route.driver;
       if (capacity !== undefined) route.capacity = capacity;
       if (points) route.points = points;
       await route.save();
     } else {
+      let finalRouteId = requestedId || `R-${Date.now().toString().slice(-4)}`;
+      const globalCollision = await TransportRoute.findOne({ routeId: finalRouteId }).setOptions({ bypassTenant: true }).lean();
+      if (globalCollision) {
+        finalRouteId = `${finalRouteId}-${Date.now().toString().slice(-4)}`;
+      }
       route = await TransportRoute.create({
-        routeId: routeId || `R-${Date.now().toString().slice(-4)}`,
+        routeId: finalRouteId,
         name,
         vehicle,
         driver,
@@ -228,8 +238,35 @@ router.get('/drivers', protect, collegeScope, async (req, res) => {
 // @access  Private
 router.post('/drivers', protect, authorize('Super Admin', 'Admin', 'DriverIncharge'), collegeScope, async (req, res) => {
   try {
-    let { driverId, ...driverData } = req.body;
+    let { driverId, password, ...driverData } = req.body;
     const targetCid = req.collegeId || req.user?.tenantId || req.user?.collegeId || 'unassigned_college';
+
+    const normalizedEmail = driverData.email ? String(driverData.email).trim().toLowerCase() : '';
+    if (!normalizedEmail) {
+      return res.status(400).json({ message: 'Login email is required to create a driver account.' });
+    }
+    driverData.email = normalizedEmail;
+
+    const cleanPassword = password ? String(password).trim() : '';
+    if (!cleanPassword) {
+      return res.status(400).json({ message: 'Portal password is required for a new driver account.' });
+    }
+
+    const rawPhoneDigits = String(driverData.phone || '').trim().replace(/\D/g, '');
+    const normalizedPhone10 = (rawPhoneDigits.length === 12 && rawPhoneDigits.startsWith('91'))
+      ? rawPhoneDigits.slice(2)
+      : ((rawPhoneDigits.length === 11 && rawPhoneDigits.startsWith('0')) ? rawPhoneDigits.slice(1) : rawPhoneDigits);
+    const validUserPhone = /^[6-9]\d{9}$/.test(normalizedPhone10) ? normalizedPhone10 : null;
+    if (!validUserPhone) {
+      return res.status(400).json({ message: 'Contact phone must be a valid 10-digit mobile number starting with 6, 7, 8, or 9.' });
+    }
+    driverData.phone = validUserPhone;
+
+    // Check if email is already used by a non-Driver or another college's User account
+    const existingGlobalUser = await User.findOne({ email: normalizedEmail }).setOptions({ skipTenant: true });
+    if (existingGlobalUser && (existingGlobalUser.role !== 'Driver' || (existingGlobalUser.collegeId && existingGlobalUser.collegeId !== targetCid))) {
+      return res.status(400).json({ message: 'An account with this email already exists in the system.' });
+    }
 
     // Prevent duplicate driver creation within the same college (email or license)
     const dupConditions = [];
@@ -295,6 +332,7 @@ router.post('/drivers', protect, authorize('Super Admin', 'Admin', 'DriverInchar
       ]
     }).setOptions({ bypassTenant: true, skipTenant: true });
 
+    let driverCreatedNew = false;
     if (driver) {
       driver = await TransportDriver.findByIdAndUpdate(
         driver._id,
@@ -310,39 +348,40 @@ router.post('/drivers', protect, authorize('Super Admin', 'Admin', 'DriverInchar
         collegeId: targetCid,
         tenantId: targetCid
       });
+      driverCreatedNew = true;
     }
 
-    // Also sync system credentials (User)
-    if (driverData.email) {
-      try {
-        const trimmedEmail = driverData.email.trim();
-        const trimmedPassword = driverData.password ? driverData.password.trim() : 'driver123';
-        let existingUser = await User.findOne({ email: { $regex: new RegExp(`^${trimmedEmail}$`, 'i') } });
-        if (!existingUser) {
-          await User.create({
-            name: driverData.name || 'Driver',
-            email: trimmedEmail,
-            password: trimmedPassword,
-            role: 'Driver',
-            referenceId: driverId,
-            tenantId: targetCid,
-            collegeId: targetCid,
-            phone: driverData.phone || null
-          });
-        } else {
-          if (driverData.password) existingUser.password = trimmedPassword;
-          existingUser.name = driverData.name || existingUser.name;
-          existingUser.role = 'Driver';
-          existingUser.referenceId = driverId;
-          existingUser.tenantId = targetCid;
-          existingUser.collegeId = targetCid;
-          existingUser.status = driverData.status || 'Active';
-          if (driverData.phone) existingUser.phone = driverData.phone;
-          await existingUser.save();
-        }
-      } catch (uErr) {
-        console.warn('Driver User credential sync warning:', uErr.message);
+    // Create or link the corresponding authentication User account (required for login)
+    try {
+      let existingUser = await User.findOne({ email: normalizedEmail }).setOptions({ skipTenant: true });
+      if (!existingUser) {
+        await User.create({
+          name: driverData.name || 'Driver',
+          email: normalizedEmail,
+          password: cleanPassword,
+          role: 'Driver',
+          referenceId: driverId,
+          tenantId: targetCid,
+          collegeId: targetCid,
+          phone: validUserPhone,
+          status: driverData.status || 'Active'
+        });
+      } else {
+        existingUser.password = cleanPassword;
+        existingUser.name = driverData.name || existingUser.name;
+        existingUser.role = 'Driver';
+        existingUser.referenceId = driverId;
+        existingUser.tenantId = targetCid;
+        existingUser.collegeId = targetCid;
+        existingUser.status = driverData.status || 'Active';
+        existingUser.phone = validUserPhone;
+        await existingUser.save();
       }
+    } catch (uErr) {
+      if (driverCreatedNew && driver?._id) {
+        await TransportDriver.findByIdAndDelete(driver._id).catch(() => {});
+      }
+      return res.status(400).json({ message: `Failed to create driver login account: ${uErr.message}` });
     }
 
     req.app.get('io')?.emit('dataUpdated', { module: 'transport-drivers', action: 'created', data: driver });
@@ -381,6 +420,7 @@ router.put('/drivers/:id', protect, authorize('Super Admin', 'Admin', 'DriverInc
     const allowedFields = [
       'name', 'email', 'phone', 'license', 'licenseClass', 'licenseIssueDate',
       'licenseExpiryDate', 'experience', 'status', 'vehicleId', 'routeId',
+      'assignedVehicle', 'assignedRoute',
       'shift', 'address', 'city', 'state', 'pinCode', 'bloodGroup',
       'emergencyContactName', 'emergencyContactNumber', 'relationship'
     ];
@@ -455,15 +495,30 @@ router.put('/drivers/:id', protect, authorize('Super Admin', 'Admin', 'DriverInc
 
       if (userMatchConds.length > 0) {
         const existingUser = await User.findOne({ $or: userMatchConds }).setOptions({ skipTenant: true });
+        const rawPh = String(driver.phone || '').trim().replace(/\D/g, '');
+        const ph10 = (rawPh.length === 12 && rawPh.startsWith('91')) ? rawPh.slice(2) : ((rawPh.length === 11 && rawPh.startsWith('0')) ? rawPh.slice(1) : rawPh);
+        const safeUserPhone = /^[6-9]\d{9}$/.test(ph10) ? ph10 : null;
         if (existingUser) {
           if (req.body.password && String(req.body.password).trim()) existingUser.password = String(req.body.password).trim();
           if (driver.name) existingUser.name = driver.name;
-          if (driver.email) existingUser.email = driver.email;
+          if (driver.email) existingUser.email = String(driver.email).trim().toLowerCase();
           existingUser.role = 'Driver';
           existingUser.referenceId = driver.driverId;
-          if (driver.phone) existingUser.phone = driver.phone;
+          if (safeUserPhone) existingUser.phone = safeUserPhone;
           if (driver.status) existingUser.status = driver.status;
           await existingUser.save();
+        } else if (driver.email && req.body.password && String(req.body.password).trim()) {
+          await User.create({
+            name: driver.name || 'Driver',
+            email: String(driver.email).trim().toLowerCase(),
+            password: String(req.body.password).trim(),
+            role: 'Driver',
+            referenceId: driver.driverId,
+            tenantId: driver.tenantId || driver.collegeId || cid,
+            collegeId: driver.collegeId || driver.tenantId || cid,
+            phone: safeUserPhone,
+            status: driver.status || 'Active'
+          });
         }
       }
     } catch (e) {
@@ -782,7 +837,24 @@ router.get('/vehicles', protect, collegeScope, async (req, res) => {
 router.post('/vehicles', protect, collegeScope, async (req, res) => {
   try {
     const cid = req.collegeId || req.user?.tenantId || req.user?.collegeId || 'unassigned_college';
-    const vehicle = await TransportVehicle.create({ ...req.body, collegeId: cid, tenantId: cid });
+    const vehNum = String(req.body.vehicleNumber || req.body.registrationNumber || '').trim().toUpperCase();
+    if (!vehNum) {
+      return res.status(400).json({ message: 'Vehicle number is required.' });
+    }
+    const defaultInsurance = new Date(Date.now() + 365 * 24 * 60 * 60 * 1000);
+    const vehicle = await TransportVehicle.create({
+      ...req.body,
+      vehicleId: req.body.vehicleId || `VEH-${Date.now().toString().slice(-6)}`,
+      vehicleNumber: vehNum,
+      registrationNumber: req.body.registrationNumber || vehNum,
+      vehicleType: req.body.vehicleType || req.body.model || 'College Bus',
+      model: req.body.model || req.body.vehicleType || 'College Bus',
+      capacity: Number(req.body.capacity) || 50,
+      driver: req.body.driver || 'Unassigned',
+      insuranceExpiryDate: req.body.insuranceExpiryDate || defaultInsurance,
+      collegeId: cid,
+      tenantId: cid
+    });
     res.status(201).json(vehicle);
   } catch (error) {
     res.status(500).json({ message: error.message || 'Server Error creating vehicle' });

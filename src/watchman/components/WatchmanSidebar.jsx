@@ -5,7 +5,7 @@ import {
   LayoutDashboard, UserPlus, LogOut as ExitIcon, QrCode,
   CalendarCheck, Package, Truck, Bus, Users, UserCheck,
   Clock, AlertTriangle, History, Bell, User, Key,
-  LogOut, Shield, ChevronRight, X, ArrowLeftRight, ShieldCheck,
+  LogOut, Shield, ChevronRight, ArrowLeftRight, ShieldCheck,
   CreditCard
 } from 'lucide-react';
 import '../../components/layout/Sidebar.css';
@@ -100,17 +100,6 @@ const WatchmanSidebar = ({ isOpen, onClose }) => {
             <span style={{ fontSize: '0.72rem', color: '#93c5fd', fontWeight: 600 }}>Security Gate Control</span>
           </div>
         </div>
-
-        {onClose && (
-          <button
-            type="button"
-            className="mobile-close-btn"
-            onClick={onClose}
-            aria-label="Close Sidebar"
-          >
-            <X size={20} />
-          </button>
-        )}
       </div>
 
       {/* Nav Menu */}

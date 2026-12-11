@@ -243,11 +243,30 @@ router.post('/', protect, authorize('Admin', 'Sub Admin', 'Principal', 'HOD', 'A
     }
   }
 
+  // Check for duplicate email in Student or User before creating records
+  const existingEmailUser = await User.findOne({ email: autoStudentEmail }).setOptions({ skipTenant: true });
+  if (existingEmailUser) {
+    return res.status(400).json({
+      message: `Email "${autoStudentEmail}" is already registered in the system. Duplicate email addresses are not allowed.`
+    });
+  }
+  const existingEmailStudent = await Student.findOne({
+    email: autoStudentEmail,
+    ...(collegeId && collegeId !== 'unassigned_college' ? { $or: [{ collegeId }, { tenantId: collegeId }] } : {})
+  });
+  if (existingEmailStudent) {
+    return res.status(400).json({
+      message: `Email "${autoStudentEmail}" is already registered to student ${existingEmailStudent.name} (ID: ${existingEmailStudent.id}).`
+    });
+  }
+
   // Generate and permanently associate unique QR code
   const autoQrCode = req.body.qrCode || `STU-QR-${autoStudentId}`;
 
   const cleanBody = { ...req.body };
   delete cleanBody._id;
+  delete cleanBody.password;
+  delete cleanBody.confirmPassword;
 
   const student = new Student({
     ...cleanBody,
@@ -287,32 +306,32 @@ router.post('/', protect, authorize('Admin', 'Sub Admin', 'Principal', 'HOD', 'A
   try {
     const newStudent = await student.save();
     let studentUser = null;
-    
-    // Create a User account for login with default password
+
+    // Create linked User authentication account (required for mobile & web login)
+    const loginPassword = req.body.password && String(req.body.password).trim()
+      ? String(req.body.password).trim()
+      : 'password123';
+    const validUserPhone = phone10 && /^[6-9]\d{9}$/.test(phone10) ? phone10 : null;
     try {
-      let existingUser = await User.findOne({ email: newStudent.email });
-      if (!existingUser) {
-        studentUser = new User({
-          name: newStudent.name,
-          email: newStudent.email,
-          password: req.body.password || 'password123',
-          role: 'Student',
-          department: newStudent.dept,
-          referenceId: newStudent.id,
-          tenantId: collegeId,
-          collegeId: collegeId
-        });
-        await studentUser.save();
-      } else {
-        existingUser.referenceId = newStudent.id;
-        existingUser.department = newStudent.dept;
-        existingUser.tenantId = collegeId;
-        existingUser.collegeId = collegeId;
-        await existingUser.save();
-        studentUser = existingUser;
-      }
+      studentUser = new User({
+        name: newStudent.name,
+        email: autoStudentEmail,
+        password: loginPassword,
+        role: 'Student',
+        department: newStudent.dept,
+        referenceId: newStudent.id,
+        studentId: newStudent.id,
+        tenantId: collegeId,
+        collegeId: collegeId,
+        phone: validUserPhone,
+        status: newStudent.status || 'Active'
+      });
+      await studentUser.save();
     } catch (userErr) {
-      console.error('Failed to create User account for Student:', userErr);
+      await Student.findByIdAndDelete(newStudent._id).catch(() => {});
+      return res.status(400).json({
+        message: `Failed to create student login account: ${userErr.message}`
+      });
     }
     
     // Create a FeeStructure for the student

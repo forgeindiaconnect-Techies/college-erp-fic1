@@ -701,6 +701,7 @@ const AdminBusTrackingPage = () => {
                       <th style={{ padding: '12px 16px' }}>Departure Time</th>
                       <th style={{ padding: '12px 16px' }}>Total Campus Stay</th>
                       <th style={{ padding: '12px 16px' }}>Recorded By Guard</th>
+                      <th style={{ padding: '12px 16px' }}>Gate Metrics & Notes</th>
                     </tr>
                   </thead>
                   <tbody>
@@ -909,6 +910,29 @@ const AdminBusTrackingPage = () => {
                               <div style={{ fontSize: '0.72rem', color: '#64748b', marginTop: '2px' }}>
                                 Exit: {bus.exitWatchmanName}
                               </div>
+                            )}
+                          </td>
+
+                          {/* Watchman Gate Metrics & Notes */}
+                          <td style={{ padding: '14px 16px', verticalAlign: 'middle', fontSize: '0.8rem', minWidth: '180px' }}>
+                            {bus.todayLog ? (
+                              <div style={{ display: 'flex', flexDirection: 'column', gap: '3px' }}>
+                                {(bus.todayLog.odometerReading || bus.todayLog.studentCount !== null && bus.todayLog.studentCount !== undefined) && (
+                                  <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px', fontWeight: 700, color: '#1e293b' }}>
+                                    {bus.todayLog.odometerReading && <span>🛣️ {bus.todayLog.odometerReading}</span>}
+                                    {bus.todayLog.studentCount !== null && bus.todayLog.studentCount !== undefined && (
+                                      <span style={{ color: '#2563eb' }}>👥 {bus.todayLog.studentCount} Students</span>
+                                    )}
+                                  </div>
+                                )}
+                                {bus.todayLog.notes ? (
+                                  <div style={{ fontSize: '0.74rem', color: '#475569' }}>{bus.todayLog.notes}</div>
+                                ) : (
+                                  !bus.todayLog.odometerReading && bus.todayLog.studentCount == null && <span style={{ color: '#94a3b8' }}>-</span>
+                                )}
+                              </div>
+                            ) : (
+                              <span style={{ color: '#94a3b8' }}>-</span>
                             )}
                           </td>
                         </tr>
@@ -1216,6 +1240,8 @@ const AdminBusTrackingPage = () => {
                       <th style={{ padding: '12px 16px' }}>Departure Timestamp</th>
                       <th style={{ padding: '12px 16px' }}>Campus Duration</th>
                       <th style={{ padding: '12px 16px' }}>Recorded Guard</th>
+                      <th style={{ padding: '12px 16px' }}>Odometer & Students</th>
+                      <th style={{ padding: '12px 16px' }}>Gate Notes</th>
                     </tr>
                   </thead>
                   <tbody>
@@ -1260,6 +1286,17 @@ const AdminBusTrackingPage = () => {
                         </td>
                         <td style={{ padding: '14px 16px', color: '#475569' }}>
                           {log.entryWatchmanName || 'Gate Security'}
+                        </td>
+                        <td style={{ padding: '14px 16px', fontSize: '0.8rem', color: '#1e293b' }}>
+                          {log.odometerReading && <div>🛣️ IN: {log.odometerReading}</div>}
+                          {log.exitOdometerReading && <div>🛣️ OUT: {log.exitOdometerReading}</div>}
+                          {log.studentCount !== null && log.studentCount !== undefined && (
+                            <div style={{ color: '#2563eb', fontWeight: 600 }}>👥 {log.studentCount} Students</div>
+                          )}
+                          {!log.odometerReading && !log.exitOdometerReading && log.studentCount == null && '-'}
+                        </td>
+                        <td style={{ padding: '14px 16px', fontSize: '0.8rem', color: '#475569', maxWidth: '220px' }}>
+                          {log.notes || '-'}
                         </td>
                       </tr>
                     ))}

@@ -542,6 +542,10 @@ router.post('/:id/entry', flexibleAuth, async (req, res) => {
       gate,
       entryWatchmanId: req.user?._id || null,
       entryWatchmanName: watchmanName,
+      odometerReading: req.body.odometerReading ? String(req.body.odometerReading).trim() : '',
+      studentCount: req.body.studentCount !== undefined && req.body.studentCount !== null && req.body.studentCount !== ''
+        ? Number(req.body.studentCount)
+        : null,
       notes: req.body.notes || `Arrived on schedule for ${todayStr}`,
       collegeId: tenantId,
       tenantId
@@ -621,6 +625,12 @@ router.post('/:id/exit', flexibleAuth, async (req, res) => {
       activeLog.durationFormatted = durationFormatted;
       activeLog.exitWatchmanId = req.user?._id || null;
       activeLog.exitWatchmanName = exitWatchmanName;
+      if (req.body.odometerReading) {
+        activeLog.exitOdometerReading = String(req.body.odometerReading).trim();
+      }
+      if (req.body.studentCount !== undefined && req.body.studentCount !== null && req.body.studentCount !== '') {
+        activeLog.exitStudentCount = Number(req.body.studentCount);
+      }
       if (req.body.notes) {
         activeLog.notes = `${activeLog.notes ? activeLog.notes + ' | ' : ''}${req.body.notes}`;
       }
@@ -646,6 +656,11 @@ router.post('/:id/exit', flexibleAuth, async (req, res) => {
         entryWatchmanName: 'Gate Security Staff',
         exitWatchmanId: req.user?._id || null,
         exitWatchmanName,
+        exitOdometerReading: req.body.odometerReading ? String(req.body.odometerReading).trim() : '',
+        exitStudentCount: req.body.studentCount !== undefined && req.body.studentCount !== null && req.body.studentCount !== ''
+          ? Number(req.body.studentCount)
+          : null,
+        notes: req.body.notes || '',
         collegeId: bus.collegeId,
         tenantId: bus.tenantId
       });

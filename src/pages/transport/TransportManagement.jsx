@@ -894,9 +894,9 @@ const TransportManagement = ({ initialTab = 'Dashboard' }) => {
   return (
     <div className="tm-erp-container">
       {/* Premium Header Banner */}
-      <div className="tm-erp-header">
-        <div className="tm-header-left">
-          <div className="tm-title-row">
+      <div className="tm-erp-header" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '1rem' }}>
+        <div className="tm-header-left" style={{ flex: '1 1 320px', minWidth: 0 }}>
+          <div className="tm-title-row" style={{ justifyContent: 'flex-start', gap: '0.75rem' }}>
             <h1 className="tm-page-title"><Bus size={28} className="text-primary" /> Advanced Transport Management</h1>
             <div className="tm-live-badge">
               <span className="tm-pulse-dot"></span> Live Fleet Sync
@@ -906,7 +906,7 @@ const TransportManagement = ({ initialTab = 'Dashboard' }) => {
             Manage college fleets, routes, student allocations, and track buses in real-time.
           </p>
         </div>
-        <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: '10px', flexShrink: 0 }}>
           <button
             type="button"
             onClick={() => window.location.href = '/admin/bus-tracking'}
@@ -922,11 +922,12 @@ const TransportManagement = ({ initialTab = 'Dashboard' }) => {
               display: 'flex',
               alignItems: 'center',
               gap: '8px',
+              whiteSpace: 'nowrap',
               boxShadow: '0 4px 12px rgba(37,99,235,0.3)'
             }}
           >
             <Bus size={18} />
-            <span>Live Gate Tracking & Fleet</span>
+            <span>Live Gate Tracking &amp; Fleet</span>
           </button>
         </div>
       </div>
@@ -1290,8 +1291,8 @@ const TransportManagement = ({ initialTab = 'Dashboard' }) => {
         <div className="animate-fade-in">
           <div className="tm-panel-header" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1.25rem', flexWrap: 'wrap', gap: '1rem' }}>
             <h2 style={{ fontSize: '1.25rem', fontWeight: '800', margin: 0, color: 'var(--text-main, #0f172a)' }}>Manage Transport Drivers</h2>
-            <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', flexWrap: 'wrap' }}>
-              <div className="tm-search-box" style={{ maxWidth: '280px' }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', flexWrap: 'nowrap' }}>
+              <div className="tm-search-box" style={{ width: '260px', flexShrink: 1 }}>
                 <Search size={16} />
                 <input
                   type="text"
@@ -1301,7 +1302,7 @@ const TransportManagement = ({ initialTab = 'Dashboard' }) => {
                   onChange={e => setSearch(e.target.value)}
                 />
               </div>
-              <button className="tm-btn tm-btn-primary" onClick={() => {
+              <button className="tm-btn tm-btn-primary" style={{ whiteSpace: 'nowrap', flexShrink: 0 }} onClick={() => {
                 setEditingDriver(null);
                 setDriverForm({ driverId: '', name: '', experience: '', license: '', phone: '', status: 'Active', email: '', password: '' });
                 setShowDriverModal(true);
@@ -1717,22 +1718,35 @@ const TransportManagement = ({ initialTab = 'Dashboard' }) => {
 
       {/* Report Preview Modal */}
       {reportModal.isOpen && (
-        <div className="modal-overlay">
-          <div className="modal-card" style={{ maxWidth: '960px', width: '95vw' }}>
-            <div className="modal-header">
-              <h2 className="modal-title">{reportModal.title}</h2>
-              <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
+        <div className="modal-overlay" onClick={() => setReportModal({ ...reportModal, isOpen: false })}>
+          <div
+            className="modal-card"
+            style={{ maxWidth: '960px', width: '95vw', maxHeight: '88vh', display: 'flex', flexDirection: 'column', overflow: 'hidden' }}
+            onClick={e => e.stopPropagation()}
+          >
+            <div className="modal-header" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '1rem', flexShrink: 0 }}>
+              <h2 className="modal-title" style={{ margin: 0, flex: 1, minWidth: 0 }}>{reportModal.title}</h2>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', flexShrink: 0 }}>
                 <button
-                  className="tm-btn tm-btn-primary" style={{ padding: '0.4rem 0.8rem', fontSize: '0.78rem' }}
+                  type="button"
+                  className="tm-btn tm-btn-primary"
+                  style={{ padding: '0.45rem 0.9rem', fontSize: '0.8rem', whiteSpace: 'nowrap' }}
                   onClick={() => downloadCSV(reportModal.filename, [reportModal.headers, ...reportModal.rows])}
                 >
                   <Download size={14} /> Download CSV
                 </button>
-                <button className="modal-close-btn" onClick={() => setReportModal({ ...reportModal, isOpen: false })}>✕</button>
+                <button
+                  type="button"
+                  className="modal-close-btn"
+                  style={{ position: 'static', transform: 'none', margin: 0, flexShrink: 0 }}
+                  onClick={() => setReportModal({ ...reportModal, isOpen: false })}
+                >
+                  ✕
+                </button>
               </div>
             </div>
-            <div className="modal-body" style={{ padding: '1.25rem' }}>
-              <div className="tm-table-container" style={{ maxHeight: '60vh', overflowY: 'auto' }}>
+            <div className="modal-body" style={{ padding: '1.25rem', flex: 1, overflowY: 'auto' }}>
+              <div className="tm-table-container" style={{ maxHeight: '55vh', overflowY: 'auto' }}>
                 <table className="tm-table">
                   <thead>
                     <tr>
