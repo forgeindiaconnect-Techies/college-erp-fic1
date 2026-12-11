@@ -1702,6 +1702,8 @@ const styles = StyleSheet.create({
     backgroundColor: '#FFFFFF',
     borderBottomWidth: 1,
     borderBottomColor: '#E2E8F0',
+    zIndex: 10,
+    elevation: 2,
   },
   mainTabBar: {
     flexGrow: 0,
@@ -1732,7 +1734,7 @@ const styles = StyleSheet.create({
   },
   mainTabBtnTextActive: {
     color: '#2563EB',
-    fontWeight: '800',
+    fontWeight: '700',
   },
   tabBadge: {
     backgroundColor: '#2563EB',
