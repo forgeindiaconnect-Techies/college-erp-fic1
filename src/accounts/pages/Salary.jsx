@@ -89,8 +89,22 @@ const Salary = () => {
   const [isCustomMode, setIsCustomMode] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   
+  const monthOptions = useMemo(() => {
+    const year = new Date().getFullYear();
+    const names = [
+      'January', 'February', 'March', 'April', 'May', 'June',
+      'July', 'August', 'September', 'October', 'November', 'December'
+    ];
+    const list = names.map(m => `${m} ${year}`).reverse();
+    return list;
+  }, []);
+
+  const currentMonthLabel = useMemo(() => {
+    return new Date().toLocaleString('en-US', { month: 'long', year: 'numeric' });
+  }, []);
+
   const [searchQuery, setSearchQuery] = useState('');
-  const [selectedMonth, setSelectedMonth] = useState('June 2026');
+  const [selectedMonth, setSelectedMonth] = useState(() => new Date().toLocaleString('en-US', { month: 'long', year: 'numeric' }));
   const [departmentFilter, setDepartmentFilter] = useState('ALL');
   const [categoryFilter, setCategoryFilter] = useState('ALL');
 
@@ -99,7 +113,7 @@ const Salary = () => {
     staffName: '',
     designation: '',
     department: '',
-    billingMonth: 'June 2026',
+    billingMonth: new Date().toLocaleString('en-US', { month: 'long', year: 'numeric' }),
     basicPay: 42000,
     hra: 8400,
     medicalAllowance: 2500,
@@ -464,13 +478,14 @@ const Salary = () => {
         specialAllowance: calcSpecial,
         workingDays: calcWorking,
         presentDays: calcPresent,
-        deductions: calcTotalDeductions,
+        deductions: calcOtherDeductions,
         netSalary: calcNetPayable,
         paymentDate: form.status === 'Disbursed' ? new Date() : null
       };
 
       await createSalary(payload);
-      setSuccessMsg(`✅ Official payroll voucher generated for ${form.staffName} (${selectedMonth})!`);
+      setSelectedMonth(form.billingMonth);
+      setSuccessMsg(`✅ Official payroll voucher generated for ${form.staffName} (${form.billingMonth})!`);
       setShowForm(false);
       await loadData();
       setTimeout(() => setSuccessMsg(''), 3500);
@@ -524,10 +539,11 @@ const Salary = () => {
             onChange={(e) => setSelectedMonth(e.target.value)}
             style={{ padding: '0.5rem 0.85rem', borderRadius: '6px', border: '1px solid #cbd5e1', background: '#ffffff', color: '#0f172a', fontSize: '0.82rem', fontWeight: 700, cursor: 'pointer', outline: 'none' }}
           >
-            <option value="June 2026">June 2026 (Active Period)</option>
-            <option value="May 2026">May 2026</option>
-            <option value="April 2026">April 2026</option>
-            <option value="March 2026">March 2026</option>
+            {monthOptions.map((m) => (
+              <option key={m} value={m}>
+                {m}{m === currentMonthLabel ? ' (Current Month)' : ''}
+              </option>
+            ))}
           </select>
 
           <button 
@@ -890,6 +906,19 @@ const Salary = () => {
                     ) : (
                       <div style={{ fontSize: '0.88rem', fontWeight: 700, color: '#334155' }}>{form.department}</div>
                     )}
+                  </div>
+
+                  <div>
+                    <label style={{ display: 'block', fontSize: '0.68rem', fontWeight: 700, color: '#1d4ed8', textTransform: 'uppercase', marginBottom: '0.15rem' }}>Salary Month / Cycle *</label>
+                    <select
+                      value={form.billingMonth}
+                      onChange={e => setForm({ ...form, billingMonth: e.target.value })}
+                      style={{ width: '100%', padding: '0.38rem 0.55rem', borderRadius: '4px', border: '1px solid #93c5fd', background: '#eff6ff', color: '#1e3a8a', fontSize: '0.85rem', fontWeight: 800, outline: 'none', cursor: 'pointer' }}
+                    >
+                      {monthOptions.map((m) => (
+                        <option key={m} value={m}>{m}</option>
+                      ))}
+                    </select>
                   </div>
                 </div>
               </div>

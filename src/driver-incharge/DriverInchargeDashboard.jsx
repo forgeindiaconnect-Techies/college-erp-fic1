@@ -26,6 +26,7 @@ import {
 } from '../api/index';
 import useRealtimeSync from '../hooks/useRealtimeSync';
 import DriverFormModal from '../pages/admin/DriverFormModal';
+import EmployeeAttendanceCard from '../components/common/EmployeeAttendanceCard';
 
 const SECTION_META = {
   dashboard: { title: 'Transport Operations Dashboard', subtitle: 'Real-time driver, vehicle, route, and trip overview for your college.' },
@@ -226,17 +227,20 @@ const DriverInchargeDashboard = ({ defaultSection = 'dashboard' }) => {
         (d.email || '').toLowerCase().includes(q) ||
         (d.phone || '').toLowerCase().includes(q) ||
         (d.license || '').toLowerCase().includes(q);
-      const isAct = (d.status || 'Active') === 'Active';
+      const isAct = String(d.status || 'Active').trim().toLowerCase() === 'active';
       const matchStatus =
         defaultSection === 'active' ? isAct :
         defaultSection === 'inactive' ? !isAct :
         statusFilter === 'All' || (statusFilter === 'Active' ? isAct : !isAct);
       const matchRoute = routeFilter === 'All' || d.assignedRouteName === routeFilter;
       const matchVeh = vehicleFilter === 'All' || d.assignedVehicleName === vehicleFilter;
-      const matchExp = defaultSection !== 'expiring' || (
-        d.licenseExpiryDate && new Date(d.licenseExpiryDate) < new Date(Date.now() + 30 * 24 * 60 * 60 * 1000)
-      );
+      const expMs = d.licenseExpiryDate ? new Date(d.licenseExpiryDate).getTime() : NaN;
+      const cutoffMs = Date.now() + 30 * 24 * 60 * 60 * 1000;
+      const matchExp = defaultSection !== 'expiring' || (!Number.isNaN(expMs) && expMs <= cutoffMs);
       return matchSearch && matchStatus && matchRoute && matchVeh && matchExp;
+    }).sort((a, b) => {
+      if (defaultSection !== 'expiring') return 0;
+      return new Date(a.licenseExpiryDate).getTime() - new Date(b.licenseExpiryDate).getTime();
     });
   }, [enrichedDrivers, search, statusFilter, routeFilter, vehicleFilter, defaultSection]);
 
@@ -278,47 +282,58 @@ const DriverInchargeDashboard = ({ defaultSection = 'dashboard' }) => {
 
   const renderDriverTable = (rows, emptyMsg) => (
     <div className="glass-card table-container" style={{ borderRadius: '12px', overflowX: 'auto' }}>
-      <table style={{ width: '100%', borderCollapse: 'collapse', minWidth: '720px' }}>
+      <table style={{ width: '100%', borderCollapse: 'collapse', minWidth: '980px' }}>
         <thead>
           <tr style={{ borderBottom: '1px solid var(--border-color)', textAlign: 'left', background: 'var(--bg-secondary, #f8fafc)' }}>
             <th style={{ padding: '12px 14px' }}>Driver Name</th>
             <th style={{ padding: '12px 14px' }}>Driver ID</th>
-            <th style={{ padding: '12px 14px' }}>Contact</th>
-            <th style={{ padding: '12px 14px' }}>License</th>
-            <th style={{ padding: '12px 14px' }}>Vehicle / Route</th>
+            <th style={{ padding: '12px 14px' }}>Contact / Email</th>
+            <th style={{ padding: '12px 14px' }}>License Number</th>
+            <th style={{ padding: '12px 14px' }}>License Expiry Date</th>
+            <th style={{ padding: '12px 14px' }}>Vehicle</th>
+            <th style={{ padding: '12px 14px' }}>Route</th>
             <th style={{ padding: '12px 14px' }}>Status</th>
             <th style={{ padding: '12px 14px', textAlign: 'right' }}>Actions</th>
           </tr>
         </thead>
         <tbody>
           {loading ? (
-            <tr><td colSpan="7" style={{ padding: '24px', textAlign: 'center' }}>Loading drivers...</td></tr>
+            <tr><td colSpan="9" style={{ padding: '24px', textAlign: 'center' }}>Loading drivers...</td></tr>
           ) : rows.length === 0 ? (
-            <tr><td colSpan="7" style={{ padding: '32px', textAlign: 'center', color: 'var(--text-muted)' }}>{emptyMsg}</td></tr>
+            <tr><td colSpan="9" style={{ padding: '32px', textAlign: 'center', color: 'var(--text-muted)' }}>{emptyMsg}</td></tr>
           ) : (
-            rows.map(d => (
+            rows.map(d => {
+              const expMs = d.licenseExpiryDate ? new Date(d.licenseExpiryDate).getTime() : NaN;
+              const daysRemaining = !Number.isNaN(expMs) ? Math.ceil((expMs - Date.now()) / (24 * 60 * 60 * 1000)) : null;
+              const isAct = String(d.status || 'Active').trim().toLowerCase() === 'active';
+              return (
               <tr key={d._id || d.driverId} style={{ borderBottom: '1px solid var(--border-color)' }}>
-                <td style={{ padding: '12px 14px' }}>
-                  <div style={{ fontWeight: 700 }}>{d.name}</div>
-                  <div style={{ fontSize: '0.78rem', color: 'var(--text-muted)' }}>{d.email}</div>
-                </td>
+                <td style={{ padding: '12px 14px', fontWeight: 700 }}>{d.name || '—'}</td>
                 <td style={{ padding: '12px 14px', fontFamily: 'monospace', fontWeight: 600 }}>{d.driverId || '—'}</td>
-                <td style={{ padding: '12px 14px' }}>{d.phone || '—'}</td>
                 <td style={{ padding: '12px 14px' }}>
-                  <div>{d.license || '—'}</div>
-                  <div style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}>
-                    {d.licenseExpiryDate ? `Exp: ${new Date(d.licenseExpiryDate).toLocaleDateString()}` : 'No expiry set'}
-                  </div>
+                  <div style={{ fontWeight: 600 }}>{d.phone || '—'}</div>
+                  <div style={{ fontSize: '0.78rem', color: 'var(--text-muted)' }}>{d.email || '—'}</div>
                 </td>
+                <td style={{ padding: '12px 14px', fontFamily: 'monospace', fontWeight: 600 }}>{d.license || '—'}</td>
                 <td style={{ padding: '12px 14px' }}>
-                  <div style={{ fontWeight: 600 }}>{d.assignedVehicleName}</div>
-                  <div style={{ fontSize: '0.78rem', color: 'var(--text-muted)' }}>{d.assignedRouteName}</div>
+                  {d.licenseExpiryDate && !Number.isNaN(expMs) ? (
+                    <div>
+                      <div style={{ fontWeight: 600 }}>{new Date(d.licenseExpiryDate).toLocaleDateString()}</div>
+                      <div style={{ fontSize: '0.75rem', fontWeight: 700, color: daysRemaining < 0 ? '#dc2626' : daysRemaining <= 30 ? '#d97706' : '#15803d' }}>
+                        {daysRemaining < 0 ? `Expired ${Math.abs(daysRemaining)}d ago` : `${daysRemaining} days left`}
+                      </div>
+                    </div>
+                  ) : (
+                    <span style={{ fontSize: '0.78rem', color: 'var(--text-muted)' }}>Not set</span>
+                  )}
                 </td>
+                <td style={{ padding: '12px 14px', fontWeight: 600 }}>{d.assignedVehicleName || 'Unassigned'}</td>
+                <td style={{ padding: '12px 14px', color: 'var(--text-muted)', fontWeight: 600 }}>{d.assignedRouteName || 'Unassigned'}</td>
                 <td style={{ padding: '12px 14px' }}>
                   <span style={{
                     padding: '3px 10px', borderRadius: '999px', fontSize: '0.75rem', fontWeight: 700,
-                    background: (d.status || 'Active') === 'Active' ? '#dcfce7' : '#fee2e2',
-                    color: (d.status || 'Active') === 'Active' ? '#15803d' : '#b91c1c'
+                    background: isAct ? '#dcfce7' : '#fee2e2',
+                    color: isAct ? '#15803d' : '#b91c1c'
                   }}>
                     {d.status || 'Active'}
                   </span>
@@ -344,7 +359,8 @@ const DriverInchargeDashboard = ({ defaultSection = 'dashboard' }) => {
                   </div>
                 </td>
               </tr>
-            ))
+              );
+            })
           )}
         </tbody>
       </table>
@@ -538,42 +554,79 @@ const DriverInchargeDashboard = ({ defaultSection = 'dashboard' }) => {
               No driver profiles found. Add your first driver to get started.
             </div>
           ) : (
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(280px, 1fr))', gap: '14px' }}>
-              {filteredDrivers.map(d => (
-                <div key={d._id || d.driverId} className="glass-card" style={{ padding: '18px', borderRadius: '12px', display: 'flex', flexDirection: 'column', gap: '10px' }}>
-                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start' }}>
-                    <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-                      <div style={{ width: '40px', height: '40px', borderRadius: '10px', background: '#4f46e5', color: '#fff', display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: 800 }}>
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(320px, 1fr))', gap: '16px', width: '100%' }}>
+              {filteredDrivers.map(d => {
+                const isAct = String(d.status || 'Active').trim().toLowerCase() === 'active';
+                const expText = d.licenseExpiryDate ? new Date(d.licenseExpiryDate).toLocaleDateString() : 'Not set';
+                return (
+                <div key={d._id || d.driverId} className="glass-card" style={{ padding: '18px', borderRadius: '14px', display: 'flex', flexDirection: 'column', gap: '12px', justifyContent: 'space-between', border: '1px solid var(--border-color, #e2e8f0)' }}>
+                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '10px' }}>
+                    <div style={{ display: 'flex', alignItems: 'center', gap: '12px', minWidth: 0 }}>
+                      <div style={{ width: '44px', height: '44px', borderRadius: '12px', background: 'linear-gradient(135deg, #4f46e5, #2563eb)', color: '#fff', display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: 800, fontSize: '1rem', flexShrink: 0 }}>
                         {(d.name || 'D').charAt(0).toUpperCase()}
                       </div>
-                      <div>
-                        <div style={{ fontWeight: 700 }}>{d.name}</div>
-                        <div style={{ fontSize: '0.76rem', color: 'var(--text-muted)' }}>{d.driverId}</div>
+                      <div style={{ minWidth: 0 }}>
+                        <div style={{ fontWeight: 800, fontSize: '1rem', color: '#0f172a', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{d.name}</div>
+                        <div style={{ fontSize: '0.76rem', color: '#64748b', fontFamily: 'monospace', fontWeight: 600 }}>{d.driverId || '—'}</div>
                       </div>
                     </div>
                     <span style={{
-                      padding: '2px 8px', borderRadius: '999px', fontSize: '0.72rem', fontWeight: 700,
-                      background: (d.status || 'Active') === 'Active' ? '#dcfce7' : '#fee2e2',
-                      color: (d.status || 'Active') === 'Active' ? '#15803d' : '#b91c1c'
+                      padding: '3px 10px', borderRadius: '999px', fontSize: '0.72rem', fontWeight: 700, flexShrink: 0,
+                      background: isAct ? '#dcfce7' : '#fee2e2',
+                      color: isAct ? '#15803d' : '#b91c1c'
                     }}>{d.status || 'Active'}</span>
                   </div>
-                  <div style={{ fontSize: '0.82rem', color: 'var(--text-muted)', display: 'grid', gap: '4px' }}>
-                    <div><strong>Email:</strong> {d.email || '—'}</div>
-                    <div><strong>Phone:</strong> {d.phone || '—'}</div>
-                    <div><strong>License:</strong> {d.license || '—'}</div>
-                    <div><strong>Experience:</strong> {d.experience || '—'}</div>
-                    <div><strong>Vehicle / Route:</strong> {d.assignedVehicleName} / {d.assignedRouteName}</div>
+
+                  <div style={{ background: '#f8fafc', borderRadius: '10px', padding: '10px 12px', border: '1px solid #e2e8f0', display: 'grid', gap: '6px', fontSize: '0.82rem' }}>
+                    <div style={{ display: 'flex', justifyContent: 'space-between', gap: '8px' }}>
+                      <span style={{ color: '#64748b', fontWeight: 600 }}>Email</span>
+                      <span style={{ color: '#0f172a', fontWeight: 600, wordBreak: 'break-all', textAlign: 'right' }}>{d.email || '—'}</span>
+                    </div>
+                    <div style={{ display: 'flex', justifyContent: 'space-between', gap: '8px' }}>
+                      <span style={{ color: '#64748b', fontWeight: 600 }}>Phone</span>
+                      <span style={{ color: '#0f172a', fontWeight: 600 }}>{d.phone || '—'}</span>
+                    </div>
+                    <div style={{ display: 'flex', justifyContent: 'space-between', gap: '8px' }}>
+                      <span style={{ color: '#64748b', fontWeight: 600 }}>License</span>
+                      <span style={{ color: '#0f172a', fontWeight: 600, fontFamily: 'monospace' }}>{d.license || '—'}</span>
+                    </div>
+                    <div style={{ display: 'flex', justifyContent: 'space-between', gap: '8px' }}>
+                      <span style={{ color: '#64748b', fontWeight: 600 }}>License Expiry</span>
+                      <span style={{ color: '#0f172a', fontWeight: 600 }}>{expText}</span>
+                    </div>
+                    <div style={{ display: 'flex', justifyContent: 'space-between', gap: '8px' }}>
+                      <span style={{ color: '#64748b', fontWeight: 600 }}>Experience</span>
+                      <span style={{ color: '#0f172a', fontWeight: 600 }}>{d.experience || '—'}</span>
+                    </div>
+                    <div style={{ display: 'flex', justifyContent: 'space-between', gap: '8px' }}>
+                      <span style={{ color: '#64748b', fontWeight: 600 }}>Vehicle / Route</span>
+                      <span style={{ color: '#0f172a', fontWeight: 600, textAlign: 'right' }}>{d.assignedVehicleName || 'Unassigned'} / {d.assignedRouteName || 'Unassigned'}</span>
+                    </div>
                   </div>
-                  <div style={{ display: 'flex', gap: '8px', marginTop: 'auto', paddingTop: '8px', borderTop: '1px solid var(--border-color)' }}>
-                    <button type="button" className="btn-secondary" style={{ flex: 1, fontSize: '0.78rem' }} onClick={() => { setEditDriverTarget(d); setDriverModalOpen(true); }}>
-                      <Edit2 size={13} /> Edit
+
+                  <div style={{ display: 'flex', gap: '8px', paddingTop: '8px', borderTop: '1px solid var(--border-color, #e2e8f0)' }}>
+                    <button
+                      type="button"
+                      className="btn-secondary"
+                      style={{ flex: 1, display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: '6px', height: '36px', fontSize: '0.8rem', fontWeight: 700 }}
+                      onClick={() => { setEditDriverTarget(d); setDriverModalOpen(true); }}
+                    >
+                      <Edit2 size={14} />
+                      <span>Edit</span>
                     </button>
-                    <button type="button" className="btn-secondary" style={{ flex: 1, fontSize: '0.78rem' }} onClick={() => setSelectedDriver(d)}>
-                      <Eye size={13} /> Details
+                    <button
+                      type="button"
+                      className="btn-secondary"
+                      style={{ flex: 1, display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: '6px', height: '36px', fontSize: '0.8rem', fontWeight: 700 }}
+                      onClick={() => setSelectedDriver(d)}
+                    >
+                      <Eye size={14} />
+                      <span>Details</span>
                     </button>
                   </div>
                 </div>
-              ))}
+                );
+              })}
             </div>
           )}
         </>
@@ -1514,7 +1567,7 @@ const DriverInchargeDashboard = ({ defaultSection = 'dashboard' }) => {
     const emptyMessage =
       defaultSection === 'active' ? 'No active drivers found.' :
       defaultSection === 'inactive' ? 'No inactive drivers found.' :
-      defaultSection === 'expiring' ? 'No driver licenses expiring within the next 30 days.' :
+      defaultSection === 'expiring' ? 'No expiring licenses found.' :
       'No drivers found. Add your first driver to get started.';
 
     return (
@@ -1549,6 +1602,9 @@ const DriverInchargeDashboard = ({ defaultSection = 'dashboard' }) => {
               <option key={v} value={v}>{v}</option>
             ))}
           </select>
+          <span style={{ fontSize: '0.8rem', fontWeight: 700, color: '#475569', background: '#f1f5f9', padding: '6px 12px', borderRadius: '999px' }}>
+            {filteredDrivers.length} {defaultSection === 'active' ? 'Active' : defaultSection === 'inactive' ? 'Inactive' : defaultSection === 'expiring' ? 'Expiring' : 'Total'}
+          </span>
         </div>
 
         {renderDriverTable(filteredDrivers, emptyMessage)}
@@ -1582,6 +1638,8 @@ const DriverInchargeDashboard = ({ defaultSection = 'dashboard' }) => {
           </button>
         </div>
       </div>
+
+      {defaultSection === 'dashboard' && <EmployeeAttendanceCard />}
 
       {renderSectionBody()}
 

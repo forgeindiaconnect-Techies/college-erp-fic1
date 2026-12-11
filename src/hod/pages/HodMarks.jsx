@@ -429,7 +429,7 @@ const HodMarks = () => {
       if (studentMarks.length > 0) {
         let totalPct = 0;
         studentMarks.forEach(m => {
-          const intScore = Number(m.internalMarks !== undefined ? m.internalMarks : (m.cia1 !== undefined ? Math.round((Number(m.cia1 || 0) + Number(m.cia2 || 0) + Number(m.cia3 || 0)) / 3) : 20));
+          const intScore = Number(m.internalMarks !== undefined ? m.internalMarks : (m.cia1 !== undefined ? Math.round((Number(m.cia1 || 0) + Number(m.cia2 || 0) + Number(m.cia3 || 0)) / 3) : 0));
           const extScore = Number(m.semesterMarks !== undefined ? m.semesterMarks : 0);
           const obt = Number(m.totalMarks ?? (intScore + extScore) ?? m.marksObtained ?? 0);
           const max = Number(m.maxMarks || 100);
@@ -444,17 +444,9 @@ const HodMarks = () => {
         calculatedCgpa = Number(((totalPct / studentMarks.length) / 10).toFixed(2));
       }
 
-      // If no marks yet, assign realistic academic distribution
-      if (calculatedCgpa <= 0) {
-        const baseCgpas = [8.5, 8.8, 9.2, 7.8, 8.1, 9.4, 7.4, 8.9, 6.8, 9.0];
-        calculatedCgpa = baseCgpas[idx % baseCgpas.length];
-        arrearsCount = calculatedCgpa < 7.0 ? 1 : 0;
-        internalAvg = Math.min(25, Math.round(calculatedCgpa * 2.3));
-        externalAvg = Math.min(75, Math.round(calculatedCgpa * 6.5));
-      }
-
-      const grade = getGradeLetter(calculatedCgpa);
-      const isPass = arrearsCount === 0 && calculatedCgpa >= 5.0;
+      const hasMarks = studentMarks.length > 0;
+      const grade = hasMarks ? getGradeLetter(calculatedCgpa) : '—';
+      const isPass = hasMarks && arrearsCount === 0 && calculatedCgpa >= 5.0;
 
       return {
         id: sId,
@@ -464,12 +456,12 @@ const HodMarks = () => {
         sem: sSem,
         section: sSection,
         email: student.email || `${sName.toLowerCase().replace(/\s+/g, '')}@college.edu`,
-        internalAvg: internalAvg || 21,
-        externalAvg: externalAvg || 58,
-        cgpa: calculatedCgpa,
+        internalAvg: hasMarks ? internalAvg : 0,
+        externalAvg: hasMarks ? externalAvg : 0,
+        cgpa: hasMarks ? calculatedCgpa : 0,
         grade,
         arrears: arrearsCount,
-        status: isPass ? 'Pass' : 'Arrear',
+        status: !hasMarks ? 'Pending' : isPass ? 'Pass' : 'Arrear',
         approvalStatus: approvalStatus,
         marksList: studentMarks
       };

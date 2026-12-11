@@ -40,6 +40,8 @@ export const sendNotification = async (req, {
   entityId = null,
   entityType = null,
   createdBy = null,
+  department = null,
+  author = null,
   priority = 'Normal',
   expiresAt = null
 }) => {
@@ -90,6 +92,8 @@ export const sendNotification = async (req, {
       entityId,
       entityType,
       createdBy: finalCreatedBy,
+      department,
+      author,
       priority,
       expiresAt,
       readBy: []

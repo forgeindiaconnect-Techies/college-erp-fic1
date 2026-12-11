@@ -24,6 +24,8 @@ const notificationSchema = new mongoose.Schema({
   entityId: { type: String, default: null },
   entityType: { type: String, default: null },
   createdBy: { type: String, ref: 'User', default: null },
+  department: { type: String, default: null },
+  author: { type: String, default: null },
   priority: { 
     type: String, 
     enum: ['Low', 'Normal', 'High', 'Urgent'], 

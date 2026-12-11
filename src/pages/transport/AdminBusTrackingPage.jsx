@@ -262,30 +262,36 @@ const AdminBusTrackingPage = () => {
         justifyContent: 'space-between',
         flexWrap: 'wrap',
         gap: '1rem',
-        marginBottom: '1.5rem'
+        marginBottom: '1.25rem',
+        background: 'var(--bg-card, #ffffff)',
+        border: '1px solid var(--border-color, #e2e8f0)',
+        borderRadius: '14px',
+        padding: '16px 20px',
+        boxShadow: '0 2px 8px rgba(0,0,0,0.02)'
       }}>
-        <div>
-          <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '6px' }}>
+        <div style={{ flex: '1 1 340px', minWidth: 0 }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '4px' }}>
             <span style={{
               background: 'linear-gradient(135deg, #1e40af, #3b82f6)',
               color: '#ffffff',
-              padding: '8px',
+              padding: '7px',
               borderRadius: '10px',
-              display: 'inline-flex'
+              display: 'inline-flex',
+              flexShrink: 0
             }}>
-              <Bus size={24} />
+              <Bus size={20} />
             </span>
-            <h1 style={{ margin: 0, fontSize: '1.65rem', fontWeight: 800, color: 'var(--text-main, #0f172a)' }}>
-              College Bus Real-Time Tracking & Fleet System
+            <h1 style={{ margin: 0, fontSize: '1.35rem', fontWeight: 800, color: 'var(--text-main, #0f172a)' }}>
+              College Bus Real-Time Tracking &amp; Fleet System
             </h1>
           </div>
-          <p style={{ margin: 0, color: 'var(--text-muted, #64748b)', fontSize: '0.92rem' }}>
+          <p style={{ margin: 0, color: 'var(--text-muted, #64748b)', fontSize: '0.84rem' }}>
             Real-time gate monitoring, bus fleet management, and automated campus entry/exit audit logs.
           </p>
         </div>
 
         {/* Global Action Buttons */}
-        <div style={{ display: 'flex', alignItems: 'center', gap: '10px', flexWrap: 'wrap' }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap', flexShrink: 0 }}>
           <button
             type="button"
             onClick={loadData}

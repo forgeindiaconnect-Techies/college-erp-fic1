@@ -206,7 +206,6 @@ import ParentLeaves from './parent/pages/ParentLeaves';
 import ParentTimetable from './parent/pages/ParentTimetable';
 import ParentTransport from './parent/pages/ParentTransport';
 
-import UpgradePlan from './pages/UpgradePlan';
 import AdminSubscription from './pages/AdminSubscription';
 
 import PaymentHistory from './accounts/pages/PaymentHistory';
@@ -248,6 +247,7 @@ import DriverInchargeDashboard from './driver-incharge/DriverInchargeDashboard';
 import LibrarianLayout from './librarian/components/LibrarianLayout';
 import LibrarianDashboard from './librarian/pages/LibrarianDashboard';
 import PlacementLayout, { PlacementGuard } from './placement/components/PlacementLayout';
+
 import PlacementDashboard from './placement/pages/PlacementDashboard';
 
 // Watchman Layout & Pages
@@ -275,6 +275,7 @@ import WatchmanLeaves from './watchman/pages/WatchmanLeaves';
 import WatchmanPayroll from './watchman/pages/WatchmanPayroll';
 
 import Unauthorized from './pages/Unauthorized';
+import UpgradePlan from './pages/UpgradePlan';
 
 import './index.css';
 

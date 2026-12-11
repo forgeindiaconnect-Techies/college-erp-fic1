@@ -281,13 +281,17 @@ const HodPayroll = () => {
                 <img src={collegeLogo} alt={collegeName} style={{ height: '48px', objectFit: 'contain' }} />
               ) : (
                 <div className="erp-institution-crest">
-                  MKJC
+                  {(() => {
+                    const words = String(collegeName || 'ERP').trim().split(/\s+/).filter(Boolean);
+                    if (words.length >= 2) return words.map(w => w[0]).join('').slice(0, 4).toUpperCase();
+                    return String(collegeName || 'ERP').slice(0, 2).toUpperCase();
+                  })()}
                 </div>
               )}
               <div className="erp-institution-text">
                 <h2>{collegeName}</h2>
-                <p>Accredited by NAAC with 'A' Grade | Affiliated to Thiruvalluvar University</p>
-                <p>NH-179A, Marudhar Nagar, Chinnakallupalli, Vaniyambadi, Tamil Nadu — 635751</p>
+                <p>{collegeSettings?.affiliation || collegeSettings?.tagline || 'Official Institutional Payroll & Accounts Division'}</p>
+                {collegeSettings?.address ? <p>{collegeSettings.address}</p> : null}
               </div>
             </div>
             <div className="erp-slip-voucher-meta">

@@ -1,15 +1,13 @@
 import React, { useState, useEffect } from 'react';
 import { Plus, Search, Edit2, Trash2, X, Megaphone, Calendar, Tag, User, MessageSquare, Clock } from 'lucide-react';
+import { getNotifications, createNotification, deleteNotification } from '../../api';
 
 const getHodSession = () => {
   try { return JSON.parse(sessionStorage.getItem('hod_session')) || { dept: 'Computer Science', name: 'HOD' }; }
   catch { return { dept: 'Computer Science', name: 'HOD' }; }
 };
 
-const DEFAULT_ANNOUNCEMENTS = [
-  { id: 'ANN_H01', title: 'Mid-term Examination Schedule & Hall Tickets', content: 'Mid-term examinations for Sem 3 and Sem 5 are scheduled from May 28th. All students must clear lab records and obtain ID cards.', targetAudience: 'Students', date: '2026-10-06', author: 'Computer Science HOD Office' },
-  { id: 'ANN_H02', title: 'Department Faculty Meeting — Friday Syllabus Review', content: 'Mandatory departmental staff meeting to discuss curriculum completion, lab marks upload, and internal audit readiness.', targetAudience: 'Staff', date: '2026-10-04', author: 'Computer Science HOD Office' },
-];
+const DEFAULT_ANNOUNCEMENTS = [];
 
 const TARGETS = ['All', 'Students', 'Staff'];
 
@@ -26,37 +24,41 @@ const HodAnnouncements = () => {
 
   useEffect(() => {
     loadAnnouncements();
+    const timer = setInterval(loadAnnouncements, 10000);
     window.addEventListener('storage', loadAnnouncements);
     window.addEventListener('erp_announcement_updated', loadAnnouncements);
     return () => {
+      clearInterval(timer);
       window.removeEventListener('storage', loadAnnouncements);
       window.removeEventListener('erp_announcement_updated', loadAnnouncements);
     };
   }, [DEPT]);
 
-  const loadAnnouncements = () => {
-    const tenantId = sessionStorage.getItem('tenantId') || 'mock_college_id';
-    const saved = localStorage.getItem(`erp_announcements_${tenantId}`);
-    const all = saved ? JSON.parse(saved) : DEFAULT_ANNOUNCEMENTS;
-    const deptNotices = all.filter(a => {
-      const isMyDept = a.dept === DEPT || a.dept === undefined;
-      const target = a.targetAudience || a.target || 'All';
-      const isForMe = target === 'All' || target === 'All Roles' || target === 'All Departments' || target.includes('HOD') || target === 'Students' || target === 'Staff';
-      return isMyDept && isForMe;
-    });
-    setNotices(deptNotices.length ? deptNotices : DEFAULT_ANNOUNCEMENTS);
-  };
-
-  const saveAll = (list) => {
-    setNotices(list);
-    const tenantId = sessionStorage.getItem('tenantId') || 'mock_college_id';
-    const saved = localStorage.getItem(`erp_announcements_${tenantId}`);
-    const all = saved ? JSON.parse(saved) : [];
-    const others = all.filter(a => a.dept && a.dept !== DEPT);
-    const updatedAll = [...others, ...list.map(a => ({ ...a, dept: DEPT }))];
-    localStorage.setItem(`erp_announcements_${tenantId}`, JSON.stringify(updatedAll));
-    window.dispatchEvent(new Event('storage'));
-    window.dispatchEvent(new CustomEvent('erp_announcement_updated'));
+  const loadAnnouncements = async () => {
+    try {
+      const res = await getNotifications({ category: 'announcement' });
+      const raw = Array.isArray(res?.data) ? res.data : (res?.data?.notifications || []);
+      const mapped = raw.map((n) => {
+        const roles = Array.isArray(n.targetRoles) ? n.targetRoles : [];
+        let targetAudience = 'All';
+        if (roles.includes('Student') && !roles.includes('Staff') && !roles.includes('All')) targetAudience = 'Students';
+        else if (roles.includes('Staff') && !roles.includes('Student') && !roles.includes('All')) targetAudience = 'Staff';
+        return {
+          id: n._id || n.id,
+          _id: n._id,
+          title: n.title || '',
+          content: n.message || n.content || '',
+          targetAudience,
+          author: n.author || `${DEPT} HOD Office`,
+          date: n.createdAt ? new Date(n.createdAt).toISOString().split('T')[0] : new Date().toISOString().split('T')[0],
+          dept: n.department || DEPT,
+        };
+      });
+      setNotices(mapped);
+    } catch (e) {
+      console.error('Failed to load announcements:', e);
+      setNotices([]);
+    }
   };
 
   const openAdd = () => {
@@ -71,21 +73,36 @@ const HodAnnouncements = () => {
     setModal(true);
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    const today = new Date().toISOString().split('T')[0];
-    if (editId) {
-      saveAll(notices.map(a => a.id === editId ? { ...a, ...form, date: today } : a));
-    } else {
-      const id = `ANN_H${String(Date.now()).slice(-5)}`;
-      saveAll([{ id, ...form, date: today, dept: DEPT }, ...notices]);
+    if (!form.title.trim() || !form.content.trim()) return;
+    const targetRole = form.targetAudience === 'Students' ? 'Student' : form.targetAudience === 'Staff' ? 'Staff' : 'All';
+    const targetRoles = targetRole === 'All' ? ['All', 'Student', 'Staff', 'HOD'] : [targetRole, 'HOD'];
+    try {
+      await createNotification({
+        title: form.title.trim(),
+        message: form.content.trim(),
+        department: DEPT,
+        targetRole,
+        targetRoles,
+        receiverRole: targetRole,
+        category: 'announcement',
+        author: form.author?.trim() || `${DEPT} HOD Office`,
+      });
+      setModal(false);
+      await loadAnnouncements();
+    } catch (err) {
+      alert(err?.response?.data?.message || 'Failed to publish notice.');
     }
-    setModal(false);
   };
 
-  const handleDelete = (id) => {
-    if (window.confirm('Delete this department notice from the campus board?')) {
-      saveAll(notices.filter(a => a.id !== id));
+  const handleDelete = async (id) => {
+    if (!window.confirm('Delete this department notice from the campus board?')) return;
+    try {
+      await deleteNotification(id);
+      await loadAnnouncements();
+    } catch (err) {
+      alert(err?.response?.data?.message || 'Failed to delete notice.');
     }
   };
 

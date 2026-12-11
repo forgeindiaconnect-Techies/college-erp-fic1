@@ -198,7 +198,25 @@ router.get('/drivers', protect, collegeScope, async (req, res) => {
       }
     });
 
-    res.json(uniqueList);
+    // Optional query-level filtering for status and expiring licenses
+    let resultList = uniqueList;
+    if (req.query.status && ['active', 'inactive'].includes(String(req.query.status).toLowerCase())) {
+      const targetStatus = String(req.query.status).toLowerCase();
+      resultList = resultList.filter(d => String(d.status || 'Active').toLowerCase() === targetStatus);
+    }
+    if (req.query.expiringWithinDays !== undefined && req.query.expiringWithinDays !== '') {
+      const days = Number(req.query.expiringWithinDays);
+      if (!Number.isNaN(days)) {
+        const cutoffMs = Date.now() + days * 24 * 60 * 60 * 1000;
+        resultList = resultList.filter(d => {
+          if (!d.licenseExpiryDate) return false;
+          const expMs = new Date(d.licenseExpiryDate).getTime();
+          return !Number.isNaN(expMs) && expMs <= cutoffMs;
+        });
+      }
+    }
+
+    res.json(resultList);
   } catch (error) {
     console.error('Server Error fetching drivers:', error);
     res.status(500).json({ message: 'Server Error fetching drivers' });

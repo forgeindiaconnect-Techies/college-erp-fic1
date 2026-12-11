@@ -1156,6 +1156,7 @@ app.use('/api/hostel', hostelRoutes);
 app.use('/api/placement', placementRoutes);
 app.use('/api/settings', settingsRoutes);
 app.use('/api/notifications', notificationRoutes);
+app.use('/api/announcements', notificationRoutes);
 app.use('/api/analytics', analyticsRoutes);
 app.use('/api/approvals', approvalRoutes);
 app.use('/api/exams', examRoutes);
@@ -1244,10 +1245,61 @@ app.get('/', (req, res) => {
 });
 
 // ── Database Connection + Server Start ────────────────────────────────────────
+const mongooseOptions = {
+  serverSelectionTimeoutMS: 15000,
+  connectTimeoutMS: 15000,
+  socketTimeoutMS: 45000,
+  heartbeatFrequencyMS: 10000,
+  maxPoolSize: 10,
+  minPoolSize: 2,
+  family: 4,
+  retryWrites: true,
+  retryReads: true,
+};
+
+let isUsingMemoryDb = false;
+let reconnectTimer = null;
+
+const setupMongooseListeners = (mongoUri) => {
+  mongoose.connection.removeAllListeners('error');
+  mongoose.connection.removeAllListeners('disconnected');
+  mongoose.connection.removeAllListeners('reconnected');
+
+  mongoose.connection.on('error', (err) => {
+    console.warn('⚠️ MongoDB connection error:', err?.message || err);
+  });
+
+  mongoose.connection.on('disconnected', () => {
+    if (isUsingMemoryDb) return;
+    console.warn('⚠️ MongoDB disconnected. Scheduling reconnect in 5s...');
+    if (reconnectTimer) return;
+    reconnectTimer = setTimeout(async () => {
+      reconnectTimer = null;
+      if (mongoose.connection.readyState === 1 || mongoose.connection.readyState === 2) return;
+      try {
+        await mongoose.connect(mongoUri, mongooseOptions);
+        console.log('✅ Reconnected to MongoDB Database');
+      } catch (err) {
+        console.warn('⚠️ MongoDB reconnect attempt failed:', err?.message || err);
+      }
+    }, 5000);
+  });
+
+  mongoose.connection.on('reconnected', () => {
+    if (reconnectTimer) {
+      clearTimeout(reconnectTimer);
+      reconnectTimer = null;
+    }
+    console.log('✅ MongoDB reconnected');
+  });
+};
+
 const startServer = async () => {
+  const mongoUri = process.env.MONGO_URI || 'mongodb://127.0.0.1:27017/college_erp';
+  setupMongooseListeners(mongoUri);
   try {
     const mongoUri = process.env.MONGO_URI || 'mongodb://127.0.0.1:27017/college_erp';
-    await mongoose.connect(mongoUri, { serverSelectionTimeoutMS: 5000 });
+    await mongoose.connect(mongoUri, mongooseOptions);
     console.log('✅ Connected to MongoDB Database');
     await verifyCloudinaryConnection();
 
@@ -1267,6 +1319,7 @@ const startServer = async () => {
       // ignore if collection or indexes not present
     }
   } catch (err) {
+    isUsingMemoryDb = true;
     console.log('⚠️ MongoDB connection failed. Falling back to In-Memory Database...', err.message);
     const mongoServer = await MongoMemoryServer.create({
       binary: {

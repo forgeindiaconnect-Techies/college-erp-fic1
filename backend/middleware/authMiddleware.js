@@ -57,13 +57,13 @@ export const protect = async (req, res, next) => {
         return res.status(401).json({ message: 'Not authorized, user not found' });
       }
 
-      // Mobile RBAC: If request originated from Mobile App, enforce permitted 5 roles
+      // Mobile RBAC: If request originated from Mobile App, enforce permitted 7 roles
       const isMobileReq = decoded.clientPlatform === 'mobile' || req.headers['x-client-platform'] === 'mobile';
-      const MOBILE_ALLOWED_ROLES = ['Staff', 'Student', 'Driver', 'Watchman', 'Parent'];
+      const MOBILE_ALLOWED_ROLES = ['Staff', 'Student', 'Driver', 'Watchman', 'Parent', 'HOD', 'DriverIncharge', 'Transport Incharge'];
       if (isMobileReq && !MOBILE_ALLOWED_ROLES.includes(req.user.role)) {
         return res.status(403).json({
           success: false,
-          message: `Access Denied: Mobile Application APIs are restricted to Staff, Student, Driver, Watchman, and Parent roles only. Role '${req.user.role}' is unauthorized.`
+          message: `Access Denied: Mobile Application APIs are restricted to Staff, Student, Driver, Watchman, Parent, HOD, and Transport Incharge roles only. Role '${req.user.role}' is unauthorized.`
         });
       }
 

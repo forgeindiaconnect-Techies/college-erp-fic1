@@ -15,7 +15,15 @@ const DEFAULT_LEAVES = [
 ];
 
 const LeavesManagement = () => {
-  const [leaves, setLeaves] = useState([]);
+  const [leaves, setLeaves] = useState(() => {
+    try {
+      const tenantId = sessionStorage.getItem('tenantId') || 'mock_college_id';
+      const saved = localStorage.getItem(`erp_leave_requests_${tenantId}`);
+      return saved ? JSON.parse(saved) : [];
+    } catch {
+      return [];
+    }
+  });
   const [activeTab, setActiveTab] = useState('Pending');
   const [selectedRoleFilter, setSelectedRoleFilter] = useState('All');
   const [search, setSearch] = useState('');
@@ -36,8 +44,8 @@ const LeavesManagement = () => {
   });
 
   // Fetch Leaves Queue
-  const fetchLeaves = useCallback(async () => {
-    setLoading(true);
+  const fetchLeaves = useCallback(async (silent = false) => {
+    if (!silent) setLoading(true);
     const tenantId = sessionStorage.getItem('tenantId') || 'mock_college_id';
     try {
       const res = await getLeaves();
@@ -57,11 +65,10 @@ const LeavesManagement = () => {
       try {
         setLeaves(JSON.parse(saved));
       } catch {
-        setLeaves(DEFAULT_LEAVES);
+        setLeaves([]);
       }
     } else {
-      localStorage.setItem(`erp_leave_requests_${tenantId}`, JSON.stringify(DEFAULT_LEAVES));
-      setLeaves(DEFAULT_LEAVES);
+      setLeaves([]);
     }
     setLoading(false);
   }, []);
@@ -100,7 +107,7 @@ const LeavesManagement = () => {
   }, [fetchAttendanceStats]);
 
   useRealtimeSync(() => {
-    fetchLeaves();
+    fetchLeaves(true);
     fetchAttendanceStats();
   }, ['leaves', 'staffSupportUpdated']);
 
@@ -473,13 +480,8 @@ const LeavesManagement = () => {
               </tr>
             </thead>
             <tbody>
-              {loading ? (
-                Array.from({ length: 3 }).map((_, i) => (
-                  <tr key={i}>
-                    <td colSpan={6} style={{ padding: '12px' }}><div className="skeleton" style={{ height: '36px', borderRadius: '8px' }}></div></td>
-                  </tr>
-                ))
-              ) : filtered.length === 0 ? (
+              {filtered.length === 0 ? (
+                loading ? null : (
                 <tr>
                   <td colSpan={6} style={{ textAlign: 'center', padding: '48px 20px', background: '#f8fafc', borderRadius: '12px', color: '#94a3b8' }}>
                     <Clock size={36} color="#94a3b8" style={{ marginBottom: '8px' }} />
@@ -487,6 +489,7 @@ const LeavesManagement = () => {
                     <p style={{ margin: '4px 0 0', fontSize: '0.8rem' }}>Submitted Watchman, Driver, and Staff requests will appear here with live action controls.</p>
                   </td>
                 </tr>
+                )
               ) : (
                 filtered.map((l) => {
                   const name = l.name || l.staffName || 'Unknown Applicant';

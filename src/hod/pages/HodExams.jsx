@@ -665,11 +665,11 @@ const HodExams = () => {
         <div className="modal-overlay" onClick={()=>setModal(false)}>
           <div
             className="modal-card glass-card"
-            style={{ maxHeight: '90vh', overflowY: 'auto' }}
+            style={{ maxHeight: '84vh', display: 'flex', flexDirection: 'column', overflow: 'hidden' }}
             onClick={e => e.stopPropagation()}
           >
-            <div className="modal-header"><h2>{editId?'Edit Exam':'Schedule Exam'}</h2><button className="btn-icon" onClick={()=>setModal(false)}><X size={18}/></button></div>
-            <form onSubmit={handleSubmit} className="modal-form">
+            <div className="modal-header" style={{ flexShrink: 0 }}><h2>{editId?'Edit Exam':'Schedule Exam'}</h2><button className="btn-icon" onClick={()=>setModal(false)}><X size={18}/></button></div>
+            <form onSubmit={handleSubmit} className="modal-form" style={{ overflowY: 'auto', flex: 1, minHeight: 0 }}>
               <div className="form-grid">
                 <div className="form-group">
                   <label>Academic Year *</label>

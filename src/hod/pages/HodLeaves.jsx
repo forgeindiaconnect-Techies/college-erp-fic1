@@ -8,11 +8,7 @@ const getHodSession = () => {
   catch { return { dept: 'Computer Science', name: 'HOD' }; }
 };
 
-const DEFAULT_LEAVES = [
-  { id:'LR001', name:'John Doe',       role:'Student', dept:'Computer Science', type:'Medical Leave',  startDate:'2026-05-24', endDate:'2026-05-26', reason:'Viral fever, medical certificate attached.', status:'Pending' },
-  { id:'LR002', name:'Dr. Ananya Rao', role:'Staff',   dept:'Computer Science', type:'Casual Leave',   startDate:'2026-05-27', endDate:'2026-05-28', reason:'International academic conference.',           status:'Pending' },
-  { id:'LR003', name:'Alice Smith',    role:'Student', dept:'Computer Science', type:'Casual Leave',   startDate:'2026-05-15', endDate:'2026-05-16', reason:'Family function.',                            status:'Approved' },
-];
+const DEFAULT_LEAVES = [];
 
 const TABS = ['Pending', 'Approved', 'Rejected', 'Parent Requests', 'My Leaves'];
 
@@ -43,20 +39,18 @@ const HodLeaves = () => {
     try {
       const res = await getLeaves();
       const records = Array.isArray(res.data) ? res.data : [];
-      if (records.length > 0) {
-        localStorage.setItem(`erp_leave_requests_${tenantId}`, JSON.stringify(records));
-        const deptLeaves = records.filter(l => isDeptMatch(l.dept || l.department, DEPT) || (!l.dept && !l.role));
-        setLeaves(deptLeaves.length ? deptLeaves : records);
-        return;
-      }
+      localStorage.setItem(`erp_leave_requests_${tenantId}`, JSON.stringify(records));
+      const deptLeaves = records.filter(l => isDeptMatch(l.dept || l.department, DEPT) || (!l.dept && !l.role));
+      setLeaves(deptLeaves);
+      return;
     } catch (err) {
       console.warn('API leave fetch fallback to local cache:', err.message);
     }
 
     const saved = localStorage.getItem(`erp_leave_requests_${tenantId}`);
-    const all = saved ? JSON.parse(saved) : DEFAULT_LEAVES;
+    const all = saved ? JSON.parse(saved) : [];
     const deptLeaves = all.filter(l => isDeptMatch(l.dept || l.department, DEPT) || (!l.dept && !l.role));
-    setLeaves(deptLeaves.length ? deptLeaves : all);
+    setLeaves(deptLeaves);
   }, [DEPT]);
 
   useEffect(() => {

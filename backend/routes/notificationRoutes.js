@@ -34,6 +34,7 @@ const buildUserQuery = (req) => {
     $or: [
       { recipient: userId },
       { receiverId: userId },
+      { createdBy: userId },
       { targetRoles: { $in: roleMatches } },
       { receiverRole: { $in: [userRole, userRole?.toLowerCase()] } }
     ]
@@ -68,13 +69,20 @@ router.get('/', protect, checkCollegeStatus, collegeScope, async (req, res) => {
     const skip = (page - 1) * limit;
     const category = req.query.category;
 
-    const query = buildUserQuery(req);
+    let query = buildUserQuery(req);
+    if (category && category.toLowerCase() === 'announcement' && ['Admin', 'Principal', 'Sub Admin'].includes(req.user.role)) {
+      const tenantId = req.collegeId || req.user.tenantId || req.user.collegeId;
+      query = tenantId && tenantId !== 'system'
+        ? { $or: [{ collegeId: tenantId }, { tenantId }] }
+        : {};
+    }
     if (category && category !== 'all' && category !== 'All') {
       query.category = new RegExp(`^${category}$`, 'i');
     }
 
     const totalCount = await Notification.countDocuments(query);
     const notifications = await Notification.find(query)
+      .populate('createdBy', 'name role department')
       .sort({ createdAt: -1 })
       .skip(skip)
       .limit(limit);
@@ -252,6 +260,8 @@ router.post('/', protect, checkCollegeStatus, collegeScope, async (req, res) => 
       eventType,
       entityId,
       entityType,
+      department,
+      author,
       priority
     } = req.body;
 
@@ -290,6 +300,8 @@ router.post('/', protect, checkCollegeStatus, collegeScope, async (req, res) => 
       eventType,
       entityId,
       entityType,
+      department: department || req.user?.department || null,
+      author: author || (req.user?.name ? `${req.user.name} (${req.user.role}${req.user.department ? ' • ' + req.user.department : ''})` : null),
       createdBy: req.user._id,
       priority: priority || 'Normal'
     });

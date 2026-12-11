@@ -1,14 +1,9 @@
 import React, { useState, useEffect } from 'react';
 import { Plus, Search, Edit2, Trash2, X, Megaphone, Calendar, Tag, User, MessageSquare, Clock, CheckCircle2, ShieldCheck } from 'lucide-react';
-import { createNotification } from '../../api';
+import { getNotifications, createNotification, deleteNotification } from '../../api';
 import './AnnouncementsManagement.css';
 
-const DEFAULT_ANNOUNCEMENTS = [
-  { id: 'ANN001', title: 'End Semester Fees Schedule & Hall Ticket Gate', content: 'All students are requested to clear their pending academic term fee dues on or before May 28th to generate hall tickets for the upcoming semester examinations.', targetAudience: 'Students', date: '2026-10-08', author: 'College Accounts Office', priority: 'High', category: 'Examinations' },
-  { id: 'ANN002', title: 'Semester Curriculum & Laboratory Syllabus Freeze', content: 'Faculty staff must close active curriculum lectures and upload laboratory internals results by next Monday to the ERP portal before the academic audit.', targetAudience: 'Staff', date: '2026-10-05', author: 'Academic Dean', priority: 'Urgent', category: 'Academic' },
-  { id: 'ANN003', title: 'Summer Campus Placement Drive 2026', content: 'Global tech corporations will host campus recruitment placement drives starting June 1st. Resume freeze date and eligibility verification deadline is May 25th.', targetAudience: 'All', date: '2026-10-02', author: 'Career & Placement Cell', priority: 'General', category: 'Placement' },
-  { id: 'ANN004', title: 'HOD Academic Review & Department Curriculum Directives', content: 'All Department Heads are instructed to submit the final faculty workload distribution matrix and lab infrastructure readiness reports.', targetAudience: 'HODs', date: '2026-09-28', author: 'Principal Office', priority: 'High', category: 'Curriculum' }
-];
+const DEFAULT_ANNOUNCEMENTS = [];
 
 const AnnouncementsManagement = () => {
   const [announcements, setAnnouncements] = useState([]);
@@ -23,30 +18,55 @@ const AnnouncementsManagement = () => {
 
   useEffect(() => {
     fetchAnnouncements();
+    const timer = setInterval(fetchAnnouncements, 10000);
     window.addEventListener('storage', fetchAnnouncements);
     window.addEventListener('erp_announcement_updated', fetchAnnouncements);
     return () => {
+      clearInterval(timer);
       window.removeEventListener('storage', fetchAnnouncements);
       window.removeEventListener('erp_announcement_updated', fetchAnnouncements);
     };
   }, []);
 
-  const fetchAnnouncements = () => {
-    setLoading(true);
-    const tenantId = sessionStorage.getItem('tenantId') || 'mock_college_id';
-    const saved = localStorage.getItem(`erp_announcements_${tenantId}`);
-    if (saved) {
-      try {
-        const parsed = JSON.parse(saved);
-        setAnnouncements(parsed.length > 0 ? parsed : DEFAULT_ANNOUNCEMENTS);
-      } catch (e) {
-        setAnnouncements(DEFAULT_ANNOUNCEMENTS);
-      }
-    } else {
-      localStorage.setItem(`erp_announcements_${tenantId}`, JSON.stringify(DEFAULT_ANNOUNCEMENTS));
-      setAnnouncements(DEFAULT_ANNOUNCEMENTS);
+  const fetchAnnouncements = async () => {
+    try {
+      const res = await getNotifications({ category: 'announcement' });
+      const raw = Array.isArray(res?.data) ? res.data : (res?.data?.notifications || []);
+      const mapped = raw.map((n) => {
+        const roles = Array.isArray(n.targetRoles) ? n.targetRoles : [];
+        let targetAudience = 'All';
+        if (roles.includes('Student') && !roles.includes('All')) targetAudience = 'Students';
+        else if (roles.includes('Staff') && !roles.includes('All')) targetAudience = 'Staff';
+        else if (roles.includes('HOD') && !roles.includes('All')) targetAudience = 'HODs';
+        else if (roles.includes('Parent') && !roles.includes('All')) targetAudience = 'Parents';
+        else if (roles.includes('Driver') && !roles.includes('All')) targetAudience = 'Drivers';
+        else if (roles.includes('Watchman') && !roles.includes('All')) targetAudience = 'Watchmen';
+        else if ((roles.includes('Library') || roles.includes('Librarian')) && !roles.includes('All')) targetAudience = 'Library';
+        else if (roles.includes('Accounts') && !roles.includes('All')) targetAudience = 'Accounts';
+        else if (roles.includes('Principal') && !roles.includes('All')) targetAudience = 'Principal';
+        else if (roles.includes('Admin') && !roles.includes('All')) targetAudience = 'Admin';
+        const creatorLabel = n.createdBy?.name
+          ? `${n.createdBy.name} (${n.createdBy.role || 'Staff'}${n.createdBy.department ? ` • ${n.createdBy.department}` : ''})`
+          : null;
+        return {
+          id: n._id || n.id,
+          _id: n._id,
+          title: n.title || '',
+          content: n.message || n.content || '',
+          targetAudience,
+          author: n.author || creatorLabel || (n.department ? `${n.department} Office` : 'Admin Office'),
+          date: n.createdAt ? new Date(n.createdAt).toISOString().split('T')[0] : new Date().toISOString().split('T')[0],
+          priority: n.priority || 'Normal',
+          category: n.category || 'announcement',
+        };
+      });
+      setAnnouncements(mapped);
+    } catch (e) {
+      console.error('Failed to load announcements:', e);
+      setAnnouncements([]);
+    } finally {
+      setLoading(false);
     }
-    setLoading(false);
   };
 
   const saveAnnouncements = (newList) => {
@@ -97,28 +117,25 @@ const AnnouncementsManagement = () => {
         message: form.content,
         category: 'announcement',
         targetRoles,
+        author: form.author || 'Admin Office',
         priority: 'Normal',
         type: 'Info'
       });
+      await fetchAnnouncements();
     } catch (apiErr) {
-      console.warn('API announcement creation notice:', apiErr.message);
-    }
-
-    if (editTarget) {
-      const updated = announcements.map(ann => ann.id === editTarget ? { ...ann, ...form, date: today } : ann);
-      saveAnnouncements(updated);
-    } else {
-      const newId = `ANN${String(Date.now()).slice(-5)}`;
-      const newAnn = { id: newId, ...form, date: today };
-      saveAnnouncements([newAnn, ...announcements]);
+      alert(apiErr?.response?.data?.message || 'Failed to publish announcement.');
     }
     closeModal();
   };
 
-  const handleDelete = (id) => {
+  const handleDelete = async (id) => {
     if (window.confirm('Delete this announcement notice from the campus board?')) {
-      const updated = announcements.filter(ann => ann.id !== id);
-      saveAnnouncements(updated);
+      try {
+        await deleteNotification(id);
+        await fetchAnnouncements();
+      } catch (err) {
+        alert(err?.response?.data?.message || 'Failed to delete notice.');
+      }
     }
   };
 

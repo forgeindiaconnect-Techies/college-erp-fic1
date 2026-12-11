@@ -14,6 +14,17 @@ const router = express.Router();
 // @access  Public / Private (Universal)
 router.get('/', async (req, res) => {
   try {
+    if (mongoose.connection.readyState !== 1) {
+      return res.json({
+        collegeName: 'Campus ERP Portal',
+        primaryColor: '#0d9488',
+        secondaryColor: '#059669',
+        academicYear: '2026-2027',
+        timezone: 'Asia/Kolkata (IST)',
+        currency: 'INR (₹)'
+      });
+    }
+
     let targetTenant = req.headers['x-tenant-id'] || req.query.tenantId || null;
 
     // Check if Authorization header has a valid token to resolve tenant

@@ -132,8 +132,12 @@ const StaffManagement = () => {
   const handleApprove = async (id) => {
     if (window.confirm('Approve this staff onboarding request?')) {
       try {
-        await approveStaff(id);
-        setStaff(prev => prev.map(s => s.id === id ? { ...s, status: 'Active' } : s));
+        try {
+          await approveStaff(id);
+        } catch {
+          await updateStaff(id, { status: 'Active' });
+        }
+        setStaff(prev => prev.map(s => (s._id === id || s.id === id) ? { ...s, status: 'Active' } : s));
       } catch (err) {
         console.error('Approval failed:', err);
         alert('Failed to approve staff.');
@@ -256,8 +260,13 @@ const StaffManagement = () => {
                   <td>
                     <div className="action-buttons">
                       {s.status === 'Pending Approval' && (
-                        <button className="btn-icon text-success" title="Approve Staff" onClick={() => handleApprove(s.id)}>
-                          <CheckCircle size={16} />
+                        <button
+                          className="btn-icon text-success"
+                          title="Approve Staff"
+                          onClick={() => handleApprove(s._id || s.id)}
+                          style={{ width: 'auto', padding: '4px 10px', gap: '4px', backgroundColor: '#dcfce7', color: '#15803d', fontWeight: 600, fontSize: '12px' }}
+                        >
+                          <CheckCircle size={14} /> Approve
                         </button>
                       )}
                       <button className="btn-icon" onClick={() => openEdit(s)}><Edit2 size={15} /></button>

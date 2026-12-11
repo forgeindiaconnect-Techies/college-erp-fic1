@@ -1,5 +1,6 @@
 import { validateMobileNumber, validateEmail, normalizeEmail, cleanMobileNumber } from '../utils/validationHelper.js';
 import express from 'express';
+import mongoose from 'mongoose';
 import Staff from '../models/Staff.js';
 import { protect, authorize, departmentScope, requirePermission, collegeScope, checkSubscription } from '../middleware/authMiddleware.js';
 import User from '../models/User.js';
@@ -452,8 +453,8 @@ router.put('/:id/approve', protect, authorize('Admin', 'Principal'), collegeScop
       };
     }
 
-    if (req.body.email) req.body.email = req.body.email.trim().toLowerCase();
-    if (req.body.phone) {
+    if (req.body?.email) req.body.email = req.body.email.trim().toLowerCase();
+    if (req.body?.phone) {
       const pVal = validateMobileNumber(req.body.phone, 'Mobile number', false);
       if (!pVal.isValid) return res.status(400).json({ message: pVal.message });
       req.body.phone = pVal.cleaned;

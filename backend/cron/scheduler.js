@@ -1,10 +1,15 @@
 import cron from 'node-cron';
+import mongoose from 'mongoose';
 import College from '../models/College.js';
 import Notification from '../models/Notification.js';
 
 // Run every day at 9:00 AM
 export const initCronJobs = () => {
   cron.schedule('0 9 * * *', async () => {
+    if (mongoose.connection.readyState !== 1) {
+      console.warn('Skipping daily subscription & trial check: MongoDB not connected.');
+      return;
+    }
     console.log('Running daily subscription & trial check...');
     try {
       const today = new Date();
