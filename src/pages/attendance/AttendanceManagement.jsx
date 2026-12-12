@@ -596,8 +596,7 @@ const AttendanceManagement = () => {
       )}
 
       {/* FILTERS PANEL */}
-      <div className="glass-card">
-        <div className="filters-row" style={{ borderBottom: 'none' }}>
+      <div className="glass-card filters-row">
           <div className="search-box">
             <Search size={17} className="text-muted" />
             <input 
@@ -788,7 +787,6 @@ const AttendanceManagement = () => {
               />
             </div>
           </div>
-        </div>
       </div>
 
       {mode === 'view' ? (

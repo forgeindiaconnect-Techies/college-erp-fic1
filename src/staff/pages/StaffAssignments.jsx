@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useMemo, useCallback } from 'react';
+import { createPortal } from 'react-dom';
 import { useNavigate } from 'react-router-dom';
 import { getAssignments, createAssignment, getAssignmentSubmissions, getStudents, getSubjects, getMyFacultyAllocations, downloadAssignmentSubmission } from '../../api/index';
 import useRealtimeSync from '../../hooks/useRealtimeSync';
@@ -8,6 +9,7 @@ import {
   Clock, CheckCircle2, Filter, ChevronRight, FolderOpen, Send, Download
 } from 'lucide-react';
 import './StaffAssignments.css';
+import '../../pages/admin/UserManagementCommon.css';
 
 const StaffAssignments = () => {
   const navigate = useNavigate();
@@ -513,36 +515,49 @@ const StaffAssignments = () => {
       </div>
 
       {/* NEW ASSIGNMENT MODAL */}
-      {modalOpen && (
-        <div className="modal-overlay" onClick={() => setModalOpen(false)}>
-          <div 
-            className="modal-card glass-card" 
-            onClick={e => e.stopPropagation()} 
-            style={{ width: '90%', maxWidth: '560px', borderRadius: '16px', background: '#ffffff', padding: '24px', boxShadow: '0 20px 25px -5px rgba(0,0,0,0.1)' }}
+      {modalOpen && typeof document !== 'undefined' && createPortal(
+        <div
+          className="mgmt-modal-overlay"
+          style={{ zIndex: 9999 }}
+          onMouseDown={(e) => {
+            if (e.target === e.currentTarget) setModalOpen(false);
+          }}
+        >
+          <div
+            className="mgmt-modal-card"
+            style={{ maxHeight: '85vh' }}
+            onMouseDown={e => e.stopPropagation()}
+            onClick={e => e.stopPropagation()}
           >
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '16px', paddingBottom: '12px', borderBottom: '1px solid #f1f5f9' }}>
+            <div className="mgmt-modal-hd">
               <div>
-                <h2 style={{ margin: 0, fontSize: '1.25rem', fontWeight: 800, color: '#0f172a' }}>Create Coursework Task</h2>
-                <p style={{ margin: '2px 0 0', fontSize: '0.82rem', color: '#64748b' }}>Post coursework modules and notify student classes.</p>
+                <h3>Create Coursework Task</h3>
+                <p>Post coursework modules and notify student classes.</p>
               </div>
-              <button onClick={() => setModalOpen(false)} style={{ background: 'none', border: 'none', cursor: 'pointer', color: '#64748b' }}><X size={20} /></button>
+              <button
+                type="button"
+                onClick={() => setModalOpen(false)}
+                style={{ background: 'transparent', border: 'none', color: 'var(--text-muted)', cursor: 'pointer' }}
+              >
+                <X size={20} />
+              </button>
             </div>
 
-            {saved && (
-              <div style={{ padding: '12px', background: '#ecfdf5', borderRadius: '8px', color: '#047857', fontWeight: 700, fontSize: '0.84rem', marginBottom: '14px', border: '1px solid #a7f3d0' }}>
-                ✓ Assignment published and synced to scholars portal!
-              </div>
-            )}
+            <form onSubmit={handleSubmit} className="mgmt-modal-form">
+              {saved && (
+                <div style={{ padding: '10px 12px', background: '#ecfdf5', borderRadius: '8px', color: '#047857', fontWeight: 700, fontSize: '0.82rem', border: '1px solid #a7f3d0' }}>
+                  ✓ Assignment published and synced to scholars portal!
+                </div>
+              )}
 
-            <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: '14px' }}>
-              <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '12px' }}>
-                <div>
-                  <label style={{ display: 'block', fontSize: '0.78rem', fontWeight: 700, color: '#334155', marginBottom: '4px' }}>Target Semester</label>
+              <div className="mgmt-form-grid">
+                <div className="mgmt-form-field">
+                  <label>Target Semester</label>
                   <select
                     value={form.targetClass}
                     onChange={e => handleSemesterChange(e.target.value)}
                     required
-                    style={{ width: '100%', padding: '9px 12px', borderRadius: '8px', border: '1px solid #cbd5e1', fontSize: '0.85rem' }}
+                    className="mgmt-form-input"
                   >
                     {allocatedSemesters.map(semester => (
                       <option key={semester} value={semester}>{semester}</option>
@@ -550,13 +565,13 @@ const StaffAssignments = () => {
                   </select>
                 </div>
 
-                <div>
-                  <label style={{ display: 'block', fontSize: '0.78rem', fontWeight: 700, color: '#334155', marginBottom: '4px' }}>Subject</label>
+                <div className="mgmt-form-field">
+                  <label>Subject</label>
                   <select
                     value={form.subject}
                     onChange={e => setForm({ ...form, subject: e.target.value })}
                     required
-                    style={{ width: '100%', padding: '9px 12px', borderRadius: '8px', border: '1px solid #cbd5e1', fontSize: '0.85rem' }}
+                    className="mgmt-form-input"
                   >
                     {availableSubjects.map(sub => (
                       <option key={sub} value={sub}>{sub}</option>
@@ -565,63 +580,93 @@ const StaffAssignments = () => {
                 </div>
               </div>
 
-              <div>
-                <label style={{ display: 'block', fontSize: '0.78rem', fontWeight: 700, color: '#334155', marginBottom: '4px' }}>Assignment Title</label>
+              <div className="mgmt-form-field">
+                <label>Assignment Title</label>
                 <input
                   type="text"
                   required
                   placeholder="e.g. Relational Schema Normalization & Query Design"
                   value={form.title}
                   onChange={e => setForm({ ...form, title: e.target.value })}
-                  style={{ width: '100%', padding: '9px 12px', borderRadius: '8px', border: '1px solid #cbd5e1', fontSize: '0.85rem' }}
+                  className="mgmt-form-input"
                 />
               </div>
 
-              <div>
-                <label style={{ display: 'block', fontSize: '0.78rem', fontWeight: 700, color: '#334155', marginBottom: '4px' }}>Submission Deadline</label>
+              <div className="mgmt-form-field">
+                <label>Submission Deadline</label>
                 <input
                   type="date"
                   required
                   value={form.dueDate}
                   onChange={e => setForm({ ...form, dueDate: e.target.value })}
-                  style={{ width: '100%', padding: '9px 12px', borderRadius: '8px', border: '1px solid #cbd5e1', fontSize: '0.85rem' }}
+                  className="mgmt-form-input"
                 />
               </div>
 
-              <div>
-                <label style={{ display: 'block', fontSize: '0.78rem', fontWeight: 700, color: '#334155', marginBottom: '4px' }}>Guidelines & Instructions</label>
+              <div className="mgmt-form-field">
+                <label>Guidelines & Instructions</label>
                 <textarea
                   required
                   placeholder="Write clear instructions, rubric requirements, and submission format..."
                   rows="3"
                   value={form.description}
                   onChange={e => setForm({ ...form, description: e.target.value })}
-                  style={{ width: '100%', padding: '9px 12px', borderRadius: '8px', border: '1px solid #cbd5e1', fontSize: '0.85rem', fontFamily: 'inherit' }}
+                  className="mgmt-form-input"
+                  style={{ resize: 'vertical', fontFamily: 'inherit' }}
                 />
               </div>
 
-              <div style={{ display: 'flex', justifyContent: 'flex-end', gap: '10px', marginTop: '6px' }}>
-                <button type="button" onClick={() => setModalOpen(false)} style={{ padding: '8px 16px', borderRadius: '8px', border: '1px solid #cbd5e1', background: '#f8fafc', fontWeight: 700, cursor: 'pointer' }}>Cancel</button>
-                <button type="submit" style={{ padding: '8px 20px', borderRadius: '8px', border: 'none', background: '#3730A5', color: '#fff', fontWeight: 700, cursor: 'pointer' }}>Publish Assignment</button>
+              <div className="mgmt-modal-ft">
+                <button
+                  type="button"
+                  onClick={() => setModalOpen(false)}
+                  style={{ padding: '0.65rem 1.15rem', borderRadius: '8px', border: '1px solid var(--border-color, #e2e8f0)', background: 'transparent', fontSize: '0.82rem', fontWeight: 600, color: 'var(--text-muted)', cursor: 'pointer', fontFamily: 'inherit' }}
+                >
+                  Cancel
+                </button>
+                <button
+                  type="submit"
+                  style={{ display: 'inline-flex', alignItems: 'center', gap: '0.4rem', padding: '0.65rem 1.35rem', borderRadius: '8px', border: 'none', background: 'linear-gradient(135deg, #3730a5, #4f46e5)', color: '#ffffff', fontSize: '0.85rem', fontWeight: 700, cursor: 'pointer', fontFamily: 'inherit', boxShadow: '0 4px 12px rgba(55, 48, 165, 0.25)' }}
+                >
+                  Publish Assignment
+                </button>
               </div>
             </form>
           </div>
-        </div>
+        </div>,
+        document.body
       )}
 
       {/* SUBMISSIONS FOLDER REVIEW MODAL */}
-      {submissionsModalOpen && viewingAssignment && (
-        <div className="modal-overlay" onClick={() => setSubmissionsModalOpen(false)}>
-          <div className="modal-card glass-card" style={{ maxWidth: '640px', background: '#ffffff', borderRadius: '16px', padding: '24px' }} onClick={e => e.stopPropagation()}>
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '16px', paddingBottom: '12px', borderBottom: '1px solid #f1f5f9' }}>
+      {submissionsModalOpen && viewingAssignment && typeof document !== 'undefined' && createPortal(
+        <div
+          className="mgmt-modal-overlay"
+          style={{ zIndex: 9999 }}
+          onMouseDown={(e) => {
+            if (e.target === e.currentTarget) setSubmissionsModalOpen(false);
+          }}
+        >
+          <div
+            className="mgmt-modal-card"
+            style={{ maxWidth: '640px', maxHeight: '85vh' }}
+            onMouseDown={e => e.stopPropagation()}
+            onClick={e => e.stopPropagation()}
+          >
+            <div className="mgmt-modal-hd">
               <div>
-                <h2 style={{ margin: 0, fontSize: '1.25rem', fontWeight: 800, color: '#0f172a' }}>{viewingAssignment.title}</h2>
-                <p style={{ margin: '2px 0 0', fontSize: '0.82rem', color: '#64748b' }}>{viewingAssignment.subject} • {viewingAssignment.class || 'Semester 4'}</p>
+                <h3>{viewingAssignment.title}</h3>
+                <p>{viewingAssignment.subject} • {viewingAssignment.class || 'Semester 4'}</p>
               </div>
-              <button onClick={() => setSubmissionsModalOpen(false)} style={{ background: 'none', border: 'none', cursor: 'pointer', color: '#64748b' }}><X size={20} /></button>
+              <button
+                type="button"
+                onClick={() => setSubmissionsModalOpen(false)}
+                style={{ background: 'transparent', border: 'none', color: 'var(--text-muted)', cursor: 'pointer' }}
+              >
+                <X size={20} />
+              </button>
             </div>
             
-            <div>
+            <div className="mgmt-modal-form">
               {subsLoading ? (
                 <p style={{ textAlign: 'center', padding: '20px', color: '#94a3b8' }}>Loading submission folders...</p>
               ) : (
@@ -712,7 +757,8 @@ const StaffAssignments = () => {
               )}
             </div>
           </div>
-        </div>
+        </div>,
+        document.body
       )}
     </div>
   );
