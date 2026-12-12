@@ -1,10 +1,11 @@
 import React, { useState, useEffect, useMemo, useCallback } from 'react';
+import { createPortal } from 'react-dom';
 import { 
   ClipboardList, Search, Calendar, Users, FileText, ArrowLeft, 
   BookOpen, CheckCircle2, Clock, AlertCircle, Download, User, X, Eye 
 } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
-import { getAssignments, getAssignmentSubmissions, getStudents } from '../../api/index';
+import { getAssignments, getAssignmentSubmissions, getStudents, downloadAssignmentSubmission } from '../../api/index';
 import useRealtimeSync from '../../hooks/useRealtimeSync';
 
 const getHodSession = () => {
@@ -28,9 +29,60 @@ const HodAssignments = () => {
   const [assignmentSubmissions, setAssignmentSubmissions] = useState([]);
   const [classStudents, setClassStudents] = useState([]);
   const [subsLoading, setSubsLoading] = useState(false);
+  const [selectedSubmission, setSelectedSubmission] = useState(null);
+
+  const handleDownloadSubmission = async (sub) => {
+    if (!sub) return;
+    const name = sub.fileName || `${sub.studentName || 'submission'}_assignment`;
+    if (sub.fileData) {
+      const a = document.createElement('a');
+      a.href = sub.fileData;
+      a.download = name;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      return;
+    }
+    if (!sub._id) return;
+    try {
+      const res = await downloadAssignmentSubmission(sub._id);
+      const blob = new Blob([res.data], { type: res.headers?.['content-type'] || 'application/octet-stream' });
+      const url = window.URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = res.headers?.['content-type']?.includes('text/plain') && !name.endsWith('.txt') ? `${name}.txt` : name;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      window.URL.revokeObjectURL(url);
+    } catch (err) {
+      console.error('Download failed:', err);
+      alert('Failed to download student submission.');
+    }
+  };
+
+  const handleViewSubmission = async (sub) => {
+    if (!sub) return;
+    setSelectedSubmission(sub);
+    if (sub.fileData && typeof sub.fileData === 'string' && sub.fileData.startsWith('data:')) {
+      return;
+    }
+    if (sub._id && !sub.previewUrl) {
+      try {
+        const res = await downloadAssignmentSubmission(sub._id);
+        const contentType = res.headers?.['content-type'] || 'application/octet-stream';
+        const blob = new Blob([res.data], { type: contentType });
+        const url = window.URL.createObjectURL(blob);
+        setSelectedSubmission(prev => prev && prev._id === sub._id ? { ...prev, previewUrl: url, previewType: contentType } : prev);
+      } catch {
+        // Keep metadata details visible even if binary preview fails
+      }
+    }
+  };
 
   const openSubmissions = async (assignment) => {
     setViewingAssignment(assignment);
+    setSelectedSubmission(null);
     setSubmissionsModalOpen(true);
     setSubsLoading(true);
     try {
@@ -343,12 +395,20 @@ const HodAssignments = () => {
       </div>
 
       {/* Submissions Inspector Modal */}
-      {submissionsModalOpen && viewingAssignment && (
-        <div style={{ position: 'fixed', inset: 0, background: 'rgba(0,0,0,0.5)', display: 'flex', alignItems: 'center', justifyContent: 'center', zIndex: 1000, padding: '20px' }}>
-          <div style={{ background: 'var(--bg-card, #ffffff)', borderRadius: '16px', width: '100%', maxWidth: '650px', padding: '24px', boxShadow: '0 10px 30px rgba(0,0,0,0.2)' }}>
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', borderBottom: '1px solid var(--border-color, #e2e8f0)', paddingBottom: '14px', marginBottom: '16px' }}>
+      {submissionsModalOpen && viewingAssignment && typeof document !== 'undefined' && createPortal(
+        <div
+          style={{ position: 'fixed', inset: 0, background: 'rgba(15, 23, 42, 0.7)', backdropFilter: 'blur(4px)', display: 'flex', alignItems: 'center', justifyContent: 'center', zIndex: 9999, padding: '16px' }}
+          onMouseDown={(e) => {
+            if (e.target === e.currentTarget) setSubmissionsModalOpen(false);
+          }}
+        >
+          <div
+            style={{ background: 'var(--bg-card, #ffffff)', borderRadius: '16px', width: '100%', maxWidth: '660px', maxHeight: '85vh', display: 'flex', flexDirection: 'column', overflow: 'hidden', boxShadow: '0 20px 30px rgba(0,0,0,0.22)' }}
+            onClick={e => e.stopPropagation()}
+          >
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', borderBottom: '1px solid var(--border-color, #e2e8f0)', padding: '16px 20px', flexShrink: 0 }}>
               <div>
-                <h2 style={{ margin: 0, fontSize: '1.2rem', fontWeight: 800, color: 'var(--text-main, #0f172a)' }}>
+                <h2 style={{ margin: 0, fontSize: '1.15rem', fontWeight: 800, color: 'var(--text-main, #0f172a)' }}>
                   {viewingAssignment.title} — Submissions
                 </h2>
                 <div style={{ fontSize: '0.78rem', color: 'var(--text-muted, #64748b)', marginTop: '2px' }}>
@@ -360,46 +420,168 @@ const HodAssignments = () => {
               </button>
             </div>
 
-            {subsLoading ? (
-              <div style={{ padding: '30px', textAlign: 'center', color: 'var(--text-muted, #64748b)' }}>Loading submissions...</div>
-            ) : assignmentSubmissions.length === 0 ? (
-              <div style={{ padding: '30px', textAlign: 'center', color: 'var(--text-muted, #64748b)' }}>
-                No students have submitted this assignment yet.
-              </div>
-            ) : (
-              <div className="table-container" style={{ maxHeight: '350px', overflowY: 'auto', overflowX: 'auto', width: '100%', WebkitOverflowScrolling: 'touch' }}>
-                <table style={{ width: '100%', minWidth: '550px', borderCollapse: 'collapse', fontSize: '0.82rem' }}>
-                  <thead>
-                    <tr style={{ background: 'var(--bg-secondary, #f8fafc)', borderBottom: '1px solid var(--border-color, #e2e8f0)', color: 'var(--text-muted, #64748b)', textTransform: 'uppercase', fontSize: '0.7rem', fontWeight: 700 }}>
-                      <th style={{ padding: '8px 12px', textAlign: 'left' }}>Student Name</th>
-                      <th style={{ padding: '8px 12px', textAlign: 'left' }}>Submitted At</th>
-                      <th style={{ padding: '8px 12px', textAlign: 'center' }}>Grade / Marks</th>
-                      <th style={{ padding: '8px 12px', textAlign: 'center' }}>Status</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {assignmentSubmissions.map((s, idx) => (
-                      <tr key={s._id || idx} style={{ borderBottom: '1px solid var(--border-color, #f1f5f9)' }}>
-                        <td style={{ padding: '10px 12px', fontWeight: 700, color: 'var(--text-main, #0f172a)' }}>{s.studentName || s.studentId}</td>
-                        <td style={{ padding: '10px 12px', color: 'var(--text-muted, #64748b)' }}>{formatDate(s.submittedAt || s.createdAt)}</td>
-                        <td style={{ padding: '10px 12px', textAlign: 'center', fontWeight: 700, color: '#2563eb' }}>{s.marks !== undefined ? `${s.marks} / 100` : 'Pending Evaluation'}</td>
-                        <td style={{ padding: '10px 12px', textAlign: 'center' }}>
-                          <span style={{ padding: '2px 8px', borderRadius: '6px', background: '#dcfce7', color: '#15803d', fontWeight: 700, fontSize: '0.72rem' }}>
-                            ✓ Submitted
-                          </span>
-                        </td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
-            )}
+            <div style={{ padding: '16px 20px', overflowY: 'auto', flex: '1 1 auto', minHeight: 0 }}>
+              {subsLoading ? (
+                <div style={{ padding: '30px', textAlign: 'center', color: 'var(--text-muted, #64748b)' }}>Loading submissions...</div>
+              ) : assignmentSubmissions.length === 0 ? (
+                <div style={{ padding: '30px', textAlign: 'center', color: 'var(--text-muted, #64748b)' }}>
+                  No students have submitted this assignment yet.
+                </div>
+              ) : (
+                <>
+                  <div className="table-container" style={{ maxHeight: '320px', overflowY: 'auto', overflowX: 'auto', width: '100%', WebkitOverflowScrolling: 'touch', border: '1px solid var(--border-color, #e2e8f0)', borderRadius: '10px' }}>
+                    <table style={{ width: '100%', minWidth: '580px', borderCollapse: 'collapse', fontSize: '0.82rem' }}>
+                      <thead>
+                        <tr style={{ background: 'var(--bg-secondary, #f8fafc)', borderBottom: '1px solid var(--border-color, #e2e8f0)', color: 'var(--text-muted, #64748b)', textTransform: 'uppercase', fontSize: '0.7rem', fontWeight: 700 }}>
+                          <th style={{ padding: '10px 12px', textAlign: 'left' }}>Student Name</th>
+                          <th style={{ padding: '10px 12px', textAlign: 'left' }}>Submitted At</th>
+                          <th style={{ padding: '10px 12px', textAlign: 'center' }}>Grade / Marks</th>
+                          <th style={{ padding: '10px 12px', textAlign: 'center' }}>Status</th>
+                          <th style={{ padding: '10px 12px', textAlign: 'right' }}>Actions</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {assignmentSubmissions.map((s, idx) => (
+                          <tr key={s._id || idx} style={{ borderBottom: '1px solid var(--border-color, #f1f5f9)' }}>
+                            <td style={{ padding: '10px 12px', fontWeight: 700, color: 'var(--text-main, #0f172a)' }}>
+                              <div>{s.studentName || s.studentId}</div>
+                              {s.fileName && (
+                                <div style={{ fontSize: '0.72rem', fontWeight: 500, color: 'var(--text-muted, #64748b)' }}>{s.fileName}</div>
+                              )}
+                            </td>
+                            <td style={{ padding: '10px 12px', color: 'var(--text-muted, #64748b)' }}>{formatDate(s.submittedAt || s.createdAt)}</td>
+                            <td style={{ padding: '10px 12px', textAlign: 'center', fontWeight: 700, color: '#2563eb' }}>{s.marks !== undefined ? `${s.marks} / 100` : 'Pending Evaluation'}</td>
+                            <td style={{ padding: '10px 12px', textAlign: 'center' }}>
+                              <span style={{ padding: '3px 9px', borderRadius: '12px', background: '#dcfce7', color: '#15803d', fontWeight: 700, fontSize: '0.72rem' }}>
+                                ✓ Submitted
+                              </span>
+                            </td>
+                            <td style={{ padding: '10px 12px', textAlign: 'right' }}>
+                              <div style={{ display: 'inline-flex', alignItems: 'center', gap: '6px' }}>
+                                <button
+                                  type="button"
+                                  onClick={() => handleViewSubmission(s)}
+                                  style={{
+                                    display: 'inline-flex',
+                                    alignItems: 'center',
+                                    gap: '4px',
+                                    padding: '4px 9px',
+                                    borderRadius: '6px',
+                                    border: '1px solid #bfdbfe',
+                                    background: '#eff6ff',
+                                    color: '#1d4ed8',
+                                    fontWeight: 700,
+                                    fontSize: '0.74rem',
+                                    cursor: 'pointer'
+                                  }}
+                                >
+                                  <Eye size={13} /> View
+                                </button>
+                                <button
+                                  type="button"
+                                  onClick={() => handleDownloadSubmission(s)}
+                                  title="Download submitted assignment"
+                                  style={{
+                                    display: 'inline-flex',
+                                    alignItems: 'center',
+                                    gap: '4px',
+                                    padding: '4px 9px',
+                                    borderRadius: '6px',
+                                    border: '1px solid #cbd5e1',
+                                    background: '#ffffff',
+                                    color: '#334155',
+                                    fontWeight: 700,
+                                    fontSize: '0.74rem',
+                                    cursor: 'pointer'
+                                  }}
+                                >
+                                  <Download size={13} /> Download
+                                </button>
+                              </div>
+                            </td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
 
-            <div style={{ display: 'flex', justifyContent: 'flex-end', marginTop: '16px', paddingTop: '12px', borderTop: '1px solid var(--border-color, #e2e8f0)' }}>
+                  {selectedSubmission && (
+                    <div style={{ marginTop: '12px', padding: '12px', borderRadius: '10px', border: '1px solid #bfdbfe', background: '#f8fafc' }}>
+                      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '8px', marginBottom: '6px' }}>
+                        <strong style={{ fontSize: '0.84rem', color: '#0f172a' }}>
+                          Submission Details: {selectedSubmission.studentName || selectedSubmission.studentId}
+                        </strong>
+                        <button
+                          type="button"
+                          onClick={() => setSelectedSubmission(null)}
+                          style={{ background: 'transparent', border: 'none', color: '#64748b', cursor: 'pointer', fontSize: '0.78rem', fontWeight: 600 }}
+                        >
+                          Hide
+                        </button>
+                      </div>
+                      <div style={{ fontSize: '0.78rem', color: '#475569', display: 'flex', flexDirection: 'column', gap: '4px' }}>
+                        <div><strong>File:</strong> {selectedSubmission.fileName || 'Submitted Document'}</div>
+                        {selectedSubmission.submittedAt && (
+                          <div><strong>Submitted At:</strong> {new Date(selectedSubmission.submittedAt).toLocaleString()}</div>
+                        )}
+                        {selectedSubmission.remarks && (
+                          <div><strong>Notes:</strong> {selectedSubmission.remarks}</div>
+                        )}
+                      </div>
+                      <div style={{ display: 'flex', gap: '8px', marginTop: '10px', flexWrap: 'wrap' }}>
+                        {(selectedSubmission.previewUrl || selectedSubmission.fileData) && (
+                          <a
+                            href={selectedSubmission.previewUrl || selectedSubmission.fileData}
+                            target="_blank"
+                            rel="noreferrer"
+                            style={{
+                              display: 'inline-flex',
+                              alignItems: 'center',
+                              gap: '4px',
+                              padding: '5px 10px',
+                              borderRadius: '6px',
+                              background: '#2563eb',
+                              color: '#ffffff',
+                              fontSize: '0.76rem',
+                              fontWeight: 700,
+                              textDecoration: 'none'
+                            }}
+                          >
+                            <Eye size={13} /> Open in New Tab
+                          </a>
+                        )}
+                        <button
+                          type="button"
+                          onClick={() => handleDownloadSubmission(selectedSubmission)}
+                          style={{
+                            display: 'inline-flex',
+                            alignItems: 'center',
+                            gap: '4px',
+                            padding: '5px 10px',
+                            borderRadius: '6px',
+                            border: '1px solid #cbd5e1',
+                            background: '#ffffff',
+                            color: '#1e293b',
+                            fontSize: '0.76rem',
+                            fontWeight: 700,
+                            cursor: 'pointer'
+                          }}
+                        >
+                          <Download size={13} /> Download File
+                        </button>
+                      </div>
+                    </div>
+                  )}
+                </>
+              )}
+            </div>
+
+            <div style={{ display: 'flex', justifyContent: 'flex-end', padding: '12px 20px', borderTop: '1px solid var(--border-color, #e2e8f0)', flexShrink: 0 }}>
               <button onClick={() => setSubmissionsModalOpen(false)} style={{ padding: '8px 18px', borderRadius: '8px', border: '1px solid var(--border-color, #cbd5e1)', background: 'transparent', fontWeight: 700, cursor: 'pointer' }}>Close</button>
             </div>
           </div>
-        </div>
+        </div>,
+        document.body
       )}
 
     </div>

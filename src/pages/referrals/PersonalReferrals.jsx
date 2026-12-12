@@ -412,7 +412,7 @@ export default function PersonalReferrals() {
       {/* ── SECTION 9: 8 EMPLOYEE KPI SUMMARY CARDS ── */}
       <div style={{ display: 'flex', flexDirection: 'column', gap: '14px', marginBottom: '1.5rem' }}>
         {/* Row 1: Category Referral Counts */}
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '14px' }}>
+        <div className="pers-kpi-row-5">
           <div className="mgmt-kpi-card" style={{ borderLeft: '4px solid #3b82f6' }}>
             <div className="mgmt-kpi-icon" style={{ background: 'rgba(59, 130, 246, 0.1)', color: '#2563eb' }}>
               <FileText size={20} />
@@ -465,7 +465,7 @@ export default function PersonalReferrals() {
         </div>
 
         {/* Row 2: Incentive Financial Totals */}
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: '14px' }}>
+        <div className="pers-kpi-row-3">
           <div className="mgmt-kpi-card" style={{ background: 'linear-gradient(135deg, #f0fdf4 0%, #ffffff 100%)', border: '1px solid #bbf7d0', borderLeft: '4px solid #10b981' }}>
             <div className="mgmt-kpi-icon" style={{ background: '#dcfce7', color: '#16a34a' }}>
               <DollarSign size={22} />

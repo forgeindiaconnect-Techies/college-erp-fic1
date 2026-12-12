@@ -1268,7 +1268,7 @@ const DailyAttendance = () => {
 
           {/* Filter & Batch Action Bar */}
           <div className="daily-att-filter-bar">
-            <div style={{ display: 'flex', alignItems: 'center', gap: '12px', flexWrap: 'wrap', flex: 1 }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '12px', flexWrap: 'wrap', width: '100%' }}>
               <div className="daily-att-search-box">
                 <Search size={15} style={{ position: 'absolute', left: 12, top: '50%', transform: 'translateY(-50%)', color: '#94a3b8' }} />
                 <input
@@ -1279,13 +1279,15 @@ const DailyAttendance = () => {
                 />
               </div>
 
-              <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
-                <span style={{ fontSize: '0.76rem', fontWeight: 800, color: '#64748b' }}>Dept:</span>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+                <span style={{ fontSize: '0.78rem', fontWeight: 700, color: '#64748b', whiteSpace: 'nowrap' }}>Dept:</span>
                 <select
                   value={deptFilter}
                   onChange={e => setDeptFilter(e.target.value)}
                   style={{
-                    padding: '7px 12px',
+                    height: '38px',
+                    boxSizing: 'border-box',
+                    padding: '0 12px',
                     borderRadius: '8px',
                     border: '1px solid #cbd5e1',
                     background: '#f8fafc',
@@ -1303,13 +1305,15 @@ const DailyAttendance = () => {
                 </select>
               </div>
 
-              <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
-                <span style={{ fontSize: '0.76rem', fontWeight: 800, color: '#64748b' }}>Status:</span>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+                <span style={{ fontSize: '0.78rem', fontWeight: 700, color: '#64748b', whiteSpace: 'nowrap' }}>Status:</span>
                 <select
                   value={statusFilter}
                   onChange={e => setStatusFilter(e.target.value)}
                   style={{
-                    padding: '7px 12px',
+                    height: '38px',
+                    boxSizing: 'border-box',
+                    padding: '0 12px',
                     borderRadius: '8px',
                     border: '1px solid #cbd5e1',
                     background: '#f8fafc',
@@ -1331,26 +1335,26 @@ const DailyAttendance = () => {
               </div>
             </div>
 
-            <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
-              <span style={{ fontSize: '0.75rem', fontWeight: 800, color: '#64748b' }}>Batch:</span>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap', paddingTop: '10px', borderTop: '1px solid #f1f5f9', width: '100%' }}>
+              <span style={{ fontSize: '0.78rem', fontWeight: 700, color: '#64748b', marginRight: '4px' }}>Batch Actions:</span>
               <button
                 type="button"
                 onClick={() => handleBulkMark('Present')}
-                style={{ padding: '6px 12px', borderRadius: '8px', border: '1px solid #bbf7d0', background: '#f0fdf4', color: '#15803d', fontWeight: 800, fontSize: '0.78rem', cursor: 'pointer' }}
+                style={{ height: '34px', display: 'inline-flex', alignItems: 'center', padding: '0 12px', borderRadius: '8px', border: '1px solid #bbf7d0', background: '#f0fdf4', color: '#15803d', fontWeight: 700, fontSize: '0.78rem', cursor: 'pointer' }}
               >
                 Mark All Present
               </button>
               <button
                 type="button"
                 onClick={() => handleBulkMark('Absent')}
-                style={{ padding: '6px 12px', borderRadius: '8px', border: '1px solid #fecaca', background: '#fef2f2', color: '#b91c1c', fontWeight: 800, fontSize: '0.78rem', cursor: 'pointer' }}
+                style={{ height: '34px', display: 'inline-flex', alignItems: 'center', padding: '0 12px', borderRadius: '8px', border: '1px solid #fecaca', background: '#fef2f2', color: '#b91c1c', fontWeight: 700, fontSize: '0.78rem', cursor: 'pointer' }}
               >
                 Mark All Absent
               </button>
               <button
                 type="button"
                 onClick={handleMarkUnmarkedPresent}
-                style={{ padding: '6px 12px', borderRadius: '8px', border: '1px solid #bfdbfe', background: '#eff6ff', color: '#1d4ed8', fontWeight: 800, fontSize: '0.78rem', cursor: 'pointer' }}
+                style={{ height: '34px', display: 'inline-flex', alignItems: 'center', padding: '0 12px', borderRadius: '8px', border: '1px solid #bfdbfe', background: '#eff6ff', color: '#1d4ed8', fontWeight: 700, fontSize: '0.78rem', cursor: 'pointer' }}
               >
                 Mark Unmarked as Present
               </button>

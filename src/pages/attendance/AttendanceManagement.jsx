@@ -808,7 +808,7 @@ const AttendanceManagement = () => {
                   </div>
                 ))
               ) : lowAttendance.length === 0 ? (
-                <div className="no-data" style={{ padding: '2rem 1rem', fontSize: '0.88rem' }}>
+                <div className="no-data" style={{ gridColumn: '1 / -1', textAlign: 'center', padding: '1rem', fontSize: '0.88rem' }}>
                   No students in critical standing. Excellent!
                 </div>
               ) : (

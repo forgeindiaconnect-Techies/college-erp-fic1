@@ -227,34 +227,32 @@ const EmployeeAttendanceReports = () => {
         </div>
       </div>
 
-      <div className="glass-card mb-6">
-        <div className="filters-row" style={{ borderBottom: 'none' }}>
-          <div className="search-box">
-            <Search size={17} className="text-muted" />
-            <input 
-              type="text" 
-              placeholder="Search employee by name..." 
-              value={search} 
-              onChange={e => setSearch(e.target.value)} 
-            />
-            {search && (
-              <button className="clear-btn" onClick={() => setSearch('')} style={{ background: 'transparent', border: 'none', cursor: 'pointer', display: 'flex', alignItems: 'center' }}>
-                <X size={14} className="text-muted" />
-              </button>
-            )}
-          </div>
+      <div className="glass-card filters-row">
+        <div className="search-box">
+          <Search size={17} className="text-muted" />
+          <input 
+            type="text" 
+            placeholder="Search employee by name..." 
+            value={search} 
+            onChange={e => setSearch(e.target.value)} 
+          />
+          {search && (
+            <button className="clear-btn" onClick={() => setSearch('')} style={{ background: 'transparent', border: 'none', cursor: 'pointer', display: 'flex', alignItems: 'center' }}>
+              <X size={14} className="text-muted" />
+            </button>
+          )}
+        </div>
 
-          <div className="filter-group">
-            {/* Date Selector */}
-            <div className="filter-select-wrapper">
-              <Calendar size={14} className="text-muted" />
-              <input 
-                type="date" 
-                className="date-input"
-                value={filterDate}
-                onChange={(e) => setFilterDate(e.target.value)}
-              />
-            </div>
+        <div className="filter-group">
+          {/* Date Selector */}
+          <div className="filter-select-wrapper">
+            <input 
+              type="date" 
+              className="date-input"
+              value={filterDate}
+              onChange={(e) => setFilterDate(e.target.value)}
+            />
+          </div>
 
             {/* Role Filter */}
             <div className="filter-select-wrapper">
@@ -296,7 +294,6 @@ const EmployeeAttendanceReports = () => {
               </select>
             </div>
           </div>
-        </div>
       </div>
 
       {mode === 'mark' && (

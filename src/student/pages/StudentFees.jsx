@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useCallback, useMemo } from 'react';
+import { createPortal } from 'react-dom';
 import { useNavigate } from 'react-router-dom';
 import {
   CreditCard, DollarSign, CheckCircle2, AlertTriangle, ArrowLeft,
@@ -1159,9 +1160,20 @@ const StudentFees = () => {
       )}
 
       {/* ── Enterprise Checkout & Payment Modal ── */}
-      {payOpen && (
-        <div className="modal-overlay" onClick={() => setPayOpen(false)}>
-          <div className="modal-checkout-card" onClick={e => e.stopPropagation()}>
+      {payOpen && typeof document !== 'undefined' && createPortal(
+        <div
+          className="modal-overlay"
+          style={{ position: 'fixed', inset: 0, zIndex: 9999, display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '16px' }}
+          onMouseDown={(e) => {
+            if (e.target === e.currentTarget) setPayOpen(false);
+          }}
+        >
+          <div
+            className="modal-checkout-card"
+            style={{ maxHeight: '88vh', display: 'flex', flexDirection: 'column', overflow: 'hidden' }}
+            onMouseDown={e => e.stopPropagation()}
+            onClick={e => e.stopPropagation()}
+          >
             <div className="checkout-header">
               <div className="checkout-title-area">
                 <div className="lock-icon-badge">
@@ -1172,7 +1184,7 @@ const StudentFees = () => {
                   <p className="text-muted text-xs">256-Bit Encrypted Institutional Banking Transaction</p>
                 </div>
               </div>
-              <button className="btn-modal-close" onClick={() => setPayOpen(false)}><X size={20} /></button>
+              <button type="button" className="btn-modal-close" onClick={() => setPayOpen(false)}><X size={20} /></button>
             </div>
 
             {success && (
@@ -1185,7 +1197,8 @@ const StudentFees = () => {
               </div>
             )}
 
-            <form onSubmit={handlePaySubmit} className="checkout-form-content">
+            <form onSubmit={handlePaySubmit} style={{ display: 'flex', flexDirection: 'column', flex: '1 1 auto', minHeight: 0, overflow: 'hidden' }}>
+              <div className="checkout-form-content" style={{ flex: '1 1 auto', minHeight: 0, overflowY: 'auto' }}>
               {/* Payment Summary Box */}
               <div className="checkout-amount-display">
                 <span className="checkout-amt-label">Payable Amount (INR)</span>
@@ -1302,8 +1315,10 @@ const StudentFees = () => {
                 </div>
               )}
 
+              </div>
+
               {/* Checkout Submit Actions */}
-              <div className="checkout-modal-actions">
+              <div className="checkout-modal-actions" style={{ padding: '12px 20px', margin: 0, borderTop: '1px solid var(--border-color, #e2e8f0)', background: 'var(--bg-card, #ffffff)', flexShrink: 0 }}>
                 <button 
                   type="button" 
                   className="btn-cancel-checkout" 
@@ -1330,7 +1345,8 @@ const StudentFees = () => {
               </div>
             </form>
           </div>
-        </div>
+        </div>,
+        document.body
       )}
     </div>
   );

@@ -182,27 +182,34 @@ router.get('/', protect, collegeScope, async (req, res) => {
     if (req.query.section && req.query.section !== 'All') filter.section = req.query.section;
     if (req.query.day && req.query.day !== 'All') filter.day = req.query.day;
 
-    const timetables = await Timetable.find(filter)
-      .populate('periodId')
-      .populate('subjectId')
-      .populate({
-        path: 'facultyAllocationId',
-        populate: [
-          { path: 'staffId' },
-          { path: 'subjectId' }
-        ]
-      })
-      .sort({ day: 1 });
-
     const todayStr = new Date().toISOString().split('T')[0];
-    const todaySessions = await ClassSession.find({
-      collegeId: { $in: [req.collegeId, 'unassigned_college', 'mock_college_id'] },
-      date: todayStr
-    });
 
-    const enrichedTimetables = timetables.map(t => {
-      const tObj = t.toObject();
-      const sess = todaySessions.find(s => s.timetableId?.toString() === tObj._id.toString());
+    const [timetables, todaySessions] = await Promise.all([
+      Timetable.find(filter)
+        .populate('periodId')
+        .populate('subjectId')
+        .populate({
+          path: 'facultyAllocationId',
+          populate: [
+            { path: 'staffId' },
+            { path: 'subjectId' }
+          ]
+        })
+        .sort({ day: 1 })
+        .lean(),
+      ClassSession.find({
+        collegeId: { $in: [req.collegeId, 'unassigned_college', 'mock_college_id'] },
+        date: todayStr
+      }).lean()
+    ]);
+
+    const sessionByTimetableId = new Map();
+    for (const s of todaySessions) {
+      if (s.timetableId) sessionByTimetableId.set(s.timetableId.toString(), s);
+    }
+
+    const enrichedTimetables = timetables.map(tObj => {
+      const sess = sessionByTimetableId.get(tObj._id.toString());
       return {
         ...tObj,
         session: sess ? {

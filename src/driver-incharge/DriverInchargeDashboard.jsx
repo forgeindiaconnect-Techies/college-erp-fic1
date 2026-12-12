@@ -1628,14 +1628,16 @@ const DriverInchargeDashboard = ({ defaultSection = 'dashboard' }) => {
           <button type="button" className="btn-secondary" onClick={loadData} style={{ display: 'inline-flex', alignItems: 'center', gap: '8px' }}>
             <RefreshCw size={15} className={loading ? 'animate-spin' : ''} /> Refresh
           </button>
-          <button
-            type="button"
-            className="btn-primary shadow-glow"
-            onClick={() => { setEditDriverTarget(null); setDriverModalOpen(true); }}
-            style={{ display: 'inline-flex', alignItems: 'center', gap: '8px' }}
-          >
-            <Plus size={16} /> Add New Driver
-          </button>
+          {defaultSection === 'all' && (
+            <button
+              type="button"
+              className="btn-primary shadow-glow"
+              onClick={() => { setEditDriverTarget(null); setDriverModalOpen(true); }}
+              style={{ display: 'inline-flex', alignItems: 'center', gap: '8px' }}
+            >
+              <Plus size={16} /> Add New Driver
+            </button>
+          )}
         </div>
       </div>
 

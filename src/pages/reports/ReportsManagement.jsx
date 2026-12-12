@@ -508,14 +508,14 @@ const ReportsManagement = () => {
           <div className="glass-card chart-card">
             <h3><BarChart2 size={15}/> Department Performance</h3>
             <p>CGPA, Attendance &amp; Fees % across departments</p>
-            <div style={{height:230}}>
-              <ResponsiveContainer width="100%" height={300}>
-                <BarChart data={realDeptPerf} barSize={14}>
+            <div style={{ width: '100%', height: 270 }}>
+              <ResponsiveContainer width="100%" height="100%">
+                <BarChart data={realDeptPerf} barSize={14} margin={{ top: 10, right: 12, left: -12, bottom: 4 }}>
                   <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="var(--border-color)"/>
                   <XAxis dataKey="dept" stroke="var(--text-muted)" fontSize={11} tickLine={false}/>
                   <YAxis stroke="var(--text-muted)" fontSize={11} tickLine={false}/>
                   <Tooltip contentStyle={{borderRadius:8,border:'none',background:'var(--bg-secondary)',color:'var(--text-main)',fontSize:12}}/>
-                  <Legend iconSize={9} wrapperStyle={{fontSize:'0.78rem'}}/>
+                  <Legend iconSize={9} wrapperStyle={{fontSize:'0.78rem', paddingTop: '8px'}}/>
                   <Bar dataKey="cgpa"       name="CGPA (×10)" fill="var(--primary)" radius={[4,4,0,0]}/>
                   <Bar dataKey="attendance" name="Attendance%" fill="#10b981" radius={[4,4,0,0]}/>
                   <Bar dataKey="fees"       name="Fees Paid%" fill="#f59e0b" radius={[4,4,0,0]}/>
@@ -528,11 +528,11 @@ const ReportsManagement = () => {
           <div className="glass-card chart-card">
             <h3><TrendingUp size={15}/> Semester-wise CGPA Trend</h3>
             <p>Average CGPA progression across semesters</p>
-            <div style={{height:230}}>
-              <ResponsiveContainer width="100%" height={300}>
-                <LineChart data={realSemCgpa}>
+            <div style={{ width: '100%', height: 270 }}>
+              <ResponsiveContainer width="100%" height="100%">
+                <LineChart data={realSemCgpa} margin={{ top: 10, right: 16, left: -12, bottom: 4 }}>
                   <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="var(--border-color)"/>
-                  <XAxis dataKey="sem" stroke="var(--text-muted)" fontSize={11} tickLine={false}/>
+                  <XAxis dataKey="sem" stroke="var(--text-muted)" fontSize={11} tickLine={false} padding={{ left: 10, right: 10 }}/>
                   <YAxis domain={[7,10]} stroke="var(--text-muted)" fontSize={11} tickLine={false}/>
                   <Tooltip contentStyle={{borderRadius:8,border:'none',background:'var(--bg-secondary)',color:'var(--text-main)',fontSize:12}}/>
                   <Line type="monotone" dataKey="avg" name="Avg CGPA" stroke="#6366F1" strokeWidth={2.5} dot={{r:4,fill:'#6366F1',stroke:'white',strokeWidth:2}} activeDot={{r:7}}/>
@@ -546,9 +546,9 @@ const ReportsManagement = () => {
             <div className="glass-card chart-card">
               <h3><BarChart2 size={15}/> Attendance Analytics</h3>
               <p>Monthly average attendance percentage</p>
-              <div style={{height:230}}>
-                <ResponsiveContainer width="100%" height={300}>
-                  <AreaChart data={ATT_DATA}>
+              <div style={{ width: '100%', height: 270 }}>
+                <ResponsiveContainer width="100%" height="100%">
+                  <AreaChart data={ATT_DATA} margin={{ top: 10, right: 12, left: -12, bottom: 4 }}>
                     <defs>
                       <linearGradient id="attGrad" x1="0" y1="0" x2="0" y2="1">
                         <stop offset="5%" stopColor="#10b981" stopOpacity={0.2}/>
@@ -571,14 +571,14 @@ const ReportsManagement = () => {
             <div className="glass-card chart-card">
               <h3><DollarSign size={15}/> Fees Analytics</h3>
               <p>Monthly collected vs pending fees</p>
-              <div style={{height:230}}>
-                <ResponsiveContainer width="100%" height={300}>
-                  <BarChart data={FEES_DATA} barSize={16}>
+              <div style={{ width: '100%', height: 270 }}>
+                <ResponsiveContainer width="100%" height="100%">
+                  <BarChart data={FEES_DATA} barSize={16} margin={{ top: 10, right: 12, left: -8, bottom: 4 }}>
                     <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="var(--border-color)"/>
                     <XAxis dataKey="month" stroke="var(--text-muted)" fontSize={11} tickLine={false}/>
                     <YAxis stroke="var(--text-muted)" fontSize={11} tickLine={false} tickFormatter={v=>`₹${(v/1000).toFixed(0)}k`}/>
                     <Tooltip formatter={v=>[fmtCurrency(v)]} contentStyle={{borderRadius:8,border:'none',background:'var(--bg-secondary)',color:'var(--text-main)',fontSize:12}}/>
-                    <Legend iconSize={9} wrapperStyle={{fontSize:'0.78rem'}}/>
+                    <Legend iconSize={9} wrapperStyle={{fontSize:'0.78rem', paddingTop: '8px'}}/>
                     <Bar dataKey="collected" name="Collected" fill="#10b981" radius={[4,4,0,0]}/>
                     <Bar dataKey="pending"   name="Pending"   fill="#ef4444" radius={[4,4,0,0]}/>
                   </BarChart>

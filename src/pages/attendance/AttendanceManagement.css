@@ -309,9 +309,20 @@ tr:hover td { background: rgba(79,70,229,0.03); }
   box-sizing: border-box;
 }
 
+.attendance-page .filter-select-wrapper:focus-within,
+.attendance-page .date-picker-wrapper:focus-within {
+  border-color: var(--primary, #4f46e5);
+}
+
 .attendance-page .filter-select-wrapper select,
-.attendance-page .date-picker-wrapper input {
+.attendance-page .filter-select-wrapper select:focus,
+.attendance-page .filter-select-wrapper select:hover,
+.attendance-page .date-picker-wrapper input,
+.attendance-page .date-picker-wrapper input:focus,
+.attendance-page .date-picker-wrapper input:hover {
   border: none !important;
+  outline: none !important;
+  box-shadow: none !important;
   background: transparent !important;
   height: 36px !important;
   min-height: 36px !important;

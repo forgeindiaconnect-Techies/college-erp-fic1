@@ -753,13 +753,13 @@ const StaffMarks = () => {
         </div>
 
         {/* Dropdown Filters with Real Database Values */}
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))', gap: '12px', paddingTop: '12px', borderTop: '1px solid #f1f5f9' }}>
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))', gap: '12px', paddingTop: '12px', borderTop: '1px solid #f1f5f9', alignItems: 'end' }}>
           <div>
             <label style={{ display: 'block', fontSize: '0.74rem', fontWeight: 700, color: '#64748b', textTransform: 'uppercase', marginBottom: '4px' }}>Semester</label>
             <select
               value={targetSem}
               onChange={e => setTargetSem(e.target.value)}
-              style={{ width: '100%', padding: '8px 12px', borderRadius: '8px', border: '1px solid #cbd5e1', fontSize: '0.84rem', background: '#fff' }}
+              style={{ width: '100%', height: '40px', boxSizing: 'border-box', padding: '0 12px', borderRadius: '8px', border: '1px solid #cbd5e1', fontSize: '0.84rem', background: '#ffffff', color: '#1e293b' }}
             >
               {['Semester 1', 'Semester 2', 'Semester 3', 'Semester 4', 'Semester 5', 'Semester 6', 'Semester 7', 'Semester 8'].map(s => (
                 <option key={s} value={s}>{s}</option>
@@ -772,7 +772,7 @@ const StaffMarks = () => {
             <select
               value={selectedSubject}
               onChange={e => setSelectedSubject(e.target.value)}
-              style={{ width: '100%', padding: '8px 12px', borderRadius: '8px', border: '1px solid #cbd5e1', fontSize: '0.84rem', background: '#fff', fontWeight: 700, color: '#1e293b' }}
+              style={{ width: '100%', height: '40px', boxSizing: 'border-box', padding: '0 12px', borderRadius: '8px', border: '1px solid #cbd5e1', fontSize: '0.84rem', background: '#ffffff', fontWeight: 700, color: '#1e293b' }}
             >
               {availableRealSubjects.map(sub => (
                 <option key={sub} value={sub}>{sub}</option>
@@ -785,7 +785,7 @@ const StaffMarks = () => {
             <select
               value={targetSection}
               onChange={e => setTargetSection(e.target.value)}
-              style={{ width: '100%', padding: '8px 12px', borderRadius: '8px', border: '1px solid #cbd5e1', fontSize: '0.84rem', background: '#fff' }}
+              style={{ width: '100%', height: '40px', boxSizing: 'border-box', padding: '0 12px', borderRadius: '8px', border: '1px solid #cbd5e1', fontSize: '0.84rem', background: '#ffffff', color: '#1e293b' }}
             >
               <option value="All">All Sections</option>
               <option value="A">Section A</option>
@@ -796,14 +796,14 @@ const StaffMarks = () => {
 
           <div>
             <label style={{ display: 'block', fontSize: '0.74rem', fontWeight: 700, color: '#64748b', textTransform: 'uppercase', marginBottom: '4px' }}>Search Scholar</label>
-            <div style={{ display: 'flex', alignItems: 'center', gap: '6px', background: '#f8fafc', border: '1px solid #cbd5e1', padding: '7px 10px', borderRadius: '8px' }}>
-              <Search size={15} color="#64748b" />
+            <div style={{ display: 'flex', alignItems: 'center', gap: '8px', width: '100%', height: '40px', boxSizing: 'border-box', background: '#ffffff', border: '1px solid #cbd5e1', padding: '0 12px', borderRadius: '8px' }}>
+              <Search size={15} color="#64748b" style={{ flexShrink: 0 }} />
               <input
                 type="text"
                 placeholder="Search name or roll..."
                 value={search}
                 onChange={e => setSearch(e.target.value)}
-                style={{ border: 'none', background: 'transparent', outline: 'none', fontSize: '0.82rem', width: '100%' }}
+                style={{ border: 'none', background: 'transparent', outline: 'none', fontSize: '0.84rem', width: '100%', height: '100%', padding: 0, margin: 0, color: '#1e293b', boxShadow: 'none' }}
               />
             </div>
           </div>

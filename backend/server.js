@@ -1,6 +1,6 @@
 import dns from 'dns';
 try {
-  dns.setServers(['8.8.8.8', '8.8.4.4']);
+  dns.setServers(['8.8.8.8', '1.1.1.1', '8.8.4.4']);
   if (dns.setDefaultResultOrder) dns.setDefaultResultOrder('ipv4first');
 } catch (e) { }
 // Schema and routes updated for custom subscription plan & amount management
@@ -414,41 +414,49 @@ const autoSeedIfEmpty = async () => {
       const defaultTenantId = adminCollege ? adminCollege.tenantId : 'COL002-8379189';
 
       for (const cred of customCredentials) {
-        const u = await User.findOne({ email: cred.email });
+        try {
+          const u = await User.findOne({ email: cred.email });
 
-        let resolvedTenantId = cred.role === 'Super Admin' ? 'system' : defaultTenantId;
-        const matchingCollege = await College.findOne({
-          $or: [
-            { email: cred.email.trim().toLowerCase() },
-            { principalEmail: cred.email.trim().toLowerCase() }
-          ]
-        });
-        if (matchingCollege) {
-          resolvedTenantId = matchingCollege.tenantId;
-        }
-
-        if (!u) {
-          await User.create({
-            ...cred,
-            tenantId: resolvedTenantId,
-            collegeId: resolvedTenantId
+          let resolvedTenantId = cred.role === 'Super Admin' ? 'system' : defaultTenantId;
+          const matchingCollege = await College.findOne({
+            $or: [
+              { email: cred.email.trim().toLowerCase() },
+              { principalEmail: cred.email.trim().toLowerCase() }
+            ]
           });
-          console.log(`✅ Created custom user: ${cred.email} with resolved tenantId: ${resolvedTenantId}`);
-        } else {
-          u.role = cred.role;
-          u.password = cred.password;
-          if (cred.referenceId) u.referenceId = cred.referenceId;
-          if (cred.studentId) u.studentId = cred.studentId;
-          if (cred.parentOf) u.parentOf = cred.parentOf;
-          if (cred.department) u.department = cred.department;
-          if (cred.phone) u.phone = cred.phone;
-          if (!u.tenantId || u.tenantId === 'undefined') {
-            u.tenantId = resolvedTenantId;
-            u.collegeId = resolvedTenantId;
+          if (matchingCollege) {
+            resolvedTenantId = matchingCollege.tenantId;
           }
-          u.markModified('password');
-          await u.save();
-          console.log(`✅ Verified custom user: ${cred.email} with tenantId: ${u.tenantId}`);
+
+          if (!u) {
+            await User.create({
+              ...cred,
+              tenantId: resolvedTenantId,
+              collegeId: resolvedTenantId
+            });
+            console.log(`✅ Created custom user: ${cred.email} with resolved tenantId: ${resolvedTenantId}`);
+          } else {
+            u.role = cred.role;
+            u.password = cred.password;
+            if (cred.referenceId) u.referenceId = cred.referenceId;
+            if (cred.studentId) u.studentId = cred.studentId;
+            if (cred.parentOf) u.parentOf = cred.parentOf;
+            if (cred.department) u.department = cred.department;
+            if (cred.phone) {
+              u.phone = cred.phone;
+            } else if (u.phone && !/^[6-9]\d{9}$/.test(String(u.phone).trim())) {
+              u.phone = undefined;
+            }
+            if (!u.tenantId || u.tenantId === 'undefined') {
+              u.tenantId = resolvedTenantId;
+              u.collegeId = resolvedTenantId;
+            }
+            u.markModified('password');
+            await u.save();
+            console.log(`✅ Verified custom user: ${cred.email} with tenantId: ${u.tenantId}`);
+          }
+        } catch (credErr) {
+          console.warn(`⚠️ Custom user seed skipped for ${cred.email}:`, credErr.message);
         }
       }
 
@@ -1336,13 +1344,19 @@ const startServer = async () => {
     const colCount = await College.countDocuments();
     if (colCount === 0) {
       const defaultCollegeName = 'Marudhar Kesari Jain College for Women';
+      const trialStartDate = new Date();
+      const trialEndDate = new Date(trialStartDate);
+      trialEndDate.setFullYear(trialStartDate.getFullYear() + 1);
       await College.create({
         name: defaultCollegeName,
         adminName: 'System Admin',
         email: 'admin@college.edu',
+        phone: '9876543210',
         tenantId: 'COL001',
         subscriptionPlan: 'Premium',
-        subscriptionStatus: 'Active'
+        subscriptionStatus: 'Active',
+        trialStartDate,
+        trialEndDate
       });
       await CollegeSettings.create({
         collegeName: defaultCollegeName,
@@ -1396,27 +1410,31 @@ const startServer = async () => {
 
   // Auto-seed the 15 Professional Departments if missing
   const seedDepartments = async () => {
-    const deptCount = await Department.countDocuments();
-    if (deptCount === 0) {
-      console.log('🌱 Seeding 15 Professional Departments...');
-      await Department.insertMany([
-        { id: 'DEPT01', name: 'Computer Science Engineering', code: 'CSE', status: 'Active', students: 420, staff: 25 },
-        { id: 'DEPT02', name: 'Information Technology', code: 'IT', status: 'Active', students: 380, staff: 22 },
-        { id: 'DEPT03', name: 'Electronics & Communication Engineering', code: 'ECE', status: 'Active', students: 350, staff: 20 },
-        { id: 'DEPT04', name: 'Electrical & Electronics Engineering', code: 'EEE', status: 'Active', students: 300, staff: 18 },
-        { id: 'DEPT05', name: 'Mechanical Engineering', code: 'MECH', status: 'Active', students: 280, staff: 16 },
-        { id: 'DEPT06', name: 'Civil Engineering', code: 'CIVIL', status: 'Active', students: 250, staff: 15 },
-        { id: 'DEPT07', name: 'Artificial Intelligence & Data Science', code: 'AIDS', status: 'Active', students: 180, staff: 10 },
-        { id: 'DEPT08', name: 'Artificial Intelligence & Machine Learning', code: 'AIML', status: 'Active', students: 150, staff: 8 },
-        { id: 'DEPT09', name: 'Cyber Security', code: 'CYBER', status: 'Active', students: 120, staff: 6 },
-        { id: 'DEPT10', name: 'Biomedical Engineering', code: 'BME', status: 'Active', students: 90, staff: 5 },
-        { id: 'DEPT11', name: 'Aeronautical Engineering', code: 'AERO', status: 'Active', students: 80, staff: 5 },
-        { id: 'DEPT12', name: 'Automobile Engineering', code: 'AUTO', status: 'Active', students: 60, staff: 4 },
-        { id: 'DEPT13', name: 'Robotics Engineering', code: 'ROBOTICS', status: 'Active', students: 70, staff: 4 },
-        { id: 'DEPT14', name: 'Chemical Engineering', code: 'CHEM', status: 'Active', students: 50, staff: 3 },
-        { id: 'DEPT15', name: 'Biotechnology Engineering', code: 'BIOTECH', status: 'Active', students: 40, staff: 3 },
-      ]);
-      console.log('✅ Professional Departments Seeded.');
+    try {
+      const deptCount = await Department.countDocuments();
+      if (deptCount === 0) {
+        console.log('🌱 Seeding 15 Professional Departments...');
+        await Department.insertMany([
+          { id: 'DEPT01', name: 'Computer Science Engineering', code: 'CSE', status: 'Active', students: 420, staff: 25, collegeId: 'COL001', tenantId: 'COL001' },
+          { id: 'DEPT02', name: 'Information Technology', code: 'IT', status: 'Active', students: 380, staff: 22, collegeId: 'COL001', tenantId: 'COL001' },
+          { id: 'DEPT03', name: 'Electronics & Communication Engineering', code: 'ECE', status: 'Active', students: 350, staff: 20, collegeId: 'COL001', tenantId: 'COL001' },
+          { id: 'DEPT04', name: 'Electrical & Electronics Engineering', code: 'EEE', status: 'Active', students: 300, staff: 18, collegeId: 'COL001', tenantId: 'COL001' },
+          { id: 'DEPT05', name: 'Mechanical Engineering', code: 'MECH', status: 'Active', students: 280, staff: 16, collegeId: 'COL001', tenantId: 'COL001' },
+          { id: 'DEPT06', name: 'Civil Engineering', code: 'CIVIL', status: 'Active', students: 250, staff: 15, collegeId: 'COL001', tenantId: 'COL001' },
+          { id: 'DEPT07', name: 'Artificial Intelligence & Data Science', code: 'AIDS', status: 'Active', students: 180, staff: 10, collegeId: 'COL001', tenantId: 'COL001' },
+          { id: 'DEPT08', name: 'Artificial Intelligence & Machine Learning', code: 'AIML', status: 'Active', students: 150, staff: 8, collegeId: 'COL001', tenantId: 'COL001' },
+          { id: 'DEPT09', name: 'Cyber Security', code: 'CYBER', status: 'Active', students: 120, staff: 6, collegeId: 'COL001', tenantId: 'COL001' },
+          { id: 'DEPT10', name: 'Biomedical Engineering', code: 'BME', status: 'Active', students: 90, staff: 5, collegeId: 'COL001', tenantId: 'COL001' },
+          { id: 'DEPT11', name: 'Aeronautical Engineering', code: 'AERO', status: 'Active', students: 80, staff: 5, collegeId: 'COL001', tenantId: 'COL001' },
+          { id: 'DEPT12', name: 'Automobile Engineering', code: 'AUTO', status: 'Active', students: 60, staff: 4, collegeId: 'COL001', tenantId: 'COL001' },
+          { id: 'DEPT13', name: 'Robotics Engineering', code: 'ROBOTICS', status: 'Active', students: 70, staff: 4, collegeId: 'COL001', tenantId: 'COL001' },
+          { id: 'DEPT14', name: 'Chemical Engineering', code: 'CHEM', status: 'Active', students: 50, staff: 3, collegeId: 'COL001', tenantId: 'COL001' },
+          { id: 'DEPT15', name: 'Biotechnology Engineering', code: 'BIOTECH', status: 'Active', students: 40, staff: 3, collegeId: 'COL001', tenantId: 'COL001' },
+        ]);
+        console.log('✅ Professional Departments Seeded.');
+      }
+    } catch (err) {
+      console.warn('Department seed notice:', err.message);
     }
   };
 

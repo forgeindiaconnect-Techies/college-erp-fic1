@@ -57,64 +57,71 @@ const formatRoomNo = (room) => {
   return `Room ${name}`;
 };
 
+const getInitialStudent = () => {
+  try {
+    const raw = sessionStorage.getItem('student_session');
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      if (!parsed.section) parsed.section = 'A';
+      return parsed;
+    }
+  } catch { /* ignore */ }
+  return DEFAULT_STUDENT;
+};
+
+const normalizeSemName = (val) => {
+  const s = String(val || 'Semester 1').trim();
+  return s.startsWith('Sem ') ? s.replace('Sem ', 'Semester ') : s;
+};
+
 const StudentTimetable = () => {
   const navigate = useNavigate();
+  const [studentSession] = useState(getInitialStudent);
+  const [selectedSem, setSelectedSem] = useState(() =>
+    normalizeSemName(studentSession?.sem || studentSession?.semester || 'Semester 1')
+  );
   const [loading, setLoading] = useState(true);
-  const [studentSession, setStudentSession] = useState(DEFAULT_STUDENT);
   const [allTimetables, setAllTimetables] = useState([]);
   const [periods, setPeriods] = useState([]);
-  const [selectedSem, setSelectedSem] = useState('');
 
-  const loadData = useCallback(async () => {
+  useEffect(() => {
+    let cancelled = false;
+    const deptName = studentSession.dept || studentSession.department || '';
+    const secName = studentSession.section || 'A';
+    const querySem = normalizeSemName(selectedSem);
+
     setLoading(true);
-    try {
-      const activeStud = studentSession;
-      let currentSem = selectedSem || activeStud.sem || activeStud.semester || 'Semester 1';
-      let querySem = currentSem;
-      if (querySem && querySem.startsWith('Sem ')) {
-        querySem = querySem.replace('Sem ', 'Semester ');
-      }
-      
-      if (selectedSem !== querySem) {
-        setSelectedSem(querySem);
-      }
+    const promises = [
+      getTimetable(deptName, querySem, secName).catch(() => ({ data: [] })),
+      periods.length === 0
+        ? getPeriodMasters().catch(() => ({ data: [] }))
+        : Promise.resolve(null)
+    ];
 
-      const deptName = activeStud.dept || activeStud.department || '';
-      const secName = activeStud.section || 'A';
+    Promise.all(promises)
+      .then(([ttRes, periodRes]) => {
+        if (cancelled) return;
+        if (periodRes && Array.isArray(periodRes.data)) {
+          const sortedPeriods = [...periodRes.data]
+            .filter(p => p.isActive)
+            .sort((a, b) => parseTimeMinutes(a.startTime) - parseTimeMinutes(b.startTime));
+          setPeriods(sortedPeriods);
+        }
+        setAllTimetables(Array.isArray(ttRes?.data) ? ttRes.data : []);
+      })
+      .catch((err) => {
+        if (cancelled) return;
+        console.error('Failed to load timetable from backend', err);
+        setAllTimetables([]);
+      })
+      .finally(() => {
+        if (!cancelled) setLoading(false);
+      });
 
-      const [ttRes, periodRes] = await Promise.all([
-        getTimetable(deptName, querySem, secName).catch(() => ({ data: [] })),
-        getPeriodMasters().catch(() => ({ data: [] }))
-      ]);
-
-      if (periodRes.data) {
-        const sortedPeriods = [...periodRes.data]
-          .filter(p => p.isActive)
-          .sort((a, b) => parseTimeMinutes(a.startTime) - parseTimeMinutes(b.startTime));
-        setPeriods(sortedPeriods);
-      }
-
-      setAllTimetables(ttRes.data || []);
-    } catch (err) {
-      console.error('Failed to load timetable from backend', err);
-      setAllTimetables([]);
-    } finally {
-      setLoading(false);
-    }
+    return () => {
+      cancelled = true;
+    };
   }, [studentSession, selectedSem]);
-
-  useEffect(() => {
-    const session = sessionStorage.getItem('student_session');
-    if (session) {
-      const activeStud = JSON.parse(session);
-      if (!activeStud.section) activeStud.section = 'A';
-      setStudentSession(activeStud);
-    }
-  }, []);
-
-  useEffect(() => {
-    loadData();
-  }, [loadData]);
 
   const activeDept = studentSession?.dept || studentSession?.department || 'General';
   const activeSec = studentSession?.section || 'A';

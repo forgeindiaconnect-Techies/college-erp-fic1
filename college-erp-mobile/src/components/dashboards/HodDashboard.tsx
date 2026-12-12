@@ -235,8 +235,8 @@ export default function HodDashboard({ user, onLogout }: Props) {
       };
       setApiError(null);
 
-      const [st, sf, sub, lv, ann, asg, tt, ex, mk, jb, pApps, pInts, pSels, bk, libTx, myLibTx, libRetReqs, pr, subs, sal, alloc, sup] = await Promise.all([
-        safeGet('/students'), safeGet('/staff'), safeGet('/subjects'), safeGet('/leaves'),
+      const [st, attLogs, sf, sub, lv, ann, asg, tt, ex, mk, jb, pApps, pInts, pSels, bk, libTx, myLibTx, libRetReqs, pr, subs, sal, alloc, sup] = await Promise.all([
+        safeGet('/students'), safeGet('/attendance'), safeGet('/staff'), safeGet('/subjects'), safeGet('/leaves'),
         safeGet('/notifications?category=announcement'), safeGet('/assignments'), safeGet('/timetable'), safeGet('/exams'),
         safeGet('/marks'), safeGet('/placement/jobs'), safeGet('/placement/applications'),
         safeGet('/placement/interviews'), safeGet('/placement/selections'),
@@ -259,7 +259,55 @@ export default function HodDashboard({ user, onLogout }: Props) {
         return matched.length > 0 ? matched : arr;
       };
 
-      setStudents(filterByDeptOrAll(st));
+      // Compute real-time attendance percentage matching web AttendanceManagement.jsx (grouped by date per student)
+      const dailyLogByStudentKey: Record<string, Record<string, string>> = {};
+      attLogs.forEach((r: any) => {
+        const rawDate = r.attendanceDate || r.date || r.createdAt;
+        if (!rawDate) return;
+        const dObj = new Date(rawDate);
+        if (isNaN(dObj.getTime())) return;
+        const dateKey = dObj.toISOString().slice(0, 10);
+        const stVal = String(r.status || '').toLowerCase();
+        if (!stVal) return;
+        const keys = [r.studentId, r.registerNo, r.rollNo, r.studentName]
+          .filter(Boolean)
+          .map((k: any) => String(k).trim().toLowerCase());
+        keys.forEach((k: string) => {
+          if (!dailyLogByStudentKey[k]) dailyLogByStudentKey[k] = {};
+          dailyLogByStudentKey[k][dateKey] = stVal;
+        });
+      });
+
+      const enrichedStudents = filterByDeptOrAll(st).map((s: any) => {
+        const candidateKeys = [s.id, s._id, s.rollNo, s.registerNo, s.referenceId, s.name]
+          .filter(Boolean)
+          .map((k: any) => String(k).trim().toLowerCase());
+        const mergedDates: Record<string, string> = {};
+        candidateKeys.forEach((k: string) => {
+          const logs = dailyLogByStudentKey[k];
+          if (logs) {
+            Object.entries(logs).forEach(([dk, val]) => {
+              mergedDates[dk] = val;
+            });
+          }
+        });
+        let present = 0;
+        let absent = 0;
+        Object.values(mergedDates).forEach((val) => {
+          if (val === 'present') present++;
+          else if (val === 'absent') absent++;
+        });
+        const total = present + absent;
+        const computedPct = total > 0 ? Math.round((present / total) * 100) : Number(s.attendance ?? 0);
+        return {
+          ...s,
+          attendance: computedPct,
+          presentDays: present,
+          absentDays: absent,
+        };
+      });
+
+      setStudents(enrichedStudents);
       setStaff(filterByDeptOrAll(sf));
       setSubjects(filterByDeptOrAll(sub));
       setLeaves(lv);
@@ -1907,23 +1955,27 @@ export default function HodDashboard({ user, onLogout }: Props) {
         );
       }
       case 'attendance':
-        return students.length === 0 ? renderEmpty('No students found.') : students.map((s, idx) => (
-          <View key={s._id || idx} style={styles.whiteCard}>
-            <View style={styles.rowBetween}>
-              <Text style={styles.itemTitle}>{s.name}</Text>
-              <Text style={styles.pillGreen}>{s.attendance ?? 0}%</Text>
+        return students.length === 0 ? renderEmpty('No students found.') : students.map((s, idx) => {
+          const pct = Number(s.attendance ?? 0);
+          const badgeStyle = pct >= 90 ? styles.pillGreen : pct >= 75 ? styles.pillAmber : styles.pillRed;
+          return (
+            <View key={s._id || idx} style={styles.whiteCard}>
+              <View style={styles.rowBetween}>
+                <Text style={styles.itemTitle}>{s.name}</Text>
+                <Text style={badgeStyle}>{pct}%</Text>
+              </View>
+              <Text style={styles.mutedText}>{s.id || s.rollNo || 'ID'} • {s.dept || s.department || user.department}</Text>
+              <View style={styles.actionRow}>
+                <TouchableOpacity style={styles.approveBtn} onPress={() => handleMarkAttendance(s, 'Present')}>
+                  <Text style={styles.whiteBtnText}>Present</Text>
+                </TouchableOpacity>
+                <TouchableOpacity style={styles.rejectBtn} onPress={() => handleMarkAttendance(s, 'Absent')}>
+                  <Text style={styles.rejectBtnText}>Absent</Text>
+                </TouchableOpacity>
+              </View>
             </View>
-            <Text style={styles.mutedText}>{s.id || s.rollNo || 'ID'} • {s.dept || s.department || user.department}</Text>
-            <View style={styles.actionRow}>
-              <TouchableOpacity style={styles.approveBtn} onPress={() => handleMarkAttendance(s, 'Present')}>
-                <Text style={styles.whiteBtnText}>Present</Text>
-              </TouchableOpacity>
-              <TouchableOpacity style={styles.rejectBtn} onPress={() => handleMarkAttendance(s, 'Absent')}>
-                <Text style={styles.rejectBtnText}>Absent</Text>
-              </TouchableOpacity>
-            </View>
-          </View>
-        ));
+          );
+        });
       case 'reports':
         return (
           <View style={styles.whiteCard}>
