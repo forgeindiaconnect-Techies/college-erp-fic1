@@ -1,9 +1,11 @@
 import React, { useState, useEffect } from 'react';
+import { createPortal } from 'react-dom';
 import { useNavigate } from 'react-router-dom';
 import { Plus, Search, Edit2, Trash2, X, Building2, Users, UserCircle, ArrowRight, CheckCircle, Hash, Calendar } from 'lucide-react';
 import { getDepartments, createDepartment, updateDepartment, deleteDepartment, getStaff } from '../../api/index';
 import CustomSelect from '../../components/CustomSelect';
 import './DepartmentManagement.css';
+import '../admin/UserManagementCommon.css';
 
 
 
@@ -328,47 +330,74 @@ const DepartmentManagement = () => {
       </div>
 
       {/* Modal */}
-      {modalOpen && (
-        <div 
-          className="modal-overlay" 
+      {modalOpen && typeof document !== 'undefined' && createPortal(
+        <div
+          className="mgmt-modal-overlay"
           onMouseDown={(e) => {
             if (e.target === e.currentTarget) closeModal();
           }}
         >
-          <div 
-            className="modal-card glass-card" 
+          <div
+            className="mgmt-modal-card"
             onMouseDown={e => e.stopPropagation()}
             onClick={e => e.stopPropagation()}
           >
-            <div className="modal-header">
-              <h2>{editTarget ? 'Edit Department' : 'Add New Department'}</h2>
-              <button className="btn-icon" onClick={closeModal}><X size={20} /></button>
+            <div className="mgmt-modal-hd">
+              <div>
+                <h3>{editTarget ? 'Edit Department' : 'Add New Department'}</h3>
+                <p>{editTarget ? 'Update department details, HOD assignment, and capacity.' : 'Create an academic department and assign a Head of Department.'}</p>
+              </div>
+              <button
+                type="button"
+                onClick={closeModal}
+                style={{ background: 'transparent', border: 'none', color: 'var(--text-muted)', cursor: 'pointer' }}
+              >
+                <X size={20} />
+              </button>
             </div>
-            <form onSubmit={handleSubmit} className="modal-form">
-              <div className="form-grid">
-                <div className="form-group">
-                  <label>Department Name</label>
-                  <input 
-                    required 
-                    placeholder="e.g. Computer Science Engineering" 
-                    value={form.name} 
-                    onChange={e => setForm({ ...form, name: e.target.value })}
-                  />
-                </div>
-                <div className="form-group">
+            <form onSubmit={handleSubmit} className="mgmt-modal-form">
+              <div className="mgmt-form-field">
+                <label>Department Name</label>
+                <input
+                  required
+                  placeholder="e.g. Computer Science Engineering"
+                  value={form.name}
+                  onChange={e => setForm({ ...form, name: e.target.value })}
+                  className="mgmt-form-input"
+                />
+              </div>
+
+              <div className="mgmt-form-grid">
+                <div className="mgmt-form-field">
                   <label>Department Code (Auto)</label>
-                  <input 
-                    required 
-                    placeholder="e.g. CS" 
-                    value={form.code} 
+                  <input
+                    required
+                    placeholder="e.g. CS"
+                    value={form.code}
                     readOnly
                     disabled
-                    style={{ background: 'var(--bg-secondary)', cursor: 'not-allowed', color: 'var(--text-muted)' }}
+                    className="mgmt-form-input"
+                    style={{ background: 'var(--bg-secondary, #f8fafc)', cursor: 'not-allowed', color: 'var(--text-muted)' }}
                   />
                 </div>
-                <div className="form-group">
+                <div className="mgmt-form-field">
+                  <label>Year Established</label>
+                  <input
+                    type="number"
+                    min="1900"
+                    max="2026"
+                    placeholder="e.g. 1998"
+                    value={form.established}
+                    onChange={e => setForm({ ...form, established: e.target.value })}
+                    className="mgmt-form-input"
+                  />
+                </div>
+              </div>
+
+              <div className="mgmt-form-grid">
+                <div className="mgmt-form-field">
                   <label>Assign HOD</label>
-                  <CustomSelect 
+                  <CustomSelect
                     value={form.hod}
                     onChange={e => setForm({ ...form, hod: e.target.value })}
                     options={[
@@ -378,40 +407,9 @@ const DepartmentManagement = () => {
                     placeholder="Select HOD"
                   />
                 </div>
-                <div className="form-group">
-                  <label>Year Established</label>
-                  <input 
-                    type="number" 
-                    min="1900" 
-                    max="2026" 
-                    placeholder="e.g. 1998" 
-                    value={form.established} 
-                    onChange={e => setForm({ ...form, established: e.target.value })} 
-                  />
-                </div>
-                <div className="form-group">
-                  <label>Total Students</label>
-                  <input 
-                    type="number" 
-                    min="0" 
-                    placeholder="e.g. 420" 
-                    value={form.students} 
-                    onChange={e => setForm({ ...form, students: e.target.value })} 
-                  />
-                </div>
-                <div className="form-group">
-                  <label>Total Staff</label>
-                  <input 
-                    type="number" 
-                    min="0" 
-                    placeholder="e.g. 28" 
-                    value={form.staff} 
-                    onChange={e => setForm({ ...form, staff: e.target.value })} 
-                  />
-                </div>
-                <div className="form-group">
+                <div className="mgmt-form-field">
                   <label>Status</label>
-                  <CustomSelect 
+                  <CustomSelect
                     value={form.status}
                     onChange={e => setForm({ ...form, status: e.target.value })}
                     options={[
@@ -421,13 +419,51 @@ const DepartmentManagement = () => {
                   />
                 </div>
               </div>
-              <div className="modal-actions">
-                <button type="button" className="btn-ghost" onClick={closeModal}>Cancel</button>
-                <button type="submit" className="btn-primary">{editTarget ? 'Save Changes' : 'Add Department'}</button>
+
+              <div className="mgmt-form-grid">
+                <div className="mgmt-form-field">
+                  <label>Total Students</label>
+                  <input
+                    type="number"
+                    min="0"
+                    placeholder="e.g. 420"
+                    value={form.students}
+                    onChange={e => setForm({ ...form, students: e.target.value })}
+                    className="mgmt-form-input"
+                  />
+                </div>
+                <div className="mgmt-form-field">
+                  <label>Total Staff</label>
+                  <input
+                    type="number"
+                    min="0"
+                    placeholder="e.g. 28"
+                    value={form.staff}
+                    onChange={e => setForm({ ...form, staff: e.target.value })}
+                    className="mgmt-form-input"
+                  />
+                </div>
+              </div>
+
+              <div className="mgmt-modal-ft">
+                <button
+                  type="button"
+                  onClick={closeModal}
+                  style={{ padding: '0.65rem 1.15rem', borderRadius: '8px', border: '1px solid var(--border-color, #e2e8f0)', background: 'transparent', fontSize: '0.82rem', fontWeight: 600, color: 'var(--text-muted)', cursor: 'pointer', fontFamily: 'inherit' }}
+                >
+                  Cancel
+                </button>
+                <button
+                  type="submit"
+                  style={{ display: 'inline-flex', alignItems: 'center', gap: '0.4rem', padding: '0.65rem 1.35rem', borderRadius: '8px', border: 'none', background: 'linear-gradient(135deg, #3730a5, #4f46e5)', color: '#ffffff', fontSize: '0.85rem', fontWeight: 700, cursor: 'pointer', fontFamily: 'inherit', boxShadow: '0 4px 12px rgba(55, 48, 165, 0.25)' }}
+                >
+                  {editTarget ? 'Save Changes' : 'Add Department'}
+                </button>
               </div>
             </form>
           </div>
-        </div>
+        </div>,
+        document.body
       )}
     </div>
   );
