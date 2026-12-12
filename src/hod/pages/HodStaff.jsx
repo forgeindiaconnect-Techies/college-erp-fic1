@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { createPortal } from 'react-dom';
 import { Search, Edit2, Mail, Phone, X, BookOpen, Clock, CheckCircle, Plus } from 'lucide-react';
 import {
   getStaff,
@@ -123,15 +124,18 @@ const HodStaff = () => {
   };
 
   const openEdit = (s) => {
+    const targetId = s.id || s.staffId || s._id;
     setForm({
-      id: s.id,
-      name: s.name,
-      designation: s.designation,
-      workload: s.workload,
+      id: targetId || '',
+      name: s.name || '',
+      email: s.email || '',
+      phone: s.phone || '',
+      designation: s.designation || 'Assistant Prof.',
+      workload: s.workload ?? 16,
       attendance: s.attendance !== undefined ? s.attendance : 100,
-      subjects: [...s.subjects]
+      subjects: Array.isArray(s.subjects) ? [...s.subjects] : []
     });
-    setEditTarget(s.id);
+    setEditTarget(targetId);
     setSaved(false);
     setModalOpen(true);
   };
@@ -322,25 +326,35 @@ const HodStaff = () => {
       </div>
 
       {/* EDIT MODAL */}
-      {modalOpen && (
-        <div className="modal-overlay" onClick={closeModal}>
-          <div className="modal-card glass-card" onClick={e => e.stopPropagation()}>
-            <div className="modal-header">
+      {modalOpen && typeof document !== 'undefined' && createPortal(
+        <div
+          className="modal-overlay"
+          style={{ position: 'fixed', inset: 0, zIndex: 9999, display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '16px' }}
+          onClick={closeModal}
+        >
+          <div
+            className="modal-card glass-card"
+            style={{ maxHeight: '82vh', display: 'flex', flexDirection: 'column', overflow: 'hidden', width: '100%', maxWidth: '520px' }}
+            onClick={e => e.stopPropagation()}
+          >
+            <div className="modal-header" style={{ flexShrink: 0, padding: '14px 20px' }}>
               <div>
-                <h2>Edit Faculty Load</h2>
-                <p className="text-muted" style={{fontSize: '0.85rem', marginTop: '2px'}}>Assign subjects and modify weekly hours for {form.name}.</p>
+                <h2 style={{ fontSize: '1.08rem', margin: 0 }}>{editTarget ? 'Edit Faculty Load' : 'Add Department Faculty'}</h2>
+                <p className="text-muted" style={{ fontSize: '0.8rem', marginTop: '2px', marginBottom: 0 }}>
+                  {editTarget ? `Assign subjects and modify weekly hours${form.name ? ` for ${form.name}` : ''}.` : `Register a new faculty member in ${HOD_DEPT}.`}
+                </p>
               </div>
-              <button className="btn-icon" onClick={closeModal}><X size={20} /></button>
+              <button className="btn-icon" onClick={closeModal}><X size={18} /></button>
             </div>
 
             {saved && (
-              <div className="modal-success-flash" style={{display: 'flex', alignItems: 'center', gap: '0.6rem', padding: '0.75rem 1.75rem', background: 'rgba(16,185,129,0.1)', color: '#059669', fontSize: '0.9rem', fontWeight: 600, borderBottom: '1px solid rgba(16,185,129,0.2)'}}>
-                <CheckCircle size={18} /> Workload settings saved!
+              <div className="modal-success-flash" style={{display: 'flex', alignItems: 'center', gap: '0.6rem', padding: '0.6rem 1.25rem', background: 'rgba(16,185,129,0.1)', color: '#059669', fontSize: '0.85rem', fontWeight: 600, borderBottom: '1px solid rgba(16,185,129,0.2)', flexShrink: 0}}>
+                <CheckCircle size={16} /> Workload settings saved!
               </div>
             )}
 
-            <form onSubmit={handleSubmit} className="modal-form">
-              <div className="form-grid">
+            <form onSubmit={handleSubmit} className="modal-form" style={{ overflowY: 'auto', flex: 1, minHeight: 0, padding: '16px 20px' }}>
+              <div className="form-grid" style={{ gap: '12px' }}>
                 <div className="form-group">
                   <label>Faculty Name</label>
                   <input required value={form.name} onChange={e => setForm({ ...form, name: e.target.value })} disabled={!!editTarget} style={editTarget ? { opacity: 0.6, cursor: 'not-allowed' } : {}} />
@@ -407,13 +421,14 @@ const HodStaff = () => {
                 </div>
               </div>
 
-              <div className="modal-actions" style={{display: 'flex', justifyContent: 'flex-end', gap: '0.75rem', marginTop: '1.5rem'}}>
+              <div className="modal-actions" style={{display: 'flex', justifyContent: 'flex-end', gap: '0.75rem', marginTop: '1rem', paddingTop: '0.85rem'}}>
                 <button type="button" className="btn-ghost" onClick={closeModal}>Cancel</button>
                 <button type="submit" className="btn-primary">Save Settings</button>
               </div>
             </form>
           </div>
-        </div>
+        </div>,
+        document.body
       )}
     </div>
   );

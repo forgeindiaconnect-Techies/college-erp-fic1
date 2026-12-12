@@ -4,7 +4,7 @@ import {
   Phone, User, ShieldCheck, ArrowRightCircle, LogOut as ExitIcon,
   AlertCircle, Building2, Calendar, FileText, ChevronRight, Check
 } from 'lucide-react';
-import { getCollegeBuses, recordBusEntry, recordBusExit, getBusTrackingStats } from '../../api/index';
+import { getCollegeBuses, recordBusEntry, recordBusExit, getBusTrackingStats, addBusesToWaitingQueue } from '../../api/index';
 import useRealtimeSync, { emitERPDataUpdate } from '../../hooks/useRealtimeSync';
 import '../watchman.css';
 
@@ -26,6 +26,8 @@ const BusEntryTrackingPage = () => {
   });
   const [loading, setLoading] = useState(true);
   const [actionLoadingId, setActionLoadingId] = useState(null);
+  const [selectedQueueIds, setSelectedQueueIds] = useState([]);
+  const [queueSubmitting, setQueueSubmitting] = useState(false);
   const [search, setSearch] = useState('');
   const [statusFilter, setStatusFilter] = useState('All'); // 'All' | 'Not Arrived' | 'Arrived' | 'Departed'
   const [selectedGate, setSelectedGate] = useState(GATES[0]);
@@ -91,6 +93,11 @@ const BusEntryTrackingPage = () => {
 
   // Handle Watchman clicking "Entry"
   const handleRecordEntry = async (bus) => {
+    if (bus.currentStatus === 'Arrived') {
+      showToast(`Bus ${bus.busNumber} is already Inside Campus (Arrived). Duplicate entry prevented.`, 'error');
+      return;
+    }
+    if (actionLoadingId === bus._id) return;
     try {
       setActionLoadingId(bus._id);
       const res = await recordBusEntry(bus._id, {
@@ -100,7 +107,8 @@ const BusEntryTrackingPage = () => {
       });
 
       if (res.data?.success) {
-        showToast(`✅ Entry recorded for Bus ${bus.busNumber}! Status changed to Arrived.`);
+        setSelectedQueueIds(prev => prev.filter(id => id !== bus._id));
+        showToast(`✅ Entry recorded for Bus ${bus.busNumber}! Status changed to Inside Campus (Arrived).`);
         emitERPDataUpdate(['buses', 'bus_tracking'], 'entry', res.data.data);
         await fetchBusesData();
       }
@@ -110,6 +118,30 @@ const BusEntryTrackingPage = () => {
       setActionLoadingId(null);
     }
   };
+
+  const handleMarkWaitingQueue = async (busIdsToQueue) => {
+    const ids = Array.isArray(busIdsToQueue) ? busIdsToQueue : selectedQueueIds;
+    if (ids.length === 0) {
+      showToast('Select at least one bus to add to the Waiting Queue.', 'error');
+      return;
+    }
+    try {
+      setQueueSubmitting(true);
+      const res = await addBusesToWaitingQueue({ busIds: ids, gate: selectedGate });
+      if (res.data?.success) {
+        setSelectedQueueIds([]);
+        showToast(`⏳ ${res.data.data?.length || ids.length} bus(es) added to Waiting Queue.`);
+        emitERPDataUpdate(['buses', 'bus_tracking'], 'waiting_queue', res.data.data);
+        await fetchBusesData();
+      }
+    } catch (err) {
+      showToast(err.response?.data?.message || 'Failed to add buses to Waiting Queue', 'error');
+    } finally {
+      setQueueSubmitting(false);
+    }
+  };
+
+  const waitingBuses = buses.filter(b => b.currentStatus === 'Waiting');
 
   // Handle Watchman clicking "Exit"
   const handleRecordExit = async (bus) => {
@@ -396,6 +428,96 @@ const BusEntryTrackingPage = () => {
         </div>
       </div>
 
+      {/* Simultaneous Arrivals Waiting Queue Panel */}
+      {waitingBuses.length > 0 && (
+        <div style={{
+          background: '#fffbeb',
+          border: '2px solid #f59e0b',
+          borderRadius: '14px',
+          padding: '16px 18px',
+          marginBottom: '1.25rem',
+          boxShadow: '0 4px 12px rgba(245, 158, 11, 0.12)'
+        }}>
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '10px', marginBottom: '12px' }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
+              <span style={{ fontSize: '1.35rem' }}>🚦</span>
+              <div>
+                <h3 style={{ margin: 0, fontSize: '1.05rem', fontWeight: 800, color: '#92400e' }}>
+                  {waitingBuses.length >= 3
+                    ? `Simultaneous Arrival Waiting Queue (${waitingBuses.length} Buses)`
+                    : `Gate Waiting Queue (${waitingBuses.length} Waiting)`}
+                </h3>
+                <p style={{ margin: '2px 0 0', fontSize: '0.8rem', color: '#b45309' }}>
+                  Process each arriving bus individually using Record Entry. Other buses stay in Waiting until recorded.
+                </p>
+              </div>
+            </div>
+            <span style={{ background: '#fef3c7', color: '#92400e', border: '1px solid #fcd34d', padding: '4px 12px', borderRadius: '999px', fontSize: '0.78rem', fontWeight: 800 }}>
+              {waitingBuses.length} Waiting at Gate
+            </span>
+          </div>
+
+          <div style={{ overflowX: 'auto', background: '#ffffff', borderRadius: '10px', border: '1px solid #fde68a' }}>
+            <table style={{ width: '100%', borderCollapse: 'collapse', textAlign: 'left', fontSize: '0.86rem' }}>
+              <thead>
+                <tr style={{ background: '#fef9c3', borderBottom: '1px solid #fde68a', color: '#92400e', fontSize: '0.75rem', textTransform: 'uppercase' }}>
+                  <th style={{ padding: '10px 14px' }}>Bus Number</th>
+                  <th style={{ padding: '10px 14px' }}>Driver Name</th>
+                  <th style={{ padding: '10px 14px' }}>Route</th>
+                  <th style={{ padding: '10px 14px' }}>Arrival Time</th>
+                  <th style={{ padding: '10px 14px' }}>Status</th>
+                  <th style={{ padding: '10px 14px', textAlign: 'right' }}>Action</th>
+                </tr>
+              </thead>
+              <tbody>
+                {waitingBuses.map((wb) => {
+                  const isBusy = actionLoadingId === wb._id;
+                  const arrTime = wb.waitingArrivalTime
+                    ? new Date(wb.waitingArrivalTime).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
+                    : 'Just now';
+                  return (
+                    <tr key={wb._id} style={{ borderBottom: '1px solid #fef3c7' }}>
+                      <td style={{ padding: '10px 14px', fontWeight: 800, color: '#0f172a' }}>{wb.busNumber}</td>
+                      <td style={{ padding: '10px 14px', fontWeight: 600, color: '#1e293b' }}>{wb.driverName}</td>
+                      <td style={{ padding: '10px 14px', color: '#334155' }}>📍 {wb.route}</td>
+                      <td style={{ padding: '10px 14px', fontWeight: 700, color: '#b45309' }}>{arrTime}</td>
+                      <td style={{ padding: '10px 14px' }}>
+                        <span style={{ background: '#fef3c7', color: '#b45309', border: '1px solid #fde68a', padding: '3px 10px', borderRadius: '20px', fontSize: '0.75rem', fontWeight: 700 }}>
+                          ⏳ Waiting
+                        </span>
+                      </td>
+                      <td style={{ padding: '10px 14px', textAlign: 'right' }}>
+                        <button
+                          type="button"
+                          disabled={isBusy}
+                          onClick={() => handleRecordEntry(wb)}
+                          style={{
+                            background: 'linear-gradient(135deg, #059669 0%, #10b981 100%)',
+                            color: '#ffffff',
+                            border: 'none',
+                            padding: '7px 14px',
+                            borderRadius: '8px',
+                            fontWeight: 700,
+                            fontSize: '0.82rem',
+                            cursor: isBusy ? 'not-allowed' : 'pointer',
+                            display: 'inline-flex',
+                            alignItems: 'center',
+                            gap: '5px'
+                          }}
+                        >
+                          <ArrowRightCircle size={15} />
+                          <span>{isBusy ? 'Recording...' : 'Record Entry'}</span>
+                        </button>
+                      </td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      )}
+
       {/* Filter and Search Bar */}
       <div style={{
         background: 'var(--bg-card, #ffffff)',
@@ -413,6 +535,7 @@ const BusEntryTrackingPage = () => {
         <div style={{ display: 'flex', alignItems: 'center', gap: '6px', flexWrap: 'wrap' }}>
           {[
             { id: 'All', label: 'All Registered Buses' },
+            { id: 'Waiting', label: `🚦 Waiting (${waitingBuses.length})` },
             { id: 'Not Arrived', label: '⏳ Not Arrived' },
             { id: 'Arrived', label: '🟢 Inside Campus (Arrived)' },
             { id: 'Departed', label: '↗ Departed' }
@@ -494,21 +617,44 @@ const BusEntryTrackingPage = () => {
                   textTransform: 'uppercase',
                   letterSpacing: '0.5px'
                 }}>
+                  <th style={{ padding: '12px 16px' }}>Select</th>
                   <th style={{ padding: '12px 16px' }}>Bus Details</th>
                   <th style={{ padding: '12px 16px' }}>Owner & College</th>
                   <th style={{ padding: '12px 16px' }}>Driver & Contact</th>
                   <th style={{ padding: '12px 16px' }}>Assigned Route</th>
                   <th style={{ padding: '12px 16px' }}>Today's Gate Status</th>
                   <th style={{ padding: '12px 16px' }}>Timestamps & Duration</th>
-                  <th style={{ padding: '12px 16px', textAlign: 'right' }}>Gate Action</th>
+                  <th style={{ padding: '12px 16px', textAlign: 'right' }}>
+                    {selectedQueueIds.length > 0 ? (
+                      <button
+                        type="button"
+                        disabled={queueSubmitting}
+                        onClick={() => handleMarkWaitingQueue(selectedQueueIds)}
+                        style={{
+                          background: '#f59e0b',
+                          color: '#ffffff',
+                          border: 'none',
+                          padding: '6px 12px',
+                          borderRadius: '8px',
+                          fontWeight: 700,
+                          fontSize: '0.76rem',
+                          cursor: 'pointer'
+                        }}
+                      >
+                        {queueSubmitting ? 'Queueing...' : `🚦 Queue Selected (${selectedQueueIds.length})`}
+                      </button>
+                    ) : 'Gate Action'}
+                  </th>
                 </tr>
               </thead>
               <tbody>
                 {filteredBuses.map((bus) => {
                   const isArrived = bus.currentStatus === 'Arrived';
+                  const isWaiting = bus.currentStatus === 'Waiting';
                   const isDeparted = bus.currentStatus === 'Departed';
                   const isNotArrived = bus.currentStatus === 'Not Arrived';
                   const isActionLoading = actionLoadingId === bus._id;
+                  const isChecked = selectedQueueIds.includes(bus._id);
 
                   return (
                     <tr
@@ -516,9 +662,24 @@ const BusEntryTrackingPage = () => {
                       style={{
                         borderBottom: '1px solid var(--border-color, #f1f5f9)',
                         transition: 'background-color 0.15s ease',
-                        background: isArrived ? '#f0fdf4' : 'transparent'
+                        background: isArrived ? '#f0fdf4' : isWaiting ? '#fffbeb' : 'transparent'
                       }}
                     >
+                      <td style={{ padding: '14px 16px', verticalAlign: 'middle' }}>
+                        {!isArrived && (
+                          <input
+                            type="checkbox"
+                            checked={isChecked}
+                            onChange={() => {
+                              setSelectedQueueIds(prev =>
+                                prev.includes(bus._id) ? prev.filter(id => id !== bus._id) : [...prev, bus._id]
+                              );
+                            }}
+                            title="Select for simultaneous arrival Waiting Queue"
+                            style={{ width: '16px', height: '16px', cursor: 'pointer' }}
+                          />
+                        )}
+                      </td>
                       {/* Bus Number & Capacity */}
                       <td style={{ padding: '14px 16px', verticalAlign: 'middle' }}>
                         <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
@@ -591,6 +752,23 @@ const BusEntryTrackingPage = () => {
 
                       {/* Today's Status Badge */}
                       <td style={{ padding: '14px 16px', verticalAlign: 'middle' }}>
+                        {isWaiting && (
+                          <span style={{
+                            display: 'inline-flex',
+                            alignItems: 'center',
+                            gap: '5px',
+                            background: '#fef3c7',
+                            color: '#b45309',
+                            border: '1px solid #f59e0b',
+                            padding: '4px 10px',
+                            borderRadius: '20px',
+                            fontSize: '0.78rem',
+                            fontWeight: 700
+                          }}>
+                            🚦 Waiting ({bus.waitingArrivalTime ? new Date(bus.waitingArrivalTime).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) : 'Gate'})
+                          </span>
+                        )}
+
                         {isNotArrived && (
                           <span style={{
                             display: 'inline-flex',
@@ -676,35 +854,56 @@ const BusEntryTrackingPage = () => {
 
                       {/* Action Button: Entry vs Exit */}
                       <td style={{ padding: '14px 16px', verticalAlign: 'middle', textAlign: 'right' }}>
-                        {/* If NOT arrived or departed -> Show ENTRY Button */}
-                        {(isNotArrived || isDeparted) && (
-                          <button
-                            type="button"
-                            disabled={isActionLoading}
-                            onClick={() => handleRecordEntry(bus)}
-                            style={{
-                              background: 'linear-gradient(135deg, #059669 0%, #10b981 100%)',
-                              color: '#ffffff',
-                              border: 'none',
-                              padding: '8px 16px',
-                              borderRadius: '8px',
-                              fontWeight: 700,
-                              fontSize: '0.85rem',
-                              cursor: isActionLoading ? 'not-allowed' : 'pointer',
-                              display: 'inline-flex',
-                              alignItems: 'center',
-                              gap: '6px',
-                              boxShadow: '0 2px 6px rgba(16, 185, 129, 0.3)',
-                              transition: 'all 0.15s ease'
-                            }}
-                          >
-                            {isActionLoading ? (
-                              <RefreshCw size={15} className="animate-spin" />
-                            ) : (
-                              <ArrowRightCircle size={16} />
+                        {/* If NOT arrived, Waiting, or Departed -> Show ENTRY Button (+ Mark Waiting if Not Arrived) */}
+                        {(isNotArrived || isWaiting || isDeparted) && (
+                          <div style={{ display: 'inline-flex', alignItems: 'center', gap: '8px' }}>
+                            {isNotArrived && (
+                              <button
+                                type="button"
+                                disabled={queueSubmitting}
+                                onClick={() => handleMarkWaitingQueue([bus._id])}
+                                style={{
+                                  background: '#fef3c7',
+                                  color: '#92400e',
+                                  border: '1px solid #fcd34d',
+                                  padding: '8px 12px',
+                                  borderRadius: '8px',
+                                  fontWeight: 700,
+                                  fontSize: '0.8rem',
+                                  cursor: 'pointer'
+                                }}
+                              >
+                                🚦 Wait
+                              </button>
                             )}
-                            <span>{isDeparted ? 'Re-Enter' : 'Record Entry'}</span>
-                          </button>
+                            <button
+                              type="button"
+                              disabled={isActionLoading}
+                              onClick={() => handleRecordEntry(bus)}
+                              style={{
+                                background: 'linear-gradient(135deg, #059669 0%, #10b981 100%)',
+                                color: '#ffffff',
+                                border: 'none',
+                                padding: '8px 16px',
+                                borderRadius: '8px',
+                                fontWeight: 700,
+                                fontSize: '0.85rem',
+                                cursor: isActionLoading ? 'not-allowed' : 'pointer',
+                                display: 'inline-flex',
+                                alignItems: 'center',
+                                gap: '6px',
+                                boxShadow: '0 2px 6px rgba(16, 185, 129, 0.3)',
+                                transition: 'all 0.15s ease'
+                              }}
+                            >
+                              {isActionLoading ? (
+                                <RefreshCw size={15} className="animate-spin" />
+                              ) : (
+                                <ArrowRightCircle size={16} />
+                              )}
+                              <span>{isDeparted ? 'Re-Enter' : 'Record Entry'}</span>
+                            </button>
+                          </div>
                         )}
 
                         {/* If ARRIVED -> Show EXIT Button */}

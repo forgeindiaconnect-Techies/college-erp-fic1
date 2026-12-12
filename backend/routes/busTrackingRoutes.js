@@ -246,6 +246,14 @@ router.get('/', flexibleAuth, async (req, res) => {
         }
       }
 
+      // Preserve Waiting status if bus arrived in gate queue today and hasn't been recorded as Arrived yet
+      if (bus.currentStatus === 'Waiting' && liveStatus !== 'Arrived') {
+        const waitDate = bus.waitingArrivalTime ? new Date(bus.waitingArrivalTime).toISOString().split('T')[0] : todayStr;
+        if (waitDate === todayStr) {
+          liveStatus = 'Waiting';
+        }
+      }
+
       return {
         ...bus,
         currentStatus: liveStatus,
@@ -302,13 +310,18 @@ router.get('/stats', flexibleAuth, async (req, res) => {
     let arrivedCount = 0;
     let departedCount = 0;
     let notArrivedCount = 0;
+    let waitingCount = 0;
 
     buses.forEach(b => {
       const latestLog = todayLogs.find(l => l.busId.toString() === b._id.toString());
-      if (!latestLog) {
-        notArrivedCount++;
-      } else if (latestLog.status === 'Arrived') {
+      const isWaitingToday = b.currentStatus === 'Waiting' &&
+        (!b.waitingArrivalTime || new Date(b.waitingArrivalTime).toISOString().split('T')[0] === todayStr);
+      if (latestLog && latestLog.status === 'Arrived') {
         arrivedCount++;
+      } else if (isWaitingToday) {
+        waitingCount++;
+      } else if (!latestLog) {
+        notArrivedCount++;
       } else if (latestLog.status === 'Departed') {
         departedCount++;
       }
@@ -321,6 +334,7 @@ router.get('/stats', flexibleAuth, async (req, res) => {
         insideCampus: arrivedCount,
         departedToday: departedCount,
         notArrivedToday: notArrivedCount,
+        waitingCount,
         todayDate: todayStr
       }
     });
@@ -511,6 +525,49 @@ router.delete('/:id', flexibleAuth, async (req, res) => {
   }
 });
 
+// ── ADD SIMULTANEOUS ARRIVING BUSES TO WAITING QUEUE ──────────────────────────
+router.post('/waiting-queue', flexibleAuth, async (req, res) => {
+  try {
+    const rawIds = Array.isArray(req.body.busIds) ? req.body.busIds : (req.body.busId ? [req.body.busId] : []);
+    if (rawIds.length === 0) {
+      return res.status(400).json({ success: false, message: 'Select at least one bus to add to the Waiting Queue.' });
+    }
+    const arrivalTime = new Date();
+    const todayStr = arrivalTime.toISOString().split('T')[0];
+    const gate = req.body.gate || 'Gate 1 (Main Entrance)';
+
+    const buses = await CollegeBus.find({ _id: { $in: rawIds } });
+    const todayArrivedLogs = await BusMovementLog.find({
+      busId: { $in: rawIds },
+      dateStr: todayStr,
+      status: 'Arrived'
+    }).select('busId').lean();
+    const alreadyArrivedSet = new Set(todayArrivedLogs.map(l => l.busId.toString()));
+
+    const updated = [];
+    for (const bus of buses) {
+      if (alreadyArrivedSet.has(bus._id.toString())) continue;
+      bus.currentStatus = 'Waiting';
+      bus.waitingArrivalTime = arrivalTime;
+      bus.waitingGate = gate;
+      await bus.save();
+      updated.push(bus);
+    }
+
+    req.app.get('io')?.emit('dataUpdated', { module: 'buses', action: 'waiting_queue', data: updated });
+    req.app.get('io')?.emit('busTrackingUpdated', { action: 'waiting_queue', buses: updated });
+
+    res.json({
+      success: true,
+      message: `${updated.length} bus(es) added to Gate Waiting Queue.`,
+      data: updated
+    });
+  } catch (err) {
+    console.error('Error updating waiting queue:', err);
+    res.status(500).json({ success: false, message: 'Server error updating waiting queue', error: err.message });
+  }
+});
+
 // ── RECORD BUS ENTRY (WATCHMAN GATE ACTION) ────────────────────────────────────
 router.post('/:id/entry', flexibleAuth, async (req, res) => {
   try {
@@ -520,6 +577,19 @@ router.post('/:id/entry', flexibleAuth, async (req, res) => {
     // Server Timestamp for 100% accurate tamper-proof arrival time
     const serverEntryTime = new Date();
     const todayStr = serverEntryTime.toISOString().split('T')[0];
+
+    // Prevent duplicate entry if bus is already Inside Campus (Arrived) today
+    const existingActiveLog = await BusMovementLog.findOne({
+      busId: bus._id,
+      dateStr: todayStr,
+      status: 'Arrived'
+    }).lean();
+    if (existingActiveLog) {
+      return res.status(400).json({
+        success: false,
+        message: `Bus ${bus.busNumber} is already Inside Campus (Arrived). Duplicate entry prevented.`
+      });
+    }
 
     const watchmanName = req.body.watchmanName || req.user?.name || 'Gate Security Officer';
     const gate = req.body.gate || 'Gate 1 (Main Entrance)';
@@ -551,8 +621,10 @@ router.post('/:id/entry', flexibleAuth, async (req, res) => {
       tenantId
     });
 
-    // Update Bus current status
+    // Update ONLY this bus's current status (do not affect any other bus)
     bus.currentStatus = 'Arrived';
+    bus.waitingArrivalTime = null;
+    bus.waitingGate = '';
     bus.lastEntryTime = serverEntryTime;
     bus.lastMovementId = log._id;
     await bus.save();
@@ -668,6 +740,8 @@ router.post('/:id/exit', flexibleAuth, async (req, res) => {
 
     // Update Bus Status
     bus.currentStatus = 'Departed';
+    bus.waitingArrivalTime = null;
+    bus.waitingGate = '';
     bus.lastExitTime = serverExitTime;
     await bus.save();
 

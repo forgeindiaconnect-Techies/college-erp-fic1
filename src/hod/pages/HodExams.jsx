@@ -661,11 +661,11 @@ const HodExams = () => {
         </div>
       </div>
 
-      {modal && (
-        <div className="modal-overlay" onClick={()=>setModal(false)}>
+      {modal && typeof document !== 'undefined' && createPortal(
+        <div className="modal-overlay" style={{ position: 'fixed', inset: 0, zIndex: 9999, display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '16px' }} onClick={()=>setModal(false)}>
           <div
             className="modal-card glass-card"
-            style={{ maxHeight: '84vh', display: 'flex', flexDirection: 'column', overflow: 'hidden' }}
+            style={{ maxHeight: '88vh', display: 'flex', flexDirection: 'column', overflow: 'hidden', width: '100%', maxWidth: '640px' }}
             onClick={e => e.stopPropagation()}
           >
             <div className="modal-header" style={{ flexShrink: 0 }}><h2>{editId?'Edit Exam':'Schedule Exam'}</h2><button className="btn-icon" onClick={()=>setModal(false)}><X size={18}/></button></div>
@@ -840,7 +840,8 @@ const HodExams = () => {
               <div className="modal-actions"><button type="button" className="btn-ghost" onClick={()=>setModal(false)}>Cancel</button><button type="submit" className="btn-primary">{editId?'Save Changes':'Schedule'}</button></div>
             </form>
           </div>
-        </div>
+        </div>,
+        document.body
       )}
 
       {/* ── ARREAR RE-APPEARANCE SLIP MODAL (PORTAL) ── */}

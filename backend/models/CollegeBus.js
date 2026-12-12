@@ -50,8 +50,16 @@ const collegeBusSchema = new mongoose.Schema({
   },
   currentStatus: {
     type: String,
-    enum: ['Not Arrived', 'Arrived', 'Departed'],
+    enum: ['Not Arrived', 'Waiting', 'Arrived', 'Departed'],
     default: 'Not Arrived'
+  },
+  waitingArrivalTime: {
+    type: Date,
+    default: null
+  },
+  waitingGate: {
+    type: String,
+    default: ''
   },
   lastEntryTime: {
     type: Date,

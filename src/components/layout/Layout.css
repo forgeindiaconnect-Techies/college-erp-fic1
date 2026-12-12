@@ -26,8 +26,8 @@
   transition: margin-left 0.25s cubic-bezier(0.4, 0, 0.2, 1), width 0.25s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
-/* Desktop: fluid sidebar spacing when sidebar-open, 100% when collapsed */
-@media (min-width: 769px) {
+/* Desktop & All Laptops (Small, Medium, Large >= 641px): fluid sidebar spacing */
+@media (min-width: 641px) {
   .main-wrapper.sidebar-open {
     margin-left: var(--sidebar-width, 280px);
     width: calc(100% - var(--sidebar-width, 280px));
@@ -77,14 +77,14 @@
   min-width: 0;
 }
 
-/* Small & Medium Laptops (769px to 1366px) */
-@media (max-width: 1366px) and (min-width: 769px) {
+/* Small & Medium Laptops (641px to 1366px) */
+@media (max-width: 1366px) and (min-width: 641px) {
   .main-content {
     padding: 12px 14px 22px;
   }
 }
 
-/* Tablet layout (769px to 1024px) */
+/* Tablet layout (641px to 1024px) */
 @media (max-width: 1024px) {
   .main-content {
     padding: 14px 16px 28px;
@@ -92,8 +92,8 @@
   }
 }
 
-/* Mobile layout (<= 768px) */
-@media (max-width: 768px) {
+/* Mobile layout (<= 640px) */
+@media (max-width: 640px) {
   .layout-container {
     height: 100vh;
     height: 100dvh;

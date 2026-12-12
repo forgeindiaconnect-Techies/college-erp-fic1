@@ -47,6 +47,8 @@ export default function WatchmanLogisticsModule({ user, assignedGate = 'Gate 1 (
   const [busPassengers, setBusPassengers] = useState('');
   const [busNotes, setBusNotes] = useState('');
   const [submittingBus, setSubmittingBus] = useState(false);
+  const [selectedQueueBusIds, setSelectedQueueBusIds] = useState<string[]>([]);
+  const [queueSubmitting, setQueueSubmitting] = useState(false);
 
   // 2. Vehicles State
   const [vehicles, setVehicles] = useState<any[]>([]);
@@ -157,12 +159,36 @@ export default function WatchmanLogisticsModule({ user, assignedGate = 'Gate 1 (
   // BUS ACTIONS (Entry & Exit)
   // ----------------------------------------------------------------------
   const openBusActionModal = (bus: any, mode: 'entry' | 'exit') => {
+    const isArrived = bus.currentStatus === 'Arrived' || bus.todayStatus === 'Arrived';
+    if (mode === 'entry' && isArrived) {
+      Alert.alert('Already Inside Campus', `Bus ${bus.busNumber || ''} is already marked Arrived. Duplicate entry is not allowed.`);
+      return;
+    }
     setSelectedBusForAction(bus);
     setBusActionMode(mode);
     setBusOdometer('');
     setBusPassengers('');
     setBusNotes('');
     setBusModalVisible(true);
+  };
+
+  const handleQueueWaitingBuses = async (idsToQueue?: string[]) => {
+    const ids = idsToQueue || selectedQueueBusIds;
+    if (ids.length === 0) {
+      Alert.alert('Select Buses', 'Tap the queue checkbox on one or more arriving buses first.');
+      return;
+    }
+    try {
+      setQueueSubmitting(true);
+      await apiPost('buses/waiting-queue', { busIds: ids, gate: assignedGate });
+      setSelectedQueueBusIds([]);
+      Alert.alert('🚦 Waiting Queue Updated', `${ids.length} bus(es) added to the Gate Waiting Queue.`);
+      await loadData();
+    } catch (err: any) {
+      Alert.alert('Error', err?.message || 'Failed to update Waiting Queue.');
+    } finally {
+      setQueueSubmitting(false);
+    }
   };
 
   const handleRecordBusMovement = async () => {
@@ -178,6 +204,7 @@ export default function WatchmanLogisticsModule({ user, assignedGate = 'Gate 1 (
           studentCount: busPassengers.trim() ? Number(busPassengers.trim()) : undefined,
           notes: busNotes.trim() || 'Bus entry verified at gate',
         });
+        setSelectedQueueBusIds((prev) => prev.filter((id) => id !== busId));
         Alert.alert('✓ Bus Entry Logged', `Bus ${selectedBusForAction.busNumber || busId} recorded inside campus.`);
       } else {
         await apiPost(`buses/${busId}/exit`, {
@@ -192,7 +219,7 @@ export default function WatchmanLogisticsModule({ user, assignedGate = 'Gate 1 (
       setBusModalVisible(false);
       await loadData();
     } catch (err: any) {
-      Alert.alert('Notice', err?.message || 'Bus movement saved.');
+      Alert.alert('Unable to Save', err?.message || 'Failed to save bus movement.');
       setBusModalVisible(false);
       await loadData();
     } finally {
@@ -481,18 +508,77 @@ export default function WatchmanLogisticsModule({ user, assignedGate = 'Gate 1 (
             {/* Bus Summary Stats Bar */}
             <View style={styles.kpiRow}>
               <View style={styles.kpiCard}>
-                <Text style={styles.kpiVal}>{busStats.insideCampus || buses.filter(b => b.status === 'Inside Campus').length}</Text>
+                <Text style={styles.kpiVal}>{busStats.insideCampus ?? buses.filter(b => b.currentStatus === 'Arrived').length}</Text>
                 <Text style={styles.kpiLbl}>Inside Campus</Text>
               </View>
               <View style={styles.kpiCard}>
-                <Text style={styles.kpiVal}>{busStats.departedToday || buses.filter(b => b.status === 'On Route' || b.status === 'Departed').length}</Text>
-                <Text style={styles.kpiLbl}>On Route</Text>
+                <Text style={[styles.kpiVal, { color: '#D97706' }]}>{buses.filter(b => b.currentStatus === 'Waiting').length}</Text>
+                <Text style={styles.kpiLbl}>Waiting Queue</Text>
               </View>
               <View style={styles.kpiCard}>
                 <Text style={styles.kpiVal}>{busStats.totalRegistered || buses.length}</Text>
                 <Text style={styles.kpiLbl}>Total Fleet</Text>
               </View>
             </View>
+
+            {/* Simultaneous Arrival Waiting Queue */}
+            {(() => {
+              const waitingList = buses.filter((b) => b.currentStatus === 'Waiting');
+              if (waitingList.length === 0) return null;
+              return (
+                <View style={{ backgroundColor: '#FFFBEB', borderWidth: 1.5, borderColor: '#F59E0B', borderRadius: 14, padding: 12, marginBottom: 14 }}>
+                  <Text style={{ fontSize: 14, fontWeight: '800', color: '#92400E', marginBottom: 2 }}>
+                    🚦 {waitingList.length >= 3 ? `Simultaneous Arrival Waiting Queue (${waitingList.length})` : `Gate Waiting Queue (${waitingList.length})`}
+                  </Text>
+                  <Text style={{ fontSize: 11, color: '#B45309', marginBottom: 10 }}>
+                    Record each bus individually. Remaining buses stay in Waiting until recorded.
+                  </Text>
+                  {waitingList.map((wb, wIdx) => {
+                    const wbId = wb._id || wb.id || `W-${wIdx}`;
+                    const arrStr = wb.waitingArrivalTime
+                      ? new Date(wb.waitingArrivalTime).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
+                      : 'Just now';
+                    return (
+                      <View key={wbId} style={{ backgroundColor: '#FFFFFF', borderRadius: 10, padding: 10, marginBottom: 8, borderWidth: 1, borderColor: '#FDE68A' }}>
+                        <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginBottom: 6 }}>
+                          <View style={{ flex: 1 }}>
+                            <Text style={{ fontSize: 14, fontWeight: '800', color: '#0F172A' }}>🚌 {wb.busNumber}</Text>
+                            <Text style={{ fontSize: 12, color: '#475569', marginTop: 1 }}>
+                              👤 {wb.driverName || 'Driver'} • 📍 {wb.route || wb.routeName || 'Route'}
+                            </Text>
+                            <Text style={{ fontSize: 11, fontWeight: '700', color: '#B45309', marginTop: 2 }}>
+                              ⏰ Arrived at Gate: {arrStr}
+                            </Text>
+                          </View>
+                          <View style={{ backgroundColor: '#FEF3C7', paddingHorizontal: 8, paddingVertical: 3, borderRadius: 12 }}>
+                            <Text style={{ fontSize: 10, fontWeight: '800', color: '#92400E' }}>Waiting</Text>
+                          </View>
+                        </View>
+                        <TouchableOpacity
+                          style={[styles.actionBtn, styles.btnInBg]}
+                          onPress={() => openBusActionModal(wb, 'entry')}
+                          activeOpacity={0.8}
+                        >
+                          <Text style={styles.actionBtnText}>Record Entry 🟢</Text>
+                        </TouchableOpacity>
+                      </View>
+                    );
+                  })}
+                </View>
+              );
+            })()}
+
+            {selectedQueueBusIds.length > 0 && (
+              <TouchableOpacity
+                style={[styles.actionBtnPrimary, { marginBottom: 12, backgroundColor: '#D97706', alignItems: 'center', paddingVertical: 11 }]}
+                disabled={queueSubmitting}
+                onPress={() => handleQueueWaitingBuses()}
+              >
+                <Text style={{ color: '#FFFFFF', fontWeight: '800', fontSize: 13 }}>
+                  {queueSubmitting ? 'Queueing...' : `🚦 Add ${selectedQueueBusIds.length} Selected Bus(es) to Waiting Queue`}
+                </Text>
+              </TouchableOpacity>
+            )}
 
             {loading ? (
               <ActivityIndicator size="large" color="#2563EB" style={{ marginVertical: 24 }} />
@@ -507,8 +593,11 @@ export default function WatchmanLogisticsModule({ user, assignedGate = 'Gate 1 (
                 const busId = bus._id || bus.id || `BUS-${idx + 1}`;
                 const busNo = bus.busNumber || bus.vehicle || `TN-01-BUS-202${idx + 1}`;
                 const driver = bus.driverName || bus.driver || 'Assigned Driver';
-                const route = bus.routeName || bus.name || `Route ${idx + 1}`;
-                const isInside = bus.status === 'Inside Campus' || bus.todayStatus === 'Arrived';
+                const route = bus.route || bus.routeName || bus.name || `Route ${idx + 1}`;
+                const phone = bus.contactNumber || bus.driverPhone || '';
+                const isInside = bus.currentStatus === 'Arrived' || bus.todayStatus === 'Arrived';
+                const isWaiting = bus.currentStatus === 'Waiting';
+                const isQueuedSel = selectedQueueBusIds.includes(busId);
 
                 return (
                   <View key={busId} style={styles.itemCard}>
@@ -517,37 +606,51 @@ export default function WatchmanLogisticsModule({ user, assignedGate = 'Gate 1 (
                         <Text style={styles.itemTitle}>{busNo}</Text>
                         <Text style={styles.itemSubtitle}>Route: {route} • Driver: {driver}</Text>
                       </View>
-                      <View style={[styles.statusTag, isInside ? styles.statusTagIn : styles.statusTagOut]}>
-                        <Text style={[styles.statusTagText, isInside ? styles.statusTagTextIn : styles.statusTagTextOut]}>
-                          {isInside ? '● Inside Campus' : '○ On Route / Out'}
+                      <View style={[styles.statusTag, isInside ? styles.statusTagIn : isWaiting ? { backgroundColor: '#FEF3C7', borderColor: '#F59E0B' } : styles.statusTagOut]}>
+                        <Text style={[styles.statusTagText, isInside ? styles.statusTagTextIn : isWaiting ? { color: '#92400E' } : styles.statusTagTextOut]}>
+                          {isInside ? '● Inside Campus' : isWaiting ? '⏳ Waiting' : '○ Not Arrived / Out'}
                         </Text>
                       </View>
                     </View>
 
-                    {bus.driverPhone && (
+                    {!!phone && (
                       <TouchableOpacity
-                        onPress={() => Linking.openURL(`tel:${bus.driverPhone}`).catch(() => null)}
+                        onPress={() => Linking.openURL(`tel:${phone}`).catch(() => null)}
                         style={{ marginBottom: 8 }}
                       >
-                        <Text style={styles.phoneLink}>📞 Driver Contact: {bus.driverPhone}</Text>
+                        <Text style={styles.phoneLink}>📞 Driver Contact: {phone}</Text>
                       </TouchableOpacity>
                     )}
 
                     <View style={styles.cardActionsRow}>
-                      <TouchableOpacity
-                        style={[styles.actionBtn, styles.btnInBg]}
-                        onPress={() => openBusActionModal(bus, 'entry')}
-                        activeOpacity={0.8}
-                      >
-                        <Text style={styles.actionBtnText}>Record Entry 🟢</Text>
-                      </TouchableOpacity>
-                      <TouchableOpacity
-                        style={[styles.actionBtn, styles.btnOutBg]}
-                        onPress={() => openBusActionModal(bus, 'exit')}
-                        activeOpacity={0.8}
-                      >
-                        <Text style={[styles.actionBtnText, { color: '#DC2626' }]}>Record Exit 🔴</Text>
-                      </TouchableOpacity>
+                      {!isInside && !isWaiting && (
+                        <TouchableOpacity
+                          style={[styles.actionBtn, { backgroundColor: isQueuedSel ? '#FEF3C7' : '#F1F5F9', borderWidth: 1, borderColor: isQueuedSel ? '#F59E0B' : '#CBD5E1' }]}
+                          onPress={() => setSelectedQueueBusIds((prev) => prev.includes(busId) ? prev.filter((x) => x !== busId) : [...prev, busId])}
+                          activeOpacity={0.8}
+                        >
+                          <Text style={[styles.actionBtnText, { color: isQueuedSel ? '#92400E' : '#334155' }]}>
+                            {isQueuedSel ? '☑ Queued' : '☐ Queue'}
+                          </Text>
+                        </TouchableOpacity>
+                      )}
+                      {!isInside ? (
+                        <TouchableOpacity
+                          style={[styles.actionBtn, styles.btnInBg]}
+                          onPress={() => openBusActionModal(bus, 'entry')}
+                          activeOpacity={0.8}
+                        >
+                          <Text style={styles.actionBtnText}>Record Entry 🟢</Text>
+                        </TouchableOpacity>
+                      ) : (
+                        <TouchableOpacity
+                          style={[styles.actionBtn, styles.btnOutBg]}
+                          onPress={() => openBusActionModal(bus, 'exit')}
+                          activeOpacity={0.8}
+                        >
+                          <Text style={[styles.actionBtnText, { color: '#DC2626' }]}>Record Exit 🔴</Text>
+                        </TouchableOpacity>
+                      )}
                     </View>
                   </View>
                 );

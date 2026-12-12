@@ -9,15 +9,21 @@
   }
 }
 
-@media (max-width: 1280px) and (min-width: 1081px) {
+@media (max-width: 1280px) and (min-width: 1025px) {
   :root {
     --sidebar-width: 232px;
   }
 }
 
-@media (max-width: 1080px) and (min-width: 769px) {
+@media (max-width: 1024px) and (min-width: 769px) {
   :root {
-    --sidebar-width: 216px;
+    --sidebar-width: 212px;
+  }
+}
+
+@media (max-width: 768px) and (min-width: 641px) {
+  :root {
+    --sidebar-width: 196px;
   }
 }
 
@@ -297,7 +303,7 @@
 }
 
 /* Compact vertical spacing on short laptop screens (1082x662, 1024x600, 1280x720) */
-@media (max-height: 768px) and (min-width: 769px) {
+@media (max-height: 768px) and (min-width: 641px) {
   .sidebar-header {
     height: 56px;
     padding: 0 14px;
@@ -324,7 +330,7 @@
 }
 
 /* Mobile sidebar */
-@media (max-width: 768px) {
+@media (max-width: 640px) {
   .sidebar {
     width: 270px;
     max-width: 85vw;

@@ -1021,6 +1021,7 @@ export const updateCollegeBus = (id, data) => api.put(`/buses/${id}`, data);
 export const deleteCollegeBus = (id) => api.delete(`/buses/${id}`);
 export const recordBusEntry = (id, data = {}) => api.post(`/buses/${id}/entry`, data);
 export const recordBusExit = (id, data = {}) => api.post(`/buses/${id}/exit`, data);
+export const addBusesToWaitingQueue = (data = {}) => api.post('/buses/waiting-queue', data);
 export const getBusMovementLogs = (params = {}) => api.get('/buses/logs', { params });
 export const getBusTrackingStats = (params = {}) => api.get('/buses/stats', { params });
 
