@@ -21,12 +21,16 @@ label .req {
 html {
   font-size: 16px;
   -webkit-text-size-adjust: 100%;
+  width: 100%;
+  max-width: 100%;
   overflow-x: hidden;
 }
 
-body {
+body, #root {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
   overflow-x: hidden;
-  min-width: 320px;
 }
 
 img, svg, video, canvas {

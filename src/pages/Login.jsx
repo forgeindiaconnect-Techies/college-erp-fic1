@@ -1,8 +1,8 @@
 import React, { useState, useEffect } from 'react';
 import { useNavigate, Link, useLocation } from 'react-router-dom';
 import {
-  GraduationCap, Lock, Mail, Eye, EyeOff, ArrowRight,
-  Shield, Users, Headphones, AlertCircle
+  GraduationCap, Lock, Mail, Eye, EyeOff, LogIn,
+  ShieldCheck, Users, UserCheck, AlertCircle
 } from 'lucide-react';
 import { loginUser } from '../api/index';
 import './Login.css';
@@ -297,61 +297,154 @@ const UnifiedLogin = () => {
   return (
     <div className="unified-login-container">
       <div className="login-wrapper-card">
-        {/* LEFT PANEL: Bright Sunny Campus Visual */}
+        {/* LEFT PANEL: Deep Navy + Campus Photo with Curved S-Wave Edge */}
         <div className="login-visual-section">
-          <div className="visual-image-bg"></div>
-          <div className="visual-top-scrim"></div>
-          
+          <div className="visual-image-bg" />
+          <div className="visual-top-scrim" />
+
+          {/* Curved Gold & Cream S-Wave Divider */}
+          <svg
+            className="login-wave-divider"
+            viewBox="0 0 300 900"
+            preserveAspectRatio="none"
+            aria-hidden="true"
+          >
+            <defs>
+              <linearGradient id="waveGoldTop" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stopColor="#f9d660" />
+                <stop offset="100%" stopColor="#e4a922" />
+              </linearGradient>
+              <linearGradient id="waveGoldBottom" x1="0%" y1="100%" x2="100%" y2="0%">
+                <stop offset="0%" stopColor="#d99f1c" />
+                <stop offset="60%" stopColor="#f5c542" />
+                <stop offset="100%" stopColor="#fae078" />
+              </linearGradient>
+            </defs>
+
+            {/* Bottom-right navy crescent behind cream */}
+            <path
+              d="M222,520 C235,660 190,805 115,900 L15,900 C145,805 210,665 222,520 Z"
+              fill="#081332"
+            />
+            <path
+              d="M222,520 C215,650 160,795 45,900 L-20,900 C115,795 198,655 222,520 Z"
+              fill="#0f2354"
+              opacity="0.7"
+            />
+
+            {/* Upper-right deep navy shadow pocket between gold tip & cream scoop */}
+            <path
+              d="M290,0 C205,75 130,170 112,272 C116,320 138,370 158,415 C115,355 82,290 72,225 C105,135 178,60 250,0 Z"
+              fill="#081332"
+            />
+
+            {/* Top-left subtle gold hairline arc inside navy */}
+            <path
+              d="M125,0 C82,82 42,175 18,275"
+              fill="none"
+              stroke="#f5c542"
+              strokeWidth="1.6"
+              opacity="0.55"
+            />
+
+            {/* Top warm taupe/charcoal outer crescent */}
+            <path
+              d="M192,0 C130,72 88,145 72,225 C108,145 172,68 242,0 Z"
+              fill="#4a4347"
+              opacity="0.88"
+            />
+
+            {/* Top sweeping bright gold crescent */}
+            <path
+              d="M242,0 C172,68 108,145 72,225 C128,145 202,68 290,0 Z"
+              fill="url(#waveGoldTop)"
+            />
+
+            {/* Main Cream right-side fill: scoops left at y=272, bulges RIGHT at y=560, sweeps left to y=900 */}
+            <path
+              d="M290,0 C205,75 122,168 112,272 C104,365 215,435 222,555 C228,675 188,805 115,900 L300,900 L300,0 Z"
+              fill="#fef8ea"
+            />
+
+            {/* Bottom sweeping gold accent curve */}
+            <path
+              d="M-60,900 C70,845 182,735 222,555"
+              fill="none"
+              stroke="url(#waveGoldBottom)"
+              strokeWidth="3.2"
+              opacity="0.95"
+            />
+          </svg>
+
           <div className="visual-content">
-            {/* Top Logo */}
-            <div className="visual-brand-header">
-              <img src="/logo.svg" alt="ERPSYS Logo" className="visual-logo-img" />
+            {/* Top Brand Logo */}
+            <div className="visual-brand-header" onClick={() => navigate('/')} style={{ cursor: 'pointer' }}>
+              <div className="visual-brand-icon">
+                <svg width="34" height="28" viewBox="0 0 36 30" fill="none" aria-hidden="true">
+                  <polygon points="18,2 35,10 18,18 1,10" fill="#fbbf24" />
+                  <path d="M8,13.5 V21 C8,24.5 28,24.5 28,21 V13.5 L18,18 Z" fill="#f59e0b" />
+                  <path d="M31,12 V23" stroke="#ef4444" strokeWidth="2.4" strokeLinecap="round" />
+                  <circle cx="31" cy="24.5" r="2.2" fill="#ef4444" />
+                </svg>
+              </div>
+              <span className="visual-brand-name">College ERP</span>
             </div>
 
             {/* Headline & Subtitle */}
             <div className="visual-hero-text">
               <h1 className="brand-headline">
-                Smart Campus,<br />
-                Smarter Management
+                Smart Campus,
+                <br />
+                <span className="brand-headline-gold">Smarter Management</span>
               </h1>
-              <div className="headline-accent-bar"></div>
               <p className="brand-description">
-                One connected platform for students,<br />
+                One connected platform for students,
+                <br />
                 faculty and campus operations.
               </p>
             </div>
 
-            {/* Bottom Glass Role Badges */}
+            {/* Bottom Gold-Ringed Role Badges */}
             <div className="glass-role-pills">
               <div className="glass-pill-item">
-                <GraduationCap size={20} className="pill-icon" />
+                <div className="glass-pill-circle">
+                  <Users size={20} color="#f5c542" />
+                </div>
                 <span>Students</span>
               </div>
-              <div className="glass-pill-divider"></div>
+              <div className="glass-pill-divider" />
               <div className="glass-pill-item">
-                <Users size={20} className="pill-icon" />
+                <div className="glass-pill-circle">
+                  <UserCheck size={20} color="#f5c542" />
+                </div>
                 <span>Faculty</span>
               </div>
-              <div className="glass-pill-divider"></div>
+              <div className="glass-pill-divider" />
               <div className="glass-pill-item">
-                <Shield size={20} className="pill-icon" />
+                <div className="glass-pill-circle">
+                  <ShieldCheck size={20} color="#f5c542" />
+                </div>
                 <span>Administration</span>
               </div>
             </div>
           </div>
         </div>
 
-        {/* RIGHT PANEL: Crisp White Login Form */}
+        {/* RIGHT PANEL: Warm Cream Background + Centered White Card */}
         <div className="login-form-section">
-          {/* Subtle Decorative Background Accents */}
-          <div className="corner-decor top-right"></div>
-          <div className="corner-decor bottom-right"></div>
+          <div className="login-right-bg-watermark" aria-hidden="true" />
 
           <div className="login-card-container">
             {/* Form Header */}
             <div className="login-card-header">
-              <div className="login-logo-wrap">
-                <img src="/logo_dark.svg" alt="ERPSYS Logo" className="login-right-logo" />
+              <div className="login-logo-wrap" onClick={() => navigate('/')} style={{ cursor: 'pointer' }}>
+                <svg width="34" height="28" viewBox="0 0 36 30" fill="none" aria-hidden="true">
+                  <polygon points="18,2 35,10 18,18 1,10" fill="#fbbf24" />
+                  <path d="M8,13.5 V21 C8,24.5 28,24.5 28,21 V13.5 L18,18 Z" fill="#f59e0b" />
+                  <path d="M31,12 V23" stroke="#ef4444" strokeWidth="2.4" strokeLinecap="round" />
+                  <circle cx="31" cy="24.5" r="2.2" fill="#ef4444" />
+                </svg>
+                <span>College ERP</span>
               </div>
               <h2 className="login-title">Welcome Back!</h2>
               <p className="login-subtitle">Sign in to your institution ERP</p>
@@ -361,7 +454,6 @@ const UnifiedLogin = () => {
             <form onSubmit={handleLogin} className="unified-form" autoComplete="off">
               <div className="login-form-main-fields">
                 <div className="input-group">
-                  <label htmlFor="login-username">Username / Email</label>
                   <div className="input-wrapper">
                     <Mail size={18} className="form-icon" />
                     <input
@@ -378,7 +470,6 @@ const UnifiedLogin = () => {
                 </div>
 
                 <div className="input-group">
-                  <label htmlFor="login-password">Password</label>
                   <div className="input-wrapper">
                     <Lock size={18} className="form-icon" />
                     <input
@@ -402,7 +493,7 @@ const UnifiedLogin = () => {
                       aria-label={showPwd ? 'Hide password' : 'Show password'}
                       title={showPwd ? 'Hide password' : 'Show password'}
                     >
-                      {showPwd ? <EyeOff size={19} /> : <Eye size={19} />}
+                      {showPwd ? <EyeOff size={18} /> : <Eye size={18} />}
                     </button>
                   </div>
                 </div>
@@ -416,6 +507,9 @@ const UnifiedLogin = () => {
                     />
                     <span>Remember me</span>
                   </label>
+                  <Link to="/forgot-password" className="forgot-pwd-link">
+                    Forgot Password?
+                  </Link>
                 </div>
 
                 {error && (
@@ -433,38 +527,44 @@ const UnifiedLogin = () => {
                     </>
                   ) : (
                     <>
-                      <ArrowRight size={18} />
+                      <LogIn size={18} />
                       <span>Login</span>
                     </>
                   )}
                 </button>
+
+                <div className="login-or-divider">
+                  <span>OR</span>
+                </div>
+
+                <button
+                  type="button"
+                  className="login-google-btn"
+                  onClick={() => setError('Google SSO is available for configured institutional domains. Please sign in with your institutional email and password.')}
+                >
+                  <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
+                    <path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17Z" />
+                    <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.29v3.14C3.26 21.3 7.31 24 12 24Z" />
+                    <path fill="#FBBC05" d="M5.28 14.24c-.24-.72-.38-1.49-.38-2.24s.14-1.52.38-2.24V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.99-3.14Z" />
+                    <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.99 3.14c.95-2.85 3.6-4.96 6.72-4.96Z" />
+                  </svg>
+                  <span>Continue with Google</span>
+                </button>
               </div>
 
               <div className="login-form-bottom-links">
-                {/* Create Account Link */}
                 <div className="login-register-row">
-                  <span>Don't have an institution account? </span>
+                  <span>Don&apos;t have an account? </span>
                   <Link to="/register" className="create-account-link">
                     Create an Account &rarr;
                   </Link>
                 </div>
-
-                {/* Bottom Support Info */}
-                <div className="login-help-footer">
-                  <Headphones size={17} className="help-icon" />
-                  <div className="help-text">
-                    <span className="help-title">Need help signing in?</span>
-                    <span className="help-sub">Contact your administrator</span>
-                  </div>
-                </div>
-
-                {/* Security Trust Badge */}
-                <div className="login-security-badge">
-                  <Shield size={13} className="sec-icon" />
-                  <span>256-Bit SSL Encrypted • Institutional Access</span>
-                </div>
               </div>
             </form>
+          </div>
+
+          <div className="login-copyright-footer">
+            <span>&copy; 2026 College ERP. All rights reserved.</span>
           </div>
         </div>
       </div>

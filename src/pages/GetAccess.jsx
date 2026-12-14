@@ -18,7 +18,15 @@ import {
   ChevronDown,
   ChevronUp,
   Info,
+  ChevronRight,
+  Settings,
+  Star,
+  UserPlus,
+  Layers,
   GraduationCap,
+  TrendingUp,
+  Sun,
+  Moon,
   Eye,
   EyeOff,
   Activity,
@@ -137,6 +145,7 @@ const GetAccess = () => {
   const [showPrincipalFields, setShowPrincipalFields] = useState(false);
   const [showPassword, setShowPassword] = useState(false);
   const [showPrincipalPassword, setShowPrincipalPassword] = useState(false);
+  const [inputsUnlocked, setInputsUnlocked] = useState(false);
   const [formErrors, setFormErrors] = useState({});
 
   // Step 2: Subscription Plan Selection
@@ -238,6 +247,7 @@ const GetAccess = () => {
   const handleNextToPlans = (e) => {
     e.preventDefault();
     if (validateStep1()) {
+      setApiError('');
       setCurrentStep(2);
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
@@ -370,28 +380,49 @@ const GetAccess = () => {
 
   return (
     <div className="client-reg-page">
-      {/* Top Navigation */}
+      {/* Full-bleed Decorative Background Layer */}
+      <div className="reg-bg-decor" aria-hidden="true">
+        <img src="/register_bg.jpg" alt="" className="reg-bg-full-img" />
+      </div>
+      {/* Top Navigation — Deep Navy matching Landing Page */}
       <header className="client-reg-navbar">
-        <div className="client-reg-brand-cluster">
+        <div className="client-reg-nav-inner">
           <div className="client-reg-logo-box" onClick={() => navigate('/')}>
-            <img src="/logo_dark.svg" alt="ERPSYS Logo" className="reg-navbar-logo" />
+            <div className="client-reg-brand-cap">
+              <GraduationCap size={20} color="#0b132b" strokeWidth={2.4} />
+            </div>
+            <span className="client-reg-brand-name">College ERP</span>
           </div>
-          <div className="erp-navbar-live-status">
-            <span className="live-status-dot"></span>
-            <span className="live-status-text">ERP Cloud 4.0 • Live</span>
-          </div>
-        </div>
 
-        <div className="client-reg-nav-actions">
-          <button type="button" className="client-reg-nav-link" onClick={() => navigate('/')}>
-            <span className="desktop-only-text">&larr; Back to Home</span>
-            <span className="mobile-only-text">&larr; Home</span>
-          </button>
-          <Link to="/login" className="client-reg-login-pill">
-            <User size={15} />
-            <span className="desktop-only-text">Login to Portal</span>
-            <span className="mobile-only-text">Login</span>
-          </Link>
+          <nav className="client-reg-nav-links" aria-label="Primary">
+            <button type="button" className="is-active" onClick={() => navigate('/')}>Home</button>
+            <button type="button" onClick={() => navigate('/#features')}>Features</button>
+            <button type="button" onClick={() => navigate('/#roles')}>
+              Modules <ChevronDown size={14} />
+            </button>
+            <button type="button" onClick={() => navigate('/#benefits')}>Benefits</button>
+            <button type="button" onClick={() => navigate('/#contact')}>Contact</button>
+          </nav>
+
+          <div className="client-reg-nav-actions">
+            <div className="client-reg-theme-pill" aria-hidden="true">
+              <Sun size={13} className="theme-sun-icon" />
+              <span className="theme-pill-knob">
+                <Moon size={11} />
+              </span>
+            </div>
+            <Link to="/login" className="client-reg-login-pill">
+              Login
+            </Link>
+            <button
+              type="button"
+              className="client-reg-getstarted-pill"
+              onClick={() => setCurrentStep(1)}
+            >
+              <span>Get Started</span>
+              <ArrowRight size={14} />
+            </button>
+          </div>
         </div>
       </header>
 
@@ -399,13 +430,14 @@ const GetAccess = () => {
       <main className="client-reg-main-content">
         {/* Stepper Progress */}
         <div className="client-reg-stepper">
-          <div className="stepper-track-bg"></div>
-          <div
-            className="stepper-track-progress"
-            style={{
-              width: currentStep === 1 ? '0%' : currentStep === 2 ? '50%' : '100%'
-            }}
-          ></div>
+          <div className="stepper-track-bg">
+            <div
+              className="stepper-track-progress"
+              style={{
+                width: currentStep === 1 ? '0%' : currentStep === 2 ? '50%' : '100%'
+              }}
+            ></div>
+          </div>
 
           <div className={`stepper-step ${currentStep >= 1 ? 'active' : ''} ${currentStep > 1 ? 'completed' : ''}`}>
             <div className="step-circle">{currentStep > 1 ? <CheckCircle2 size={18} /> : '1'}</div>
@@ -467,79 +499,42 @@ const GetAccess = () => {
               {/* Real-time ERP Feature Matrix */}
               <div className="erp-highlights-card">
                 <h4 className="erp-highlights-title">
-                  <Sparkles size={16} color="#2563eb" />
+                  <Star size={16} fill="#2563eb" color="#2563eb" />
                   <span>Real-Time Enterprise Capabilities</span>
                 </h4>
 
                 <div className="erp-modules-list">
                   <div className="erp-module-item">
                     <div className="module-icon-wrap blue">
-                      <Zap size={18} />
+                      <Zap size={17} fill="#2563eb" />
                     </div>
                     <div className="module-info">
                       <strong>Smart Attendance &amp; RFID</strong>
                       <p>Biometric facial sync with automated SMS &amp; WhatsApp parent alerts.</p>
                     </div>
+                    <ChevronRight size={16} className="module-chevron" />
                   </div>
 
                   <div className="erp-module-item">
                     <div className="module-icon-wrap emerald">
-                      <GraduationCap size={18} />
+                      <GraduationCap size={17} />
                     </div>
                     <div className="module-info">
                       <strong>Autonomous Exam &amp; CGPA Engine</strong>
-                      <p>Semester marks, instant hall ticket issuing &amp; NEP 2020 gradebooks.</p>
+                      <p>Semester ranks, instant hall ticket issuing &amp; NEP 2020 gradebooks.</p>
                     </div>
+                    <ChevronRight size={16} className="module-chevron" />
                   </div>
 
                   <div className="erp-module-item">
-                    <div className="module-icon-wrap indigo">
-                      <CreditCard size={18} />
+                    <div className="module-icon-wrap purple">
+                      <CreditCard size={17} />
                     </div>
                     <div className="module-info">
                       <strong>Online Fees &amp; Reconciliation</strong>
                       <p>Automated receipts, UPI/Razorpay &amp; instant ledger sync.</p>
                     </div>
-                  </div>
-
-                  <div className="erp-module-item">
-                    <div className="module-icon-wrap purple">
-                      <ShieldCheck size={18} />
-                    </div>
-                    <div className="module-info">
-                      <strong>Enterprise Multi-Tenant Security</strong>
-                      <p>Dedicated database tenant with 256-bit SSL bank-grade encryption.</p>
-                    </div>
-                  </div>
-                </div>
-
-                {/* Real-Time Live Stats Bar */}
-                <div className="erp-live-stats-bar">
-                  <div className="erp-stat-box">
-                    <span className="erp-stat-val">500+</span>
-                    <span className="erp-stat-lbl">Institutions</span>
-                  </div>
-                  <div className="erp-stat-divider"></div>
-                  <div className="erp-stat-box">
-                    <span className="erp-stat-val">99.98%</span>
-                    <span className="erp-stat-lbl">Uptime SLA</span>
-                  </div>
-                  <div className="erp-stat-divider"></div>
-                  <div className="erp-stat-box">
-                    <span className="erp-stat-val">NAAC / NBA</span>
-                    <span className="erp-stat-lbl">Audit-Ready</span>
-                  </div>
-                </div>
-
-                {/* Trust Badges */}
-                <div className="erp-trust-row">
-                  <div className="erp-trust-badge">
-                    <Award size={14} color="#059669" />
-                    <span>ISO 27001 Certified</span>
-                  </div>
-                  <div className="erp-trust-badge">
-                    <ShieldCheck size={14} color="#2563eb" />
-                    <span>256-Bit SSL Protection</span>
+                    <ChevronRight size={16} className="module-chevron" />
                   </div>
                 </div>
               </div>
@@ -549,7 +544,7 @@ const GetAccess = () => {
             <div className="client-reg-card erp-form-card">
               <div className="client-reg-card-header">
                 <div className="card-badge-pill">
-                  <Server size={14} />
+                  <Building2 size={14} />
                   <span>Tenant Provisioning</span>
                 </div>
                 <h1 className="client-reg-card-title">Register Your Institution</h1>
@@ -558,7 +553,7 @@ const GetAccess = () => {
                 </p>
               </div>
 
-              <form onSubmit={handleNextToPlans}>
+              <form onSubmit={handleNextToPlans} autoComplete="off">
                 <div className="reg-form-grid">
                   {/* College / Institution Name */}
                   <div className="reg-form-group reg-field-full">
@@ -574,6 +569,7 @@ const GetAccess = () => {
                         placeholder="e.g. Oxford Institute of Technology & Sciences"
                         value={formData.collegeName}
                         onChange={handleChange}
+                        autoComplete="off"
                         required
                       />
                     </div>
@@ -594,6 +590,7 @@ const GetAccess = () => {
                         placeholder="e.g. Dr. Ramesh Kumar"
                         value={formData.adminName}
                         onChange={handleChange}
+                        autoComplete="off"
                         required
                       />
                     </div>
@@ -614,6 +611,10 @@ const GetAccess = () => {
                         placeholder="admin@institution.edu"
                         value={formData.email}
                         onChange={handleChange}
+                        autoComplete="off"
+                        readOnly={!inputsUnlocked}
+                        onFocus={() => setInputsUnlocked(true)}
+                        onMouseDown={() => setInputsUnlocked(true)}
                         autoCapitalize="none"
                         autoCorrect="off"
                         spellCheck="false"
@@ -638,6 +639,7 @@ const GetAccess = () => {
                         placeholder="e.g. 9876543210"
                         value={formData.phone}
                         onChange={handleChange}
+                        autoComplete="off"
                         maxLength={10}
                         inputMode="numeric"
                         pattern="[6-9][0-9]{9}"
@@ -661,6 +663,10 @@ const GetAccess = () => {
                         placeholder="Create a secure password"
                         value={formData.password}
                         onChange={handleChange}
+                        autoComplete="new-password"
+                        readOnly={!inputsUnlocked}
+                        onFocus={() => setInputsUnlocked(true)}
+                        onMouseDown={() => setInputsUnlocked(true)}
                         required
                         minLength={6}
                       />
@@ -690,23 +696,34 @@ const GetAccess = () => {
                   {/* Optional Principal Account Toggle */}
                   <div className="reg-field-full">
                     <div
-                      className="optional-principal-toggle"
+                      className={`optional-principal-toggle ${showPrincipalFields ? 'is-on' : ''}`}
                       onClick={() => setShowPrincipalFields(!showPrincipalFields)}
+                      role="switch"
+                      aria-checked={showPrincipalFields}
+                      tabIndex={0}
+                      onKeyDown={(e) => {
+                        if (e.key === 'Enter' || e.key === ' ') {
+                          e.preventDefault();
+                          setShowPrincipalFields(!showPrincipalFields);
+                        }
+                      }}
                     >
                       <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
                         <div className="principal-toggle-icon">
-                          <Crown size={18} />
+                          <Settings size={18} />
                         </div>
                         <div>
                           <strong className="toggle-title">
                             Add Principal Console Account (Optional)
                           </strong>
                           <p className="toggle-subtitle">
-                            Pre-configure principal login credentials during registration
+                            Grant access to the principal with full privileges.
                           </p>
                         </div>
                       </div>
-                      {showPrincipalFields ? <ChevronUp size={18} color="#64748b" /> : <ChevronDown size={18} color="#64748b" />}
+                      <span className={`reg-switch-track ${showPrincipalFields ? 'on' : ''}`}>
+                        <span className="reg-switch-thumb" />
+                      </span>
                     </div>
 
                     {showPrincipalFields && (
@@ -742,6 +759,10 @@ const GetAccess = () => {
                                 placeholder="principal@institution.edu"
                                 value={formData.principalEmail}
                                 onChange={handleChange}
+                                autoComplete="off"
+                                readOnly={!inputsUnlocked}
+                                onFocus={() => setInputsUnlocked(true)}
+                                onMouseDown={() => setInputsUnlocked(true)}
                                 autoCapitalize="none"
                                 autoCorrect="off"
                                 spellCheck="false"
@@ -766,6 +787,10 @@ const GetAccess = () => {
                                 placeholder="Create principal login password (min 6 characters)"
                                 value={formData.principalPassword}
                                 onChange={handleChange}
+                                autoComplete="new-password"
+                                readOnly={!inputsUnlocked}
+                                onFocus={() => setInputsUnlocked(true)}
+                                onMouseDown={() => setInputsUnlocked(true)}
                                 minLength={6}
                               />
                               <button
@@ -789,20 +814,37 @@ const GetAccess = () => {
                 </div>
 
                 {/* Action Buttons */}
-                <div className="reg-actions-row">
-                  <button type="button" className="btn-reg-secondary" onClick={() => navigate('/login')}>
-                    Already Registered? Login
+                <div className="reg-actions-stack">
+                  <button type="submit" className="btn-reg-navy btn-reg-full">
+                    <UserPlus size={17} />
+                    <span>Continue to Subscription</span>
+                    <ArrowRight size={17} />
                   </button>
-                  <button type="submit" className="btn-reg-primary">
-                    <span>Select Subscription Plan</span>
-                    <ArrowRight size={18} />
-                  </button>
-                </div>
 
-                {/* Dedicated Tenant footnote */}
-                <div className="reg-security-footnote">
-                  <ShieldCheck size={15} color="#059669" />
-                  <span>Each institution receives an isolated database tenant with dedicated credentials.</span>
+                  <div className="reg-or-divider">
+                    <span>OR</span>
+                  </div>
+
+                  <button
+                    type="button"
+                    className="btn-reg-google"
+                    onClick={() => setApiError('Google Workspace provisioning is available for verified institutional domains. Please complete the form above to continue.')}
+                  >
+                    <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
+                      <path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17Z" />
+                      <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.29v3.14C3.26 21.3 7.31 24 12 24Z" />
+                      <path fill="#FBBC05" d="M5.28 14.24c-.24-.72-.38-1.49-.38-2.24s.14-1.52.38-2.24V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.99-3.14Z" />
+                      <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.99 3.14c.95-2.85 3.6-4.96 6.72-4.96Z" />
+                    </svg>
+                    <span>Continue with Google</span>
+                  </button>
+
+                  <div className="reg-login-redirect">
+                    <span>Already have an account? </span>
+                    <Link to="/login" className="reg-login-link">
+                      Login here &rarr;
+                    </Link>
+                  </div>
                 </div>
               </form>
             </div>
@@ -914,9 +956,9 @@ const GetAccess = () => {
                 </div>
               </div>
 
-              <div style={{ textAlign: 'right' }}>
+              <div className="selected-plan-status-col">
                 <span className="banner-sub-label">Status on Registration:</span>
-                <div style={{ display: 'flex', gap: '8px', marginTop: '4px' }}>
+                <div className="selected-plan-status-badges">
                   <span className="status-badge-inline pending-approval">
                     Subscription: Pending Approval
                   </span>
@@ -932,21 +974,23 @@ const GetAccess = () => {
               <button
                 type="button"
                 className="btn-reg-secondary"
-                onClick={() => setCurrentStep(1)}
+                onClick={() => {
+                  setApiError('');
+                  setCurrentStep(1);
+                }}
                 disabled={loading}
               >
                 <ArrowLeft size={18} />
                 <span>Back to Details</span>
               </button>
 
-              <div style={{ display: 'flex', gap: '12px', flexWrap: 'wrap' }}>
+              <div className="reg-step2-submit-group">
                 {activePlanPrice > 0 && (
                   <button
                     type="button"
-                    className="btn-reg-secondary"
+                    className="btn-reg-secondary btn-reg-razorpay"
                     onClick={() => handleFinalSubmit(true)}
                     disabled={loading}
-                    style={{ borderColor: 'rgba(56, 189, 248, 0.4)', color: '#38bdf8' }}
                   >
                     <CreditCard size={18} />
                     <span>Pay Online (Razorpay)</span>
@@ -1045,7 +1089,7 @@ const GetAccess = () => {
             </div>
 
             {/* Action Routing */}
-            <div style={{ display: 'flex', justifyContent: 'center', gap: '1rem', marginTop: '2rem', flexWrap: 'wrap' }}>
+            <div className="success-actions-row">
               {isSuperAdminSession ? (
                 <button
                   type="button"
