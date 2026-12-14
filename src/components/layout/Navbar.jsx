@@ -1,6 +1,7 @@
 import React, { useContext, useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { Search, Bell, ChevronDown, LayoutGrid, CheckCircle, Menu, LogOut, Settings, User } from 'lucide-react';
+import { Search, Bell, ChevronDown, LayoutGrid, CheckCircle, Menu, LogOut, Settings, User, Sun, Moon, Clock } from 'lucide-react';
+import EmployeeAttendanceCard from '../common/EmployeeAttendanceCard';
 import { ThemeContext } from '../../App';
 import { NotificationContext } from '../../context/NotificationContext';
 import { getDepartments } from '../../api/index';
@@ -15,6 +16,7 @@ const Navbar = ({ role = 'Admin', onMenuToggle }) => {
   const [collegeName, setCollegeName] = useState(null);
   const [showNotifications, setShowNotifications] = useState(false);
   const [showProfileDropdown, setShowProfileDropdown] = useState(false);
+  const [showDailyAttendance, setShowDailyAttendance] = useState(false);
   const navigate = useNavigate();
   const [departments, setDepartments] = useState([]);
 
@@ -91,6 +93,71 @@ const Navbar = ({ role = 'Admin', onMenuToggle }) => {
       </div>
       
       <div className="navbar-actions">
+        {role !== 'Super Admin' && role !== 'Student' && role !== 'Parent' && (
+          <div style={{ position: 'relative' }}>
+            <button
+              type="button"
+              onClick={() => {
+                setShowDailyAttendance(!showDailyAttendance);
+                setShowNotifications(false);
+                setShowProfileDropdown(false);
+              }}
+              style={{
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: '6px',
+                padding: '6px 12px',
+                borderRadius: '999px',
+                background: 'rgba(255, 255, 255, 0.14)',
+                border: '1px solid rgba(255, 255, 255, 0.22)',
+                color: '#ffffff',
+                fontSize: '0.78rem',
+                fontWeight: 600,
+                cursor: 'pointer',
+                whiteSpace: 'nowrap',
+                transition: 'background 0.2s ease'
+              }}
+              title="Daily Duty Attendance (Punch In / Out)"
+            >
+              <Clock size={14} color="#fbbf24" />
+              <span>Daily Attendance</span>
+            </button>
+
+            {showDailyAttendance && (
+              <div
+                className="animate-fade-in"
+                style={{
+                  position: 'absolute',
+                  top: 'calc(100% + 12px)',
+                  right: 0,
+                  width: '340px',
+                  maxWidth: 'calc(100vw - 24px)',
+                  zIndex: 350,
+                  boxShadow: '0 16px 36px rgba(15, 23, 42, 0.25)',
+                  borderRadius: '14px'
+                }}
+              >
+                <EmployeeAttendanceCard layout="card" />
+              </div>
+            )}
+          </div>
+        )}
+
+        <button
+          type="button"
+          className="theme-toggle-pill"
+          onClick={toggleTheme}
+          title={theme === 'dark' ? 'Switch to Light Mode' : 'Switch to Dark Mode'}
+          aria-label="Toggle theme"
+        >
+          <span className={`theme-pill-icon ${theme !== 'dark' ? 'active' : ''}`}>
+            <Sun size={14} />
+          </span>
+          <span className={`theme-pill-icon ${theme === 'dark' ? 'active' : ''}`}>
+            <Moon size={14} />
+          </span>
+        </button>
+
         <div className="notification-wrapper" style={{ position: 'relative' }}>
           <button className="icon-btn" onClick={() => setShowNotifications(!showNotifications)}>
             <Bell size={20} />

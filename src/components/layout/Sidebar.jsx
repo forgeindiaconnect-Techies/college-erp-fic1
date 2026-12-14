@@ -2,7 +2,7 @@ import React, { useState, useContext } from 'react';
 import { NavLink, useNavigate, useLocation } from 'react-router-dom';
 import { SettingsContext } from '../../App';
 import { 
-  X, LayoutDashboard, Building2, GraduationCap, Users, Heart, BookOpen, 
+  X, Home, LayoutDashboard, Building2, GraduationCap, Users, Heart, BookOpen, 
   Calendar, CalendarCheck, FileSpreadsheet, BookOpenCheck, Inbox, FileBarChart, 
   ClipboardList, Megaphone, ShieldCheck, Shield, Settings, ChevronRight, ChevronDown, 
   Wallet, Activity, PieChart, LogOut, Library, Bus, Building, Briefcase, Bot, Layers, Clock, Award, Network,
@@ -87,6 +87,14 @@ const Sidebar = ({ isOpen, onClose }) => {
       ]
     },
     {
+      name: 'Attendance',
+      icon: <CalendarCheck size={20} />,
+      items: [
+        { name: 'Student Attendance', path: '/admin/attendance', icon: <CalendarCheck size={20} /> },
+        { name: 'Staff Attendance', path: '/admin/employee-attendance', icon: <CalendarCheck size={20} /> }
+      ]
+    },
+    {
       name: 'Fee Management',
       icon: <Wallet size={20} />,
       items: [
@@ -168,8 +176,24 @@ const Sidebar = ({ isOpen, onClose }) => {
               style={{ height: '32px', objectFit: 'contain' }} 
             />
           ) : (
-            <div style={{ fontWeight: 'bold', fontSize: '1.05rem', color: 'var(--sidebar-text-active, #fff)', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis', maxWidth: '200px' }}>
-              {displayCollegeName}
+            <div style={{ display: 'flex', alignItems: 'center', gap: '10px', maxWidth: '210px' }}>
+              <div style={{
+                width: '34px',
+                height: '34px',
+                borderRadius: '10px',
+                background: 'linear-gradient(135deg, rgba(251, 191, 36, 0.2) 0%, rgba(245, 158, 11, 0.12) 100%)',
+                border: '1px solid rgba(251, 191, 36, 0.35)',
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                color: '#fbbf24',
+                flexShrink: 0
+              }}>
+                <GraduationCap size={20} />
+              </div>
+              <span style={{ fontWeight: 700, fontSize: '1.05rem', color: '#ffffff', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+                {displayCollegeName === 'Institution Portal' ? 'College ERP' : displayCollegeName}
+              </span>
             </div>
           )}
           <button className="sidebar-close-btn" onClick={onClose}>
@@ -186,7 +210,7 @@ const Sidebar = ({ isOpen, onClose }) => {
                 className={({ isActive }) => isActive ? "nav-link active" : "nav-link"}
                 onClick={handleNavClick}
               >
-                <LayoutDashboard size={20} />
+                <Home size={20} />
                 <span>Dashboard</span>
               </NavLink>
             </li>
@@ -267,8 +291,65 @@ const Sidebar = ({ isOpen, onClose }) => {
                 </ul>
               </li>
             ))}
+
+            <li style={{ marginBottom: '0.5rem' }}>
+              <NavLink
+                to="/admin/settings"
+                className={({ isActive }) => isActive ? "nav-link active" : "nav-link"}
+                onClick={handleNavClick}
+              >
+                <Settings size={20} />
+                <span>Settings</span>
+              </NavLink>
+            </li>
           </ul>
         </nav>
+
+        {/* Decorative academic crest accent */}
+        <div className="sidebar-deco" aria-hidden="true">
+          <svg viewBox="0 0 240 118" fill="none" xmlns="http://www.w3.org/2000/svg" className="sidebar-deco-svg">
+            <defs>
+              <linearGradient id="goldRibbon" x1="0" y1="0" x2="240" y2="0" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stopColor="#f59e0b" />
+                <stop offset="50%" stopColor="#fbbf24" />
+                <stop offset="100%" stopColor="#2563eb" stopOpacity="0.4" />
+              </linearGradient>
+              <linearGradient id="capTop" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stopColor="#1e3a8a" />
+                <stop offset="100%" stopColor="#0b1d45" />
+              </linearGradient>
+            </defs>
+
+            {/* Sweeping gold-to-blue wave */}
+            <path d="M0 84 Q75 60 155 88 T240 72 L240 118 L0 118 Z" fill="url(#goldRibbon)" opacity="0.85" />
+            <path d="M0 96 Q90 78 170 98 T240 88 L240 118 L0 118 Z" fill="#06142e" opacity="0.9" />
+
+            {/* Stacked 3D Books */}
+            <g transform="translate(62, 12)">
+              {/* Bottom Blue Book */}
+              <rect x="6" y="70" width="96" height="14" rx="3" fill="#2563eb" />
+              <rect x="12" y="73" width="84" height="8" rx="1.5" fill="#e2e8f0" />
+              <rect x="4" y="69" width="12" height="16" rx="2" fill="#1d4ed8" />
+
+              {/* Middle Green Book */}
+              <rect x="12" y="55" width="86" height="14" rx="3" fill="#16a34a" />
+              <rect x="18" y="58" width="74" height="8" rx="1.5" fill="#f8fafc" />
+              <rect x="10" y="54" width="12" height="16" rx="2" fill="#15803d" />
+
+              {/* Top Teal/Sky Book */}
+              <rect x="18" y="40" width="74" height="14" rx="3" fill="#0284c7" />
+              <rect x="24" y="43" width="62" height="8" rx="1.5" fill="#f1f5f9" />
+              <rect x="16" y="39" width="11" height="16" rx="2" fill="#0369a1" />
+
+              {/* Graduation Cap */}
+              <path d="M32 28 V37 C32 42 78 42 78 37 V28 Z" fill="#0f2347" />
+              <polygon points="55,4 102,20 55,34 8,20" fill="url(#capTop)" stroke="#60a5fa" strokeWidth="1.2" />
+              <circle cx="55" cy="19" r="3" fill="#fbbf24" />
+              <line x1="92" y1="23" x2="92" y2="42" stroke="#fbbf24" strokeWidth="2.2" strokeLinecap="round" />
+              <circle cx="92" cy="43" r="3" fill="#fbbf24" />
+            </g>
+          </svg>
+        </div>
 
         <div className="sidebar-footer" style={{ marginTop: 'auto', padding: '1rem', borderTop: '1px solid var(--sidebar-border)' }}>
           <button 

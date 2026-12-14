@@ -1,4 +1,4 @@
-/* EduSys-style global top header */
+/* Modern Navy Top Header */
 .navbar {
   position: sticky;
   top: 0;
@@ -6,19 +6,42 @@
   flex-shrink: 0;
   margin-top: 0;
   width: 100%;
-  min-height: 72px;
-  padding: 0 22px;
+  min-height: 70px;
+  padding: 0 24px;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 18px;
   flex-wrap: nowrap;
   color: #ffffff;
-  background: #466d8b !important;
+  background: linear-gradient(90deg, #0b2247 0%, #0f2c5c 70%, #153872 100%) !important;
   border: 0 !important;
-  border-bottom: 1px solid #345b78 !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
   border-radius: 0 !important;
-  box-shadow: 0 2px 7px rgba(15, 23, 42, 0.16) !important;
+  box-shadow: 0 4px 16px rgba(7, 21, 48, 0.22) !important;
+  overflow: visible;
+}
+
+.navbar::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 44px;
+  height: 100%;
+  background: linear-gradient(135deg, transparent 55%, rgba(251, 191, 36, 0.9) 56%, rgba(245, 158, 11, 0.95) 100%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.navbar-left,
+.navbar-actions {
+  position: relative;
+  z-index: 1;
+}
+
+.navbar-actions {
+  margin-right: 12px;
 }
 
 .navbar-left {
@@ -62,7 +85,41 @@
   flex-shrink: 0;
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 12px;
+}
+
+/* Theme toggle pill */
+.theme-toggle-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.theme-toggle-pill:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.theme-pill-icon {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: rgba(255, 255, 255, 0.65);
+  transition: all 0.2s ease;
+}
+
+.theme-pill-icon.active {
+  background: #fbbf24;
+  color: #0b2247;
+  box-shadow: 0 2px 6px rgba(251, 191, 36, 0.45);
 }
 
 /* Header icon buttons */
@@ -100,7 +157,7 @@
   justify-content: center;
   color: #ffffff;
   background: #ef4444;
-  border: 2px solid #466d8b;
+  border: 2px solid #0f2c5c;
   border-radius: 10px;
   font-size: 9px;
   font-weight: 700;
@@ -109,18 +166,20 @@
 /* User profile */
 .navbar-profile {
   min-width: 0;
-  padding: 5px 8px;
+  padding: 4px 10px 4px 5px;
   display: flex;
   align-items: center;
   gap: 9px;
   color: #ffffff;
-  border-radius: 4px;
+  background: rgba(15, 23, 42, 0.35);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 999px;
   cursor: pointer;
   transition: background 0.2s ease;
 }
 
 .navbar-profile:hover {
-  background: rgba(255, 255, 255, 0.14);
+  background: rgba(15, 23, 42, 0.55);
 }
 
 .profile-img {

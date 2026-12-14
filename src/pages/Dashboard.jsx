@@ -28,11 +28,19 @@ import {
   Building,
   Bus,
   ArrowRight,
-  ChevronRight
+  ChevronRight,
+  Zap,
+  BarChart3,
+  Bell,
+  Trophy,
+  IndianRupee,
+  Library,
+  CheckCircle2,
+  Network
 } from 'lucide-react';
 import { 
   AreaChart, Area, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer,
-  BarChart, Bar, LineChart, Line, Legend
+  BarChart, Bar, LineChart, Line, Legend, LabelList
 } from 'recharts';
 import { getStudents, getStaff, getDepartments, getCourses, getAllFees, getAllAttendance, getExams, getActivityLogs, getAllTimetables, getPendingApprovals, getAnalytics, getPlacementJobs } from '../api/index';
 import api from '../api';
@@ -52,6 +60,7 @@ const DEFAULT_WEEK_ATTENDANCE = [
 
 const Dashboard = () => {
   const navigate = useNavigate();
+  const [attendanceRange, setAttendanceRange] = useState('week');
   const [students, setStudents] = useState([]);
   const [staff, setStaff] = useState([]);
   const [depts, setDepts] = useState([]);
@@ -276,9 +285,82 @@ const Dashboard = () => {
     if (sessionStr) sessionData = JSON.parse(sessionStr);
   } catch (e) { /* ignore */ }
 
+  const displayCollegeName = sessionData?.collegeName || 'Oxford College';
+  const currentYear = new Date().getFullYear();
+  const academicYearLabel = `${currentYear} – ${currentYear + 1}`;
+
+  // Prepare Attendance chart data based on selected timeframe
+  const weeklyAttendanceData = (attendanceData && attendanceData.length > 0 ? attendanceData : DEFAULT_WEEK_ATTENDANCE).map((item) => ({
+    name: item.name || item.day || 'Mon',
+    students: Number(item.students ?? item.studentAttendance ?? 0),
+    staff: Number(item.staff ?? item.staffAttendance ?? 0),
+  }));
+
+  const avgStudentVal = Math.round(Number(averageAttendance) || 0);
+  const avgStaffVal = weeklyAttendanceData.length > 0
+    ? Math.round(weeklyAttendanceData.reduce((sum, d) => sum + d.staff, 0) / weeklyAttendanceData.length)
+    : 0;
+
+  const chartAttendanceData =
+    attendanceRange === 'month'
+      ? [
+          { name: 'Week 1', students: weeklyAttendanceData[0]?.students ?? avgStudentVal, staff: weeklyAttendanceData[0]?.staff ?? avgStaffVal },
+          { name: 'Week 2', students: weeklyAttendanceData[2]?.students ?? avgStudentVal, staff: weeklyAttendanceData[2]?.staff ?? avgStaffVal },
+          { name: 'Week 3', students: weeklyAttendanceData[4]?.students ?? avgStudentVal, staff: weeklyAttendanceData[4]?.staff ?? avgStaffVal },
+          { name: 'Week 4', students: avgStudentVal, staff: avgStaffVal },
+        ]
+      : attendanceRange === 'overall'
+        ? (deptBreakdown.length > 0
+            ? deptBreakdown.map((d) => {
+                const deptSt = students.filter((s) => (s.dept || s.department) === d.name);
+                const stAvg = deptSt.length > 0
+                  ? Math.round(deptSt.reduce((sum, s) => sum + (Number(s.attendance) || 0), 0) / deptSt.length)
+                  : avgStudentVal;
+                return { name: d.code, students: stAvg, staff: avgStaffVal };
+              })
+            : [{ name: 'Overall', students: avgStudentVal, staff: avgStaffVal }])
+        : weeklyAttendanceData;
+
+  const quickAccessItems = [
+    { label: 'Student Management', path: '/admin/students', icon: <Users size={18} />, bg: '#dbeafe', cardBg: 'linear-gradient(145deg, #f0f7ff 0%, #e0efff 100%)', color: '#2563eb' },
+    { label: 'Fee Collection', path: '/admin/fees', icon: <IndianRupee size={18} />, bg: '#dcfce7', cardBg: 'linear-gradient(145deg, #f0fdf4 0%, #dcfce7 100%)', color: '#16a34a' },
+    { label: 'Library', path: '/admin/library', icon: <Library size={18} />, bg: '#f3e8ff', cardBg: 'linear-gradient(145deg, #faf5ff 0%, #f3e8ff 100%)', color: '#7c3aed' },
+    { label: 'Transport', path: '/admin/transport', icon: <Bus size={18} />, bg: '#ffedd5', cardBg: 'linear-gradient(145deg, #fff7ed 0%, #ffedd5 100%)', color: '#ea580c' },
+    { label: 'Reports', path: '/admin/reports', icon: <BarChart3 size={18} />, bg: '#d1fae5', cardBg: 'linear-gradient(145deg, #ecfdf5 0%, #d1fae5 100%)', color: '#059669' },
+    { label: 'Attendance', path: '/admin/attendance', icon: <CalendarCheck size={18} />, bg: '#e0e7ff', cardBg: 'linear-gradient(145deg, #eef2ff 0%, #e0e7ff 100%)', color: '#4f46e5' },
+    { label: 'Results', path: '/admin/marks', icon: <Trophy size={18} />, bg: '#ede9fe', cardBg: 'linear-gradient(145deg, #f5f3ff 0%, #ede9fe 100%)', color: '#6d28d9' },
+    { label: 'Settings', path: '/admin/settings', icon: <Settings size={18} />, bg: '#f1f5f9', cardBg: 'linear-gradient(145deg, #f8fafc 0%, #e2e8f0 100%)', color: '#334155' },
+  ];
+
+  const pendingApprovalItems = [
+    {
+      title: 'Student Registration Approval',
+      count: students.filter(s => s.status === 'Pending' || s.approvalStatus === 'Pending').length,
+      pillBg: '#dbeafe',
+      pillColor: '#1d4ed8',
+      dotColor: '#2563eb',
+      path: '/admin/students',
+    },
+    {
+      title: 'Leave Request Approval',
+      count: leaveRequestsCount,
+      pillBg: '#fef3c7',
+      pillColor: '#b45309',
+      dotColor: '#f59e0b',
+      path: '/admin/leaves',
+    },
+    {
+      title: 'Fee Concession Request',
+      count: fees.filter(f => f.concessionStatus === 'Pending' || f.status === 'Pending').length,
+      pillBg: '#dcfce7',
+      pillColor: '#15803d',
+      dotColor: '#16a34a',
+      path: '/admin/quota-management',
+    },
+  ];
+
   return (
     <div className="dashboard animate-fade-in">
-      <CollegeInfoCard />
       {(isTrial && isActivePlan) && (
         <div style={{
           background: 'var(--primary)',
@@ -400,757 +482,385 @@ const Dashboard = () => {
         </div>
       )}
 
-      {/* Dashboard Welcome Header */}
-      <div className="dashboard-header">
-        <div>
-          <h1>College Admin Console</h1>
-          <p className="text-muted">Manage your institution, departments, and users.</p>
-        </div>
-        <div className="header-actions" style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
-          <div style={{ display: 'flex', alignItems: 'center', gap: 6, padding: '5px 12px', background: 'rgba(16,185,129,0.1)', border: '1px solid rgba(16,185,129,0.3)', borderRadius: 20, fontSize: '0.75rem', fontWeight: 700, color: '#10b981' }}>
-            <span style={{ width: 7, height: 7, borderRadius: '50%', background: 'var(--success)', display: 'inline-block', boxShadow: '0 0 0 2px rgba(15, 110, 86, 0.2)', animation: 'pulse 2s infinite' }} />
-            Live Sync
+      {/* Mockup Row 1: Hero Banner + Academic Year Summary */}
+      <div className="hero-overview-grid">
+        <div className="hero-banner-card">
+          <div className="hero-banner-content">
+            <h1 className="hero-banner-title">
+              Smart College Management
+              <span className="hero-highlight">Starts Here</span>
+            </h1>
+            <p className="hero-banner-subtitle">
+              Manage your institution with ease, efficiency and complete control.
+            </p>
+            <button
+              type="button"
+              className="hero-cta-btn"
+              onClick={() => {
+                const el = document.getElementById('quick-access-section');
+                if (el) el.scrollIntoView({ behavior: 'smooth' });
+                else navigate('/admin/reports');
+              }}
+            >
+              Explore Features <ArrowRight size={16} />
+            </button>
           </div>
-          <button className="btn-primary" onClick={() => navigate('/admin/reports')}>
-            <FileText size={18} />
-            System Reports
-          </button>
-        </div>
-      </div>
 
-      {/* Admin Duty Attendance Card */}
-      <div style={{ marginBottom: '20px' }}>
-        <EmployeeAttendanceCard />
-      </div>
-
-      {/* Primary KPI Stats Grid */}
-      <div className="stats-grid">
-        {/* Total Students */}
-        <div className="admin-kpi-card" style={{ borderTop: '3px solid #4f46e5', background: 'linear-gradient(180deg, rgba(79, 70, 229, 0.04) 0%, var(--bg-card, #ffffff) 100%)' }}>
-          <div className="admin-kpi-top">
-            <span className="admin-kpi-title">Total Students</span>
-            <div className="admin-kpi-icon" style={{ background: 'linear-gradient(135deg, #4f46e5 0%, #6366f1 100%)', boxShadow: '0 3px 8px rgba(79, 70, 229, 0.22)' }}>
-              <Users size={16} />
-            </div>
-          </div>
-          <div className="admin-kpi-body">
-            <p className="admin-kpi-value">{totalStudentsCount.toLocaleString()}</p>
-          </div>
-          <div className="admin-kpi-footer">
-            <span className="admin-kpi-badge" style={{ background: '#e0e7ff', color: '#4338ca' }}>
-              <TrendingUp size={11} /> Global Enrollment
-            </span>
+          {/* Modern Campus Building Photo blended into Hero Banner */}
+          <div className="hero-banner-art" aria-hidden="true">
+            <img
+              src="/college_campus_hero.jpg"
+              alt="College Campus"
+              className="hero-banner-photo"
+              onError={(e) => {
+                if (!e.currentTarget.dataset.fallback) {
+                  e.currentTarget.dataset.fallback = '1';
+                  e.currentTarget.src = '/hero_banner_art.jpg';
+                }
+              }}
+            />
           </div>
         </div>
 
-        {/* Total Staff */}
-        <div className="admin-kpi-card" style={{ borderTop: '3px solid #9333ea', background: 'linear-gradient(180deg, rgba(147, 51, 234, 0.04) 0%, var(--bg-card, #ffffff) 100%)' }}>
-          <div className="admin-kpi-top">
-            <span className="admin-kpi-title">Total Staff</span>
-            <div className="admin-kpi-icon" style={{ background: 'linear-gradient(135deg, #9333ea 0%, #a855f7 100%)', boxShadow: '0 3px 8px rgba(147, 51, 234, 0.22)' }}>
-              <Briefcase size={16} />
-            </div>
-          </div>
-          <div className="admin-kpi-body">
-            <p className="admin-kpi-value">{totalStaffCount}</p>
-          </div>
-          <div className="admin-kpi-footer">
-            <span className="admin-kpi-badge" style={{ background: '#f3e8ff', color: '#7e22ce' }}>
-              <TrendingUp size={11} /> Active Faculty
-            </span>
-          </div>
-        </div>
-
-        {/* Total HODs */}
-        <div className="admin-kpi-card" style={{ borderTop: '3px solid #0d9488', background: 'linear-gradient(180deg, rgba(13, 148, 136, 0.04) 0%, var(--bg-card, #ffffff) 100%)' }}>
-          <div className="admin-kpi-top">
-            <span className="admin-kpi-title">Total HODs</span>
-            <div className="admin-kpi-icon" style={{ background: 'linear-gradient(135deg, #0d9488 0%, #14b8a6 100%)', boxShadow: '0 3px 8px rgba(13, 148, 136, 0.22)' }}>
-              <GraduationCap size={16} />
-            </div>
-          </div>
-          <div className="admin-kpi-body">
-            <p className="admin-kpi-value">{totalHodsCount}</p>
-          </div>
-          <div className="admin-kpi-footer">
-            <span className="admin-kpi-badge" style={{ background: '#ccfbf1', color: '#0f766e' }}>
-              <TrendingUp size={11} /> Assigned Depts
-            </span>
-          </div>
-        </div>
-
-        {/* Departments */}
-        <div className="admin-kpi-card" onClick={() => navigate('/admin/departments')} style={{ cursor: 'pointer', borderTop: '3px solid #d97706', background: 'linear-gradient(180deg, rgba(217, 119, 6, 0.04) 0%, var(--bg-card, #ffffff) 100%)' }}>
-          <div className="admin-kpi-top">
-            <span className="admin-kpi-title">Departments</span>
-            <div className="admin-kpi-icon" style={{ background: 'linear-gradient(135deg, #d97706 0%, #f59e0b 100%)', boxShadow: '0 3px 8px rgba(217, 119, 6, 0.22)' }}>
-              <Building2 size={16} />
-            </div>
-          </div>
-          <div className="admin-kpi-body">
-            <p className="admin-kpi-value">{totalDeptsCount}</p>
-          </div>
-          <div className="admin-kpi-footer">
-            <span className="admin-kpi-badge" style={{ background: '#fef3c7', color: '#b45309' }}>
-              Active Divisions
-            </span>
-          </div>
-        </div>
-
-        {/* Total Courses */}
-        <div className="admin-kpi-card" onClick={() => navigate('/admin/academic')} style={{ cursor: 'pointer', borderTop: '3px solid #0284c7', background: 'linear-gradient(180deg, rgba(2, 132, 199, 0.04) 0%, var(--bg-card, #ffffff) 100%)' }}>
-          <div className="admin-kpi-top">
-            <span className="admin-kpi-title">Total Courses</span>
-            <div className="admin-kpi-icon" style={{ background: 'linear-gradient(135deg, #0284c7 0%, #0ea5e9 100%)', boxShadow: '0 3px 8px rgba(2, 132, 199, 0.22)' }}>
-              <BookOpen size={16} />
-            </div>
-          </div>
-          <div className="admin-kpi-body">
-            <p className="admin-kpi-value">{totalCoursesCount}</p>
-          </div>
-          <div className="admin-kpi-footer">
-            <span className="admin-kpi-badge" style={{ background: '#e0f2fe', color: '#0369a1' }}>
-              <TrendingUp size={11} /> Live Programs
-            </span>
-          </div>
-        </div>
-
-        {/* Avg Attendance */}
-        <div className="admin-kpi-card" style={{ borderTop: '3px solid #059669', background: 'linear-gradient(180deg, rgba(5, 150, 105, 0.04) 0%, var(--bg-card, #ffffff) 100%)' }}>
-          <div className="admin-kpi-top">
-            <span className="admin-kpi-title">Avg Attendance</span>
-            <div className="admin-kpi-icon" style={{ background: 'linear-gradient(135deg, #059669 0%, #10b981 100%)', boxShadow: '0 3px 8px rgba(5, 150, 105, 0.22)' }}>
-              <CalendarCheck size={16} />
-            </div>
-          </div>
-          <div className="admin-kpi-body">
-            <p className="admin-kpi-value">{averageAttendance}%</p>
-          </div>
-          <div className="admin-kpi-footer">
-            <span className="admin-kpi-badge" style={{ background: averageAttendance < 75 ? '#fee2e2' : '#d1fae5', color: averageAttendance < 75 ? '#b91c1c' : '#047857' }}>
-              <TrendingUp size={11} /> Overall Rate
-            </span>
-          </div>
-        </div>
-
-        {/* Fees Collected */}
-        <div className="admin-kpi-card" style={{ borderTop: '3px solid #10b981', background: 'linear-gradient(180deg, rgba(16, 185, 129, 0.04) 0%, var(--bg-card, #ffffff) 100%)' }}>
-          <div className="admin-kpi-top">
-            <span className="admin-kpi-title">Fees Collected</span>
-            <div className="admin-kpi-icon" style={{ background: 'linear-gradient(135deg, #047857 0%, #059669 100%)', boxShadow: '0 3px 8px rgba(5, 150, 105, 0.22)' }}>
-              <Wallet size={16} />
-            </div>
-          </div>
-          <div className="admin-kpi-body">
-            <p className="admin-kpi-value">{feesDisplay}</p>
-          </div>
-          <div className="admin-kpi-footer">
-            <span className="admin-kpi-badge" style={{ background: feesDisplay === '₹0' ? '#fee2e2' : '#d1fae5', color: feesDisplay === '₹0' ? '#b91c1c' : '#065f46' }}>
-              <TrendingUp size={11} /> Mapped Terms
-            </span>
-          </div>
-        </div>
-
-        {/* Parents Accounts */}
-        <div className="admin-kpi-card" style={{ borderTop: '3px solid #e11d48', background: 'linear-gradient(180deg, rgba(225, 29, 72, 0.04) 0%, var(--bg-card, #ffffff) 100%)' }}>
-          <div className="admin-kpi-top">
-            <span className="admin-kpi-title">Parents Accounts</span>
-            <div className="admin-kpi-icon" style={{ background: 'linear-gradient(135deg, #e11d48 0%, #f43f5e 100%)', boxShadow: '0 3px 8px rgba(225, 29, 72, 0.22)' }}>
-              <Heart size={16} />
-            </div>
-          </div>
-          <div className="admin-kpi-body">
-            <p className="admin-kpi-value">{totalParentsCount.toLocaleString()}</p>
-          </div>
-          <div className="admin-kpi-footer">
-            <span className="admin-kpi-badge" style={{ background: '#ffe4e6', color: '#be123c' }}>
-              <TrendingUp size={11} /> Active Links
-            </span>
-          </div>
-        </div>
-      </div>
-
-      {/* Corporate Placements & Campus Recruitment Drives Banner */}
-      <div className="glass-card" style={{ padding: '20px', marginBottom: '1.5rem', background: 'linear-gradient(135deg, rgba(37,99,235,0.03) 0%, rgba(22,163,74,0.03) 100%)', border: '1px solid var(--border-color, #e2e8f0)', display: 'flex', flexDirection: 'column', gap: '14px' }}>
-        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '10px' }}>
-          <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
-            <div style={{ width: 40, height: 40, borderRadius: '10px', background: 'linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%)', color: '#fff', display: 'flex', alignItems: 'center', justifyContent: 'center', boxShadow: '0 4px 10px rgba(37,99,235,0.2)' }}>
-              <Briefcase size={20} />
+        {/* Right Academic Year & College Info Card */}
+        <div className="academic-summary-card">
+          <svg className="academic-people-watermark" viewBox="0 0 80 60" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <circle cx="24" cy="20" r="8" fill="#60a5fa" />
+            <path d="M10 52 C10 38 38 38 38 52 Z" fill="#60a5fa" />
+            <circle cx="52" cy="18" r="9" fill="#3b82f6" />
+            <path d="M36 52 C36 36 68 36 68 52 Z" fill="#3b82f6" />
+          </svg>
+          <div className="academic-row">
+            <div className="academic-icon-badge" style={{ background: '#dbeafe', color: '#2563eb' }}>
+              <Calendar size={18} />
             </div>
             <div>
-              <h3 style={{ margin: 0, fontSize: '1.05rem', fontWeight: 800, color: 'var(--text-main, #0f172a)' }}>
-                Campus Recruitment Drives & Corporate Placements ({placementJobs.length})
-              </h3>
-              <p style={{ margin: '2px 0 0', fontSize: '0.78rem', color: 'var(--text-muted, #64748b)' }}>
-                Active campus hiring drives, recruitment cutoffs, CTC compensation, and institutional selection offers.
-              </p>
-            </div>
-          </div>
-
-          <button 
-            type="button" 
-            onClick={() => navigate('/admin/placement')}
-            style={{ display: 'flex', alignItems: 'center', gap: '6px', padding: '8px 16px', background: '#2563eb', color: '#ffffff', border: 'none', borderRadius: '8px', fontSize: '0.82rem', fontWeight: 700, cursor: 'pointer' }}
-          >
-            Manage Placement Cell ({placementJobs.length} Drives) →
-          </button>
-        </div>
-
-        {placementJobs.length > 0 ? (
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '12px' }}>
-            {placementJobs.slice(0, 4).map((job, idx) => (
-              <div 
-                key={job._id || job.jobId || idx}
-                onClick={() => navigate('/admin/placement')}
-                style={{
-                  background: '#ffffff',
-                  border: '1px solid var(--border-color, #e2e8f0)',
-                  borderRadius: '10px',
-                  padding: '14px',
-                  cursor: 'pointer',
-                  display: 'flex',
-                  justifyContent: 'space-between',
-                  alignItems: 'center',
-                  gap: '10px'
-                }}
-              >
-                <div>
-                  <div style={{ fontSize: '0.72rem', fontWeight: 800, color: '#15803d', background: '#dcfce7', padding: '2px 6px', borderRadius: '4px', display: 'inline-block', marginBottom: '4px' }}>
-                    {job.ctc || '4.5 LPA'}
-                  </div>
-                  <h4 style={{ margin: 0, fontSize: '0.92rem', fontWeight: 800, color: '#0f172a' }}>{job.role}</h4>
-                  <p style={{ margin: '2px 0 0', fontSize: '0.78rem', color: '#2563eb', fontWeight: 700, display: 'flex', alignItems: 'center', gap: '4px' }}>
-                    <Building size={12} /> {job.company}
-                  </p>
-                </div>
-                <ChevronRight size={18} color="#94a3b8" />
-              </div>
-            ))}
-          </div>
-        ) : (
-          <div style={{ padding: '14px', textAlign: 'center', background: 'rgba(255,255,255,0.6)', borderRadius: '8px', fontSize: '0.8rem', color: 'var(--text-muted)' }}>
-            No active campus drives scheduled yet. Click <strong>"Manage Placement Cell"</strong> to schedule corporate recruitment drives.
-          </div>
-        )}
-      </div>
-
-      {/* Real-Time Live Departments & Associated Courses Distribution */}
-      <div style={{ marginBottom: '1.5rem' }}>
-        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '0.85rem' }}>
-          <div>
-            <h3 style={{ margin: 0, fontSize: '1.1rem', fontWeight: 700, color: 'var(--text-main)', display: 'flex', alignItems: 'center', gap: '8px' }}>
-              <Building2 size={20} className="text-primary" />
-              Real-Time Academic Departments & Mapped Courses
-            </h3>
-            <p style={{ margin: '4px 0 0', fontSize: '0.8rem', color: 'var(--text-muted)' }}>
-              Dynamic live registry of active divisions and their associated curriculum offerings.
-            </p>
-          </div>
-          <button 
-            className="btn-outline"
-            onClick={() => navigate('/admin/departments')}
-            style={{ fontSize: '0.8rem', padding: '6px 14px', borderRadius: '8px' }}
-          >
-            Manage Departments
-          </button>
-        </div>
-
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))', gap: '1rem' }}>
-          {deptBreakdown.length > 0 ? (
-            deptBreakdown.map((dept) => (
-              <div 
-                key={dept.id || dept.name} 
-                className="glass-card" 
-                style={{ 
-                  padding: '1.25rem', 
-                  borderRadius: '12px',
-                  borderTop: '3px solid var(--primary)',
-                  display: 'flex',
-                  flexDirection: 'column',
-                  justifyContent: 'space-between',
-                  gap: '0.75rem'
-                }}
-              >
-                <div>
-                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: '0.5rem' }}>
-                    <div>
-                      <span style={{ fontSize: '0.7rem', fontWeight: 700, color: 'var(--primary)', background: 'rgba(99,102,241,0.1)', padding: '2px 8px', borderRadius: '12px', textTransform: 'uppercase' }}>
-                        {dept.code}
-                      </span>
-                      <h4 style={{ margin: '6px 0 2px', fontSize: '1.05rem', fontWeight: 700, color: 'var(--text-main)' }}>
-                        {dept.name}
-                      </h4>
-                      <p style={{ margin: 0, fontSize: '0.75rem', color: 'var(--text-muted)' }}>
-                        HOD: <strong>{dept.hod}</strong>
-                      </p>
-                    </div>
-                    <div style={{ textAlign: 'right' }}>
-                      <span style={{ fontSize: '1.15rem', fontWeight: 800, color: 'var(--text-main)' }}>
-                        {dept.studentsCount}
-                      </span>
-                      <p style={{ margin: 0, fontSize: '0.7rem', color: 'var(--text-muted)' }}>Students</p>
-                    </div>
-                  </div>
-
-                  {/* Associated Courses List */}
-                  <div style={{ marginTop: '0.75rem' }}>
-                    <div style={{ fontSize: '0.72rem', fontWeight: 600, color: 'var(--text-muted)', marginBottom: '0.35rem', textTransform: 'uppercase', letterSpacing: '0.03em' }}>
-                      Mapped Courses ({dept.courses.length})
-                    </div>
-                    {dept.courses.length > 0 ? (
-                      <div style={{ display: 'flex', flexWrap: 'wrap', gap: '4px' }}>
-                        {dept.courses.map((course, idx) => (
-                          <span 
-                            key={course.id || idx}
-                            style={{
-                              fontSize: '0.72rem',
-                              fontWeight: 600,
-                              padding: '3px 8px',
-                              borderRadius: '6px',
-                              background: 'var(--bg-primary)',
-                              border: '1px solid var(--border-color)',
-                              color: 'var(--text-main)'
-                            }}
-                          >
-                            {course.name || course.code}
-                          </span>
-                        ))}
-                      </div>
-                    ) : (
-                      <span style={{ fontSize: '0.75rem', color: 'var(--text-muted)', fontStyle: 'italic' }}>
-                        Primary Degree Course Active
-                      </span>
-                    )}
-                  </div>
-                </div>
-
-                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', paddingTop: '0.5rem', borderTop: '1px solid var(--border-color)', fontSize: '0.75rem', color: 'var(--text-muted)' }}>
-                  <span>Faculty: <strong>{dept.staffCount}</strong></span>
-                  <span style={{ color: '#10b981', fontWeight: 600 }}>Active Division</span>
-                </div>
-              </div>
-            ))
-          ) : (
-            <div className="glass-card" style={{ padding: '2rem', textAlign: 'center', gridColumn: '1 / -1', color: 'var(--text-muted)' }}>
-              No departments loaded. Please configure departments in the Department Management module.
-            </div>
-          )}
-        </div>
-      </div>
-
-      {/* Facilities & Operations Real-time Command Bar */}
-      <div style={{ marginBottom: '1.5rem' }}>
-        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '0.75rem' }}>
-          <h3 style={{ margin: 0, fontSize: '1.05rem', fontWeight: 700, color: 'var(--text-main)' }}>
-            Institutional Operations & Facilities Overview
-          </h3>
-          <span style={{ fontSize: '0.8rem', color: 'var(--text-muted)' }}>Live Campus Infrastructure Status</span>
-        </div>
-
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: '1rem' }}>
-          {/* Hostel Card */}
-          <div 
-            className="glass-card" 
-            style={{ padding: '1.25rem', cursor: 'pointer', borderLeft: '4px solid #4f46e5', transition: 'transform 0.2s' }}
-            onClick={() => navigate('/admin/hostel')}
-          >
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: '0.75rem' }}>
-              <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                <div style={{ width: 34, height: 34, borderRadius: '8px', background: '#e0e7ff', color: '#4f46e5', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-                  <Building size={18} />
-                </div>
-                <div>
-                  <h4 style={{ margin: 0, fontSize: '0.9rem', fontWeight: 700 }}>Hostel Operations</h4>
-                  <span style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}>Accommodations</span>
-                </div>
-              </div>
-              <ArrowRight size={16} className="text-muted" />
-            </div>
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginTop: '0.5rem' }}>
-              <div>
-                <span style={{ fontSize: '1.2rem', fontWeight: 800, color: 'var(--text-main)' }}>
-                  {students.filter(s => (s.hostelRequired || s.hostelerStatus || '').toString().toLowerCase() === 'yes' || Boolean(s.roomNumber)).length || 270} / 350
+              <div className="academic-label">Academic Year</div>
+              <div className="academic-value-row">
+                <span className="academic-value-lg">{academicYearLabel}</span>
+                <span className="status-pill-active">
+                  <CheckCircle2 size={12} /> Active
                 </span>
-                <p style={{ margin: 0, fontSize: '0.72rem', color: 'var(--text-muted)' }}>Beds Occupied</p>
               </div>
-              <span className="text-xs font-bold px-2 py-1 rounded bg-amber-50 text-amber-700 border border-amber-200">
-                {students.filter(s => ((s.hostelRequired || s.hostelerStatus || '').toString().toLowerCase() === 'yes') && !s.roomNumber).length} Pending
-              </span>
             </div>
           </div>
 
-          {/* Transport Card */}
-          <div 
-            className="glass-card" 
-            style={{ padding: '1.25rem', cursor: 'pointer', borderLeft: '4px solid #0ea5e9', transition: 'transform 0.2s' }}
-            onClick={() => navigate('/admin/transport')}
-          >
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: '0.75rem' }}>
-              <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                <div style={{ width: 34, height: 34, borderRadius: '8px', background: '#e0f2fe', color: '#0ea5e9', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-                  <Bus size={18} />
-                </div>
-                <div>
-                  <h4 style={{ margin: 0, fontSize: '0.9rem', fontWeight: 700 }}>Transport Fleet</h4>
-                  <span style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}>Bus Transit</span>
-                </div>
-              </div>
-              <ArrowRight size={16} className="text-muted" />
+          <div className="academic-row">
+            <div className="academic-icon-badge" style={{ background: '#e0e7ff', color: '#4f46e5' }}>
+              <Building2 size={18} />
             </div>
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginTop: '0.5rem' }}>
-              <div>
-                <span style={{ fontSize: '1.2rem', fontWeight: 800, color: 'var(--text-main)' }}>12 Routes</span>
-                <p style={{ margin: 0, fontSize: '0.72rem', color: 'var(--text-muted)' }}>Active Fleet</p>
-              </div>
-              <span className="text-xs font-bold px-2 py-1 rounded bg-emerald-50 text-emerald-700 border border-emerald-200">
-                100% On-Time
-              </span>
+            <div>
+              <div className="academic-label">College</div>
+              <div className="academic-value-md">{displayCollegeName}</div>
             </div>
           </div>
 
-          {/* Academic Master Card */}
-          <div 
-            className="glass-card" 
-            style={{ padding: '1.25rem', cursor: 'pointer', borderLeft: '4px solid #10b981', transition: 'transform 0.2s' }}
-            onClick={() => navigate('/admin/academic')}
-          >
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: '0.75rem' }}>
-              <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                <div style={{ width: 34, height: 34, borderRadius: '8px', background: '#dcfce7', color: '#10b981', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-                  <Layers size={18} />
-                </div>
-                <div>
-                  <h4 style={{ margin: 0, fontSize: '0.9rem', fontWeight: 700 }}>Academics & Exams</h4>
-                  <span style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}>Schedules</span>
-                </div>
-              </div>
-              <ArrowRight size={16} className="text-muted" />
+          <div className="academic-row">
+            <div className="academic-icon-badge" style={{ background: '#dcfce7', color: '#16a34a' }}>
+              <Users size={18} />
             </div>
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginTop: '0.5rem' }}>
-              <div>
-                <span style={{ fontSize: '1.2rem', fontWeight: 800, color: 'var(--text-main)' }}>{activeExamsCount} Exams</span>
-                <p style={{ margin: 0, fontSize: '0.72rem', color: 'var(--text-muted)' }}>{totalSubjectsCount} Subjects</p>
+            <div>
+              <div className="academic-label">Total Students</div>
+              <div className="academic-value-row">
+                <span className="academic-value-lg">{totalStudentsCount.toLocaleString()}</span>
+                <span className="trend-pill-up">↑ Live</span>
               </div>
-              <span className="text-xs font-bold px-2 py-1 rounded bg-indigo-50 text-indigo-700 border border-indigo-200">
-                {activeTimetablesCount} Timetables
-              </span>
-            </div>
-          </div>
-
-          {/* Fees & Collections Card */}
-          <div 
-            className="glass-card" 
-            style={{ padding: '1.25rem', cursor: 'pointer', borderLeft: '4px solid #f59e0b', transition: 'transform 0.2s' }}
-            onClick={() => navigate('/admin/fees')}
-          >
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: '0.75rem' }}>
-              <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                <div style={{ width: 34, height: 34, borderRadius: '8px', background: '#fef3c7', color: '#f59e0b', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-                  <Wallet size={18} />
-                </div>
-                <div>
-                  <h4 style={{ margin: 0, fontSize: '0.9rem', fontWeight: 700 }}>Fee Collections</h4>
-                  <span style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}>Finance Gateway</span>
-                </div>
-              </div>
-              <ArrowRight size={16} className="text-muted" />
-            </div>
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginTop: '0.5rem' }}>
-              <div>
-                <span style={{ fontSize: '1.2rem', fontWeight: 800, color: 'var(--text-main)' }}>{feesDisplay}</span>
-                <p style={{ margin: 0, fontSize: '0.72rem', color: 'var(--text-muted)' }}>Total Realized</p>
-              </div>
-              <span className="text-xs font-bold px-2 py-1 rounded bg-emerald-50 text-emerald-700 border border-emerald-200">
-                Real-Time
-              </span>
-            </div>
-          </div>
-
-          {/* Watchman & Gate Monitoring Card */}
-          <div 
-            className="glass-card" 
-            style={{ padding: '1.25rem', cursor: 'pointer', borderLeft: '4px solid #dc2626', transition: 'transform 0.2s' }}
-            onClick={() => navigate('/admin/watchman-monitoring')}
-          >
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: '0.75rem' }}>
-              <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                <div style={{ width: 34, height: 34, borderRadius: '8px', background: '#fee2e2', color: '#dc2626', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-                  <ShieldCheck size={18} />
-                </div>
-                <div>
-                  <h4 style={{ margin: 0, fontSize: '0.9rem', fontWeight: 700 }}>Watchman & Gate Security</h4>
-                  <span style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}>Gate Control & Logistics</span>
-                </div>
-              </div>
-              <ArrowRight size={16} className="text-muted" />
-            </div>
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginTop: '0.5rem' }}>
-              <div>
-                <span style={{ fontSize: '1.2rem', fontWeight: 800, color: 'var(--text-main)' }}>Active Gate Control</span>
-                <p style={{ margin: 0, fontSize: '0.72rem', color: 'var(--text-muted)' }}>Incidents, Deliveries & Passes</p>
-              </div>
-              <span className="text-xs font-bold px-2 py-1 rounded bg-rose-50 text-rose-700 border border-rose-200">
-                Live Monitoring
-              </span>
             </div>
           </div>
         </div>
       </div>
 
-      {/* Super Admin Quick Actions Panel */}
-      <div className="glass-card" style={{ padding: '1.5rem', marginBottom: '1.5rem' }}>
-        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1.25rem', flexWrap: 'wrap', gap: '0.5rem' }}>
-          <div>
-            <h3 style={{ margin: 0, fontSize: '1.1rem', fontWeight: 800, color: 'var(--text-main, #0f172a)' }}>
-              Super Admin Quick Actions
+      {/* Mockup Row 2: 4 Primary KPI Cards */}
+      <div className="kpi-mockup-grid">
+        <div
+          className="kpi-mockup-card"
+          onClick={() => navigate('/admin/students')}
+          style={{ cursor: 'pointer', '--kpi-wave': 'rgba(37, 99, 235, 0.1)', background: 'linear-gradient(135deg, #ffffff 60%, #eff6ff 100%)' }}
+        >
+          <div className="kpi-mockup-icon" style={{ background: 'linear-gradient(135deg, #2563eb 0%, #3b82f6 100%)', boxShadow: '0 4px 12px rgba(37,99,235,0.28)' }}>
+            <GraduationCap size={24} />
+          </div>
+          <div className="kpi-mockup-info">
+            <div className="kpi-mockup-label">Total Students</div>
+            <div className="kpi-mockup-value-row">
+              <span className="kpi-mockup-value">{totalStudentsCount.toLocaleString()}</span>
+              <span className="trend-pill-up">↑ Active</span>
+            </div>
+          </div>
+        </div>
+
+        <div
+          className="kpi-mockup-card"
+          onClick={() => navigate('/admin/staff')}
+          style={{ cursor: 'pointer', '--kpi-wave': 'rgba(22, 163, 74, 0.1)', background: 'linear-gradient(135deg, #ffffff 60%, #ecfdf5 100%)' }}
+        >
+          <div className="kpi-mockup-icon" style={{ background: 'linear-gradient(135deg, #16a34a 0%, #22c55e 100%)', boxShadow: '0 4px 12px rgba(22,163,74,0.28)' }}>
+            <Users size={24} />
+          </div>
+          <div className="kpi-mockup-info">
+            <div className="kpi-mockup-label">Total Staff</div>
+            <div className="kpi-mockup-value-row">
+              <span className="kpi-mockup-value">{totalStaffCount}</span>
+              <span className="trend-pill-up">↑ Faculty</span>
+            </div>
+          </div>
+        </div>
+
+        <div
+          className="kpi-mockup-card"
+          onClick={() => navigate('/admin/departments')}
+          style={{ cursor: 'pointer', '--kpi-wave': 'rgba(124, 58, 237, 0.1)', background: 'linear-gradient(135deg, #ffffff 60%, #f5f3ff 100%)' }}
+        >
+          <div className="kpi-mockup-icon" style={{ background: 'linear-gradient(135deg, #7c3aed 0%, #8b5cf6 100%)', boxShadow: '0 4px 12px rgba(124,58,237,0.28)' }}>
+            <Network size={24} />
+          </div>
+          <div className="kpi-mockup-info">
+            <div className="kpi-mockup-label">Total Departments</div>
+            <div className="kpi-mockup-value-row">
+              <span className="kpi-mockup-value">{totalDeptsCount}</span>
+              <span style={{ fontSize: '0.75rem', fontWeight: 600, color: '#7c3aed' }}>Divisions</span>
+            </div>
+          </div>
+        </div>
+
+        <div
+          className="kpi-mockup-card"
+          onClick={() => navigate('/admin/academic')}
+          style={{ cursor: 'pointer', '--kpi-wave': 'rgba(245, 158, 11, 0.12)', background: 'linear-gradient(135deg, #ffffff 60%, #fffbeb 100%)' }}
+        >
+          <div className="kpi-mockup-icon" style={{ background: 'linear-gradient(135deg, #f59e0b 0%, #fbbf24 100%)', boxShadow: '0 4px 12px rgba(245,158,11,0.28)' }}>
+            <BookOpen size={24} />
+          </div>
+          <div className="kpi-mockup-info">
+            <div className="kpi-mockup-label">Total Courses</div>
+            <div className="kpi-mockup-value-row">
+              <span className="kpi-mockup-value">{totalCoursesCount}</span>
+              <span style={{ fontSize: '0.75rem', fontWeight: 600, color: '#d97706' }}>Programs</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* Mockup Row 3: Attendance Overview Chart + Quick Access 4x2 */}
+      <div className="analytics-quick-grid">
+        <div className="mockup-panel-card">
+          <div className="mockup-panel-header" style={{ marginBottom: '0.35rem' }}>
+            <h3 className="mockup-panel-title">
+              <BarChart3 size={18} color="#2563eb" />
+              Attendance Overview
             </h3>
-            <p style={{ margin: '3px 0 0', fontSize: '0.8rem', color: 'var(--text-muted, #64748b)' }}>
-              Fast shortcuts to primary administrative portals, registrations, and system configurations.
-            </p>
+            <select
+              aria-label="Select Attendance Timeframe"
+              value={attendanceRange}
+              onChange={(e) => setAttendanceRange(e.target.value)}
+              style={{
+                padding: '5px 10px',
+                borderRadius: '8px',
+                border: '1px solid var(--border-color, #e2e8f0)',
+                background: 'var(--bg-primary, #f8fafc)',
+                fontSize: '0.76rem',
+                fontWeight: 600,
+                color: 'var(--text-main, #334155)',
+                cursor: 'pointer',
+                outline: 'none'
+              }}
+            >
+              <option value="week">This Week</option>
+              <option value="month">This Month</option>
+              <option value="overall">By Department</option>
+            </select>
           </div>
-          <span style={{ fontSize: '0.74rem', fontWeight: 700, padding: '3px 9px', borderRadius: '6px', background: '#e0e7ff', color: '#4338ca' }}>
-            6 Core Actions
-          </span>
+          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '18px', fontSize: '0.78rem', fontWeight: 600, marginBottom: '4px' }}>
+            <span style={{ display: 'inline-flex', alignItems: 'center', gap: '5px', color: 'var(--text-main)' }}>
+              <span style={{ width: 8, height: 8, borderRadius: '50%', background: '#2563eb' }} /> Students
+            </span>
+            <span style={{ display: 'inline-flex', alignItems: 'center', gap: '5px', color: 'var(--text-main)' }}>
+              <span style={{ width: 8, height: 8, borderRadius: '50%', background: '#f59e0b' }} /> Staff
+            </span>
+          </div>
+          <div style={{ width: '100%', minWidth: 0, height: 175 }}>
+            <ResponsiveContainer width="100%" height={175} minWidth={0}>
+              <AreaChart data={chartAttendanceData} margin={{ top: 22, right: 16, left: -14, bottom: 16 }}>
+                <defs>
+                  <linearGradient id="studentAttGrad" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="5%" stopColor="#2563eb" stopOpacity={0.22} />
+                    <stop offset="95%" stopColor="#2563eb" stopOpacity={0.01} />
+                  </linearGradient>
+                  <linearGradient id="staffAttGrad" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="5%" stopColor="#f59e0b" stopOpacity={0.22} />
+                    <stop offset="95%" stopColor="#f59e0b" stopOpacity={0.01} />
+                  </linearGradient>
+                </defs>
+                <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" vertical={false} />
+                <XAxis dataKey="name" tick={{ fontSize: 12, fill: '#64748b' }} axisLine={false} tickLine={false} dy={10} />
+                <YAxis domain={[0, 100]} ticks={[0, 25, 50, 75, 100]} tickFormatter={(v) => `${v}%`} tick={{ fontSize: 11, fill: '#64748b' }} axisLine={false} tickLine={false} />
+                <Tooltip formatter={(value) => `${value}%`} />
+                <Area type="linear" dataKey="students" name="Students" stroke="#2563eb" strokeWidth={2.5} fill="url(#studentAttGrad)" dot={{ r: 3.5, fill: '#2563eb' }}>
+                  <LabelList dataKey="students" position="top" offset={8} formatter={(v) => `${v}%`} style={{ fontSize: 10, fontWeight: 700, fill: '#1e3a8a' }} />
+                </Area>
+                <Area type="linear" dataKey="staff" name="Staff" stroke="#f59e0b" strokeWidth={2.2} fill="url(#staffAttGrad)" dot={{ r: 3.5, fill: '#f59e0b' }}>
+                  <LabelList dataKey="staff" position="top" offset={6} formatter={(v) => (v > 0 ? `${v}%` : '')} style={{ fontSize: 10, fontWeight: 700, fill: '#b45309' }} />
+                </Area>
+              </AreaChart>
+            </ResponsiveContainer>
+          </div>
         </div>
 
-        <div className="super-admin-quick-actions-grid">
-          {/* Enroll Student */}
-          <button 
-            type="button"
-            className="admin-quick-btn"
-            onClick={() => navigate('/admin/students')}
-            style={{ 
-              background: 'linear-gradient(135deg, rgba(79, 70, 229, 0.04) 0%, var(--bg-card, #ffffff) 100%)', 
-              borderLeft: '4px solid #4f46e5',
-              '--btn-accent': '#4f46e5'
-            }}
-          >
-            <div className="admin-quick-icon" style={{ background: 'linear-gradient(135deg, #4f46e5 0%, #6366f1 100%)', boxShadow: '0 4px 12px rgba(79, 70, 229, 0.28)' }}>
-              <Users size={22} />
-            </div>
-            <div className="admin-quick-text">
-              <h4 className="admin-quick-title">Enroll Student</h4>
-              <p className="admin-quick-desc">Admissions & Student Records</p>
-            </div>
-            <div className="admin-quick-arrow">
-              <ChevronRight size={18} />
-            </div>
-          </button>
-
-          {/* Register Staff */}
-          <button 
-            type="button"
-            className="admin-quick-btn"
-            onClick={() => navigate('/admin/staff')}
-            style={{ 
-              background: 'linear-gradient(135deg, rgba(147, 51, 234, 0.04) 0%, var(--bg-card, #ffffff) 100%)', 
-              borderLeft: '4px solid #9333ea',
-              '--btn-accent': '#9333ea'
-            }}
-          >
-            <div className="admin-quick-icon" style={{ background: 'linear-gradient(135deg, #9333ea 0%, #a855f7 100%)', boxShadow: '0 4px 12px rgba(147, 51, 234, 0.28)' }}>
-              <GraduationCap size={22} />
-            </div>
-            <div className="admin-quick-text">
-              <h4 className="admin-quick-title">Register Staff</h4>
-              <p className="admin-quick-desc">Faculty Onboarding & Roles</p>
-            </div>
-            <div className="admin-quick-arrow">
-              <ChevronRight size={18} />
-            </div>
-          </button>
-
-          {/* Register HOD */}
-          <button 
-            type="button"
-            className="admin-quick-btn"
-            onClick={() => navigate('/admin/hods')}
-            style={{ 
-              background: 'linear-gradient(135deg, rgba(13, 148, 136, 0.04) 0%, var(--bg-card, #ffffff) 100%)', 
-              borderLeft: '4px solid #0d9488',
-              '--btn-accent': '#0d9488'
-            }}
-          >
-            <div className="admin-quick-icon" style={{ background: 'linear-gradient(135deg, #0d9488 0%, #14b8a6 100%)', boxShadow: '0 4px 12px rgba(13, 148, 136, 0.28)' }}>
-              <UserPlus size={22} />
-            </div>
-            <div className="admin-quick-text">
-              <h4 className="admin-quick-title">Register HOD</h4>
-              <p className="admin-quick-desc">Department Heads & Leaders</p>
-            </div>
-            <div className="admin-quick-arrow">
-              <ChevronRight size={18} />
-            </div>
-          </button>
-
-          {/* Fee Structure */}
-          <button 
-            type="button"
-            className="admin-quick-btn"
-            onClick={() => navigate('/admin/fee-structure')}
-            style={{ 
-              background: 'linear-gradient(135deg, rgba(5, 150, 105, 0.04) 0%, var(--bg-card, #ffffff) 100%)', 
-              borderLeft: '4px solid #059669',
-              '--btn-accent': '#059669'
-            }}
-          >
-            <div className="admin-quick-icon" style={{ background: 'linear-gradient(135deg, #059669 0%, #10b981 100%)', boxShadow: '0 4px 12px rgba(5, 150, 105, 0.28)' }}>
-              <Layers size={22} />
-            </div>
-            <div className="admin-quick-text">
-              <h4 className="admin-quick-title">Fee Structure</h4>
-              <p className="admin-quick-desc">Category Fees & Installments</p>
-            </div>
-            <div className="admin-quick-arrow">
-              <ChevronRight size={18} />
-            </div>
-          </button>
-
-          {/* Publish News */}
-          <button 
-            type="button"
-            className="admin-quick-btn"
-            onClick={() => navigate('/admin/announcements')}
-            style={{ 
-              background: 'linear-gradient(135deg, rgba(217, 119, 6, 0.04) 0%, var(--bg-card, #ffffff) 100%)', 
-              borderLeft: '4px solid #d97706',
-              '--btn-accent': '#d97706'
-            }}
-          >
-            <div className="admin-quick-icon" style={{ background: 'linear-gradient(135deg, #d97706 0%, #f59e0b 100%)', boxShadow: '0 4px 12px rgba(217, 119, 6, 0.28)' }}>
-              <Megaphone size={22} />
-            </div>
-            <div className="admin-quick-text">
-              <h4 className="admin-quick-title">Publish News</h4>
-              <p className="admin-quick-desc">Campus Broadcasts & Circulars</p>
-            </div>
-            <div className="admin-quick-arrow">
-              <ChevronRight size={18} />
-            </div>
-          </button>
-
-          {/* Manage Settings */}
-          <button 
-            type="button"
-            className="admin-quick-btn"
-            onClick={() => navigate('/admin/settings')}
-            style={{ 
-              background: 'linear-gradient(135deg, rgba(225, 29, 72, 0.04) 0%, var(--bg-card, #ffffff) 100%)', 
-              borderLeft: '4px solid #e11d48',
-              '--btn-accent': '#e11d48'
-            }}
-          >
-            <div className="admin-quick-icon" style={{ background: 'linear-gradient(135deg, #e11d48 0%, #f43f5e 100%)', boxShadow: '0 4px 12px rgba(225, 29, 72, 0.28)' }}>
-              <Settings size={22} />
-            </div>
-            <div className="admin-quick-text">
-              <h4 className="admin-quick-title">Manage Settings</h4>
-              <p className="admin-quick-desc">Global Configuration & Security</p>
-            </div>
-            <div className="admin-quick-arrow">
-              <ChevronRight size={18} />
-            </div>
-          </button>
-
-          {/* Watchman Monitoring Portal */}
-          <button 
-            type="button"
-            className="admin-quick-btn"
-            onClick={() => navigate('/admin/watchman-monitoring')}
-            style={{ 
-              background: 'linear-gradient(135deg, rgba(37, 99, 235, 0.04) 0%, var(--bg-card, #ffffff) 100%)', 
-              borderLeft: '4px solid #2563eb',
-              '--btn-accent': '#2563eb'
-            }}
-          >
-            <div className="admin-quick-icon" style={{ background: 'linear-gradient(135deg, #2563eb 0%, #3b82f6 100%)', boxShadow: '0 4px 12px rgba(37, 99, 235, 0.28)' }}>
-              <ShieldCheck size={22} />
-            </div>
-            <div className="admin-quick-text">
-              <h4 className="admin-quick-title">Watchman Gate Command</h4>
-              <p className="admin-quick-desc">Real-Time Security & Movement Monitor</p>
-            </div>
-            <div className="admin-quick-arrow">
-              <ChevronRight size={18} />
-            </div>
-          </button>
+        <div id="quick-access-section" className="mockup-panel-card">
+          <div className="mockup-panel-header">
+            <h3 className="mockup-panel-title">
+              <Zap size={18} color="#f59e0b" />
+              Quick Access
+            </h3>
+            <button type="button" className="mockup-view-all" onClick={() => navigate('/admin/settings')}>
+              View All <ArrowRight size={14} />
+            </button>
+          </div>
+          <div className="quick-access-4x2">
+            {quickAccessItems.map((item, idx) => (
+              <button
+                key={idx}
+                type="button"
+                className="quick-tile-btn"
+                style={{ background: item.cardBg }}
+                onClick={() => navigate(item.path)}
+              >
+                <div className="quick-tile-icon" style={{ background: item.bg, color: item.color }}>
+                  {item.icon}
+                </div>
+                <span className="quick-tile-label">{item.label}</span>
+              </button>
+            ))}
+          </div>
         </div>
       </div>
 
-      {/* Scoped Details Rows */}
-      <div className="dashboard-grid" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(400px, 1fr))', gap: '1.5rem' }}>
-        <div className="glass-card" style={{ padding: '1.5rem' }}>
-          <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', marginBottom: '1rem' }}>
-            <div className="bg-icon-primary" style={{ padding: '8px', borderRadius: '10px', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
-              <ClipboardList size={20} />
-            </div>
-            <h3 style={{ margin: 0, fontSize: '1rem', fontWeight: 700, color: 'var(--text-main)', letterSpacing: '0.02em', textTransform: 'none' }}>Recent Global Operations Logs</h3>
+      {/* Mockup Row 4: Recent Activities + Pending Approvals + Better Education Card */}
+      <div className="bottom-insights-grid">
+        <div className="mockup-panel-card">
+          <div className="mockup-panel-header">
+            <h3 className="mockup-panel-title">
+              <Clock size={18} color="#2563eb" />
+              Recent Activities
+            </h3>
+            <button type="button" className="mockup-view-all" onClick={() => navigate('/admin/activity-logs')}>
+              View All <ArrowRight size={14} />
+            </button>
           </div>
-          <div style={{ maxHeight: '200px', overflowY: 'auto' }}>
-            <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'flex', flexDirection: 'column', gap: '0.8rem' }}>
-              {activityLogs.length > 0 ? (
-                activityLogs.slice(0, 5).map((log, i) => {
-                  const logDate = new Date(log.createdAt);
-                  const isToday = new Date().toDateString() === logDate.toDateString();
-                  let timeStr = isToday ? logDate.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) : logDate.toLocaleDateString();
-                  
-                  return (
-                    <li key={log._id || i} style={{ display: 'flex', gap: '0.75rem', fontSize: '0.82rem', paddingBottom: '0.75rem', borderBottom: '1px solid var(--border-color)', alignItems: 'center' }}>
-                      <span className="text-muted" style={{ fontWeight: 600, minWidth: '75px' }}>{timeStr}</span>
-                      <span className="badge-outline" style={{ fontSize: '0.7rem', padding: '0.1rem 0.4rem', border: '1px solid var(--primary)', borderRadius: '4px', color: 'var(--primary)' }}>{log.role || 'System'}</span>
-                      <span style={{ color: 'var(--text-main)', flex: 1 }}>{log.action}</span>
-                    </li>
-                  );
-                })
-              ) : (
-                <li style={{ padding: '1rem', textAlign: 'center', color: 'var(--text-muted)' }}>
-                  No recent activities found.
-                </li>
-              )}
-            </ul>
-          </div>
+          <ul className="activity-feed-list">
+            {activityLogs.length > 0 ? (
+              activityLogs.slice(0, 4).map((log, i) => {
+                const logDate = new Date(log.createdAt);
+                const isToday = new Date().toDateString() === logDate.toDateString();
+                const timeStr = isToday ? logDate.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) : logDate.toLocaleDateString();
+                const dotColors = ['#2563eb', '#16a34a', '#f59e0b', '#7c3aed'];
+                return (
+                  <li key={log._id || i} className="activity-feed-item">
+                    <div style={{ display: 'flex', alignItems: 'center', gap: '8px', minWidth: 0, flex: 1 }}>
+                      <span className="activity-dot" style={{ background: dotColors[i % dotColors.length] }} />
+                      <span style={{ color: 'var(--text-main)', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+                        {log.action}
+                      </span>
+                    </div>
+                    <span style={{ fontSize: '0.72rem', color: 'var(--text-muted)', flexShrink: 0 }}>{timeStr}</span>
+                  </li>
+                );
+              })
+            ) : (
+              <li style={{ padding: '1rem 0', textAlign: 'center', color: 'var(--text-muted)', fontSize: '0.82rem' }}>
+                No recent activities recorded yet.
+              </li>
+            )}
+          </ul>
         </div>
 
-        <div className="glass-card" style={{ padding: '1.5rem' }}>
-          <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', marginBottom: '1rem' }}>
-            <div className="bg-icon-primary" style={{ padding: '8px', borderRadius: '10px', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
-              <Rocket size={20} />
-            </div>
-            <h3 style={{ margin: 0, fontSize: '1rem', fontWeight: 700, color: 'var(--text-main)', letterSpacing: '0.02em', textTransform: 'none' }}>Secondary System Modules</h3>
+        <div className="mockup-panel-card">
+          <div className="mockup-panel-header">
+            <h3 className="mockup-panel-title">
+              <Bell size={18} color="#2563eb" />
+              Pending Approvals
+            </h3>
+            <button type="button" className="mockup-view-all" onClick={() => navigate('/admin/leaves')}>
+              View All <ArrowRight size={14} />
+            </button>
           </div>
-          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1rem' }}>
-            {[
-              { title: 'Fee Structure', val: 'Setup', path: '/admin/fee-structure', icon: <Layers size={16} /> },
-              { title: 'Quota Concessions', val: 'Rules', path: '/admin/quota-management', icon: <Award size={16} /> },
-              { title: 'Subjects', val: totalSubjectsCount, path: '/admin/subjects', icon: <BookOpen size={16} /> },
-              { title: 'Timetables', val: activeTimetablesCount, path: '/admin/timetable', icon: <Calendar size={16} /> },
-              { title: 'Exams', val: activeExamsCount, path: '/admin/exams', icon: <FileText size={16} /> },
-              { title: 'Leave Requests', val: leaveRequestsCount, path: '/admin/leaves', icon: <Inbox size={16} /> }
-            ].map((mod, i) => (
-              <div 
-                key={i} 
-                onClick={() => navigate(mod.path)} 
-                style={{ 
-                  padding: '1rem', 
-                  backgroundColor: 'var(--bg-primary)', 
-                  border: '1px solid var(--border-color)', 
-                  borderRadius: '10px', 
-                  cursor: 'pointer',
-                  display: 'flex',
-                  alignItems: 'center',
-                  gap: '0.75rem',
-                  transition: 'var(--transition)'
-                }}
-                className="hover-card-anim"
+          <div style={{ display: 'flex', flexDirection: 'column', gap: '0.6rem' }}>
+            {pendingApprovalItems.map((item, idx) => (
+              <div
+                key={idx}
+                className="approval-row-item"
+                onClick={() => navigate(item.path)}
               >
-                <div>{mod.icon}</div>
-                <div>
-                  <p style={{ margin: 0, fontSize: '0.8rem', color: 'var(--text-muted)' }}>{mod.title}</p>
-                  <p style={{ margin: 0, fontSize: '1.1rem', fontWeight: 700, color: 'var(--text-main)' }}>{mod.val}</p>
+                <div style={{ display: 'flex', alignItems: 'center', gap: '8px', minWidth: 0 }}>
+                  <span className="activity-dot" style={{ background: item.dotColor }} />
+                  <span style={{ fontSize: '0.82rem', fontWeight: 600, color: 'var(--text-main)' }}>{item.title}</span>
                 </div>
+                <span className="approval-pill" style={{ background: item.pillBg, color: item.pillColor }}>
+                  {item.count} pending
+                </span>
               </div>
             ))}
           </div>
+        </div>
+
+        <div className="education-quote-card">
+          <h3 className="education-quote-title">
+            Together for a<br />Better Education
+          </h3>
+          <svg viewBox="0 0 280 112" preserveAspectRatio="none" fill="none" xmlns="http://www.w3.org/2000/svg" style={{ width: '100%', height: '106px', display: 'block', marginTop: '-16px' }} aria-hidden="true">
+            <defs>
+              <linearGradient id="gradBlue1" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stopColor="#1d4ed8" />
+                <stop offset="100%" stopColor="#081d45" />
+              </linearGradient>
+              <linearGradient id="goldSwoosh" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stopColor="#fbbf24" />
+                <stop offset="100%" stopColor="#f59e0b" />
+              </linearGradient>
+            </defs>
+
+            {/* Pointed gold swoosh under title */}
+            <path d="M26 44 Q92 16 164 6 Q116 20 28 48 Z" fill="url(#goldSwoosh)" />
+
+            {/* Left Graduate Silhouette */}
+            <g fill="url(#gradBlue1)">
+              <circle cx="96" cy="60" r="7.5" />
+              <polygon points="96,44 111,50 96,55 81,50" />
+              <line x1="83" y1="51" x2="83" y2="61" stroke="#0f2c5c" strokeWidth="1.4" />
+              <polygon points="71,54 81,51 75,61 65,58" opacity="0.9" />
+              <path d="M78 112 L84 71 Q96 67 108 71 L114 112 Z" />
+              <path d="M105 74 L118 51 L122 53 L109 78 Z" />
+              <rect x="118" y="40" width="3.2" height="14" rx="1" transform="rotate(14 118 40)" />
+            </g>
+
+            {/* Center Graduate Silhouette */}
+            <g fill="#2563eb" opacity="0.92">
+              <circle cx="132" cy="67" r="6.5" />
+              <polygon points="132,54 144,59 132,63 120,59" />
+              <path d="M118 112 L123 76 Q132 73 141 76 L146 112 Z" />
+              <path d="M139 79 L151 57 L154 59 L143 82 Z" />
+              <rect x="150" y="47" width="2.6" height="12" rx="1" transform="rotate(18 150 47)" />
+            </g>
+
+            {/* Foreground Right Graduate Silhouette */}
+            <g fill="url(#gradBlue1)">
+              <circle cx="192" cy="48" r="10" />
+              <polygon points="192,27 214,35 192,43 170,35" />
+              <line x1="174" y1="36" x2="174" y2="51" stroke="#081d45" strokeWidth="1.8" />
+              <line x1="210" y1="36" x2="210" y2="49" stroke="#081d45" strokeWidth="1.8" />
+              <path d="M160 112 L172 64 Q192 58 212 64 L224 112 Z" />
+              {/* Raised arm holding diploma */}
+              <path d="M208 68 L238 36 L245 42 L214 78 Z" />
+              <path d="M238 28 L246 16 L250 19 L242 31 Z" fill="#081d45" />
+              <polygon points="229,14 241,28 238,31 226,17" fill="#1e3a8a" />
+            </g>
+
+            {/* Flush Bottom Gold & Navy Waves */}
+            <path d="M0 78 Q52 106 135 112 L0 112 Z" fill="url(#goldSwoosh)" />
+            <path d="M0 89 Q55 109 135 112 L0 112 Z" fill="#071b3f" />
+            <path d="M280 82 Q232 104 168 112 L280 112 Z" fill="url(#goldSwoosh)" />
+            <path d="M280 92 Q235 108 168 112 L280 112 Z" fill="#071b3f" />
+          </svg>
         </div>
       </div>
     </div>
