@@ -487,7 +487,7 @@ export default function StaffSettings() {
                     </label>
                     <div className="staff-notif-content">
                       <div className="staff-notif-title">
-                        <Icon size={14} color="#3730a5" />
+                        <Icon size={14} color="#102F5E" />
                         <span>{title}</span>
                       </div>
                       <div className="staff-notif-desc">{desc}</div>

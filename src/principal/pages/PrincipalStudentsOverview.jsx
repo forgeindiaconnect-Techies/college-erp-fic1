@@ -209,7 +209,7 @@ export default function PrincipalStudentsOverview() {
       <div className="principal-kpi-grid">
         {[
           { label: 'Total Enrolled Students', value: studentList.length, icon: <GraduationCap size={20} />, bgTint: 'rgba(16, 185, 129, 0.1)', iconColor: '#10b981', sub: 'Across all departments' },
-          { label: 'Overall Attendance Rate', value: `${avgAttendance}%`, icon: <TrendingUp size={20} />, bgTint: 'rgba(59, 130, 246, 0.1)', iconColor: '#3b82f6', sub: 'Institution average' },
+          { label: 'Overall Attendance Rate', value: `${avgAttendance}%`, icon: <TrendingUp size={20} />, bgTint: 'rgba(16, 47, 94, 0.1)', iconColor: '#163B75', sub: 'Institution average' },
           { label: 'Average CGPA Benchmark', value: avgCGPA, icon: <Star size={20} />, bgTint: 'rgba(245, 158, 11, 0.1)', iconColor: '#f59e0b', sub: 'Out of 10.0 scale' },
           { label: 'Critical Attendance (<75%)', value: studentList.filter(s => s.attendance < 75).length, icon: <AlertCircle size={20} />, bgTint: 'rgba(239, 68, 68, 0.1)', iconColor: '#ef4444', sub: 'Needs counseling' }
         ].map((s, i) => (
@@ -376,8 +376,8 @@ export default function PrincipalStudentsOverview() {
 
                       <td style={{ padding: '12px 14px' }}>
                         <span style={{ 
-                          background: s.cgpa >= 8.5 ? 'rgba(16, 185, 129, 0.12)' : s.cgpa >= 7.0 ? 'rgba(59, 130, 246, 0.12)' : 'rgba(239, 68, 68, 0.12)', 
-                          color: s.cgpa >= 8.5 ? '#10b981' : s.cgpa >= 7.0 ? '#3b82f6' : '#ef4444', 
+                          background: s.cgpa >= 8.5 ? 'rgba(16, 185, 129, 0.12)' : s.cgpa >= 7.0 ? 'rgba(16, 47, 94, 0.12)' : 'rgba(239, 68, 68, 0.12)', 
+                          color: s.cgpa >= 8.5 ? '#10b981' : s.cgpa >= 7.0 ? '#163B75' : '#ef4444', 
                           padding: '3px 8px', 
                           borderRadius: 6, 
                           fontSize: '0.78rem', 

@@ -57,6 +57,7 @@ import LibraryNoDueCertificateModal from '../../components/LibraryNoDueCertifica
 import EmployeeAttendanceCard from '../../components/common/EmployeeAttendanceCard';
 import AddBookModal from './AddBookModal';
 import BookCopiesModal from './BookCopiesModal';
+import { RoleHeroSection } from '../../components/common/RoleDashboardUI';
 
 // Default Fallback Categories if no courses exist yet
 const FALLBACK_CATEGORIES = ['Computer Science', 'Information Technology', 'Mechanical Engineering', 'Electronics & Communication', 'Electrical Engineering', 'Civil Engineering', 'Mathematics', 'Physics', 'Chemistry', 'Management Studies'];
@@ -1704,7 +1705,7 @@ const LibraryManagement = ({ defaultTab = 'Dashboard' }) => {
         <div style="display:flex;gap:12px;margin-bottom:16px;">
           <div style="flex:1;padding:10px;border:1px solid #cbd5e1;border-radius:6px;background:#f8fafc;text-align:center;">
             <div style="font-size:11px;color:#64748b;font-weight:600;text-transform:uppercase;">Books Issued</div>
-            <div style="font-size:20px;font-weight:800;color:#2563eb;">${weeklyIssuedList.length}</div>
+            <div style="font-size:20px;font-weight:800;color:#0B2348;">${weeklyIssuedList.length}</div>
           </div>
           <div style="flex:1;padding:10px;border:1px solid #cbd5e1;border-radius:6px;background:#f8fafc;text-align:center;">
             <div style="font-size:11px;color:#64748b;font-weight:600;text-transform:uppercase;">Books Returned</div>
@@ -1751,7 +1752,7 @@ const LibraryManagement = ({ defaultTab = 'Dashboard' }) => {
         <div style="display:flex;gap:12px;margin-bottom:16px;">
           <div style="flex:1;padding:10px;border:1px solid #cbd5e1;border-radius:6px;background:#f8fafc;text-align:center;">
             <div style="font-size:11px;color:#64748b;font-weight:600;text-transform:uppercase;">Month Issues</div>
-            <div style="font-size:20px;font-weight:800;color:#2563eb;">${monthlyIssuedList.length}</div>
+            <div style="font-size:20px;font-weight:800;color:#0B2348;">${monthlyIssuedList.length}</div>
           </div>
           <div style="flex:1;padding:10px;border:1px solid #cbd5e1;border-radius:6px;background:#f8fafc;text-align:center;">
             <div style="font-size:11px;color:#64748b;font-weight:600;text-transform:uppercase;">Month Returns</div>
@@ -1869,7 +1870,7 @@ const LibraryManagement = ({ defaultTab = 'Dashboard' }) => {
           <td style="padding:6px 8px;border:1px solid #e2e8f0;text-align:center;">${d.catalogedTitles}</td>
           <td style="padding:6px 8px;border:1px solid #e2e8f0;text-align:center;">${d.catalogedCopies}</td>
           <td style="padding:6px 8px;border:1px solid #e2e8f0;text-align:center;font-weight:bold;">${d.totalIssues}</td>
-          <td style="padding:6px 8px;border:1px solid #e2e8f0;text-align:center;font-weight:bold;color:#2563eb;">${d.activeLoans}</td>
+          <td style="padding:6px 8px;border:1px solid #e2e8f0;text-align:center;font-weight:bold;color:#0B2348;">${d.activeLoans}</td>
           <td style="padding:6px 8px;border:1px solid #e2e8f0;text-align:center;font-weight:bold;color:#e11d48;">${d.overdueCount}</td>
           <td style="padding:6px 8px;border:1px solid #e2e8f0;text-align:right;">₹${d.totalFines}</td>
           <td style="padding:6px 8px;border:1px solid #e2e8f0;text-align:right;font-weight:bold;">${d.utilizationRate}%</td>
@@ -1988,6 +1989,24 @@ const LibraryManagement = ({ defaultTab = 'Dashboard' }) => {
 
   return (
     <div className="library-page animate-fade-in">
+      {activeTab === 'Dashboard' && (
+        <div style={{ marginBottom: '1.25rem' }}>
+          <RoleHeroSection
+            title="Central Library"
+            highlight="Operations Hub"
+            subtitle="Real-time catalog inventory, active circulation desk, overdue tracking, and fine management."
+            ctaLabel="Issue Book"
+            onCta={() => handleOpenIssueModal()}
+            ctaIcon={<BookDown size={16} />}
+            summaryRows={[
+              { icon: <BookOpen size={18} />, iconBg: '#dbeafe', iconColor: '#2563eb', label: 'Catalog Titles', value: String(books?.length ?? 0), pillText: 'Active' },
+              { icon: <ArrowRightLeft size={18} />, iconBg: '#e0e7ff', iconColor: '#4f46e5', label: 'Active Loans', value: String((issues || []).filter(i => i.status === 'Issued' || i.status === 'Overdue').length) },
+              { icon: <AlertTriangle size={18} />, iconBg: '#fee2e2', iconColor: '#dc2626', label: 'Overdue Books', value: String((issues || []).filter(i => i.status === 'Overdue').length), pillText: 'Live', pillTone: 'trend' },
+            ]}
+          />
+        </div>
+      )}
+
       {/* Header */}
       <div className="lib-header" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', width: '100%', paddingBottom: '0.85rem', marginBottom: '1.25rem', borderBottom: '1px solid var(--border-color, #e2e8f0)', flexWrap: 'wrap', gap: '1rem' }}>
         <div style={{ display: 'flex', flexDirection: 'column', gap: '0.25rem', maxWidth: '700px' }}>
@@ -2009,7 +2028,7 @@ const LibraryManagement = ({ defaultTab = 'Dashboard' }) => {
               <span className="erp-live-pulse-dot"></span>
               <span>Live ERP Catalog Synced</span>
             </div>
-            {false && <span style={{ fontSize: '0.75rem', fontWeight: 700, padding: '0.2rem 0.6rem', borderRadius: '9999px', background: 'rgba(79, 70, 229, 0.1)', color: '#4F46E5', border: '1px solid rgba(79, 70, 229, 0.2)' }}>
+            {false && <span style={{ fontSize: '0.75rem', fontWeight: 700, padding: '0.2rem 0.6rem', borderRadius: '9999px', background: 'rgba(11, 35, 72, 0.1)', color: '#0B2348', border: '1px solid rgba(11, 35, 72, 0.2)' }}>
               {activeTab}
             </span>}
           </div>
@@ -2042,7 +2061,7 @@ const LibraryManagement = ({ defaultTab = 'Dashboard' }) => {
             <ArrowRightLeft size={15} /> Process Return
           </button>
           <button 
-            className="btn-secondary flex items-center gap-1.5 text-xs py-2 px-3.5 border-primary/30 text-primary"
+            className="btn-secondary flex items-center gap-1.5 text-xs py-2 px-3.5"
             onClick={() => {
               const initialDept = realDeptNames[0] || 'Computer Science and Engineering';
               const availableCourses = getCoursesForDepartment(initialDept);
@@ -2482,7 +2501,7 @@ const LibraryManagement = ({ defaultTab = 'Dashboard' }) => {
                     className="lib-shortcut-btn group"
                   >
                     <div className="flex items-center gap-2.5">
-                      <div className="w-8 h-8 rounded-lg bg-blue-500/10 text-blue-600 flex items-center justify-center shrink-0">
+                      <div className="w-8 h-8 rounded-lg bg-slate-800/10 text-blue-600 flex items-center justify-center shrink-0">
                         <BookDown size={16} />
                       </div>
                       <div>
@@ -2910,7 +2929,7 @@ const LibraryManagement = ({ defaultTab = 'Dashboard' }) => {
                                   copy.status === 'Available'
                                     ? 'bg-emerald-500/10 text-emerald-600'
                                     : copy.status === 'Issued'
-                                    ? 'bg-blue-500/10 text-blue-600'
+                                    ? 'bg-slate-800/10 text-blue-600'
                                     : copy.status === 'Reserved'
                                     ? 'bg-amber-500/10 text-amber-600'
                                     : 'bg-rose-500/10 text-rose-600'
@@ -3638,7 +3657,7 @@ const LibraryManagement = ({ defaultTab = 'Dashboard' }) => {
                   </p>
                   <p className="text-[11px] text-indigo-600/80 dark:text-indigo-400/70 mt-1 font-medium">Cumulative student submissions</p>
                 </div>
-                <div className="w-11 h-11 rounded-xl bg-indigo-500/10 dark:bg-indigo-400/10 border border-indigo-500/20 flex items-center justify-center text-indigo-600 dark:text-indigo-400 shadow-inner" style={{ width: '44px', height: '44px', borderRadius: '12px', background: '#e0e7ff', color: '#4f46e5', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
+                <div className="w-11 h-11 rounded-xl bg-indigo-500/10 dark:bg-indigo-400/10 border border-indigo-500/20 flex items-center justify-center text-indigo-600 dark:text-indigo-400 shadow-inner" style={{ width: '44px', height: '44px', borderRadius: '12px', background: '#e0e7ff', color: '#0B2348', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
                   <ArrowRightLeft size={22} />
                 </div>
               </div>
@@ -4312,7 +4331,7 @@ const LibraryManagement = ({ defaultTab = 'Dashboard' }) => {
                 <p className="text-2xl font-extrabold text-blue-900 dark:text-blue-200 mt-0.5">{reservations.length}</p>
                 <p className="text-[11px] text-blue-600/80 dark:text-blue-400/70 mt-0.5 font-medium">All student hold submissions</p>
               </div>
-              <div className="w-11 h-11 shrink-0 rounded-xl bg-blue-500/10 dark:bg-blue-400/10 border border-blue-500/20 flex items-center justify-center text-blue-600 dark:text-blue-400 shadow-inner">
+              <div className="w-11 h-11 shrink-0 rounded-xl bg-slate-800/10 dark:bg-blue-400/10 border border-blue-500/20 flex items-center justify-center text-blue-600 dark:text-blue-400 shadow-inner">
                 <Bookmark size={20} />
               </div>
             </div>
@@ -4480,7 +4499,7 @@ const LibraryManagement = ({ defaultTab = 'Dashboard' }) => {
                       return (
                         <tr key={res._id} className="hover:bg-slate-50/70 dark:hover:bg-slate-800/40 transition-colors">
                           <td>
-                            <span className="font-mono text-xs font-bold px-2 py-0.5 rounded bg-blue-500/10 text-blue-600 border border-blue-500/20">
+                            <span className="font-mono text-xs font-bold px-2 py-0.5 rounded bg-slate-800/10 text-blue-600 border border-blue-500/20">
                               REQ-{(res._id || '').slice(-6).toUpperCase()}
                             </span>
                           </td>
@@ -4616,7 +4635,7 @@ const LibraryManagement = ({ defaultTab = 'Dashboard' }) => {
               onClick={() => setActiveMemberSubTab('staff')}
               className={`px-4 py-2 rounded-xl text-xs font-bold transition flex items-center gap-2 ${
                 activeMemberSubTab === 'staff'
-                  ? 'bg-blue-600 text-white shadow-glow'
+                  ? 'bg-slate-900 text-white shadow-glow'
                   : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200'
               }`}
             >
@@ -4711,7 +4730,7 @@ const LibraryManagement = ({ defaultTab = 'Dashboard' }) => {
                                 ...(student.role === 'HOD'
                                   ? { background: '#f3e8ff', color: '#7e22ce', border: '1px solid #d8b4fe' }
                                   : student.role === 'Staff'
-                                  ? { background: '#dbeafe', color: '#1d4ed8', border: '1px solid #93c5fd' }
+                                  ? { background: '#dbeafe', color: '#102F5E', border: '1px solid #93c5fd' }
                                   : { background: '#dcfce7', color: '#15803d', border: '1px solid #86efac' })
                               }}
                             >

@@ -55,11 +55,11 @@ const Scholarships = () => {
   <title>Scholarship Certificate - ${cert.studentName}</title>
   <style>
     body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; margin: 0; padding: 40px 20px; background: #fff; color: #0f172a; }
-    .cert-card { max-width: 620px; margin: 0 auto; border: 2px solid #6366f1; padding: 36px; border-radius: 16px; text-align: center; }
+    .cert-card { max-width: 620px; margin: 0 auto; border: 2px solid #163B75; padding: 36px; border-radius: 16px; text-align: center; }
     .header { border-bottom: 2px double #cbd5e1; padding-bottom: 16px; margin-bottom: 18px; }
     .title { font-size: 24px; font-weight: 900; margin: 0; }
     .sub { font-size: 13px; color: #64748b; margin-top: 4px; }
-    .badge { display: inline-block; margin-top: 10px; padding: 6px 16px; border-radius: 20px; background: #eef2ff; color: #4f46e5; font-weight: bold; font-size: 14px; }
+    .badge { display: inline-block; margin-top: 10px; padding: 6px 16px; border-radius: 20px; background: #eef2ff; color: #0B2348; font-weight: bold; font-size: 14px; }
     .body { font-size: 15px; line-height: 1.6; color: #334155; margin: 20px 0; }
     .student-name { font-size: 22px; font-weight: 900; color: #0f172a; margin: 8px 0; }
     .highlight-box { margin: 16px 0; padding: 14px; background: #f8fafc; border-radius: 10px; border: 1px solid #e2e8f0; }
@@ -259,7 +259,7 @@ const Scholarships = () => {
       <div className="mb-6 flex justify-between items-center flex-wrap gap-4">
         <div>
           <div className="flex items-center gap-3">
-            <div style={{ width: '42px', height: '42px', borderRadius: '12px', background: 'rgba(99,102,241,0.12)', color: '#6366f1', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+            <div style={{ width: '42px', height: '42px', borderRadius: '12px', background: 'rgba(11, 35, 72,0.12)', color: '#163B75', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
               <Award size={24} />
             </div>
             <div>
@@ -302,14 +302,14 @@ const Scholarships = () => {
               alignItems: 'center',
               gap: '6px',
               padding: '9px 16px',
-              background: 'linear-gradient(135deg, #4f46e5, #7c3aed)',
+              background: 'linear-gradient(135deg, #0B2348, #7c3aed)',
               color: '#ffffff',
               fontWeight: 700,
               borderRadius: '8px',
               border: 'none',
               cursor: 'pointer',
               fontSize: '0.85rem',
-              boxShadow: '0 2px 8px rgba(79, 70, 229, 0.35)'
+              boxShadow: '0 2px 8px rgba(11, 35, 72, 0.35)'
             }}
           >
             <Plus size={16} /> Grant Scholarship
@@ -320,14 +320,14 @@ const Scholarships = () => {
       {/* 4-Card Executive KPI Metrics Row */}
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: '16px', marginBottom: '22px' }}>
         
-        <div className="glass-card" style={{ padding: '18px 20px', borderLeft: '4px solid #6366f1' }}>
+        <div className="glass-card" style={{ padding: '18px 20px', borderLeft: '4px solid #163B75' }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
             <span style={{ fontSize: '0.8rem', fontWeight: 700, color: 'var(--text-muted)', textTransform: 'uppercase' }}>Active Scholars</span>
-            <div style={{ width: '32px', height: '32px', borderRadius: '8px', background: 'rgba(99,102,241,0.12)', color: '#6366f1', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+            <div style={{ width: '32px', height: '32px', borderRadius: '8px', background: 'rgba(11, 35, 72,0.12)', color: '#163B75', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
               <Users size={17} />
             </div>
           </div>
-          <div style={{ fontSize: '1.6rem', fontWeight: 900, color: '#6366f1', marginTop: '6px' }}>
+          <div style={{ fontSize: '1.6rem', fontWeight: 900, color: '#163B75', marginTop: '6px' }}>
             {totalBeneficiaries} Students
           </div>
           <div style={{ fontSize: '0.75rem', color: 'var(--text-muted)', marginTop: '4px' }}>
@@ -407,7 +407,7 @@ const Scholarships = () => {
               placeholder="Search scholar by name, roll no, or Award ID..." 
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              className="w-full bg-[var(--bg-primary)] border border-[var(--border-color)] text-[var(--text-main)] rounded-lg pl-10 pr-4 py-2 text-sm outline-none focus:border-[#6366F1]"
+              className="w-full bg-[var(--bg-primary)] border border-[var(--border-color)] text-[var(--text-main)] rounded-lg pl-10 pr-4 py-2 text-sm outline-none focus:border-[#163B75]"
             />
             {search && (
               <button onClick={() => setSearch('')} className="absolute right-3 top-1/2 -translate-y-1/2 text-[var(--text-muted)] hover:text-[var(--text-main)]">
@@ -469,7 +469,7 @@ const Scholarships = () => {
                 <tr>
                   <td colSpan={8} className="p-12 text-center text-[var(--text-muted)]">
                     <div className="flex flex-col items-center justify-center gap-2">
-                      <GraduationCap size={36} className="text-[#6366f1]" />
+                      <GraduationCap size={36} className="text-[#163B75]" />
                       <div className="font-bold text-base text-[var(--text-main)]">No Scholarship Records Found</div>
                       <div className="text-xs">Adjust search filters or grant a new financial aid award to an enrolled student.</div>
                     </div>
@@ -479,7 +479,7 @@ const Scholarships = () => {
                 filteredScholars.map((s, idx) => (
                   <tr key={s.id || idx} className="border-b border-[var(--border-color)] last:border-0 hover:bg-[var(--bg-secondary)] transition-colors">
                     {/* Award ID */}
-                    <td className="p-4 font-mono font-bold text-[#6366f1]">
+                    <td className="p-4 font-mono font-bold text-[#163B75]">
                       <div className="flex items-center gap-1.5">
                         <Award size={14} />
                         <span>{s.id}</span>
@@ -489,7 +489,7 @@ const Scholarships = () => {
                     {/* Student Info */}
                     <td className="p-4">
                       <div className="flex items-center gap-3">
-                        <div style={{ width: '36px', height: '36px', borderRadius: '10px', background: 'rgba(99,102,241,0.12)', color: '#6366f1', display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: 800, fontSize: '0.9rem' }}>
+                        <div style={{ width: '36px', height: '36px', borderRadius: '10px', background: 'rgba(11, 35, 72,0.12)', color: '#163B75', display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: 800, fontSize: '0.9rem' }}>
                           {(s.studentName || 'S').charAt(0).toUpperCase()}
                         </div>
                         <div>
@@ -509,7 +509,7 @@ const Scholarships = () => {
 
                     {/* Grant Scheme */}
                     <td className="p-4">
-                      <span style={{ fontSize: '0.78rem', fontWeight: 700, padding: '3px 10px', borderRadius: '6px', background: 'rgba(99,102,241,0.1)', color: '#6366f1', display: 'inline-block' }}>
+                      <span style={{ fontSize: '0.78rem', fontWeight: 700, padding: '3px 10px', borderRadius: '6px', background: 'rgba(11, 35, 72,0.1)', color: '#163B75', display: 'inline-block' }}>
                         🎓 {s.type}
                       </span>
                     </td>
@@ -546,7 +546,7 @@ const Scholarships = () => {
                         <button
                           type="button"
                           onClick={() => setViewCertModal(s)}
-                          className="px-2.5 py-1 bg-[var(--bg-primary)] border border-[var(--border-color)] hover:border-[#6366f1] text-[var(--text-main)] hover:text-[#6366f1] text-xs font-bold rounded transition-colors flex items-center gap-1"
+                          className="px-2.5 py-1 bg-[var(--bg-primary)] border border-[var(--border-color)] hover:border-[#163B75] text-[var(--text-main)] hover:text-[#163B75] text-xs font-bold rounded transition-colors flex items-center gap-1"
                           title="View Official Certificate"
                         >
                           <FileText size={12} /> Certificate
@@ -572,7 +572,7 @@ const Scholarships = () => {
         <div className="scholarships-mobile-cards">
           {filteredScholars.length === 0 ? (
             <div className="p-8 text-center text-[var(--text-muted)] bg-[var(--bg-secondary)] rounded-xl border border-[var(--border-color)]">
-              <GraduationCap size={32} className="text-[#6366f1] mx-auto mb-2" />
+              <GraduationCap size={32} className="text-[#163B75] mx-auto mb-2" />
               <div className="font-bold text-sm text-[var(--text-main)]">No Scholarship Records Found</div>
               <div className="text-xs mt-1">Adjust search filters or grant a new financial aid award.</div>
             </div>
@@ -592,7 +592,7 @@ const Scholarships = () => {
                 }}
               >
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                  <div style={{ display: 'flex', alignItems: 'center', gap: '6px', fontWeight: 800, color: '#6366f1', fontSize: '0.82rem', fontFamily: 'monospace' }}>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '6px', fontWeight: 800, color: '#163B75', fontSize: '0.82rem', fontFamily: 'monospace' }}>
                     <Award size={14} />
                     <span>{s.id}</span>
                   </div>
@@ -602,7 +602,7 @@ const Scholarships = () => {
                 </div>
 
                 <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-                  <div style={{ width: '36px', height: '36px', borderRadius: '10px', background: 'rgba(99,102,241,0.12)', color: '#6366f1', display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: 800, fontSize: '0.9rem', flexShrink: 0 }}>
+                  <div style={{ width: '36px', height: '36px', borderRadius: '10px', background: 'rgba(11, 35, 72,0.12)', color: '#163B75', display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: 800, fontSize: '0.9rem', flexShrink: 0 }}>
                     {(s.studentName || 'S').charAt(0).toUpperCase()}
                   </div>
                   <div>
@@ -616,7 +616,7 @@ const Scholarships = () => {
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', background: 'var(--bg-secondary, #f8fafc)', padding: '8px 10px', borderRadius: '8px', border: '1px solid var(--border-color, #f1f5f9)' }}>
                   <div>
                     <div style={{ fontSize: '0.68rem', color: 'var(--text-muted)', textTransform: 'uppercase', fontWeight: 700 }}>Scheme</div>
-                    <div style={{ fontSize: '0.8rem', fontWeight: 700, color: '#6366f1' }}>🎓 {s.type}</div>
+                    <div style={{ fontSize: '0.8rem', fontWeight: 700, color: '#163B75' }}>🎓 {s.type}</div>
                   </div>
                   <div style={{ textAlign: 'right' }}>
                     <div style={{ fontSize: '0.68rem', color: 'var(--text-muted)', textTransform: 'uppercase', fontWeight: 700 }}>Waiver Concession</div>
@@ -677,7 +677,7 @@ const Scholarships = () => {
           >
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '18px', borderBottom: '1px solid var(--border-color)', paddingBottom: '12px' }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-                <div style={{ width: '38px', height: '38px', borderRadius: '10px', background: 'rgba(99,102,241,0.15)', color: '#6366f1', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                <div style={{ width: '38px', height: '38px', borderRadius: '10px', background: 'rgba(11, 35, 72,0.15)', color: '#163B75', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
                   <Award size={20} />
                 </div>
                 <div>
@@ -713,14 +713,14 @@ const Scholarships = () => {
                         key={s.id || idx}
                         onClick={() => selectSuggestion(s)}
                         style={{ padding: '8px 12px', cursor: 'pointer', borderBottom: idx < suggestions.length - 1 ? '1px solid var(--border-color)' : 'none', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}
-                        onMouseEnter={e => e.currentTarget.style.background = 'rgba(99,102,241,0.1)'}
+                        onMouseEnter={e => e.currentTarget.style.background = 'rgba(11, 35, 72,0.1)'}
                         onMouseLeave={e => e.currentTarget.style.background = 'transparent'}
                       >
                         <div>
                           <div style={{ fontWeight: 700, fontSize: '0.85rem', color: 'var(--text-main)' }}>{s.name}</div>
                           <div style={{ fontSize: '0.72rem', color: 'var(--text-muted)' }}>ID: {s.id || s.admissionNumber} · {s.dept || s.department}</div>
                         </div>
-                        <span style={{ fontSize: '0.75rem', color: '#6366f1', fontWeight: 700 }}>Select →</span>
+                        <span style={{ fontSize: '0.75rem', color: '#163B75', fontWeight: 700 }}>Select →</span>
                       </div>
                     ))}
                   </div>
@@ -791,7 +791,7 @@ const Scholarships = () => {
                   </div>
                   <div style={{ display: 'flex', justifyContent: 'space-between', borderTop: '1px solid var(--border-color)', paddingTop: '4px', marginTop: '4px' }}>
                     <span style={{ fontWeight: 800, color: 'var(--text-main)' }}>Net Student Payable:</span>
-                    <span style={{ fontWeight: 900, color: '#3b82f6', fontSize: '0.95rem' }}>₹{Math.max(0, Math.round(Number(foundStudent.totalFee || 45000) * (1 - (form.amount === '100%' ? 1 : form.amount === '75%' ? 0.75 : form.amount === '50%' ? 0.5 : 0.25)))).toLocaleString()}</span>
+                    <span style={{ fontWeight: 900, color: '#163B75', fontSize: '0.95rem' }}>₹{Math.max(0, Math.round(Number(foundStudent.totalFee || 45000) * (1 - (form.amount === '100%' ? 1 : form.amount === '75%' ? 0.75 : form.amount === '50%' ? 0.5 : 0.25)))).toLocaleString()}</span>
                   </div>
                 </div>
               )}
@@ -808,7 +808,7 @@ const Scholarships = () => {
                 <button
                   type="submit"
                   disabled={!foundStudent}
-                  style={{ padding: '9px 22px', borderRadius: '8px', border: 'none', background: foundStudent ? 'linear-gradient(to right, #6366f1, #4f46e5)' : 'var(--border-color)', color: foundStudent ? '#ffffff' : 'var(--text-muted)', fontWeight: 800, cursor: foundStudent ? 'pointer' : 'not-allowed', fontSize: '0.9rem', display: 'flex', alignItems: 'center', gap: '6px', boxShadow: foundStudent ? '0 4px 14px rgba(99,102,241,0.3)' : 'none' }}
+                  style={{ padding: '9px 22px', borderRadius: '8px', border: 'none', background: foundStudent ? 'linear-gradient(to right, #163B75, #0B2348)' : 'var(--border-color)', color: foundStudent ? '#ffffff' : 'var(--text-muted)', fontWeight: 800, cursor: foundStudent ? 'pointer' : 'not-allowed', fontSize: '0.9rem', display: 'flex', alignItems: 'center', gap: '6px', boxShadow: foundStudent ? '0 4px 14px rgba(11, 35, 72,0.3)' : 'none' }}
                 >
                   <CheckCircle2 size={16} /> Grant & Issue Award
                 </button>
@@ -828,7 +828,7 @@ const Scholarships = () => {
         >
           <div 
             className="glass-card"
-            style={{ width: '100%', maxWidth: '580px', padding: '32px', borderRadius: '16px', background: '#ffffff', color: '#1e293b', boxShadow: '0 25px 50px rgba(0,0,0,0.35)', border: '2px solid #6366f1' }}
+            style={{ width: '100%', maxWidth: '580px', padding: '32px', borderRadius: '16px', background: '#ffffff', color: '#1e293b', boxShadow: '0 25px 50px rgba(0,0,0,0.35)', border: '2px solid #163B75' }}
             onClick={e => e.stopPropagation()}
           >
             {/* Certificate Header */}
@@ -844,7 +844,7 @@ const Scholarships = () => {
               <div style={{ fontSize: '0.8rem', color: '#64748b', marginTop: '2px' }}>
                 VANIYAMBADI, TAMIL NADU · FINANCIAL AID & SCHOLARSHIPS BOARD
               </div>
-              <div style={{ display: 'inline-block', marginTop: '10px', padding: '4px 14px', borderRadius: '20px', background: 'rgba(99,102,241,0.12)', color: '#4f46e5', fontSize: '0.8rem', fontWeight: 800 }}>
+              <div style={{ display: 'inline-block', marginTop: '10px', padding: '4px 14px', borderRadius: '20px', background: 'rgba(11, 35, 72,0.12)', color: '#0B2348', fontSize: '0.8rem', fontWeight: 800 }}>
                 🏅 OFFICIAL CERTIFICATE OF SCHOLARSHIP AWARD
               </div>
             </div>
@@ -857,7 +857,7 @@ const Scholarships = () => {
               </div>
               Student ID: <strong>{viewCertModal.studentId}</strong> · Department: <strong>{viewCertModal.department || 'Academics'}</strong>
               <div style={{ margin: '12px 0', padding: '12px', background: '#f8fafc', borderRadius: '10px', border: '1px solid #e2e8f0' }}>
-                has been conferred the prestigious <strong style={{ color: '#4f46e5' }}>{viewCertModal.type}</strong> with a <strong style={{ color: '#16a34a' }}>{viewCertModal.amount} tuition fee waiver</strong> (≈ ₹{Number(viewCertModal.fixedAmount || 12000).toLocaleString('en-IN')}) for the academic term.
+                has been conferred the prestigious <strong style={{ color: '#0B2348' }}>{viewCertModal.type}</strong> with a <strong style={{ color: '#16a34a' }}>{viewCertModal.amount} tuition fee waiver</strong> (≈ ₹{Number(viewCertModal.fixedAmount || 12000).toLocaleString('en-IN')}) for the academic term.
               </div>
             </div>
 
@@ -882,14 +882,14 @@ const Scholarships = () => {
               <button
                 type="button"
                 onClick={() => handleDownloadCertificate(viewCertModal)}
-                style={{ padding: '8px 18px', borderRadius: '8px', border: 'none', background: '#2563eb', color: '#ffffff', fontWeight: 800, cursor: 'pointer', fontSize: '0.85rem', display: 'flex', alignItems: 'center', gap: '6px' }}
+                style={{ padding: '8px 18px', borderRadius: '8px', border: 'none', background: '#0B2348', color: '#ffffff', fontWeight: 800, cursor: 'pointer', fontSize: '0.85rem', display: 'flex', alignItems: 'center', gap: '6px' }}
               >
                 <Download size={15} /> Download Certificate
               </button>
               <button
                 type="button"
                 onClick={() => window.print()}
-                style={{ padding: '8px 20px', borderRadius: '8px', border: 'none', background: '#4f46e5', color: '#ffffff', fontWeight: 800, cursor: 'pointer', fontSize: '0.85rem', display: 'flex', alignItems: 'center', gap: '6px' }}
+                style={{ padding: '8px 20px', borderRadius: '8px', border: 'none', background: '#0B2348', color: '#ffffff', fontWeight: 800, cursor: 'pointer', fontSize: '0.85rem', display: 'flex', alignItems: 'center', gap: '6px' }}
               >
                 <Printer size={15} /> Print Certificate
               </button>

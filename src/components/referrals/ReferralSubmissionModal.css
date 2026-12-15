@@ -14,7 +14,7 @@
 }
 
 .ref-sub-dialog {
-  background: #ffffff;
+  background: var(--bg-card);
   border-radius: 18px;
   width: 100%;
   max-width: 620px;
@@ -42,8 +42,8 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  border-bottom: 1px solid #e2e8f0;
-  background: #f8fafc;
+  border-bottom: 1px solid var(--border-color);
+  background: var(--bg-primary);
 }
 
 .ref-sub-title-group {
@@ -68,7 +68,7 @@
 }
 
 .ref-sub-icon-badge.cat-credit-card {
-  background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%);
+  background: linear-gradient(135deg, #163B75 0%, #102F5E 100%);
 }
 
 .ref-sub-icon-badge.cat-bank-account {
@@ -76,19 +76,19 @@
 }
 
 .ref-sub-icon-badge.cat-job {
-  background: linear-gradient(135deg, #6366f1 0%, #4338ca 100%);
+  background: linear-gradient(135deg, #163B75 0%, #102F5E 100%);
 }
 
 .ref-sub-title {
   font-size: 1.15rem;
   font-weight: 800;
-  color: #0f172a;
+  color: var(--text-main);
   margin: 0 0 2px 0;
 }
 
 .ref-sub-subtitle {
   font-size: 0.78rem;
-  color: #64748b;
+  color: var(--text-muted);
   margin: 0;
 }
 
@@ -109,7 +109,7 @@
 
 .ref-sub-close:hover {
   background: #e2e8f0;
-  color: #0f172a;
+  color: var(--text-main);
 }
 
 .ref-sub-form {
@@ -130,7 +130,7 @@
 .ref-cat-switcher {
   display: flex;
   gap: 8px;
-  background: #f1f5f9;
+  background: var(--bg-primary);
   padding: 4px;
   border-radius: 10px;
   margin-bottom: 1.2rem;
@@ -146,7 +146,7 @@
   border-radius: 8px;
   font-size: 0.82rem;
   font-weight: 700;
-  color: #64748b;
+  color: var(--text-muted);
   cursor: pointer;
   display: flex;
   align-items: center;
@@ -156,13 +156,13 @@
 }
 
 .ref-cat-switch-btn:hover {
-  color: #1e293b;
+  color: var(--text-main);
   background: rgba(255, 255, 255, 0.6);
 }
 
 .ref-cat-switch-btn.active {
-  background: #ffffff;
-  color: #1e40af;
+  background: var(--bg-card);
+  color: var(--text-main);
   box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
 }
 
@@ -214,7 +214,7 @@
 .ref-label {
   font-size: 0.78rem;
   font-weight: 700;
-  color: #334155;
+  color: var(--text-muted);
   margin-bottom: 4px;
   text-transform: uppercase;
   letter-spacing: 0.3px;
@@ -222,26 +222,26 @@
 
 .ref-input {
   padding: 9px 12px;
-  border: 1.5px solid #cbd5e1;
+  border: 1.5px solid var(--border-color);
   border-radius: 8px;
   font-size: 0.88rem;
-  color: #0f172a;
+  color: var(--text-main);
   outline: none;
   transition: border-color 0.15s, box-shadow 0.15s;
-  background: #ffffff;
+  background: var(--bg-card);
   font-family: inherit;
 }
 
 .ref-input:focus {
-  border-color: #2563eb;
-  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+  border-color: #0B2348;
+  box-shadow: 0 0 0 3px rgba(11, 35, 72, 0.12);
 }
 
 /* Consent Card */
 .ref-consent-card {
   margin-top: 1.2rem;
-  background: #f8fafc;
-  border: 1.5px solid #cbd5e1;
+  background: var(--bg-primary);
+  border: 1.5px solid var(--border-color);
   border-radius: 10px;
   padding: 12px 14px;
 }
@@ -252,7 +252,7 @@
   gap: 10px;
   cursor: pointer;
   font-size: 0.82rem;
-  color: #334155;
+  color: var(--text-muted);
   line-height: 1.45;
 }
 
@@ -261,15 +261,15 @@
   height: 17px;
   margin-top: 2px;
   cursor: pointer;
-  accent-color: #2563eb;
+  accent-color: #0B2348;
   flex-shrink: 0;
 }
 
 /* Modal Footer */
 .ref-sub-footer {
   padding: 1rem 1.5rem;
-  background: #f8fafc;
-  border-top: 1px solid #e2e8f0;
+  background: var(--bg-primary);
+  border-top: 1px solid var(--border-color);
   display: flex;
   justify-content: flex-end;
   gap: 10px;
@@ -277,24 +277,24 @@
 
 .ref-btn-sec {
   padding: 9px 18px;
-  background: #ffffff;
-  border: 1px solid #cbd5e1;
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
   border-radius: 8px;
   font-size: 0.86rem;
   font-weight: 600;
-  color: #475569;
+  color: var(--text-muted);
   cursor: pointer;
   transition: all 0.15s;
 }
 
 .ref-btn-sec:hover:not(:disabled) {
-  background: #f1f5f9;
-  color: #0f172a;
+  background: var(--bg-primary);
+  color: var(--text-main);
 }
 
 .ref-btn-pri {
   padding: 9px 20px;
-  background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+  background: linear-gradient(135deg, #0B2348 0%, #102F5E 100%);
   border: none;
   border-radius: 8px;
   font-size: 0.86rem;
@@ -304,7 +304,7 @@
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  box-shadow: 0 2px 6px rgba(37, 99, 235, 0.3);
+  box-shadow: 0 2px 6px rgba(11, 35, 72, 0.3);
   transition: all 0.15s;
 }
 
@@ -348,19 +348,19 @@
 .ref-success-title {
   font-size: 1.35rem;
   font-weight: 800;
-  color: #0f172a;
+  color: var(--text-main);
   margin: 0 0 6px 0;
 }
 
 .ref-success-desc {
   font-size: 0.9rem;
-  color: #475569;
+  color: var(--text-muted);
   margin: 0 0 1.25rem 0;
   line-height: 1.5;
 }
 
 .ref-success-code-box {
-  background: #f8fafc;
+  background: var(--bg-primary);
   border: 2px dashed #93c5fd;
   border-radius: 12px;
   padding: 14px 18px;
@@ -374,14 +374,14 @@
 .ref-code-label {
   font-size: 0.72rem;
   font-weight: 800;
-  color: #64748b;
+  color: var(--text-muted);
   letter-spacing: 0.6px;
 }
 
 .ref-code-value {
   font-size: 1.5rem;
   font-weight: 900;
-  color: #1e40af;
+  color: var(--text-main);
   font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
   letter-spacing: 1px;
 }
@@ -391,18 +391,18 @@
   align-items: center;
   gap: 6px;
   padding: 4px 12px;
-  background: #ffffff;
-  border: 1px solid #cbd5e1;
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
   border-radius: 6px;
   font-size: 0.75rem;
   font-weight: 700;
-  color: #334155;
+  color: var(--text-muted);
   cursor: pointer;
   transition: all 0.15s;
 }
 
 .ref-copy-badge:hover {
-  background: #f1f5f9;
+  background: var(--bg-primary);
   border-color: #94a3b8;
 }
 
@@ -420,8 +420,8 @@
 }
 
 .ref-meta-item {
-  background: #f8fafc;
-  border: 1px solid #e2e8f0;
+  background: var(--bg-primary);
+  border: 1px solid var(--border-color);
   border-radius: 8px;
   padding: 8px 10px;
   display: flex;
@@ -431,19 +431,19 @@
 .ref-meta-label {
   font-size: 0.68rem;
   font-weight: 700;
-  color: #64748b;
+  color: var(--text-muted);
   text-transform: uppercase;
 }
 
 .ref-meta-val {
   font-size: 0.82rem;
   font-weight: 800;
-  color: #0f172a;
+  color: var(--text-main);
   margin-top: 2px;
 }
 
 .badge-submitted {
-  color: #2563eb;
+  color: var(--text-main);
 }
 
 .ref-success-notice {
@@ -452,7 +452,7 @@
   border-radius: 8px;
   padding: 10px 12px;
   font-size: 0.8rem;
-  color: #1e40af;
+  color: var(--text-main);
   line-height: 1.45;
   text-align: left;
   display: flex;

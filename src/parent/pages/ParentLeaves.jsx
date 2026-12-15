@@ -294,7 +294,7 @@ const ParentLeaves = () => {
       <div className="parent-kpi-grid">
         {/* Total Requests */}
         <div className="glass-card" style={{ padding: '1rem', background: 'var(--bg-card)', borderRadius: '12px', border: '1px solid var(--border-color)', display: 'flex', alignItems: 'center', gap: '12px' }}>
-          <div style={{ width: '42px', height: '42px', borderRadius: '10px', background: 'rgba(59, 130, 246, 0.12)', color: '#3b82f6', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
+          <div style={{ width: '42px', height: '42px', borderRadius: '10px', background: 'rgba(16, 47, 94, 0.12)', color: '#163B75', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
             <FileText size={20} />
           </div>
           <div style={{ minWidth: 0, flex: 1 }}>
@@ -346,11 +346,11 @@ const ParentLeaves = () => {
         padding: '0.85rem 1rem', 
         borderRadius: '10px', 
         marginBottom: '1.25rem',
-        background: 'rgba(59, 130, 246, 0.08)',
-        border: '1px solid rgba(59, 130, 246, 0.25)',
+        background: 'rgba(16, 47, 94, 0.08)',
+        border: '1px solid rgba(16, 47, 94, 0.25)',
         display: 'flex', alignItems: 'center', gap: '10px'
       }}>
-        <Info size={18} style={{ color: '#3b82f6', flexShrink: 0 }} />
+        <Info size={18} style={{ color: '#163B75', flexShrink: 0 }} />
         <div style={{ fontSize: '0.82rem', color: 'var(--text-main)', lineHeight: 1.4 }}>
           <strong>Institutional Policy:</strong> All student absences must be officially verified by the Class Advisor and HOD. Medical absences require medical certificate submission within 3 days.
         </div>
@@ -461,8 +461,8 @@ const ParentLeaves = () => {
                     <td style={{ padding: '0.85rem 1rem' }}>
                       <span style={{ 
                         display: 'inline-block', padding: '3px 8px', borderRadius: '6px', fontSize: '0.78rem', fontWeight: 700,
-                        background: leave.type?.toLowerCase().includes('medical') ? 'rgba(168, 85, 247, 0.12)' : 'rgba(59, 130, 246, 0.12)',
-                        color: leave.type?.toLowerCase().includes('medical') ? '#a855f7' : '#3b82f6'
+                        background: leave.type?.toLowerCase().includes('medical') ? 'rgba(168, 85, 247, 0.12)' : 'rgba(16, 47, 94, 0.12)',
+                        color: leave.type?.toLowerCase().includes('medical') ? '#a855f7' : '#163B75'
                       }}>
                         {leave.type}
                       </span>
@@ -610,16 +610,16 @@ const ParentLeaves = () => {
                     flexWrap: 'wrap', 
                     gap: '8px', 
                     padding: '0.75rem 0.85rem', 
-                    background: 'rgba(59, 130, 246, 0.08)', 
+                    background: 'rgba(16, 47, 94, 0.08)', 
                     borderRadius: '8px', 
-                    border: '1px solid rgba(59, 130, 246, 0.25)', 
+                    border: '1px solid rgba(16, 47, 94, 0.25)', 
                     marginTop: '4px',
                     boxSizing: 'border-box'
                   }}>
                     <span style={{ 
                       fontSize: '0.8rem', 
                       fontWeight: 600, 
-                      color: '#3b82f6', 
+                      color: '#163B75', 
                       wordBreak: 'break-all', 
                       minWidth: 0, 
                       flex: '1 1 180px' 
@@ -650,7 +650,7 @@ const ParentLeaves = () => {
                 onClick={() => setModalOpen(false)} 
                 style={{ 
                   padding: '0.5rem 1.5rem', 
-                  background: 'var(--primary, #3b82f6)', 
+                  background: 'var(--primary, #163B75)', 
                   color: '#ffffff', 
                   border: 'none', 
                   borderRadius: '8px', 

@@ -133,7 +133,7 @@ const ParentTransport = () => {
   if (loading || !childDetails) {
     return (
       <div className="parent-loading-container" style={{ display: 'flex', justifyContent: 'center', padding: '5rem' }}>
-        <span className="spinner-large" style={{ width: '40px', height: '40px', border: '4px solid rgba(79, 70, 229, 0.2)', borderTopColor: 'var(--primary)', borderRadius: '50%', animation: 'spin 1s linear infinite' }}></span>
+        <span className="spinner-large" style={{ width: '40px', height: '40px', border: '4px solid rgba(11, 35, 72, 0.2)', borderTopColor: 'var(--primary)', borderRadius: '50%', animation: 'spin 1s linear infinite' }}></span>
       </div>
     );
   }
@@ -147,7 +147,7 @@ const ParentTransport = () => {
         <div className="parent-header-card glass-card">
           <div className="header-title-box">
             <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-              <div style={{ background: 'rgba(59, 130, 246, 0.1)', color: '#3b82f6', width: '40px', height: '40px', borderRadius: '10px', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
+              <div style={{ background: 'rgba(16, 47, 94, 0.1)', color: '#163B75', width: '40px', height: '40px', borderRadius: '10px', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
                 <Bus size={22} />
               </div>
               <div>
@@ -206,7 +206,7 @@ const ParentTransport = () => {
               {/* 4 Bus Metric Grid */}
               <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(130px, 1fr))', gap: '10px' }}>
                 <div style={{ background: 'var(--bg-secondary)', padding: '0.9rem', borderRadius: '12px', border: '1px solid var(--border-color)' }}>
-                  <div style={{ width: '34px', height: '34px', borderRadius: '8px', background: 'rgba(79, 70, 229, 0.1)', color: '#6366F1', display: 'flex', alignItems: 'center', justifyContent: 'center', marginBottom: '0.65rem' }}>
+                  <div style={{ width: '34px', height: '34px', borderRadius: '8px', background: 'rgba(11, 35, 72, 0.1)', color: '#163B75', display: 'flex', alignItems: 'center', justifyContent: 'center', marginBottom: '0.65rem' }}>
                     <Bus size={17} />
                   </div>
                   <div style={{ color: 'var(--text-muted)', fontSize: '0.72rem', fontWeight: 700, textTransform: 'uppercase', marginBottom: '3px', letterSpacing: '0.5px' }}>Route</div>
@@ -230,7 +230,7 @@ const ParentTransport = () => {
                 </div>
 
                 <div style={{ background: 'var(--bg-secondary)', padding: '0.9rem', borderRadius: '12px', border: '1px solid var(--border-color)' }}>
-                  <div style={{ width: '34px', height: '34px', borderRadius: '8px', background: 'rgba(59, 130, 246, 0.1)', color: '#3b82f6', display: 'flex', alignItems: 'center', justifyContent: 'center', marginBottom: '0.65rem' }}>
+                  <div style={{ width: '34px', height: '34px', borderRadius: '8px', background: 'rgba(16, 47, 94, 0.1)', color: '#163B75', display: 'flex', alignItems: 'center', justifyContent: 'center', marginBottom: '0.65rem' }}>
                     <Clock size={17} />
                   </div>
                   <div style={{ color: 'var(--text-muted)', fontSize: '0.72rem', fontWeight: 700, textTransform: 'uppercase', marginBottom: '3px', letterSpacing: '0.5px' }}>Timings</div>
@@ -243,7 +243,7 @@ const ParentTransport = () => {
               {/* Driver Details (Fixes bottom cards getting cut off) */}
               <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '10px', marginTop: '10px' }}>
                 <div style={{ background: 'var(--bg-secondary)', padding: '0.85rem 1rem', borderRadius: '12px', border: '1px solid var(--border-color)', display: 'flex', alignItems: 'center', gap: '12px' }}>
-                  <div style={{ width: '38px', height: '38px', borderRadius: '50%', background: 'rgba(99, 102, 241, 0.12)', color: '#6366F1', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
+                  <div style={{ width: '38px', height: '38px', borderRadius: '50%', background: 'rgba(11, 35, 72, 0.12)', color: '#163B75', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
                     <User size={18} />
                   </div>
                   <div style={{ minWidth: 0, flex: 1 }}>
@@ -270,7 +270,7 @@ const ParentTransport = () => {
               </div>
 
               {/* Fee Banner */}
-              <div style={{ marginTop: '10px', background: 'linear-gradient(to right, rgba(79,70,229,0.05), rgba(59,130,246,0.05))', padding: '1rem', borderRadius: '12px', border: '1px solid rgba(79, 70, 229, 0.15)', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '10px' }}>
+              <div style={{ marginTop: '10px', background: 'linear-gradient(to right, rgba(11, 35, 72,0.05), rgba(16, 47, 94,0.05))', padding: '1rem', borderRadius: '12px', border: '1px solid rgba(11, 35, 72, 0.15)', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '10px' }}>
                 <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
                   <div style={{ background: '#ffffff', padding: '8px', borderRadius: '8px', boxShadow: '0 2px 4px rgba(0,0,0,0.06)' }}>
                     <AlertCircle size={20} className="text-primary" />
@@ -309,7 +309,7 @@ const ParentTransport = () => {
                       <div style={{ 
                         width: '12px', height: '12px', borderRadius: '50%', background: s.current ? 'var(--primary)' : 'var(--bg-secondary)', 
                         border: `2px solid ${s.current ? 'var(--primary)' : 'var(--border-color)'}`, marginTop: '3px',
-                        boxShadow: s.current ? '0 0 0 3px rgba(79, 70, 229, 0.2)' : 'none', flexShrink: 0
+                        boxShadow: s.current ? '0 0 0 3px rgba(11, 35, 72, 0.2)' : 'none', flexShrink: 0
                       }}></div>
                       <div>
                         <div style={{ fontWeight: 700, fontSize: '0.85rem', color: s.current ? 'var(--primary)' : 'var(--text-main)' }}>{s.stop}</div>
@@ -329,7 +329,7 @@ const ParentTransport = () => {
                 </div>
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
                   {notificationsList.map(n => (
-                    <div key={n._id} style={{ padding: '0.85rem 1rem', borderLeft: `4px solid ${n.type === 'Emergency' ? '#ef4444' : n.type === 'Warning' ? '#f59e0b' : '#3b82f6'}`, background: 'var(--bg-secondary)', borderRadius: '8px', borderTop: '1px solid var(--border-color)', borderRight: '1px solid var(--border-color)', borderBottom: '1px solid var(--border-color)' }}>
+                    <div key={n._id} style={{ padding: '0.85rem 1rem', borderLeft: `4px solid ${n.type === 'Emergency' ? '#ef4444' : n.type === 'Warning' ? '#f59e0b' : '#163B75'}`, background: 'var(--bg-secondary)', borderRadius: '8px', borderTop: '1px solid var(--border-color)', borderRight: '1px solid var(--border-color)', borderBottom: '1px solid var(--border-color)' }}>
                       <p style={{ fontSize: '0.9rem', fontWeight: 700, margin: 0, color: 'var(--text-main)' }}>{n.title}</p>
                       <p style={{ fontSize: '0.8rem', color: 'var(--text-muted)', margin: '4px 0 0', lineHeight: '1.4' }}>{n.message}</p>
                       <span style={{ fontSize: '0.7rem', color: 'var(--text-muted)', display: 'block', marginTop: '6px' }}>{new Date(n.createdAt).toLocaleDateString()}</span>
@@ -361,7 +361,7 @@ const ParentTransport = () => {
                       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: '6px', flexWrap: 'wrap', gap: '8px' }}>
                         <div>
                           <span style={{ fontSize: '0.74rem', background: 'rgba(239, 68, 68, 0.12)', color: '#ef4444', padding: '3px 8px', borderRadius: '12px', fontWeight: 700 }}>{comp.complaintType || comp.category}</span>
-                          <span style={{ marginLeft: '8px', fontSize: '0.72rem', background: 'rgba(79, 70, 229, 0.1)', color: 'var(--primary)', padding: '3px 6px', borderRadius: '8px', fontWeight: 600 }}>By: {comp.reporterType || comp.reporter || 'Parent'}</span>
+                          <span style={{ marginLeft: '8px', fontSize: '0.72rem', background: 'rgba(11, 35, 72, 0.1)', color: 'var(--primary)', padding: '3px 6px', borderRadius: '8px', fontWeight: 600 }}>By: {comp.reporterType || comp.reporter || 'Parent'}</span>
                           <h4 style={{ margin: '8px 0 0', fontSize: '0.95rem', color: 'var(--text-main)', fontWeight: 600 }}>{comp.description}</h4>
                           <span style={{ display: 'block', marginTop: '4px', fontSize: '0.75rem', color: 'var(--text-muted)' }}>
                             Logged on {new Date(comp.createdAt || comp.date || Date.now()).toLocaleDateString()}
@@ -370,8 +370,8 @@ const ParentTransport = () => {
                         <div style={{ textAlign: 'right' }}>
                           <span style={{ 
                             fontSize: '0.75rem', fontWeight: 700, padding: '4px 8px', borderRadius: '6px',
-                            background: comp.status === 'Resolved' ? 'rgba(16, 185, 129, 0.12)' : comp.status === 'In Progress' ? 'rgba(59, 130, 246, 0.12)' : 'rgba(245, 158, 11, 0.12)',
-                            color: comp.status === 'Resolved' ? '#10b981' : comp.status === 'In Progress' ? '#3b82f6' : '#f59e0b'
+                            background: comp.status === 'Resolved' ? 'rgba(16, 185, 129, 0.12)' : comp.status === 'In Progress' ? 'rgba(16, 47, 94, 0.12)' : 'rgba(245, 158, 11, 0.12)',
+                            color: comp.status === 'Resolved' ? '#10b981' : comp.status === 'In Progress' ? '#163B75' : '#f59e0b'
                           }}>
                             {comp.status || 'Pending'}
                           </span>

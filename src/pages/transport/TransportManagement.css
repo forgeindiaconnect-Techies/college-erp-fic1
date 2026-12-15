@@ -109,8 +109,8 @@
 }
 
 .transport-page .fm-tab.active {
-  background: rgba(79, 70, 229, 0.1);
-  color: var(--primary, #4f46e5);
+  background: rgba(11, 35, 72, 0.1);
+  color: var(--primary, #0B2348);
   font-weight: 700;
   box-shadow: 0 1px 3px rgba(0,0,0,0.05);
 }
@@ -193,8 +193,8 @@
 }
 
 .transport-page .search-box:focus-within {
-  border-color: var(--primary, #4f46e5);
-  box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.12);
+  border-color: var(--primary, #0B2348);
+  box-shadow: 0 0 0 3px rgba(11, 35, 72, 0.12);
 }
 
 .transport-page .search-box input {
@@ -259,7 +259,7 @@
 }
 
 .transport-page tr:hover td {
-  background: rgba(79, 70, 229, 0.035);
+  background: rgba(11, 35, 72, 0.035);
 }
 
 .transport-page .avatar-sm {
@@ -300,9 +300,9 @@
 }
 
 .transport-page .badge-route, .transport-page .badge-in-transit {
-  background: rgba(79, 70, 229, 0.1);
-  color: #4f46e5;
-  border: 1px solid rgba(79, 70, 229, 0.25);
+  background: rgba(11, 35, 72, 0.1);
+  color: #0B2348;
+  border: 1px solid rgba(11, 35, 72, 0.25);
 }
 
 .transport-page .badge-danger, .transport-page .badge-absent {
@@ -471,8 +471,8 @@
 }
 
 .input-field:focus {
-  border-color: #2563eb;
-  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.14);
+  border-color: #0B2348;
+  box-shadow: 0 0 0 3px rgba(11, 35, 72, 0.14);
 }
 
 select.input-field {
@@ -497,12 +497,12 @@ textarea.input-field {
 }
 
 /* Gradients for Avatars */
-.bg-gradient-blue   { background: linear-gradient(135deg, #3b82f6, #1d4ed8); }
+.bg-gradient-blue   { background: linear-gradient(135deg, #163B75, #102F5E); }
 .bg-gradient-purple { background: linear-gradient(135deg, #8b5cf6, #6d28d9); }
 .bg-gradient-green  { background: linear-gradient(135deg, #10b981, #047857); }
 .bg-gradient-orange { background: linear-gradient(135deg, #f97316, #c2410c); }
 .bg-gradient-teal   { background: linear-gradient(135deg, #14b8a6, #0f766e); }
-.bg-gradient-indigo { background: linear-gradient(135deg, #6366f1, #4338ca); }
+.bg-gradient-indigo { background: linear-gradient(135deg, #163B75, #102F5E); }
 
 /* ── Real-Time ERP Transport Console Classes ── */
 .tm-erp-container {
@@ -610,9 +610,9 @@ textarea.input-field {
 }
 
 .tm-tab-btn.active {
-  background: #2563eb;
+  background: #0B2348;
   color: #ffffff;
-  box-shadow: 0 2px 8px rgba(37, 99, 235, 0.25);
+  box-shadow: 0 2px 8px rgba(11, 35, 72, 0.25);
 }
 
 /* ── KPI Cards Grid ── */
@@ -639,8 +639,8 @@ textarea.input-field {
   box-shadow: 0 6px 16px rgba(0,0,0,0.06);
 }
 
-.tm-kpi-card.blue { border-left: 4px solid #3b82f6; }
-.tm-kpi-card.indigo { border-left: 4px solid #6366f1; }
+.tm-kpi-card.blue { border-left: 4px solid #163B75; }
+.tm-kpi-card.indigo { border-left: 4px solid #163B75; }
 .tm-kpi-card.green { border-left: 4px solid #10b981; }
 .tm-kpi-card.red { border-left: 4px solid #ef4444; }
 
@@ -683,7 +683,7 @@ textarea.input-field {
 }
 
 .tm-text-primary {
-  color: #2563eb !important;
+  color: #0B2348 !important;
 }
 
 /* ── Charts & Live Fleet Grid ── */
@@ -715,7 +715,7 @@ textarea.input-field {
   height: 38px;
   border-radius: 10px;
   background: #eff6ff;
-  color: #2563eb;
+  color: #0B2348;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -897,8 +897,8 @@ textarea.input-field {
 }
 
 .tm-search-box:focus-within {
-  border-color: #2563eb;
-  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+  border-color: #0B2348;
+  box-shadow: 0 0 0 3px rgba(11, 35, 72, 0.12);
   background: #ffffff;
 }
 
@@ -928,22 +928,22 @@ textarea.input-field {
 }
 
 .tm-btn-primary, .btn-primary {
-  background: #2563eb;
+  background: #0B2348;
   color: #ffffff;
-  border: 1px solid #1d4ed8;
+  border: 1px solid #102F5E;
 }
 
-.tm-btn-primary:hover, .btn-primary:hover {
-  background: #1d4ed8;
+.tm-btn-primary:hover {
+  background: #102F5E;
 }
 
-.tm-btn-secondary, .btn-secondary {
+.tm-btn-secondary {
   background: #ffffff;
   color: #334155;
   border: 1px solid #cbd5e1;
 }
 
-.tm-btn-secondary:hover, .btn-secondary:hover {
+.tm-btn-secondary:hover {
   background: #f8fafc;
   border-color: #94a3b8;
 }
@@ -973,7 +973,7 @@ textarea.input-field {
 
 .tm-badge-route {
   background: #eff6ff;
-  color: #1d4ed8;
+  color: #102F5E;
   border: 1px solid #bfdbfe;
 }
 
@@ -982,7 +982,7 @@ textarea.input-field {
 }
 
 .text-primary {
-  color: #2563eb !important;
+  color: #0B2348 !important;
 }
 
 .text-success {
@@ -1071,5 +1071,30 @@ textarea.input-field {
     flex-direction: column;
     align-items: flex-start;
   }
+}
+
+/* ── Dark Mode Overrides for Transport Management ── */
+.dark .tm-card,
+.dark .tm-panel,
+.dark .tm-stat-card,
+.dark .tm-table-card {
+  background: #17263D !important;
+  border-color: #334155 !important;
+  color: #F8FAFC !important;
+}
+
+.dark .tm-btn-secondary {
+  background: #29466B !important;
+  color: #FFFFFF !important;
+  border-color: #3B5B84 !important;
+}
+
+.dark .tm-btn-secondary:hover {
+  background: #355885 !important;
+}
+
+.dark .tm-btn-primary {
+  background: linear-gradient(135deg, #FFC83D 0%, #F5B800 100%) !important;
+  color: #09234A !important;
 }
 

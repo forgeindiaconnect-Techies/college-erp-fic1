@@ -60,12 +60,12 @@
 
 .node-header:hover {
   border-color: var(--primary);
-  background: rgba(79, 70, 229, 0.02);
+  background: rgba(11, 35, 72, 0.02);
 }
 
 .node-header.active {
   border-color: var(--primary);
-  background: rgba(79, 70, 229, 0.05);
+  background: rgba(11, 35, 72, 0.05);
 }
 
 .node-title {
@@ -137,7 +137,7 @@
   font-size: 0.8rem;
   font-weight: 700;
   color: var(--primary);
-  background: rgba(79, 70, 229, 0.1);
+  background: rgba(11, 35, 72, 0.1);
   padding: 0.25rem 0.5rem;
   border-radius: 4px;
 }
@@ -172,7 +172,7 @@
 
 .current-year-card {
   padding: 1.5rem;
-  background: linear-gradient(135deg, rgba(79, 70, 229, 0.05), rgba(124, 58, 237, 0.05));
+  background: linear-gradient(135deg, rgba(11, 35, 72, 0.05), rgba(124, 58, 237, 0.05));
   border: 1px solid var(--border-color);
   border-radius: 12px;
   text-align: center;
@@ -264,8 +264,8 @@
 
 .course-form input:focus,
 .course-form select:focus {
-  border-color: #4f46e5;
-  box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.12);
+  border-color: #0B2348;
+  box-shadow: 0 0 0 3px rgba(11, 35, 72, 0.12);
 }
 
 .course-form button[type="submit"] {
@@ -343,11 +343,11 @@
   overflow-x: auto;
   overflow-y: auto;
   max-height: calc(100vh - 220px);
-  border: 1px solid #bfcbd4;
+  border: 1px solid #CBD5E1;
   border-radius: 3px;
   background: #ffffff;
   scrollbar-width: thin;
-  scrollbar-color: #416b89 #f1f5f9;
+  scrollbar-color: #102F5E #f1f5f9;
 }
 
 .academic-mapping-table .table-container::-webkit-scrollbar {
@@ -360,7 +360,7 @@
 }
 
 .academic-mapping-table .table-container::-webkit-scrollbar-thumb {
-  background-color: #416b89;
+  background-color: #102F5E;
   border-radius: 4px;
 }
 
@@ -375,7 +375,7 @@
   z-index: 2;
   padding: 11px 12px;
   color: #ffffff;
-  background: #416b89;
+  background: #102F5E;
   border-right: 1px solid rgba(255, 255, 255, 0.18);
   font-size: 12px;
   font-weight: 600;
@@ -387,18 +387,18 @@
   padding: 10px 12px;
   color: #34495e;
   background: #ffffff;
-  border-right: 1px solid #d9e0e5;
-  border-bottom: 1px solid #d9e0e5;
+  border-right: 1px solid #E2E8F0;
+  border-bottom: 1px solid #E2E8F0;
   font-size: 13px;
   vertical-align: middle;
 }
 
 .academic-mapping-table tbody tr:nth-child(even) td {
-  background: #f4f7f9;
+  background: #F8FBFF;
 }
 
 .academic-mapping-table tbody tr:hover td {
-  background: #e8f0f5;
+  background: #F1F6FF;
 }
 
 .academic-cell-code {
@@ -410,7 +410,7 @@
 .academic-section-badge {
   display: inline-block;
   padding: 4px 8px;
-  color: #315873;
+  color: #0B2348;
   background: #e1ebf1;
   border: 1px solid #b7c9d5;
   border-radius: 3px;
@@ -422,7 +422,7 @@
   width: 180px;
   min-height: 34px;
   padding: 6px 8px;
-  border: 1px solid #bfcbd4;
+  border: 1px solid #CBD5E1;
   border-radius: 3px;
   background: #ffffff;
   font-size: 12px;
@@ -616,6 +616,33 @@
     padding: 16px 12px !important;
     max-height: calc(100vh - 40px);
   }
+}
+
+/* ── Dark Mode Overrides for Academic Structure ── */
+.dark .academic-structure .structure-tree,
+.dark .academic-structure .structure-detail,
+.dark .academic-structure .academic-mapping-table,
+.dark .academic-structure .course-form,
+.dark .academic-structure .tree-node {
+  background: #17263D !important;
+  border-color: #334155 !important;
+  color: #F8FAFC !important;
+}
+
+.dark .academic-structure .academic-mapping-table td,
+.dark .academic-structure .academic-mapping-table th {
+  border-color: #334155 !important;
+}
+
+.dark .academic-structure .course-form label {
+  color: #CBD5E1 !important;
+}
+
+.dark .academic-structure .course-form input,
+.dark .academic-structure .course-form select {
+  background: #0F1A2E !important;
+  border-color: #334155 !important;
+  color: #F8FAFC !important;
 }
 
 

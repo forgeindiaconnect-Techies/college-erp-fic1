@@ -148,13 +148,13 @@ export default function BusinessReferralSettings() {
   // Helper: Get brand avatar styling
   const getPartnerAvatarStyle = (partner, category) => {
     const name = (partner?.name || '').toLowerCase();
-    if (name.includes('hdfc')) return { bg: '#eff6ff', color: '#1d4ed8', border: '#bfdbfe' };
+    if (name.includes('hdfc')) return { bg: '#eff6ff', color: '#102F5E', border: '#bfdbfe' };
     if (name.includes('icici')) return { bg: '#fff7ed', color: '#c2410c', border: '#fed7aa' };
     if (name.includes('sbi') || name.includes('state bank')) return { bg: '#f0fdf4', color: '#15803d', border: '#bbf7d0' };
     if (name.includes('axis')) return { bg: '#fdf2f8', color: '#9d174d', border: '#fbcfe8' };
     if (name.includes('star')) return { bg: '#ecfeff', color: '#0e7490', border: '#a5f3fc' };
     if (name.includes('tcs') || name.includes('tata')) return { bg: '#f5f3ff', color: '#6d28d9', border: '#ddd6fe' };
-    if (name.includes('infosys')) return { bg: '#eff6ff', color: '#2563eb', border: '#bfdbfe' };
+    if (name.includes('infosys')) return { bg: '#eff6ff', color: '#0B2348', border: '#bfdbfe' };
     return { bg: '#f8fafc', color: '#334155', border: '#cbd5e1' };
   };
 
@@ -1035,7 +1035,7 @@ export default function BusinessReferralSettings() {
     <div className="management-page animate-fade-in">
       {/* ── Page Header ── */}
       <div className="mgmt-header-card">
-        <div className="mgmt-header-bar" style={{ background: 'linear-gradient(90deg, #3b82f6, #10b981, #6366f1, #a855f7)' }}></div>
+        <div className="mgmt-header-bar" style={{ background: 'linear-gradient(90deg, #163B75, #10b981, #163B75, #a855f7)' }}></div>
 
         <div className="mgmt-header-top">
           <div className="mgmt-header-title-area">
@@ -1456,7 +1456,7 @@ export default function BusinessReferralSettings() {
                             )}
 
                             {field.validationRule && field.validationRule !== 'none' && (
-                              <div style={{ fontSize: '0.74rem', color: '#6366f1', marginTop: '4px', fontWeight: 600 }}>
+                              <div style={{ fontSize: '0.74rem', color: '#163B75', marginTop: '4px', fontWeight: 600 }}>
                                 Validation: {field.validationRule} {field.errorMessage ? `• Error: "${field.errorMessage}"` : ''}
                               </div>
                             )}
@@ -1613,7 +1613,7 @@ export default function BusinessReferralSettings() {
                         <button
                           type="button"
                           className="mgmt-btn-secondary"
-                          style={{ padding: '6px 12px', fontSize: '0.78rem', background: '#eff6ff', color: '#2563eb', borderColor: '#bfdbfe', flex: 1, justifyContent: 'center', fontWeight: 700 }}
+                          style={{ padding: '6px 12px', fontSize: '0.78rem', background: '#eff6ff', color: '#0B2348', borderColor: '#bfdbfe', flex: 1, justifyContent: 'center', fontWeight: 700 }}
                           onClick={() => handleOpenAddProduct(partner.id)}
                         >
                           <Plus size={13} />
@@ -1724,7 +1724,7 @@ export default function BusinessReferralSettings() {
                           <div style={{ display: 'flex', flexWrap: 'wrap', gap: '4px', maxWidth: '200px' }}>
                             {item.requiredDocuments && item.requiredDocuments.length > 0 ? (
                               item.requiredDocuments.slice(0, 2).map((doc, idx) => (
-                                <span key={idx} style={{ fontSize: '0.7rem', padding: '2px 6px', background: '#eff6ff', color: '#1d4ed8', borderRadius: '4px', border: '1px solid #bfdbfe' }}>
+                                <span key={idx} style={{ fontSize: '0.7rem', padding: '2px 6px', background: '#eff6ff', color: '#102F5E', borderRadius: '4px', border: '1px solid #bfdbfe' }}>
                                   {doc}
                                 </span>
                               ))
@@ -1890,7 +1890,7 @@ export default function BusinessReferralSettings() {
           {/* Stat Summary */}
           <div className="brs-stat-grid">
             <div className="brs-stat-card">
-              <div className="brs-stat-icon" style={{ background: '#eff6ff', color: '#2563eb' }}>
+              <div className="brs-stat-icon" style={{ background: '#eff6ff', color: '#0B2348' }}>
                 <Building2 size={24} />
               </div>
               <div>
@@ -1923,7 +1923,7 @@ export default function BusinessReferralSettings() {
           <div className="brs-card">
             <div className="brs-card-header">
               <div className="brs-card-title-group">
-                <div className="brs-card-icon-box" style={{ background: '#eff6ff', color: '#2563eb' }}>
+                <div className="brs-card-icon-box" style={{ background: '#eff6ff', color: '#0B2348' }}>
                   <Users2 size={22} />
                 </div>
                 <div>
@@ -2003,7 +2003,7 @@ export default function BusinessReferralSettings() {
                         </td>
                         <td>
                           {p.website ? (
-                            <a href={p.website} target="_blank" rel="noreferrer" style={{ display: 'inline-flex', alignItems: 'center', gap: '4px', color: '#2563eb', fontSize: '0.8rem', textDecoration: 'none' }}>
+                            <a href={p.website} target="_blank" rel="noreferrer" style={{ display: 'inline-flex', alignItems: 'center', gap: '4px', color: '#0B2348', fontSize: '0.8rem', textDecoration: 'none' }}>
                               <span>Visit Portal</span>
                               <ExternalLink size={12} />
                             </a>
@@ -2133,7 +2133,7 @@ export default function BusinessReferralSettings() {
 
                     {/* Visible Switch */}
                     <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
-                      <span style={{ fontSize: '0.75rem', fontWeight: 700, color: field.isVisible !== false ? '#2563eb' : '#dc2626' }}>
+                      <span style={{ fontSize: '0.75rem', fontWeight: 700, color: field.isVisible !== false ? '#0B2348' : '#dc2626' }}>
                         {field.isVisible !== false ? 'Visible' : 'Hidden'}
                       </span>
                       <label className="brs-switch" title={field.isSystem ? 'System fields cannot be hidden' : 'Toggle visible/hidden'}>

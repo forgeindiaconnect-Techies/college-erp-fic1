@@ -138,7 +138,7 @@ const AdminSubscription = () => {
 
         <div className="sub-kpi-grid">
           <div className="sub-kpi-item">
-            <div className="sub-kpi-icon" style={{ background: 'rgba(99, 102, 241, 0.1)', color: '#6366f1' }}>
+            <div className="sub-kpi-icon" style={{ background: 'rgba(11, 35, 72, 0.1)', color: '#163B75' }}>
               <Calendar size={20} />
             </div>
             <div>
@@ -180,7 +180,7 @@ const AdminSubscription = () => {
           <div style={{ 
             position: 'absolute', top: 0, left: 0, height: '100%', 
             width: `${Math.min(100, Math.max(0, (daysRemaining / 365) * 100))}%`, 
-            background: daysRemaining < 7 ? '#ef4444' : daysRemaining < 15 ? '#f59e0b' : 'linear-gradient(90deg, #4f46e5, #8b5cf6)',
+            background: daysRemaining < 7 ? '#ef4444' : daysRemaining < 15 ? '#f59e0b' : 'linear-gradient(90deg, #0B2348, #8b5cf6)',
             transition: 'width 1s ease-in-out'
           }} />
         </div>

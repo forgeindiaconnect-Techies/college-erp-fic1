@@ -26,7 +26,7 @@
 }
 
 .sub-card-top {
-  background: linear-gradient(135deg, rgba(79, 70, 229, 0.08) 0%, rgba(139, 92, 246, 0.08) 100%);
+  background: linear-gradient(135deg, rgba(11, 35, 72, 0.08) 0%, rgba(139, 92, 246, 0.08) 100%);
   padding: 32px;
   border-bottom: 1px solid var(--border-color);
   display: flex;
@@ -51,7 +51,7 @@
   justify-content: center;
   align-items: center;
   color: white;
-  box-shadow: 0 8px 16px rgba(79, 70, 229, 0.25);
+  box-shadow: 0 8px 16px rgba(11, 35, 72, 0.25);
   flex-shrink: 0;
 }
 

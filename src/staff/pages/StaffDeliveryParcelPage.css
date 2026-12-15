@@ -64,8 +64,8 @@
   margin-bottom: 1rem;
   flex-wrap: wrap;
   gap: 1rem;
-  background: #ffffff;
-  border: 1px solid #e2e8f0;
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
   border-radius: 14px;
   padding: 1rem 1.25rem;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.02);
@@ -83,12 +83,12 @@
   align-items: center;
   gap: 0.4rem;
   padding: 0.22rem 0.65rem;
-  background: #f1f5f9;
-  border: 1px solid #e2e8f0;
+  background: var(--bg-primary);
+  border: 1px solid var(--border-color);
   border-radius: 20px;
   font-size: 0.68rem;
   font-weight: 700;
-  color: #475569;
+  color: var(--text-muted);
   letter-spacing: 0.3px;
   text-transform: uppercase;
   margin-bottom: 0.4rem;
@@ -127,7 +127,7 @@
 .staff-erp-parcel-page .header-title {
   font-size: 1.38rem;
   font-weight: 800;
-  color: #0f172a;
+  color: var(--text-main);
   margin: 0 0 0.25rem 0;
   display: flex;
   align-items: center;
@@ -136,19 +136,19 @@
 }
 
 .staff-erp-parcel-page .title-icon {
-  color: #2563eb;
+  color: var(--text-main);
 }
 
 .staff-erp-parcel-page .header-desc {
   font-size: 0.84rem;
-  color: #64748b;
+  color: var(--text-muted);
   margin: 0;
   line-height: 1.45;
 }
 
 .staff-name-pill {
   font-weight: 700;
-  color: #0f172a;
+  color: var(--text-main);
   background: #e2e8f0;
   padding: 0.15rem 0.5rem;
   border-radius: 6px;
@@ -156,7 +156,7 @@
 
 .staff-dept-pill {
   font-weight: 600;
-  color: #2563eb;
+  color: var(--text-main);
   background: #eff6ff;
   padding: 0.15rem 0.5rem;
   border-radius: 6px;
@@ -174,21 +174,21 @@
   align-items: center;
   gap: 0.5rem;
   padding: 0.65rem 1.15rem;
-  background: #ffffff;
-  border: 1px solid #cbd5e1;
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
   border-radius: 10px;
   font-size: 0.88rem;
   font-weight: 600;
-  color: #1e293b;
+  color: var(--text-main);
   cursor: pointer;
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
   transition: all 0.2s ease;
 }
 
 .btn-erp-refresh:hover:not(:disabled) {
-  background: #f8fafc;
+  background: var(--bg-primary);
   border-color: #94a3b8;
-  color: #0f172a;
+  color: var(--text-main);
   transform: translateY(-1px);
   box-shadow: 0 4px 10px rgba(0, 0, 0, 0.07);
 }
@@ -231,8 +231,8 @@
   width: 100%;
   min-width: 0;
   box-sizing: border-box;
-  background: #ffffff;
-  border: 1px solid #e2e8f0;
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
   border-radius: 12px;
   padding: 0.9rem 1.1rem;
   display: flex;
@@ -262,11 +262,11 @@
 
 .kpi-blue .kpi-icon-wrap {
   background: #eff6ff;
-  color: #2563eb;
+  color: var(--text-main);
   border: 1px solid #bfdbfe;
 }
 .kpi-blue {
-  border-left: 4px solid #2563eb;
+  border-left: 4px solid #0B2348;
 }
 
 .kpi-amber .kpi-icon-wrap {
@@ -305,7 +305,7 @@
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.4px;
-  color: #64748b;
+  color: var(--text-muted);
   margin-bottom: 2px;
   white-space: normal;
   line-height: 1.25;
@@ -314,7 +314,7 @@
 .staff-erp-parcel-page .kpi-number {
   font-size: 1.55rem;
   font-weight: 800;
-  color: #0f172a;
+  color: var(--text-main);
   line-height: 1.1;
   letter-spacing: -0.03em;
 }
@@ -335,8 +335,8 @@
 
 /* ── 4. Unified Toolbar & Filters ───────────────────────────────────────── */
 .erp-toolbar {
-  background: #ffffff;
-  border: 1px solid #e2e8f0;
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
   border-radius: 14px;
   padding: 1rem 1.25rem;
   margin-bottom: 1.75rem;
@@ -366,20 +366,20 @@
 .erp-search-input {
   width: 100%;
   padding: 0.68rem 2.4rem 0.68rem 2.6rem;
-  border: 1.5px solid #cbd5e1;
+  border: 1.5px solid var(--border-color);
   border-radius: 10px;
   font-size: 0.92rem;
-  color: #0f172a;
-  background: #f8fafc;
+  color: var(--text-main);
+  background: var(--bg-primary);
   outline: none;
   transition: all 0.2s ease;
   box-sizing: border-box;
 }
 
 .erp-search-input:focus {
-  background: #ffffff;
-  border-color: #2563eb;
-  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+  background: var(--bg-card);
+  border-color: #0B2348;
+  box-shadow: 0 0 0 3px rgba(11, 35, 72, 0.12);
 }
 
 .search-clear-btn {
@@ -390,7 +390,7 @@
   width: 22px;
   height: 22px;
   border-radius: 50%;
-  color: #475569;
+  color: var(--text-muted);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -400,7 +400,7 @@
 
 .search-clear-btn:hover {
   background: #cbd5e1;
-  color: #0f172a;
+  color: var(--text-main);
 }
 
 .erp-filter-controls {
@@ -413,11 +413,11 @@
 .filter-pill-cluster {
   display: inline-flex;
   align-items: center;
-  background: #f1f5f9;
+  background: var(--bg-primary);
   padding: 4px;
   border-radius: 10px;
   gap: 4px;
-  border: 1px solid #e2e8f0;
+  border: 1px solid var(--border-color);
 }
 
 .filter-btn {
@@ -425,7 +425,7 @@
   border-radius: 8px;
   border: 1px solid transparent;
   background: transparent;
-  color: #64748b;
+  color: var(--text-muted);
   font-size: 0.82rem;
   font-weight: 600;
   cursor: pointer;
@@ -437,14 +437,14 @@
 }
 
 .filter-btn:hover {
-  color: #0f172a;
+  color: var(--text-main);
   background: rgba(255, 255, 255, 0.6);
 }
 
 .filter-btn.active {
-  background: #ffffff;
-  color: #0f172a;
-  border-color: #cbd5e1;
+  background: var(--bg-card);
+  color: var(--text-main);
+  border-color: var(--border-color);
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
 }
 
@@ -463,9 +463,9 @@
 .btn-reset-filters {
   padding: 0.45rem 0.85rem;
   background: transparent;
-  border: 1px solid #cbd5e1;
+  border: 1px solid var(--border-color);
   border-radius: 8px;
-  color: #64748b;
+  color: var(--text-muted);
   font-size: 0.82rem;
   font-weight: 600;
   cursor: pointer;
@@ -473,16 +473,16 @@
 }
 
 .btn-reset-filters:hover {
-  background: #f1f5f9;
-  color: #0f172a;
+  background: var(--bg-primary);
+  color: var(--text-main);
   border-color: #94a3b8;
 }
 
 /* ── 5. Empty State ─────────────────────────────────────────────────────── */
 .erp-empty-box {
-  background: #ffffff;
+  background: var(--bg-card);
   border-radius: 16px;
-  border: 2px dashed #cbd5e1;
+  border: 2px dashed var(--border-color);
   padding: 4.5rem 2rem;
   text-align: center;
   box-shadow: 0 1px 4px rgba(0, 0, 0, 0.02);
@@ -492,7 +492,7 @@
   width: 72px;
   height: 72px;
   border-radius: 50%;
-  background: #f1f5f9;
+  background: var(--bg-primary);
   color: #94a3b8;
   display: flex;
   align-items: center;
@@ -503,12 +503,12 @@
 .erp-empty-box h3 {
   font-size: 1.3rem;
   font-weight: 700;
-  color: #0f172a;
+  color: var(--text-main);
   margin: 0 0 0.5rem 0;
 }
 
 .erp-empty-box p {
-  color: #64748b;
+  color: var(--text-muted);
   font-size: 0.94rem;
   max-width: 440px;
   margin: 0 auto 1.5rem auto;
@@ -517,10 +517,10 @@
 
 .btn-erp-outline {
   padding: 0.6rem 1.25rem;
-  background: #ffffff;
-  border: 1.5px solid #2563eb;
+  background: var(--bg-card);
+  border: 1.5px solid #0B2348;
   border-radius: 8px;
-  color: #2563eb;
+  color: var(--text-main);
   font-size: 0.88rem;
   font-weight: 700;
   cursor: pointer;
@@ -528,15 +528,15 @@
 }
 
 .btn-erp-outline:hover {
-  background: #2563eb;
+  background: #0B2348;
   color: #ffffff;
 }
 
 .erp-loader-spinner {
   width: 44px;
   height: 44px;
-  border: 3.5px solid #e2e8f0;
-  border-top-color: #2563eb;
+  border: 3.5px solid var(--border-color);
+  border-top-color: #0B2348;
   border-radius: 50%;
   animation: spinSlow 0.9s linear infinite;
   margin: 0 auto 1.25rem auto;
@@ -550,9 +550,9 @@
 }
 
 .erp-parcel-card {
-  background: #ffffff;
+  background: var(--bg-card);
   border-radius: 14px;
-  border: 1px solid #e2e8f0;
+  border: 1px solid var(--border-color);
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
   display: flex;
   flex-direction: column;
@@ -576,7 +576,7 @@
 /* Card Header Bar */
 .card-header-bar {
   padding: 0.9rem 1.25rem;
-  background: #f8fafc;
+  background: var(--bg-primary);
   border-bottom: 1px solid #f1f5f9;
   display: flex;
   align-items: center;
@@ -605,7 +605,7 @@
 
 .type-delivery {
   background: #eff6ff;
-  color: #1d4ed8;
+  color: #102F5E;
   border: 1px solid #bfdbfe;
 }
 
@@ -620,20 +620,20 @@
   align-items: center;
   gap: 0.35rem;
   padding: 0.22rem 0.55rem;
-  background: #ffffff;
-  border: 1px solid #cbd5e1;
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
   border-radius: 6px;
   font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
   font-size: 0.78rem;
   font-weight: 700;
-  color: #334155;
+  color: var(--text-muted);
   cursor: pointer;
   transition: all 0.15s;
 }
 
 .tag-code-btn:hover {
-  background: #f1f5f9;
-  color: #0f172a;
+  background: var(--bg-primary);
+  color: var(--text-main);
   border-color: #94a3b8;
 }
 
@@ -671,7 +671,7 @@
 .card-item-title {
   font-size: 1.15rem;
   font-weight: 750;
-  color: #0f172a;
+  color: var(--text-main);
   margin: 0 0 1rem 0;
   line-height: 1.4;
   letter-spacing: -0.01em;
@@ -699,13 +699,13 @@
 }
 
 .row-key {
-  color: #64748b;
+  color: var(--text-muted);
   font-weight: 500;
   flex-shrink: 0;
 }
 
 .row-val {
-  color: #0f172a;
+  color: var(--text-main);
   text-align: right;
   display: inline-flex;
   align-items: center;
@@ -714,19 +714,19 @@
 }
 
 .row-icon {
-  color: #64748b;
+  color: var(--text-muted);
   flex-shrink: 0;
 }
 
 .monospace-chip {
   font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-  background: #f1f5f9;
+  background: var(--bg-primary);
   padding: 0.15rem 0.45rem;
   border-radius: 4px;
   font-size: 0.8rem;
   font-weight: 600;
   cursor: pointer;
-  border: 1px solid #e2e8f0;
+  border: 1px solid var(--border-color);
   transition: all 0.15s;
 }
 
@@ -736,7 +736,7 @@
 
 .location-highlight {
   font-weight: 600;
-  color: #0f172a;
+  color: var(--text-main);
 }
 
 .collected-row {
@@ -749,12 +749,12 @@
 .detail-note-bubble {
   margin-top: 0.5rem;
   padding: 0.6rem 0.8rem;
-  background: #f8fafc;
-  border: 1px solid #e2e8f0;
-  border-left: 3px solid #3b82f6;
+  background: var(--bg-primary);
+  border: 1px solid var(--border-color);
+  border-left: 3px solid #163B75;
   border-radius: 6px;
   font-size: 0.82rem;
-  color: #334155;
+  color: var(--text-muted);
   display: flex;
   align-items: flex-start;
   gap: 0.45rem;
@@ -762,7 +762,7 @@
 }
 
 .note-icon {
-  color: #3b82f6;
+  color: #163B75;
   flex-shrink: 0;
   margin-top: 2px;
 }
@@ -770,7 +770,7 @@
 /* Card Action Footer */
 .card-action-footer {
   padding: 1rem 1.25rem;
-  background: #f8fafc;
+  background: var(--bg-primary);
   border-top: 1px solid #f1f5f9;
 }
 
@@ -840,7 +840,7 @@
 }
 
 .erp-modal-container {
-  background: #ffffff;
+  background: var(--bg-card);
   width: 100%;
   max-width: 520px;
   border-radius: 18px;
@@ -890,12 +890,12 @@
 .modal-top h3 {
   font-size: 1.25rem;
   font-weight: 800;
-  color: #0f172a;
+  color: var(--text-main);
   margin: 0 0 0.25rem 0;
 }
 
 .modal-top p {
-  color: #64748b;
+  color: var(--text-muted);
   font-size: 0.85rem;
   margin: 0;
 }
@@ -913,8 +913,8 @@
 }
 
 .modal-close-btn:hover {
-  color: #0f172a;
-  background: #f1f5f9;
+  color: var(--text-main);
+  background: var(--bg-primary);
 }
 
 .modal-middle {
@@ -922,8 +922,8 @@
 }
 
 .modal-receipt-box {
-  background: #f8fafc;
-  border: 1px solid #e2e8f0;
+  background: var(--bg-primary);
+  border: 1px solid var(--border-color);
   border-radius: 12px;
   padding: 1rem 1.25rem;
   display: flex;
@@ -941,12 +941,12 @@
 }
 
 .receipt-row span {
-  color: #64748b;
+  color: var(--text-muted);
   font-weight: 500;
 }
 
 .receipt-row strong {
-  color: #0f172a;
+  color: var(--text-main);
   text-align: right;
 }
 
@@ -965,7 +965,7 @@
 
 .modal-bottom-actions {
   padding: 1.25rem 1.5rem;
-  background: #f8fafc;
+  background: var(--bg-primary);
   border-top: 1px solid #f1f5f9;
   display: flex;
   justify-content: flex-end;
@@ -974,10 +974,10 @@
 
 .btn-modal-cancel {
   padding: 0.65rem 1.25rem;
-  background: #ffffff;
-  border: 1px solid #cbd5e1;
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
   border-radius: 10px;
-  color: #475569;
+  color: var(--text-muted);
   font-weight: 600;
   font-size: 0.88rem;
   cursor: pointer;
@@ -985,8 +985,8 @@
 }
 
 .btn-modal-cancel:hover {
-  background: #f1f5f9;
-  color: #0f172a;
+  background: var(--bg-primary);
+  color: var(--text-main);
 }
 
 .btn-modal-confirm {

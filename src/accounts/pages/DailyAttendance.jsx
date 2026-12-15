@@ -724,13 +724,13 @@ const DailyAttendance = () => {
   </Style>
   <Style ss:ID="HeaderStyle">
    <Font ss:FontName="Calibri" ss:Size="11" ss:Bold="1" ss:Color="#FFFFFF"/>
-   <Interior ss:Color="#2563EB" ss:Pattern="Solid"/>
+   <Interior ss:Color="#0B2348" ss:Pattern="Solid"/>
    <Alignment ss:Horizontal="Center" ss:Vertical="Center" ss:WrapText="1"/>
    <Borders>
-    <Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#1D4ED8"/>
-    <Border ss:Position="Left" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#1D4ED8"/>
-    <Border ss:Position="Right" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#1D4ED8"/>
-    <Border ss:Position="Top" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#1D4ED8"/>
+    <Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#102F5E"/>
+    <Border ss:Position="Left" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#102F5E"/>
+    <Border ss:Position="Right" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#102F5E"/>
+    <Border ss:Position="Top" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#102F5E"/>
    </Borders>
   </Style>
   <Style ss:ID="DataCell">
@@ -901,7 +901,7 @@ const DailyAttendance = () => {
   </Style>
   <Style ss:ID="HeaderStyle">
    <Font ss:FontName="Calibri" ss:Size="11" ss:Bold="1" ss:Color="#FFFFFF"/>
-   <Interior ss:Color="#2563EB" ss:Pattern="Solid"/>
+   <Interior ss:Color="#0B2348" ss:Pattern="Solid"/>
    <Alignment ss:Horizontal="Center" ss:Vertical="Center"/>
   </Style>
   <Style ss:ID="DataCellCenter">
@@ -1033,9 +1033,9 @@ const DailyAttendance = () => {
               fontSize: '0.85rem',
               fontWeight: 800,
               cursor: 'pointer',
-              background: activeMainTab === 'daily' ? '#2563eb' : '#f1f5f9',
+              background: activeMainTab === 'daily' ? '#0B2348' : '#f1f5f9',
               color: activeMainTab === 'daily' ? '#ffffff' : '#475569',
-              boxShadow: activeMainTab === 'daily' ? '0 2px 8px rgba(37,99,235,0.25)' : 'none',
+              boxShadow: activeMainTab === 'daily' ? '0 2px 8px rgba(11, 35, 72,0.25)' : 'none',
               transition: 'all 0.15s ease'
             }}
           >
@@ -1055,9 +1055,9 @@ const DailyAttendance = () => {
               fontSize: '0.85rem',
               fontWeight: 800,
               cursor: 'pointer',
-              background: activeMainTab === 'monthly' ? '#2563eb' : '#f1f5f9',
+              background: activeMainTab === 'monthly' ? '#0B2348' : '#f1f5f9',
               color: activeMainTab === 'monthly' ? '#ffffff' : '#475569',
-              boxShadow: activeMainTab === 'monthly' ? '0 2px 8px rgba(37,99,235,0.25)' : 'none',
+              boxShadow: activeMainTab === 'monthly' ? '0 2px 8px rgba(11, 35, 72,0.25)' : 'none',
               transition: 'all 0.15s ease'
             }}
           >
@@ -1066,7 +1066,7 @@ const DailyAttendance = () => {
         </div>
 
         <div style={{ fontSize: '0.78rem', color: '#64748b', fontWeight: 600, display: 'flex', alignItems: 'center', gap: '6px' }}>
-          <ShieldCheck size={14} color="#2563eb" />
+          <ShieldCheck size={14} color="#0B2348" />
           <span>Accounts Financial Operations & Roster Audit</span>
         </div>
       </div>
@@ -1079,7 +1079,7 @@ const DailyAttendance = () => {
             <div className="daily-att-title-row">
               <div>
                 <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-                  <div style={{ width: '42px', height: '42px', borderRadius: '12px', background: 'linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%)', color: '#ffffff', display: 'flex', alignItems: 'center', justifyContent: 'center', boxShadow: '0 4px 12px rgba(37, 99, 235, 0.25)' }}>
+                  <div style={{ width: '42px', height: '42px', borderRadius: '12px', background: 'linear-gradient(135deg, #0B2348 0%, #102F5E 100%)', color: '#ffffff', display: 'flex', alignItems: 'center', justifyContent: 'center', boxShadow: '0 4px 12px rgba(11, 35, 72, 0.25)' }}>
                     <CalendarDays size={22} />
                   </div>
                   <div>
@@ -1136,8 +1136,8 @@ const DailyAttendance = () => {
                     style={{
                       padding: '4px 10px',
                       marginLeft: '4px',
-                      background: selectedDate === new Date().toISOString().split('T')[0] ? '#2563eb' : '#ffffff',
-                      color: selectedDate === new Date().toISOString().split('T')[0] ? '#ffffff' : '#2563eb',
+                      background: selectedDate === new Date().toISOString().split('T')[0] ? '#0B2348' : '#ffffff',
+                      color: selectedDate === new Date().toISOString().split('T')[0] ? '#ffffff' : '#0B2348',
                       border: '1px solid #cbd5e1',
                       borderRadius: '6px',
                       fontWeight: 800,
@@ -1198,7 +1198,7 @@ const DailyAttendance = () => {
 
             {/* KPI Metrics Cards */}
             <div className="daily-att-kpi-grid">
-              <div className="daily-att-kpi-card" style={{ borderLeft: '4px solid #3b82f6' }}>
+              <div className="daily-att-kpi-card" style={{ borderLeft: '4px solid #163B75' }}>
                 <span className="daily-att-kpi-label">Total Personnel</span>
                 <div className="daily-att-kpi-val">{metrics.total}</div>
                 <span style={{ fontSize: '0.72rem', color: '#64748b' }}>{activeCategory === 'ALL' ? 'College-wide Roster' : `${activeCategory} Roster`}</span>
@@ -1256,7 +1256,7 @@ const DailyAttendance = () => {
                     fontWeight: 800,
                     padding: '2px 8px',
                     borderRadius: '10px',
-                    background: activeCategory === tab.id ? '#2563eb' : '#e2e8f0',
+                    background: activeCategory === tab.id ? '#0B2348' : '#e2e8f0',
                     color: activeCategory === tab.id ? '#ffffff' : '#475569'
                   }}>
                     {tab.count}
@@ -1354,7 +1354,7 @@ const DailyAttendance = () => {
               <button
                 type="button"
                 onClick={handleMarkUnmarkedPresent}
-                style={{ height: '34px', display: 'inline-flex', alignItems: 'center', padding: '0 12px', borderRadius: '8px', border: '1px solid #bfdbfe', background: '#eff6ff', color: '#1d4ed8', fontWeight: 700, fontSize: '0.78rem', cursor: 'pointer' }}
+                style={{ height: '34px', display: 'inline-flex', alignItems: 'center', padding: '0 12px', borderRadius: '8px', border: '1px solid #bfdbfe', background: '#eff6ff', color: '#102F5E', fontWeight: 700, fontSize: '0.78rem', cursor: 'pointer' }}
               >
                 Mark Unmarked as Present
               </button>
@@ -1383,7 +1383,7 @@ const DailyAttendance = () => {
                   const isModified = Boolean(modifiedRecords[empId]);
 
                   const categoryBadgeColor = 
-                    item.category === 'Teaching' ? { bg: '#eff6ff', text: '#1d4ed8', border: '#bfdbfe' } :
+                    item.category === 'Teaching' ? { bg: '#eff6ff', text: '#102F5E', border: '#bfdbfe' } :
                     item.category === 'Driver' ? { bg: '#fef3c7', text: '#b45309', border: '#fde68a' } :
                     { bg: '#f3e8ff', text: '#6d28d9', border: '#e9d5ff' };
 
@@ -1401,7 +1401,7 @@ const DailyAttendance = () => {
                             minWidth: '36px',
                             flexShrink: 0,
                             borderRadius: '50%',
-                            background: 'linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%)',
+                            background: 'linear-gradient(135deg, #163B75 0%, #102F5E 100%)',
                             color: '#ffffff',
                             display: 'flex',
                             alignItems: 'center',
@@ -1626,7 +1626,7 @@ const DailyAttendance = () => {
 
             {/* Monthly KPI Strip */}
             <div className="daily-att-kpi-grid">
-              <div className="daily-att-kpi-card" style={{ borderLeft: '4px solid #3b82f6' }}>
+              <div className="daily-att-kpi-card" style={{ borderLeft: '4px solid #163B75' }}>
                 <span className="daily-att-kpi-label">Active Roster</span>
                 <div className="daily-att-kpi-val">{metrics.total}</div>
                 <span style={{ fontSize: '0.72rem', color: '#64748b' }}>Personnel in Register</span>
@@ -1676,7 +1676,7 @@ const DailyAttendance = () => {
                     fontWeight: 800,
                     padding: '2px 8px',
                     borderRadius: '10px',
-                    background: activeCategory === tab.id ? '#2563eb' : '#e2e8f0',
+                    background: activeCategory === tab.id ? '#0B2348' : '#e2e8f0',
                     color: activeCategory === tab.id ? '#ffffff' : '#475569'
                   }}>
                     {tab.count}
@@ -1756,7 +1756,7 @@ const DailyAttendance = () => {
                   const isMid = pct >= 50 && pct < 75;
 
                   const categoryBadgeColor = 
-                    item.category === 'Teaching' ? { bg: '#eff6ff', text: '#1d4ed8', border: '#bfdbfe' } :
+                    item.category === 'Teaching' ? { bg: '#eff6ff', text: '#102F5E', border: '#bfdbfe' } :
                     item.category === 'Driver' ? { bg: '#fef3c7', text: '#b45309', border: '#fde68a' } :
                     { bg: '#f3e8ff', text: '#6d28d9', border: '#e9d5ff' };
 
@@ -1871,7 +1871,7 @@ const DailyAttendance = () => {
                           borderRadius: '20px',
                           fontSize: '0.85rem',
                           fontWeight: 900,
-                          background: isHigh ? '#16a34a' : (isMid ? '#2563eb' : '#dc2626'),
+                          background: isHigh ? '#16a34a' : (isMid ? '#0B2348' : '#dc2626'),
                           color: '#ffffff'
                         }}>
                           {pct}%
@@ -1887,7 +1887,7 @@ const DailyAttendance = () => {
                             borderRadius: '6px',
                             border: '1px solid #cbd5e1',
                             background: '#ffffff',
-                            color: '#1d4ed8',
+                            color: '#102F5E',
                             fontSize: '0.78rem',
                             fontWeight: 800,
                             cursor: 'pointer',
@@ -2018,7 +2018,7 @@ const DailyAttendance = () => {
             }}>
               {/* Modal Header */}
               <div style={{
-                background: 'linear-gradient(135deg, #1e3a8a 0%, #2563eb 100%)',
+                background: 'linear-gradient(135deg, #1e3a8a 0%, #0B2348 100%)',
                 color: '#ffffff',
                 padding: '18px 24px',
                 display: 'flex',
@@ -2075,7 +2075,7 @@ const DailyAttendance = () => {
                     </div>
                     <div style={{
                       background: mon.percentage >= 75 ? '#dcfce7' : (mon.percentage >= 50 ? '#eff6ff' : '#fee2e2'),
-                      color: mon.percentage >= 75 ? '#15803d' : (mon.percentage >= 50 ? '#1d4ed8' : '#b91c1c'),
+                      color: mon.percentage >= 75 ? '#15803d' : (mon.percentage >= 50 ? '#102F5E' : '#b91c1c'),
                       padding: '8px 16px',
                       borderRadius: '12px',
                       fontWeight: 900,
@@ -2127,7 +2127,7 @@ const DailyAttendance = () => {
                         textAlign: 'center',
                         padding: '8px',
                         borderRadius: '8px',
-                        border: '2px solid #2563eb',
+                        border: '2px solid #0B2348',
                         fontSize: '1.1rem',
                         fontWeight: 800
                       }}
@@ -2160,7 +2160,7 @@ const DailyAttendance = () => {
                         padding: '8px 18px',
                         borderRadius: '8px',
                         border: 'none',
-                        background: '#2563eb',
+                        background: '#0B2348',
                         color: '#ffffff',
                         fontWeight: 800,
                         fontSize: '0.86rem',

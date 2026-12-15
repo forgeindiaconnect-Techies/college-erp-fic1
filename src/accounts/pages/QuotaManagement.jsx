@@ -45,7 +45,7 @@ import "../../pages/admin/AdminFinanceWelfareResponsive.css";
 
 
 const PRESET_QUOTAS = [
-  { name: "General Quota", icon: GraduationCap, color: "#4f46e5", bg: "#eef2ff", border: "#c7d2fe", tag: "General" },
+  { name: "General Quota", icon: GraduationCap, color: "#0B2348", bg: "#eef2ff", border: "#c7d2fe", tag: "General" },
   { name: "Government Quota", icon: Landmark, color: "#16a34a", bg: "#f0fdf4", border: "#bbf7d0", tag: "Government" },
   { name: "Management Quota", icon: Briefcase, color: "#d97706", bg: "#fffbeb", border: "#fde68a", tag: "Management" },
   { name: "Sports Quota", icon: Trophy, color: "#0284c7", bg: "#f0f9ff", border: "#bae6fd", tag: "Sports" },
@@ -634,7 +634,7 @@ const QuotaManagement = () => {
     const lower = name.toLowerCase();
     const matched = PRESET_QUOTAS.find(p => lower.includes(p.tag.toLowerCase()));
     if (matched) return matched;
-    return { name, icon: Award, color: "#4f46e5", bg: "#eef2ff", border: "#c7d2fe", tag: "Standard" };
+    return { name, icon: Award, color: "#0B2348", bg: "#eef2ff", border: "#c7d2fe", tag: "Standard" };
   };
 
   const isFiltered = searchQuery || selectedDeptFilter !== "All" || selectedCourseFilter !== "All" || selectedQuotaFilter !== "All" || selectedStatusFilter !== "All";
@@ -662,7 +662,7 @@ const QuotaManagement = () => {
         <div style={{ display: "flex", alignItems: "center", gap: "12px" }}>
           <div
             style={{
-              background: "linear-gradient(135deg, #4f46e5, #3730a3)",
+              background: "linear-gradient(135deg, #0B2348, #3730a3)",
               width: "40px",
               height: "40px",
               borderRadius: "10px",
@@ -670,7 +670,7 @@ const QuotaManagement = () => {
               alignItems: "center",
               justifyContent: "center",
               color: "#ffffff",
-              boxShadow: "0 3px 8px rgba(79, 70, 229, 0.22)"
+              boxShadow: "0 3px 8px rgba(11, 35, 72, 0.22)"
             }}
           >
             <Award size={20} />
@@ -716,12 +716,12 @@ const QuotaManagement = () => {
               padding: "8px 16px",
               borderRadius: "8px",
               border: "none",
-              background: "#4f46e5",
+              background: "#0B2348",
               color: "#ffffff",
               fontWeight: "700",
               fontSize: "13px",
               cursor: "pointer",
-              boxShadow: "0 2px 6px rgba(79, 70, 229, 0.2)",
+              boxShadow: "0 2px 6px rgba(11, 35, 72, 0.2)",
               transition: "background 0.15s ease"
             }}
           >
@@ -769,7 +769,7 @@ const QuotaManagement = () => {
               cursor: "pointer"
             }}
           >
-            <RefreshCw size={14} className={loading ? "spin" : ""} color="#4f46e5" />
+            <RefreshCw size={14} className={loading ? "spin" : ""} color="#0B2348" />
           </button>
         </div>
       </div>
@@ -781,7 +781,7 @@ const QuotaManagement = () => {
             <div className="qm-label" style={{ fontSize: "11px", fontWeight: "700", color: "#64748b", textTransform: "uppercase" }}>Total Quotas</div>
             <div className="qm-value" style={{ fontSize: "22px", fontWeight: "800", color: "#0f172a", marginTop: "2px" }}>{metrics.totalRules}</div>
           </div>
-          <div className="qm-icon-box" style={{ width: "36px", height: "36px", borderRadius: "8px", background: "#eef2ff", color: "#4f46e5", display: "flex", alignItems: "center", justifyContent: "center" }}>
+          <div className="qm-icon-box" style={{ width: "36px", height: "36px", borderRadius: "8px", background: "#eef2ff", color: "#0B2348", display: "flex", alignItems: "center", justifyContent: "center" }}>
             <Layers size={18} />
           </div>
         </div>
@@ -801,7 +801,7 @@ const QuotaManagement = () => {
             <div className="qm-label" style={{ fontSize: "11px", fontWeight: "700", color: "#64748b", textTransform: "uppercase" }}>Departments Covered</div>
             <div className="qm-value" style={{ fontSize: "22px", fontWeight: "800", color: "#0f172a", marginTop: "2px" }}>{metrics.uniqueDepts}</div>
           </div>
-          <div className="qm-icon-box" style={{ width: "36px", height: "36px", borderRadius: "8px", background: "#eff6ff", color: "#3b82f6", display: "flex", alignItems: "center", justifyContent: "center" }}>
+          <div className="qm-icon-box" style={{ width: "36px", height: "36px", borderRadius: "8px", background: "#eff6ff", color: "#163B75", display: "flex", alignItems: "center", justifyContent: "center" }}>
             <Building2 size={18} />
           </div>
         </div>
@@ -1092,8 +1092,8 @@ const QuotaManagement = () => {
                             <span>{deptDisplay}</span>
                           </div>
                           {courseDisplay ? (
-                            <div style={{ display: "flex", alignItems: "center", gap: "4px", fontSize: "11.5px", color: "#4f46e5", fontWeight: "600" }}>
-                              <BookOpen size={11} color="#6366f1" />
+                            <div style={{ display: "flex", alignItems: "center", gap: "4px", fontSize: "11.5px", color: "#0B2348", fontWeight: "600" }}>
+                              <BookOpen size={11} color="#163B75" />
                               <span>{courseDisplay}</span>
                             </div>
                           ) : (
@@ -1171,7 +1171,7 @@ const QuotaManagement = () => {
                               borderRadius: "6px",
                               border: "1px solid #cbd5e1",
                               background: "#ffffff",
-                              color: "#4f46e5",
+                              color: "#0B2348",
                               cursor: "pointer"
                             }}
                           >
@@ -1293,7 +1293,7 @@ const QuotaManagement = () => {
                       <span>{deptDisplay}</span>
                     </div>
                     {courseDisplay && (
-                      <span style={{ background: "#eef2ff", color: "#4338ca", padding: "1px 6px", borderRadius: "4px", fontSize: "11px", fontWeight: "600" }}>
+                      <span style={{ background: "#eef2ff", color: "#102F5E", padding: "1px 6px", borderRadius: "4px", fontSize: "11px", fontWeight: "600" }}>
                         {courseDisplay}
                       </span>
                     )}
@@ -1326,7 +1326,7 @@ const QuotaManagement = () => {
                         borderRadius: "6px",
                         border: "1px solid #cbd5e1",
                         background: "#ffffff",
-                        color: "#4f46e5",
+                        color: "#0B2348",
                         cursor: "pointer",
                         display: "inline-flex",
                         alignItems: "center",
@@ -1417,7 +1417,7 @@ const QuotaManagement = () => {
               }}
             >
               <div style={{ display: "flex", alignItems: "center", gap: "10px" }}>
-                <div style={{ width: "32px", height: "32px", borderRadius: "8px", background: "#4f46e5", color: "#ffffff", display: "flex", alignItems: "center", justifyContent: "center" }}>
+                <div style={{ width: "32px", height: "32px", borderRadius: "8px", background: "#0B2348", color: "#ffffff", display: "flex", alignItems: "center", justifyContent: "center" }}>
                   <Award size={16} />
                 </div>
                 <div>
@@ -1591,9 +1591,9 @@ const QuotaManagement = () => {
                     style={{
                       padding: "7px",
                       borderRadius: "6px",
-                      border: form.discountType === "fixed" ? "2px solid #4f46e5" : "1px solid #cbd5e1",
+                      border: form.discountType === "fixed" ? "2px solid #0B2348" : "1px solid #cbd5e1",
                       background: form.discountType === "fixed" ? "#eef2ff" : "#ffffff",
-                      color: form.discountType === "fixed" ? "#4338ca" : "#64748b",
+                      color: form.discountType === "fixed" ? "#102F5E" : "#64748b",
                       fontWeight: "700",
                       fontSize: "12px",
                       cursor: "pointer",
@@ -1611,9 +1611,9 @@ const QuotaManagement = () => {
                     style={{
                       padding: "7px",
                       borderRadius: "6px",
-                      border: form.discountType === "percentage" ? "2px solid #4f46e5" : "1px solid #cbd5e1",
+                      border: form.discountType === "percentage" ? "2px solid #0B2348" : "1px solid #cbd5e1",
                       background: form.discountType === "percentage" ? "#eef2ff" : "#ffffff",
-                      color: form.discountType === "percentage" ? "#4338ca" : "#64748b",
+                      color: form.discountType === "percentage" ? "#102F5E" : "#64748b",
                       fontWeight: "700",
                       fontSize: "12px",
                       cursor: "pointer",
@@ -1740,7 +1740,7 @@ const QuotaManagement = () => {
                     padding: "10px",
                     borderRadius: "8px",
                     border: "none",
-                    background: "#4f46e5",
+                    background: "#0B2348",
                     color: "#ffffff",
                     fontWeight: "700",
                     fontSize: "13px",

@@ -10,7 +10,7 @@
 
 .daily-att-header {
   background: var(--bg-card, #ffffff);
-  border: 1px solid var(--border-color, #e2e8f0);
+  border: 1px solid var(--border-color, var(--border-color));
   border-radius: 16px;
   padding: 1.25rem 1.5rem;
   box-shadow: 0 4px 20px -4px rgba(0, 0, 0, 0.05);
@@ -59,7 +59,7 @@
 
 .daily-att-kpi-card {
   background: var(--bg-primary, #f8fafc);
-  border: 1px solid var(--border-color, #e2e8f0);
+  border: 1px solid var(--border-color, var(--border-color));
   border-radius: 12px;
   padding: 0.85rem 1rem;
   display: flex;
@@ -104,7 +104,7 @@
   border-radius: 10px 10px 0 0;
   border: none;
   background: transparent;
-  color: #64748b;
+  color: var(--text-muted);
   font-size: 0.85rem;
   font-weight: 700;
   cursor: pointer;
@@ -114,7 +114,7 @@
 }
 
 .daily-att-tab-btn.active {
-  color: #2563eb;
+  color: var(--text-main);
   background: #eff6ff;
 }
 
@@ -125,13 +125,13 @@
   left: 0;
   right: 0;
   height: 3px;
-  background: #2563eb;
+  background: #0B2348;
   border-radius: 3px 3px 0 0;
 }
 
 .daily-att-filter-bar {
   background: var(--bg-card, #ffffff);
-  border: 1px solid var(--border-color, #e2e8f0);
+  border: 1px solid var(--border-color, var(--border-color));
   border-radius: 14px;
   padding: 0.9rem 1.15rem;
   display: flex;
@@ -154,22 +154,22 @@
   box-sizing: border-box;
   padding: 0 12px 0 36px;
   border-radius: 8px;
-  border: 1px solid #cbd5e1;
+  border: 1px solid var(--border-color);
   font-size: 0.84rem;
   outline: none;
-  background: #f8fafc;
-  color: #0f172a;
+  background: var(--bg-primary);
+  color: var(--text-main);
 }
 
 .daily-att-search-box input:focus {
-  border-color: #2563eb;
-  background: #ffffff;
-  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+  border-color: #0B2348;
+  background: var(--bg-card);
+  box-shadow: 0 0 0 3px rgba(11, 35, 72, 0.12);
 }
 
 .daily-att-table-wrapper {
   background: var(--bg-card, #ffffff);
-  border: 1px solid var(--border-color, #e2e8f0);
+  border: 1px solid var(--border-color, var(--border-color));
   border-radius: 14px;
   overflow-x: auto;
   overflow-y: visible;
@@ -187,15 +187,15 @@
 }
 
 .daily-att-table th {
-  background: #f8fafc;
-  color: #475569;
+  background: var(--bg-primary);
+  color: var(--text-muted);
   font-size: 0.72rem;
   font-weight: 800;
   text-transform: uppercase;
   letter-spacing: 0.05em;
   padding: 12px 14px;
   text-align: left;
-  border-bottom: 1px solid #e2e8f0;
+  border-bottom: 1px solid var(--border-color);
   border-left: none;
   border-right: none;
   white-space: nowrap;
@@ -217,14 +217,14 @@
   min-width: 44px !important;
   max-width: 44px !important;
   text-align: center !important;
-  background: #ffffff;
+  background: var(--bg-card);
   z-index: 4;
 }
 
 th.daily-att-sticky-num {
-  background: #f8fafc !important;
+  background: var(--bg-primary) !important;
   z-index: 10 !important;
-  border-bottom: 1px solid #e2e8f0;
+  border-bottom: 1px solid var(--border-color);
 }
 
 .daily-att-sticky-name {
@@ -232,16 +232,16 @@ th.daily-att-sticky-num {
   left: 44px !important;
   min-width: 190px !important;
   max-width: 240px !important;
-  background: #ffffff;
+  background: var(--bg-card);
   z-index: 4;
-  border-right: 1px solid #e2e8f0 !important;
+  border-right: 1px solid var(--border-color) !important;
   box-shadow: 3px 0 6px -2px rgba(0, 0, 0, 0.12);
 }
 
 th.daily-att-sticky-name {
-  background: #f8fafc !important;
+  background: var(--bg-primary) !important;
   z-index: 10 !important;
-  border-bottom: 1px solid #e2e8f0;
+  border-bottom: 1px solid var(--border-color);
 }
 
 /* Ensure hover and modified rows keep solid sticky background */
@@ -251,7 +251,7 @@ th.daily-att-sticky-name {
 
 .daily-att-table tr:hover td.daily-att-sticky-num,
 .daily-att-table tr:hover td.daily-att-sticky-name {
-  background: #f1f5f9 !important;
+  background: var(--bg-primary) !important;
 }
 
 .daily-att-table tr.is-modified td.daily-att-sticky-num,
@@ -267,7 +267,7 @@ th.daily-att-sticky-name {
 .daily-att-btn-group {
   display: inline-flex;
   gap: 4px;
-  background: #f1f5f9;
+  background: var(--bg-primary);
   padding: 3px;
   border-radius: 8px;
 }
@@ -281,7 +281,7 @@ th.daily-att-sticky-name {
   cursor: pointer;
   transition: all 0.15s ease;
   background: transparent;
-  color: #64748b;
+  color: var(--text-muted);
 }
 
 .daily-att-status-btn:hover {

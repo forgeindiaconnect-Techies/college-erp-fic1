@@ -292,7 +292,7 @@ const SuperAdminTrials = () => {
               <div className="sa-kpi-title">New Trials (Last 7 Days)</div>
               <div className="sa-kpi-value">{metrics.freshTrials}</div>
             </div>
-            <div className="sa-kpi-icon-box" style={{ background: 'linear-gradient(135deg, #6366f1, #4f46e5)' }}>
+            <div className="sa-kpi-icon-box" style={{ background: 'linear-gradient(135deg, #163B75, #0B2348)' }}>
               <Zap size={22} />
             </div>
           </div>
@@ -484,9 +484,9 @@ const SuperAdminTrials = () => {
                             onClick={() => handleActionClick('Send Reminder', trial._id || trial.id, name)}
                             title="Send Expiry Email Reminder"
                             style={{ 
-                              background: 'rgba(99,102,241,0.1)', 
-                              color: '#6366f1', 
-                              border: '1px solid rgba(99,102,241,0.2)', 
+                              background: 'rgba(11, 35, 72,0.1)', 
+                              color: '#163B75', 
+                              border: '1px solid rgba(11, 35, 72,0.2)', 
                               padding: '6px 8px', 
                               borderRadius: '8px', 
                               cursor: 'pointer' 
@@ -555,8 +555,8 @@ const SuperAdminTrials = () => {
                   <div 
                     onClick={() => handleSelectPlanTier('Elite')}
                     style={{
-                      border: convertPlan === 'Elite' ? '2px solid #6366f1' : '1px solid var(--border-color)',
-                      background: convertPlan === 'Elite' ? 'rgba(99,102,241,0.08)' : 'var(--bg-primary)',
+                      border: convertPlan === 'Elite' ? '2px solid #163B75' : '1px solid var(--border-color)',
+                      background: convertPlan === 'Elite' ? 'rgba(11, 35, 72,0.08)' : 'var(--bg-primary)',
                       borderRadius: '10px',
                       padding: '12px',
                       cursor: 'pointer',
@@ -565,7 +565,7 @@ const SuperAdminTrials = () => {
                   >
                     <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '4px' }}>
                       <strong style={{ color: 'var(--text-main)', fontSize: '0.9rem' }}>Enterprise Elite</strong>
-                      <span style={{ color: '#6366f1', fontSize: '0.78rem', fontWeight: 800 }}>₹35,000/mo</span>
+                      <span style={{ color: '#163B75', fontSize: '0.78rem', fontWeight: 800 }}>₹35,000/mo</span>
                     </div>
                     <span style={{ fontSize: '0.72rem', color: 'var(--text-muted)', display: 'block' }}>Unlimited students & AI features</span>
                   </div>
@@ -574,8 +574,8 @@ const SuperAdminTrials = () => {
                   <div 
                     onClick={() => handleSelectPlanTier('Premium')}
                     style={{
-                      border: convertPlan === 'Premium' ? '2px solid #3b82f6' : '1px solid var(--border-color)',
-                      background: convertPlan === 'Premium' ? 'rgba(59,130,246,0.08)' : 'var(--bg-primary)',
+                      border: convertPlan === 'Premium' ? '2px solid #163B75' : '1px solid var(--border-color)',
+                      background: convertPlan === 'Premium' ? 'rgba(16, 47, 94,0.08)' : 'var(--bg-primary)',
                       borderRadius: '10px',
                       padding: '12px',
                       cursor: 'pointer',
@@ -584,7 +584,7 @@ const SuperAdminTrials = () => {
                   >
                     <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '4px' }}>
                       <strong style={{ color: 'var(--text-main)', fontSize: '0.9rem' }}>Premium Standard</strong>
-                      <span style={{ color: '#3b82f6', fontSize: '0.78rem', fontWeight: 800 }}>₹20,000/mo</span>
+                      <span style={{ color: '#163B75', fontSize: '0.78rem', fontWeight: 800 }}>₹20,000/mo</span>
                     </div>
                     <span style={{ fontSize: '0.72rem', color: 'var(--text-muted)', display: 'block' }}>Up to 5,000 students, full ERP</span>
                   </div>

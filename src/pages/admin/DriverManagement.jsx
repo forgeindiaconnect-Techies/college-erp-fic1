@@ -8,6 +8,7 @@ import {
 } from '../../api/index';
 import useRealtimeSync, { emitERPDataUpdate } from '../../hooks/useRealtimeSync';
 import DriverFormModal from './DriverFormModal';
+import { MgmtHeaderCard } from '../../components/common/ErpUI';
 import './DriverManagement.css';
 
 const EMPTY_FORM = { 
@@ -16,7 +17,7 @@ const EMPTY_FORM = {
 
 const getInitials = (name) => (name || 'D').split(' ').map(n => n[0]).join('').slice(0, 2).toUpperCase();
 const AVATAR_COLORS = [
-  'linear-gradient(135deg, #4f46e5, #3730a3)',
+  'linear-gradient(135deg, #0B2348, #3730a3)',
   'linear-gradient(135deg, #8b5cf6, #6d28d9)',
   'linear-gradient(135deg, #06b6d4, #0891b2)',
   'linear-gradient(135deg, #10b981, #059669)',
@@ -219,25 +220,18 @@ const DriverManagement = () => {
 
   return (
     <div className="driver-management animate-fade-in">
-      
-      {/* ── Page Header ── */}
-      <div className="page-header">
-        <div>
-          <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', flexWrap: 'wrap', marginBottom: '0.25rem' }}>
-            <h1>Driver Management 🚌</h1>
-            <div className="erp-live-sync-pill">
-              <span className="erp-live-pulse-dot"></span>
-              <span>Real-Time ERP Synced</span>
-            </div>
-          </div>
-          <p className="text-muted">Centralized fleet driver registry, license verification, route allocations, and driver authentication.</p>
-        </div>
-        <div style={{ display: 'flex', gap: '10px', flexWrap: 'wrap', alignItems: 'center' }}>
-          <button id="add-driver-btn" className="btn-primary shadow-glow" onClick={openAdd}>
-            <Plus size={18} /> Add New Driver
-          </button>
-        </div>
-      </div>
+      <MgmtHeaderCard
+        syncLabel="Real-Time Fleet Driver Sync Active"
+        title="Driver Management"
+        subtitle="Centralized fleet driver registry, license verification, route allocations, and driver authentication."
+        onSync={fetchData}
+        syncing={loading}
+        addLabel="Add New Driver"
+        addId="add-driver-btn"
+        onAdd={openAdd}
+        department="Transport & Fleet Division"
+        permissionLevel="Route & Trip Operations Authority"
+      />
 
       {/* ── KPI Summary Cards ── */}
       <div className="sm-summary-row">
@@ -246,8 +240,8 @@ const DriverManagement = () => {
             label: 'Total Drivers', 
             value: drivers.filter(Boolean).length, 
             cls: '', 
-            icon: <Users size={20} color="#4f46e5" />, 
-            bg: 'rgba(79, 70, 229, 0.08)' 
+            icon: <Users size={20} color="#0B2348" />, 
+            bg: 'rgba(11, 35, 72, 0.08)' 
           },
           { 
             label: 'Active Drivers', 
@@ -373,7 +367,7 @@ const DriverManagement = () => {
                       <div style={{ display: 'flex', flexDirection: 'column', gap: '0.25rem', fontSize: '0.82rem' }}>
                         {d.email && (
                           <span style={{ display: 'flex', alignItems: 'center', gap: '0.35rem', color: 'var(--text-muted)' }}>
-                            <Mail size={13} color="#4f46e5" /> {d.email}
+                            <Mail size={13} color="#0B2348" /> {d.email}
                           </span>
                         )}
                         <span style={{ display: 'flex', alignItems: 'center', gap: '0.35rem', color: 'var(--text-main)', fontWeight: 600 }}>
@@ -409,8 +403,8 @@ const DriverManagement = () => {
                         borderRadius: '999px',
                         fontSize: '0.68rem',
                         fontWeight: 700,
-                        background: d.createdByRole === 'DriverIncharge' ? 'rgba(15, 118, 110, 0.12)' : 'rgba(79, 70, 229, 0.1)',
-                        color: d.createdByRole === 'DriverIncharge' ? '#0f766e' : '#4f46e5'
+                        background: d.createdByRole === 'DriverIncharge' ? 'rgba(15, 118, 110, 0.12)' : 'rgba(11, 35, 72, 0.1)',
+                        color: d.createdByRole === 'DriverIncharge' ? '#0f766e' : '#0B2348'
                       }}>
                         {d.createdByRole === 'DriverIncharge' ? 'Transport Incharge' : (d.createdByRole || 'Admin')}
                       </span>
@@ -453,7 +447,7 @@ const DriverManagement = () => {
             </div>
             {(statusFilter !== 'All' || search) && (
               <button 
-                style={{ background: 'none', border: 'none', color: 'var(--primary, #4f46e5)', fontWeight: 600, cursor: 'pointer' }}
+                style={{ background: 'none', border: 'none', color: 'var(--primary, #0B2348)', fontWeight: 600, cursor: 'pointer' }}
                 onClick={() => { setSearch(''); setStatusFilter('All'); }}
               >
                 Clear all filters ×

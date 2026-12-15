@@ -217,7 +217,7 @@ const StaffLibrary = () => {
 
       {/* 4-KPI Row */}
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '14px' }}>
-        <div style={{ padding: '16px 20px', borderRadius: '14px', background: '#ffffff', border: '1px solid #e2e8f0', borderLeft: '4px solid #3b82f6', boxShadow: '0 2px 6px rgba(0,0,0,0.02)' }}>
+        <div style={{ padding: '16px 20px', borderRadius: '14px', background: '#ffffff', border: '1px solid #e2e8f0', borderLeft: '4px solid #163B75', boxShadow: '0 2px 6px rgba(0,0,0,0.02)' }}>
           <div style={{ fontSize: '0.72rem', fontWeight: 700, color: '#64748b', textTransform: 'uppercase' }}>Indexed Catalog</div>
           <div style={{ fontSize: '1.65rem', fontWeight: 800, color: '#0f172a', margin: '4px 0 2px' }}>{books.length} Titles</div>
           <div style={{ fontSize: '0.75rem', color: '#64748b' }}>Curriculum & research books</div>
@@ -229,10 +229,10 @@ const StaffLibrary = () => {
           <div style={{ fontSize: '0.75rem', color: '#16a34a', fontWeight: 600 }}>✓ Immediate circulation stock</div>
         </div>
 
-        <div style={{ padding: '16px 20px', borderRadius: '14px', background: '#ffffff', border: '1px solid #e2e8f0', borderLeft: '4px solid #6366f1', boxShadow: '0 2px 6px rgba(0,0,0,0.02)' }}>
-          <div style={{ fontSize: '0.72rem', fontWeight: 700, color: '#4f46e5', textTransform: 'uppercase' }}>My Active Borrowings</div>
-          <div style={{ fontSize: '1.65rem', fontWeight: 800, color: '#4338ca', margin: '4px 0 2px' }}>{myActiveTx} Volumes</div>
-          <div style={{ fontSize: '0.75rem', color: '#4f46e5', fontWeight: 600 }}>Checked out or pending review</div>
+        <div style={{ padding: '16px 20px', borderRadius: '14px', background: '#ffffff', border: '1px solid #e2e8f0', borderLeft: '4px solid #163B75', boxShadow: '0 2px 6px rgba(0,0,0,0.02)' }}>
+          <div style={{ fontSize: '0.72rem', fontWeight: 700, color: '#0B2348', textTransform: 'uppercase' }}>My Active Borrowings</div>
+          <div style={{ fontSize: '1.65rem', fontWeight: 800, color: '#102F5E', margin: '4px 0 2px' }}>{myActiveTx} Volumes</div>
+          <div style={{ fontSize: '0.75rem', color: '#0B2348', fontWeight: 600 }}>Checked out or pending review</div>
         </div>
 
         <div style={{ padding: '16px 20px', borderRadius: '14px', background: '#ffffff', border: '1px solid #e2e8f0', borderLeft: '4px solid #8b5cf6', boxShadow: '0 2px 6px rgba(0,0,0,0.02)' }}>
@@ -247,13 +247,13 @@ const StaffLibrary = () => {
         <div style={{ display: 'flex', gap: '8px' }}>
           <button 
             onClick={() => setActiveTab('catalog')}
-            style={{ padding: '8px 18px', borderRadius: '8px', border: activeTab === 'catalog' ? '1px solid #3730A5' : '1px solid #e2e8f0', background: activeTab === 'catalog' ? '#3730A5' : '#f8fafc', color: activeTab === 'catalog' ? '#ffffff' : '#475569', fontWeight: 700, fontSize: '0.84rem', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '6px' }}
+            style={{ padding: '8px 18px', borderRadius: '8px', border: activeTab === 'catalog' ? '1px solid #102F5E' : '1px solid #e2e8f0', background: activeTab === 'catalog' ? '#102F5E' : '#f8fafc', color: activeTab === 'catalog' ? '#ffffff' : '#475569', fontWeight: 700, fontSize: '0.84rem', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '6px' }}
           >
             <BookOpen size={16} /> Library Catalog ({books.length})
           </button>
           <button 
             onClick={() => setActiveTab('issued')}
-            style={{ padding: '8px 18px', borderRadius: '8px', border: activeTab === 'issued' ? '1px solid #3730A5' : '1px solid #e2e8f0', background: activeTab === 'issued' ? '#3730A5' : '#f8fafc', color: activeTab === 'issued' ? '#ffffff' : '#475569', fontWeight: 700, fontSize: '0.84rem', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '6px' }}
+            style={{ padding: '8px 18px', borderRadius: '8px', border: activeTab === 'issued' ? '1px solid #102F5E' : '1px solid #e2e8f0', background: activeTab === 'issued' ? '#102F5E' : '#f8fafc', color: activeTab === 'issued' ? '#ffffff' : '#475569', fontWeight: 700, fontSize: '0.84rem', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '6px' }}
           >
             <Bookmark size={16} /> My Borrow Receipts ({transactions.length})
           </button>
@@ -287,8 +287,8 @@ const StaffLibrary = () => {
                 fontSize: '0.78rem',
                 fontWeight: 700,
                 cursor: 'pointer',
-                border: selectedCategory === cat ? '1px solid #2563eb' : '1px solid #e2e8f0',
-                background: selectedCategory === cat ? '#2563eb' : '#ffffff',
+                border: selectedCategory === cat ? '1px solid #0B2348' : '1px solid #e2e8f0',
+                background: selectedCategory === cat ? '#0B2348' : '#ffffff',
                 color: selectedCategory === cat ? '#ffffff' : '#475569'
               }}
             >
@@ -304,14 +304,14 @@ const StaffLibrary = () => {
           {/* Explanation Info Box */}
           <div style={{ background: '#f8fafc', border: '1px solid #e2e8f0', borderRadius: '12px', padding: '12px 18px', display: 'flex', alignItems: 'center', gap: '16px', flexWrap: 'wrap', fontSize: '0.8rem', color: '#475569' }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: '6px', fontWeight: 800, color: '#1e293b' }}>
-              <Info size={16} color="#6366f1" /> Status Explanations:
+              <Info size={16} color="#163B75" /> Status Explanations:
             </div>
             <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
               <span style={{ display: 'inline-block', width: 8, height: 8, borderRadius: '50%', background: '#10b981' }} />
               <span><strong>Returned:</strong> Checked in & verified by library with timestamp</span>
             </div>
             <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
-              <span style={{ display: 'inline-block', width: 8, height: 8, borderRadius: '50%', background: '#3b82f6' }} />
+              <span style={{ display: 'inline-block', width: 8, height: 8, borderRadius: '50%', background: '#163B75' }} />
               <span><strong>Active Loan:</strong> Checked out to your staff ID</span>
             </div>
             <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
@@ -334,8 +334,8 @@ const StaffLibrary = () => {
                   fontSize: '0.78rem',
                   fontWeight: 700,
                   cursor: 'pointer',
-                  border: receiptFilter === f ? '1px solid #4338ca' : '1px solid #e2e8f0',
-                  background: receiptFilter === f ? '#4338ca' : '#ffffff',
+                  border: receiptFilter === f ? '1px solid #102F5E' : '1px solid #e2e8f0',
+                  background: receiptFilter === f ? '#102F5E' : '#ffffff',
                   color: receiptFilter === f ? '#ffffff' : '#475569'
                 }}
               >
@@ -395,7 +395,7 @@ const StaffLibrary = () => {
                       </td>
                       <td style={{ padding: '14px 20px', color: '#334155', fontSize: '0.85rem', fontWeight: 600 }}>{book.author}</td>
                       <td style={{ padding: '14px 20px' }}>
-                        <span style={{ fontSize: '0.75rem', fontWeight: 700, color: '#4338ca', background: '#e0e7ff', padding: '3px 10px', borderRadius: '12px' }}>
+                        <span style={{ fontSize: '0.75rem', fontWeight: 700, color: '#102F5E', background: '#e0e7ff', padding: '3px 10px', borderRadius: '12px' }}>
                           {book.category}
                         </span>
                       </td>
@@ -425,12 +425,12 @@ const StaffLibrary = () => {
                               padding: '7px 16px',
                               borderRadius: '8px',
                               border: 'none',
-                              background: isAvail ? '#2563eb' : '#cbd5e1',
+                              background: isAvail ? '#0B2348' : '#cbd5e1',
                               color: '#ffffff',
                               fontWeight: 700,
                               fontSize: '0.78rem',
                               cursor: isAvail ? 'pointer' : 'not-allowed',
-                              boxShadow: isAvail ? '0 2px 6px rgba(37,99,235,0.2)' : 'none',
+                              boxShadow: isAvail ? '0 2px 6px rgba(11, 35, 72,0.2)' : 'none',
                               display: 'inline-flex',
                               alignItems: 'center',
                               gap: '6px'
@@ -497,7 +497,7 @@ const StaffLibrary = () => {
                       {/* Book Title & Copy */}
                       <td style={{ padding: '14px 20px' }}>
                         <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-                          <div style={{ width: 34, height: 34, borderRadius: 8, background: '#eff6ff', color: '#2563eb', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                          <div style={{ width: 34, height: 34, borderRadius: 8, background: '#eff6ff', color: '#0B2348', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
                             <Book size={17} />
                           </div>
                           <div>
@@ -576,13 +576,13 @@ const StaffLibrary = () => {
                             gap: '4px',
                             fontSize: '0.75rem',
                             fontWeight: 800,
-                            color: '#1d4ed8',
+                            color: '#102F5E',
                             background: '#eff6ff',
                             border: '1px solid #bfdbfe',
                             padding: '4px 10px',
                             borderRadius: '20px'
                           }}>
-                            <Clock size={13} color="#2563eb" /> Not Returned (Active Loan)
+                            <Clock size={13} color="#0B2348" /> Not Returned (Active Loan)
                           </span>
                         ) : isReturnRequested ? (
                           <span style={{
@@ -654,7 +654,7 @@ const StaffLibrary = () => {
                               boxShadow: '0 1px 3px rgba(0,0,0,0.05)'
                             }}
                           >
-                            <RotateCcw size={13} color="#4f46e5" />
+                            <RotateCcw size={13} color="#0B2348" />
                             {returningId === tx._id ? 'Submitting...' : 'Return Book'}
                           </button>
                         ) : isReturned ? (

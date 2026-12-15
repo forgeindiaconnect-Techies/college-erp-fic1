@@ -245,7 +245,7 @@ const TransportInchargeManagement = () => {
           </div>
         </div>
         <div className="mgmt-kpi-card">
-          <div className="mgmt-kpi-icon" style={{ background: 'rgba(37, 99, 235, 0.12)', color: '#2563eb' }}>
+          <div className="mgmt-kpi-icon" style={{ background: 'rgba(11, 35, 72, 0.12)', color: '#0B2348' }}>
             <Bus size={20} />
           </div>
           <div className="mgmt-kpi-info">
@@ -341,9 +341,9 @@ const TransportInchargeManagement = () => {
                           style={{
                             padding: '0.25rem 0.65rem',
                             borderRadius: '6px',
-                            border: '1px solid rgba(37, 99, 235, 0.25)',
-                            background: 'rgba(37, 99, 235, 0.08)',
-                            color: '#2563eb',
+                            border: '1px solid rgba(11, 35, 72, 0.25)',
+                            background: 'rgba(11, 35, 72, 0.08)',
+                            color: '#0B2348',
                             fontWeight: 700,
                             fontSize: '0.76rem',
                             cursor: 'pointer',

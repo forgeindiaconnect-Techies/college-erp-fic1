@@ -42,7 +42,7 @@ const CustomSelect = ({ value, onChange, options, placeholder = "Select an optio
           border: '1px solid var(--border-color)', borderRadius: '8px',
           cursor: 'pointer', color: value ? 'var(--text-main)' : 'var(--text-muted)',
           transition: 'all 0.2s ease', width: '100%',
-          boxShadow: isOpen ? '0 0 0 3px rgba(79,70,229,0.1)' : 'none',
+          boxShadow: isOpen ? '0 0 0 3px rgba(11, 35, 72,0.1)' : 'none',
           borderColor: isOpen ? 'var(--primary)' : 'var(--border-color)',
           minHeight: '42px'
         }}
@@ -81,7 +81,7 @@ const CustomSelect = ({ value, onChange, options, placeholder = "Select an optio
                   style={{
                     padding: '0.7rem 1rem', fontSize: '0.9rem', cursor: 'pointer', borderRadius: '8px',
                     color: value === opt.value ? 'var(--primary)' : 'var(--text-main)',
-                    background: value === opt.value ? 'rgba(99, 102, 241, 0.1)' : 'transparent',
+                    background: value === opt.value ? 'rgba(11, 35, 72, 0.1)' : 'transparent',
                     transition: 'all 0.15s',
                     display: 'flex', alignItems: 'center',
                     fontWeight: value === opt.value ? 600 : 500,

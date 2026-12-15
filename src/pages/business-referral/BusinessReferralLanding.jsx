@@ -199,8 +199,8 @@ export default function BusinessReferralLanding() {
       icon: <CreditCard size={26} />,
       badge: 'High Commission',
       badgeColor: 'blue',
-      accentColor: '#2563eb',
-      gradient: 'linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%)',
+      accentColor: '#0B2348',
+      gradient: 'linear-gradient(135deg, #163B75 0%, #102F5E 100%)',
       description: 'Refer students, staff, and network alumni for pre-approved credit cards from top private and public banks with instant cash rewards on card dispatch.',
       highlights: [
         'Partnerships with HDFC, ICICI, SBI & Axis Bank',
@@ -245,8 +245,8 @@ export default function BusinessReferralLanding() {
       icon: <Briefcase size={26} />,
       badge: 'Corporate Network',
       badgeColor: 'indigo',
-      accentColor: '#6366f1',
-      gradient: 'linear-gradient(135deg, #6366f1 0%, #4338ca 100%)',
+      accentColor: '#163B75',
+      gradient: 'linear-gradient(135deg, #163B75 0%, #102F5E 100%)',
       description: 'Connect graduating talent, alumni, and qualified candidates with premium tech and corporate recruitment pipelines for exclusive joining referral bonuses.',
       highlights: [
         'Direct tech & non-tech roles at Tier-1 companies',
@@ -331,7 +331,7 @@ export default function BusinessReferralLanding() {
     <div className="management-page animate-fade-in" style={{ padding: '24px 32px' }}>
       {/* ── Real-Time ERP Header Card (Matches Screenshot 3 standard) ── */}
       <div className="mgmt-header-card" style={{ marginBottom: '24px' }}>
-        <div className="mgmt-header-bar" style={{ background: 'linear-gradient(90deg, #3730a5, #10b981, #06b6d4)' }}></div>
+        <div className="mgmt-header-bar" style={{ background: 'linear-gradient(90deg, #102F5E, #10b981, #06b6d4)' }}></div>
         
         <div className="mgmt-header-top">
           <div className="mgmt-header-title-area">
@@ -362,7 +362,7 @@ export default function BusinessReferralLanding() {
                 <button
                   type="button"
                   className="mgmt-btn-primary"
-                  style={{ background: 'linear-gradient(135deg, #2563eb, #1d4ed8)', borderColor: '#1d4ed8', color: '#ffffff', fontWeight: 700, boxShadow: '0 3px 10px rgba(37,99,235,0.25)' }}
+                  style={{ fontWeight: 700 }}
                   onClick={() => navigate('/superadmin/business-referrals?tab=colleges')}
                   title="Track which college and how many people got referrals and check incentive details"
                 >
@@ -427,7 +427,7 @@ export default function BusinessReferralLanding() {
       {/* ── Standard ERP KPI Stat Cards ── */}
       <div className="mgmt-kpi-grid">
         <div className="mgmt-kpi-card">
-          <div className="mgmt-kpi-icon" style={{ background: 'rgba(37, 99, 235, 0.1)', color: '#2563eb' }}>
+          <div className="mgmt-kpi-icon" style={{ background: 'rgba(11, 35, 72, 0.1)', color: '#0B2348' }}>
             <Layers size={22} />
           </div>
           <div className="mgmt-kpi-info">

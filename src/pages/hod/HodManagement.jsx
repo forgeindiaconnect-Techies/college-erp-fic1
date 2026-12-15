@@ -5,6 +5,7 @@ import { getStaff, createStaff, updateStaff, deleteStaff, getDepartments, create
 import useRealtimeSync from '../../hooks/useRealtimeSync';
 import CustomSelect from '../../components/CustomSelect';
 import { cleanPhoneInput, cleanEmailInput, getMobileValidationError, getEmailValidationError } from '../../utils/validationHelper';
+import { MgmtHeaderCard } from '../../components/common/ErpUI';
 import './HodManagement.css';
 
 const EMPTY_FORM = {
@@ -205,27 +206,25 @@ const HodManagement = () => {
 
   return (
     <div className="hod-management-page animate-fade-in">
-      <div className="page-header">
-        <div>
-          <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', flexWrap: 'wrap', marginBottom: '0.25rem' }}>
-            <h1>HOD Management 🏛️</h1>
-            <div className="erp-live-sync-pill">
-              <span className="erp-live-pulse-dot"></span>
-              <span>Real-Time ERP Synced</span>
-            </div>
-          </div>
-          <p className="text-muted">Centralized administration for Department Heads, departmental leadership, and administrative credentials.</p>
-        </div>
-        <button className="btn-primary shadow-glow" onClick={openAdd}><Plus size={18} /> Add HOD</button>
-      </div>
+      <MgmtHeaderCard
+        syncLabel="Real-Time HOD Directory Sync Active"
+        title="HOD Management"
+        subtitle="Centralized administration for Department Heads, departmental leadership, and administrative credentials."
+        onSync={() => fetchHods(true)}
+        syncing={loading}
+        addLabel="Add HOD"
+        onAdd={openAdd}
+        department="Academic Leadership Division"
+        permissionLevel="Department Head & Timetable Authority"
+      />
 
       {/* Summary Cards */}
       <div className="sm-summary-row" style={{ marginTop: '1.25rem' }}>
         <div className="sm-summary-card glass-card">
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start' }}>
             <span className="sm-summary-label">Total HODs</span>
-            <div style={{ width: 36, height: 36, borderRadius: 8, background: 'rgba(79, 70, 229, 0.08)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-              <Users size={18} color="#4f46e5" />
+            <div style={{ width: 36, height: 36, borderRadius: 8, background: 'rgba(11, 35, 72, 0.08)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+              <Users size={18} color="#0B2348" />
             </div>
           </div>
           <span className="sm-summary-value">{hods.length}</span>

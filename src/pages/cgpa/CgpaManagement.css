@@ -52,7 +52,7 @@
 .table-filters-row h3 { font-size: 1.1rem; font-weight: 600; }
 .filter-group { display: flex; gap: 0.7rem; flex-wrap: wrap; align-items: center; }
 .search-box { display: flex; align-items: center; gap: 0.6rem; background: var(--bg-primary); border: 1px solid var(--border-color); padding: 0.55rem 0.9rem; border-radius: 8px; width: 220px; transition: var(--transition); }
-.search-box:focus-within { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(79,70,229,0.1); }
+.search-box:focus-within { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(11, 35, 72,0.1); }
 .search-box input { border: none; background: transparent; outline: none; width: 100%; font-size: 0.88rem; color: var(--text-main); font-family: inherit; }
 .filter-select-wrapper { display: flex; align-items: center; gap: 0.45rem; background: var(--bg-primary); border: 1px solid var(--border-color); padding: 0.55rem 0.9rem; border-radius: 8px; }
 .filter-select { border: none; background: transparent; outline: none; font-size: 0.88rem; cursor: pointer; color: var(--text-main); font-family: inherit; }
@@ -60,7 +60,7 @@
 table { width: 100%; border-collapse: separate; border-spacing: 0; }
 th { text-align: left; padding: 0.85rem 1rem; font-size: 0.75rem; color: var(--text-muted); border-bottom: 1px solid var(--border-color); font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; background: rgba(0,0,0,0.01); white-space: nowrap; }
 td { padding: 0.85rem 1rem; font-size: 0.88rem; border-bottom: 1px solid var(--border-color); transition: background 0.15s; }
-tr:hover td { background: rgba(79,70,229,0.03); }
+tr:hover td { background: rgba(11, 35, 72,0.03); }
 .table-footer { display: flex; justify-content: space-between; align-items: center; padding: 1.2rem 1.5rem; font-size: 0.85rem; color: var(--text-muted); border-top: 1px solid var(--border-color); }
 .clear-filters-link { border: none; background: transparent; color: var(--primary); cursor: pointer; font-weight: 500; font-size: 0.85rem; padding: 0; }
 .clear-filters-link:hover { text-decoration: underline; }
@@ -79,7 +79,7 @@ tr:hover td { background: rgba(79,70,229,0.03); }
 /* ── Avatars ── */
 .avatar-xs { width: 28px; height: 28px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 0.74rem; color: white; flex-shrink: 0; }
 .avatar-sm { width: 32px; height: 32px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 0.8rem; color: white; flex-shrink: 0; }
-.bg-gradient-blue   { background: linear-gradient(135deg,#3b82f6,#2563eb); }
+.bg-gradient-blue   { background: linear-gradient(135deg,#163B75,#0B2348); }
 .bg-gradient-purple { background: linear-gradient(135deg,#a855f7,#7e22ce); }
 .bg-gradient-orange { background: linear-gradient(135deg,#f97316,#ea580c); }
 .bg-gradient-green  { background: linear-gradient(135deg,#10b981,#059669); }
@@ -110,7 +110,7 @@ tr:hover td { background: rgba(79,70,229,0.03); }
 /* ── Action Buttons ── */
 .action-btns { display: flex; gap: 0.4rem; }
 .act-btn { width: 30px; height: 30px; border-radius: 7px; border: 1px solid var(--border-color); background: var(--bg-primary); cursor: pointer; display: flex; align-items: center; justify-content: center; color: var(--text-muted); transition: var(--transition); }
-.act-btn:hover { border-color: var(--primary); color: var(--primary); background: rgba(79,70,229,0.07); }
+.act-btn:hover { border-color: var(--primary); color: var(--primary); background: rgba(11, 35, 72,0.07); }
 
 /* ── Skeleton ── */
 .skeleton { background: linear-gradient(90deg, var(--bg-primary) 25%, var(--border-color) 50%, var(--bg-primary) 75%); background-size: 1000px 100%; animation: shimmer 2s infinite linear; border-radius: 4px; }
@@ -139,7 +139,7 @@ tr:hover td { background: rgba(79,70,229,0.03); }
 .fld { display: flex; flex-direction: column; gap: 0.45rem; }
 .fld label { font-size: 0.82rem; font-weight: 600; color: var(--text-muted); display: flex; align-items: center; gap: 0.35rem; }
 .fld input, .fld select { padding: 0.65rem 0.9rem; border: 1.5px solid var(--border-color); border-radius: 8px; background: var(--bg-primary); color: var(--text-main); font-size: 0.9rem; outline: none; transition: var(--transition); font-family: inherit; width: 100%; }
-.fld input:focus, .fld select:focus { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(79,70,229,0.1); }
+.fld input:focus, .fld select:focus { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(11, 35, 72,0.1); }
 .fld-error input, .fld-error select { border-color: var(--danger); }
 .err-msg { font-size: 0.78rem; color: var(--danger); }
 .field-hint { font-size: 0.75rem; color: var(--text-muted); }
@@ -174,7 +174,7 @@ tr:hover td { background: rgba(79,70,229,0.03); }
 }
 
 .cgpa-page .page-header h1 {
-  color: #1e293b;
+  color: var(--text-main);
   font-size: 1.75rem;
   font-weight: 750;
 }
@@ -182,7 +182,7 @@ tr:hover td { background: rgba(79,70,229,0.03); }
 .cgpa-page .sm-summary-card {
   min-height: 115px;
   padding: 1.25rem 1.4rem;
-  background: #ffffff;
+  background: var(--bg-card);
   border: 1px solid #dbe3ec;
   border-top: 4px solid var(--primary);
   border-radius: 12px;
@@ -198,7 +198,7 @@ tr:hover td { background: rgba(79,70,229,0.03); }
 .cgpa-page .table-container {
   width: 100%;
   overflow-x: auto;
-  border: 1px solid #e2e8f0;
+  border: 1px solid var(--border-color);
   border-radius: 10px;
 }
 
@@ -212,7 +212,7 @@ tr:hover td { background: rgba(79,70,229,0.03); }
 .cgpa-page thead th {
   padding: 0.9rem 1rem;
   background: #eff6ff;
-  color: #334155;
+  color: var(--text-muted);
   border-bottom: 2px solid #bfdbfe;
   font-size: 0.75rem;
   font-weight: 700;
@@ -223,14 +223,14 @@ tr:hover td { background: rgba(79,70,229,0.03); }
 
 .cgpa-page tbody td {
   padding: 0.9rem 1rem;
-  color: #334155;
-  background: #ffffff;
-  border-bottom: 1px solid #e2e8f0;
+  color: var(--text-muted);
+  background: var(--bg-card);
+  border-bottom: 1px solid var(--border-color);
   white-space: nowrap;
 }
 
 .cgpa-page tbody tr:nth-child(even) td {
-  background: #f8fafc;
+  background: var(--bg-primary);
 }
 
 .cgpa-page tbody tr:hover td {

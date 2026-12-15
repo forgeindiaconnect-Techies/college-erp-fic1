@@ -130,7 +130,7 @@ export default function EditCategoryModal({
             justifyContent: 'space-between',
             alignItems: 'center',
             background: '#ffffff',
-            borderTop: '4px solid #2563eb'
+            borderTop: '4px solid #0B2348'
           }}
         >
           <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
@@ -139,7 +139,7 @@ export default function EditCategoryModal({
                 width: '40px',
                 height: '40px',
                 borderRadius: '10px',
-                background: 'linear-gradient(135deg, #2563eb, #1d4ed8)',
+                background: 'linear-gradient(135deg, #0B2348, #102F5E)',
                 color: '#ffffff',
                 display: 'flex',
                 alignItems: 'center',
@@ -153,7 +153,7 @@ export default function EditCategoryModal({
                 <h3 style={{ margin: 0, fontSize: '1.15rem', fontWeight: 800, color: '#0f172a' }}>
                   Edit Category Details
                 </h3>
-                <span style={{ fontSize: '0.72rem', background: '#dbeafe', color: '#1e40af', padding: '2px 8px', borderRadius: '4px', fontWeight: 700 }}>
+                <span style={{ fontSize: '0.72rem', background: '#dbeafe', color: '#0B2348', padding: '2px 8px', borderRadius: '4px', fontWeight: 700 }}>
                   Super Admin
                 </span>
               </div>
@@ -187,8 +187,8 @@ export default function EditCategoryModal({
                 gap: '10px'
               }}
             >
-              <Info size={18} style={{ color: '#2563eb', flexShrink: 0, marginTop: '2px' }} />
-              <div style={{ fontSize: '0.8rem', color: '#1e40af', lineHeight: 1.45 }}>
+              <Info size={18} style={{ color: '#0B2348', flexShrink: 0, marginTop: '2px' }} />
+              <div style={{ fontSize: '0.8rem', color: '#0B2348', lineHeight: 1.45 }}>
                 <strong>Live Global Synchronization:</strong> When you save, this category's title, descriptions, reward figures, turnaround, and highlights will update immediately on the <strong>All Categories</strong> dashboard, the dedicated <strong>Category Page</strong>, and employee referral submission forms.
               </div>
             </div>
@@ -372,12 +372,12 @@ export default function EditCategoryModal({
                   padding: '8px 20px',
                   borderRadius: '8px',
                   border: 'none',
-                  background: savedSuccess ? '#10b981' : '#2563eb',
+                  background: savedSuccess ? '#10b981' : '#0B2348',
                   color: '#ffffff',
                   fontSize: '0.84rem',
                   fontWeight: 700,
                   cursor: 'pointer',
-                  boxShadow: '0 1px 3px rgba(37, 99, 235, 0.2)'
+                  boxShadow: '0 1px 3px rgba(11, 35, 72, 0.2)'
                 }}
               >
                 {savedSuccess ? (

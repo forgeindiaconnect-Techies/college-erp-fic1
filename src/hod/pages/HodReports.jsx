@@ -389,7 +389,7 @@ const HodReports = () => {
       {/* Top Header & Audit Controls */}
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '14px', borderBottom: '1px solid var(--border-color, #e2e8f0)', paddingBottom: '16px' }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
-          <div style={{ width: '44px', height: '44px', borderRadius: '12px', background: 'rgba(37,99,235,0.1)', color: '#2563eb', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+          <div style={{ width: '44px', height: '44px', borderRadius: '12px', background: 'rgba(11, 35, 72,0.1)', color: '#0B2348', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
             <FileBarChart size={24} />
           </div>
           <div>
@@ -422,7 +422,7 @@ const HodReports = () => {
           <button 
             type="button" 
             onClick={handlePrintAudit}
-            style={{ display: 'flex', alignItems: 'center', gap: '6px', padding: '8px 16px', fontSize: '0.85rem', fontWeight: 700, color: '#ffffff', background: 'linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%)', border: 'none', borderRadius: '10px', cursor: 'pointer', boxShadow: '0 2px 6px rgba(37,99,235,0.3)' }}
+            style={{ display: 'flex', alignItems: 'center', gap: '6px', padding: '8px 16px', fontSize: '0.85rem', fontWeight: 700, color: '#ffffff', background: 'linear-gradient(135deg, #0B2348 0%, #102F5E 100%)', border: 'none', borderRadius: '10px', cursor: 'pointer', boxShadow: '0 2px 6px rgba(11, 35, 72,0.3)' }}
           >
             <Printer size={15} /> Print Audit (PDF)
           </button>
@@ -435,8 +435,8 @@ const HodReports = () => {
         {/* KPI 1 */}
         <div style={{ background: 'var(--bg-card, #ffffff)', padding: '18px 20px', borderRadius: '14px', border: '1px solid #bfdbfe', boxShadow: '0 1px 4px rgba(0,0,0,0.03)' }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-            <span style={{ fontSize: '0.75rem', fontWeight: 700, color: '#2563eb', textTransform: 'uppercase' }}>Enrolled Students</span>
-            <div style={{ width: '34px', height: '34px', borderRadius: '8px', background: 'rgba(37,99,235,0.1)', color: '#2563eb', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+            <span style={{ fontSize: '0.75rem', fontWeight: 700, color: '#0B2348', textTransform: 'uppercase' }}>Enrolled Students</span>
+            <div style={{ width: '34px', height: '34px', borderRadius: '8px', background: 'rgba(11, 35, 72,0.1)', color: '#0B2348', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
               <Users size={17} />
             </div>
           </div>
@@ -525,11 +525,11 @@ const HodReports = () => {
         </div>
 
         <div style={{ background: '#eff6ff', padding: '14px 18px', borderRadius: '12px', border: '1px solid #bfdbfe' }}>
-          <div style={{ fontSize: '0.72rem', fontWeight: 700, color: '#2563eb', textTransform: 'uppercase' }}>Department Recovery Rate</div>
-          <div style={{ fontSize: '1.4rem', fontWeight: 800, color: '#1d4ed8', marginTop: '4px' }}>
+          <div style={{ fontSize: '0.72rem', fontWeight: 700, color: '#0B2348', textTransform: 'uppercase' }}>Department Recovery Rate</div>
+          <div style={{ fontSize: '1.4rem', fontWeight: 800, color: '#102F5E', marginTop: '4px' }}>
             {feeMetrics.recoveryRate}%
           </div>
-          <div style={{ fontSize: '0.74rem', color: '#2563eb', fontWeight: 600 }}>Collection Efficiency</div>
+          <div style={{ fontSize: '0.74rem', color: '#0B2348', fontWeight: 600 }}>Collection Efficiency</div>
         </div>
       </div>
 
@@ -548,10 +548,10 @@ const HodReports = () => {
               padding: '10px 18px',
               fontSize: '0.88rem',
               fontWeight: 700,
-              color: activeTab === t.key ? '#2563eb' : 'var(--text-muted, #64748b)',
+              color: activeTab === t.key ? '#0B2348' : 'var(--text-muted, #64748b)',
               background: 'transparent',
               border: 'none',
-              borderBottom: activeTab === t.key ? '3px solid #2563eb' : '3px solid transparent',
+              borderBottom: activeTab === t.key ? '3px solid #0B2348' : '3px solid transparent',
               cursor: 'pointer',
               marginBottom: '-2px',
               transition: 'all 0.2s ease'
@@ -588,7 +588,7 @@ const HodReports = () => {
                       formatter={(v) => [`${v} CGPA`, 'Average']}
                       contentStyle={{ background: '#ffffff', borderColor: '#e2e8f0', borderRadius: '8px' }} 
                     />
-                    <Bar dataKey="avg" fill="#2563eb" radius={[4, 4, 0, 0]} maxBarSize={32} />
+                    <Bar dataKey="avg" fill="#0B2348" radius={[4, 4, 0, 0]} maxBarSize={32} />
                   </BarChart>
                 </ResponsiveContainer>
               )}
@@ -659,7 +659,7 @@ const HodReports = () => {
                     <td style={{ padding: '12px 16px', fontWeight: 700, color: 'var(--text-main, #0f172a)' }}>{s.name}</td>
                     <td style={{ padding: '12px 16px', fontFamily: 'monospace', color: 'var(--text-muted, #64748b)' }}>{s.rollNo || s.id}</td>
                     <td style={{ padding: '12px 16px', textAlign: 'center' }}>{s.sem || s.semester || 'Sem 1'} • {s.section || 'A'}</td>
-                    <td style={{ padding: '12px 16px', textAlign: 'center', fontWeight: 800, color: '#2563eb' }}>{s.cgpa || '0.00'}</td>
+                    <td style={{ padding: '12px 16px', textAlign: 'center', fontWeight: 800, color: '#0B2348' }}>{s.cgpa || '0.00'}</td>
                     <td style={{ padding: '12px 16px', textAlign: 'center', fontWeight: 600, color: '#15803d' }}>{s.attendance || '0%'}</td>
                     <td style={{ padding: '12px 16px', color: 'var(--text-muted, #64748b)' }}>{s.phone || s.email || 'N/A'}</td>
                   </tr>

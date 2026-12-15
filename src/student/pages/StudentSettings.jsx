@@ -109,7 +109,7 @@ const StudentSettings = () => {
             </div>
           </div>
 
-          <button type="submit" className="btn-save-settings-s shadow-glow-s" style={{ background: '#3730A5', color: 'white', border: 'none' }}>
+          <button type="submit" className="btn-save-settings-s shadow-glow-s" style={{ background: '#102F5E', color: 'white', border: 'none' }}>
             <Save size={16} /> Save Changes
           </button>
         </form>

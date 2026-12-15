@@ -78,7 +78,7 @@ export default function StudentWelfare() {
       case 'Under Investigation':
       case 'Under Review':
       case 'Counselor Assigned':
-        return <span className="bg-blue-500/10 text-blue-500 px-3 py-1 rounded-full text-xs font-bold flex items-center gap-1"><Clock size={12}/> {status}</span>;
+        return <span className="bg-slate-800/10 text-blue-500 px-3 py-1 rounded-full text-xs font-bold flex items-center gap-1"><Clock size={12}/> {status}</span>;
       default: return <span className="bg-yellow-500/10 text-yellow-600 px-3 py-1 rounded-full text-xs font-bold flex items-center gap-1"><Clock size={12}/> Pending</span>;
     }
   };
@@ -118,11 +118,11 @@ export default function StudentWelfare() {
 
       {/* Support Action Cards */}
       <div className="support-cards-grid" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: '1rem', marginBottom: '2rem' }}>
-        <div className="glass-card" style={{ padding: '1.25rem', borderRadius: '12px', borderLeft: '4px solid #4f46e5' }}>
-          <UserPlus size={24} color="#4f46e5" style={{ marginBottom: '0.75rem' }} />
+        <div className="glass-card" style={{ padding: '1.25rem', borderRadius: '12px', borderLeft: '4px solid #0B2348' }}>
+          <UserPlus size={24} color="#0B2348" style={{ marginBottom: '0.75rem' }} />
           <h3 style={{ fontWeight: 700, color: 'var(--text-main)', fontSize: '1.1rem', margin: '0 0 4px 0' }}>Request Counseling</h3>
           <p style={{ color: 'var(--text-muted)', fontSize: '0.8rem', marginBottom: '1rem', height: '40px' }}>Need academic or personal guidance? Speak confidentially with our campus counselor.</p>
-          <button onClick={() => handleOpenForm('Counseling')} style={{ width: '100%', padding: '0.5rem', background: 'rgba(79, 70, 229, 0.1)', color: '#4f46e5', borderRadius: '8px', fontSize: '0.85rem', fontWeight: 700, border: 'none', cursor: 'pointer' }}>Apply Now</button>
+          <button onClick={() => handleOpenForm('Counseling')} style={{ width: '100%', padding: '0.5rem', background: 'rgba(11, 35, 72, 0.1)', color: '#0B2348', borderRadius: '8px', fontSize: '0.85rem', fontWeight: 700, border: 'none', cursor: 'pointer' }}>Apply Now</button>
         </div>
 
         <div className="glass-card" style={{ padding: '1.25rem', borderRadius: '12px', borderLeft: '4px solid #10b981' }}>
@@ -177,11 +177,11 @@ export default function StudentWelfare() {
                 </div>
 
                 {record.timeline && record.timeline.length > 1 && (
-                  <div style={{ marginTop: '0.5rem', borderLeft: '2px solid #4f46e5', paddingLeft: '1rem', marginLeft: '0.5rem' }}>
+                  <div style={{ marginTop: '0.5rem', borderLeft: '2px solid #0B2348', paddingLeft: '1rem', marginLeft: '0.5rem' }}>
                     <h5 style={{ fontSize: '0.75rem', fontWeight: 700, color: 'var(--text-muted)', marginBottom: '0.5rem', textTransform: 'uppercase', letterSpacing: '0.5px' }}>Updates & Replies</h5>
                     <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
                       {record.timeline.slice(1).map((entry, idx) => (
-                        <div key={idx} style={{ background: entry.text.includes('Reply:') ? 'rgba(79, 70, 229, 0.1)' : 'var(--bg-primary)', border: entry.text.includes('Reply:') ? '1px solid rgba(79, 70, 229, 0.2)' : 'none', padding: '0.5rem 0.75rem', borderRadius: '6px', fontSize: '0.8rem', color: 'var(--text-main)' }}>
+                        <div key={idx} style={{ background: entry.text.includes('Reply:') ? 'rgba(11, 35, 72, 0.1)' : 'var(--bg-primary)', border: entry.text.includes('Reply:') ? '1px solid rgba(11, 35, 72, 0.2)' : 'none', padding: '0.5rem 0.75rem', borderRadius: '6px', fontSize: '0.8rem', color: 'var(--text-main)' }}>
                           <div style={{ fontSize: '0.65rem', color: 'var(--text-muted)', marginBottom: '2px' }}>{entry.date}</div>
                           {entry.text}
                         </div>
@@ -205,7 +205,7 @@ export default function StudentWelfare() {
           <div style={{ background: 'var(--bg-primary)', border: '1px solid var(--border-color)', width: '100%', maxWidth: '500px', borderRadius: '16px', boxShadow: '0 25px 50px -12px rgba(0,0,0,0.25)', overflow: 'hidden', display: 'flex', flexDirection: 'column', maxHeight: '90vh' }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '1rem 1.25rem', borderBottom: '1px solid var(--border-color)', background: 'var(--bg-secondary)' }}>
               <h3 style={{ fontSize: '1.1rem', fontWeight: 700, color: 'var(--text-main)', display: 'flex', alignItems: 'center', gap: '0.5rem', margin: 0 }}>
-                <Plus size={18} color="#4f46e5" /> New Support Request
+                <Plus size={18} color="#0B2348" /> New Support Request
               </h3>
               <button onClick={() => setShowForm(false)} style={{ color: 'var(--text-muted)', background: 'transparent', border: 'none', cursor: 'pointer' }}>
                 <X size={20} />
@@ -271,7 +271,7 @@ export default function StudentWelfare() {
             
             <div style={{ padding: '1rem', borderTop: '1px solid var(--border-color)', background: 'var(--bg-secondary)', display: 'flex', justifyContent: 'flex-end', gap: '0.75rem', marginTop: 'auto' }}>
               <button type="button" onClick={() => setShowForm(false)} style={{ padding: '0.5rem 1rem', borderRadius: '8px', fontWeight: 600, color: 'var(--text-muted)', background: 'transparent', border: '1px solid var(--border-color)', cursor: 'pointer' }}>Cancel</button>
-              <button type="button" onClick={handleSubmit} style={{ padding: '0.5rem 1.25rem', borderRadius: '8px', background: '#4f46e5', color: 'white', fontWeight: 600, border: 'none', cursor: 'pointer', boxShadow: '0 4px 14px 0 rgba(79, 70, 229, 0.39)' }}>Submit Request</button>
+              <button type="button" onClick={handleSubmit} style={{ padding: '0.5rem 1.25rem', borderRadius: '8px', background: '#0B2348', color: 'white', fontWeight: 600, border: 'none', cursor: 'pointer', boxShadow: '0 4px 14px 0 rgba(11, 35, 72, 0.39)' }}>Submit Request</button>
             </div>
           </div>
         </div>

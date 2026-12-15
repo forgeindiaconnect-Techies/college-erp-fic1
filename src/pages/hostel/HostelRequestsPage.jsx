@@ -15,7 +15,7 @@ import useRealtimeSync, { emitERPDataUpdate } from '../../hooks/useRealtimeSync'
 const STATUS_BADGE = {
   'Pending Hostel Approval': { bg: '#fef3c7', color: '#b45309', border: '#fde68a' },
   'Pending': { bg: '#fef3c7', color: '#b45309', border: '#fde68a' },
-  'Pending Accounts Approval': { bg: '#eff6ff', color: '#1d4ed8', border: '#bfdbfe' },
+  'Pending Accounts Approval': { bg: '#eff6ff', color: '#102F5E', border: '#bfdbfe' },
   'Approved': { bg: '#dcfce7', color: '#15803d', border: '#bbf7d0' },
   'Allocated': { bg: '#dcfce7', color: '#15803d', border: '#bbf7d0' },
   'Rejected': { bg: '#fee2e2', color: '#b91c1c', border: '#fecaca' }
@@ -139,7 +139,7 @@ const HostelRequestsPage = ({ mode = 'admin' }) => {
       {/* Header */}
       <div style={{ background: '#ffffff', borderRadius: '14px', border: '1px solid #e2e8f0', padding: '16px 20px', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '12px' }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
-          <div style={{ background: '#2563eb', color: '#ffffff', padding: '10px', borderRadius: '10px' }}>
+          <div style={{ background: '#0B2348', color: '#ffffff', padding: '10px', borderRadius: '10px' }}>
             <Building2 size={20} />
           </div>
           <div>
@@ -158,17 +158,17 @@ const HostelRequestsPage = ({ mode = 'admin' }) => {
 
       {/* KPI Cards */}
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(170px, 1fr))', gap: '12px' }}>
-        <div style={{ background: '#fff', border: '1px solid #e2e8f0', borderLeft: '4px solid #3b82f6', borderRadius: '12px', padding: '12px 16px' }}>
-          <div style={{ fontSize: '0.72rem', fontWeight: 800, color: '#2563eb', textTransform: 'uppercase' }}>Total Requests</div>
+        <div style={{ background: '#fff', border: '1px solid #e2e8f0', borderLeft: '4px solid #163B75', borderRadius: '12px', padding: '12px 16px' }}>
+          <div style={{ fontSize: '0.72rem', fontWeight: 800, color: '#0B2348', textTransform: 'uppercase' }}>Total Requests</div>
           <div style={{ fontSize: '1.45rem', fontWeight: 800, color: '#0f172a', marginTop: '2px' }}>{stats.total}</div>
         </div>
         <div style={{ background: '#fffbeb', border: '1px solid #fde68a', borderLeft: '4px solid #d97706', borderRadius: '12px', padding: '12px 16px' }}>
           <div style={{ fontSize: '0.72rem', fontWeight: 800, color: '#b45309', textTransform: 'uppercase' }}>Pending Hostel</div>
           <div style={{ fontSize: '1.45rem', fontWeight: 800, color: '#92400e', marginTop: '2px' }}>{stats.pendingHostel}</div>
         </div>
-        <div style={{ background: '#eff6ff', border: '1px solid #bfdbfe', borderLeft: '4px solid #2563eb', borderRadius: '12px', padding: '12px 16px' }}>
-          <div style={{ fontSize: '0.72rem', fontWeight: 800, color: '#1d4ed8', textTransform: 'uppercase' }}>Pending Accounts</div>
-          <div style={{ fontSize: '1.45rem', fontWeight: 800, color: '#1e40af', marginTop: '2px' }}>{stats.pendingAccounts}</div>
+        <div style={{ background: '#eff6ff', border: '1px solid #bfdbfe', borderLeft: '4px solid #0B2348', borderRadius: '12px', padding: '12px 16px' }}>
+          <div style={{ fontSize: '0.72rem', fontWeight: 800, color: '#102F5E', textTransform: 'uppercase' }}>Pending Accounts</div>
+          <div style={{ fontSize: '1.45rem', fontWeight: 800, color: '#0B2348', marginTop: '2px' }}>{stats.pendingAccounts}</div>
         </div>
         <div style={{ background: '#f0fdf4', border: '1px solid #bbf7d0', borderLeft: '4px solid #16a34a', borderRadius: '12px', padding: '12px 16px' }}>
           <div style={{ fontSize: '0.72rem', fontWeight: 800, color: '#15803d', textTransform: 'uppercase' }}>Approved</div>

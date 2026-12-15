@@ -130,7 +130,7 @@ const StudentExams = () => {
                   <td style={{ padding: '0.75rem 1rem' }}><div style={{display:'flex',alignItems:'center',gap:6}}><BookOpen size={13} className="text-muted"/><span>{ex.subject}</span></div></td>
                   <td style={{ padding: '0.75rem 1rem' }}><div style={{display:'flex',alignItems:'center',gap:6}}><Calendar size={13} className="text-muted"/><span className="text-sm">{ex.date}</span></div></td>
                   <td style={{ padding: '0.75rem 1rem' }}><div style={{display:'flex',alignItems:'center',gap:6}}><Clock size={13} className="text-muted"/><span className="text-sm font-semibold">{ex.time}</span></div></td>
-                  <td style={{ padding: '0.75rem 1rem' }}><div style={{display:'flex',alignItems:'center',gap:6}}><MapPin size={13} className="text-muted"/><span style={{background:'rgba(59,130,246,0.1)',color:'#3b82f6',padding:'0.15rem 0.45rem',borderRadius:4,fontSize:'0.78rem',fontWeight:700}}>{ex.room}</span></div></td>
+                  <td style={{ padding: '0.75rem 1rem' }}><div style={{display:'flex',alignItems:'center',gap:6}}><MapPin size={13} className="text-muted"/><span style={{background:'rgba(16, 47, 94,0.1)',color:'#163B75',padding:'0.15rem 0.45rem',borderRadius:4,fontSize:'0.78rem',fontWeight:700}}>{ex.room}</span></div></td>
                   <td style={{ padding: '0.75rem 1rem' }}><span style={{background:'rgba(236,72,153,0.1)',color:'#ec4899',padding:'0.15rem 0.45rem',borderRadius:4,fontSize:'0.78rem',fontWeight:700}}>{ex.maxMarks} Marks</span></td>
                 </tr>
               ))}
@@ -147,12 +147,12 @@ const StudentExams = () => {
             {/* Modal Header Controls */}
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1.5rem', borderBottom: '1px solid #e2e8f0', pb: '1rem' }}>
               <h2 style={{ fontSize: '1.25rem', fontWeight: 700, color: '#0f172a', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-                <ShieldCheck size={22} color="#2563eb" /> Official Hall Ticket Preview
+                <ShieldCheck size={22} color="#0B2348" /> Official Hall Ticket Preview
               </h2>
               <div style={{ display: 'flex', gap: '0.5rem' }}>
                 <button 
                   onClick={printHallTicket}
-                  style={{ display: 'flex', alignItems: 'center', gap: '0.4rem', padding: '0.5rem 1rem', background: '#2563eb', color: '#fff', borderRadius: '8px', border: 'none', fontWeight: 600, cursor: 'pointer' }}
+                  style={{ display: 'flex', alignItems: 'center', gap: '0.4rem', padding: '0.5rem 1rem', background: '#0B2348', color: '#fff', borderRadius: '8px', border: 'none', fontWeight: 600, cursor: 'pointer' }}
                 >
                   <Printer size={16} /> Print / Save PDF
                 </button>
@@ -215,7 +215,7 @@ const StudentExams = () => {
                           <td style={{ padding: '0.5rem 0.6rem', border: '1px solid #cbd5e1', fontWeight: 600 }}>{ex.date}</td>
                           <td style={{ padding: '0.5rem 0.6rem', border: '1px solid #cbd5e1', fontWeight: 600 }}>{ex.subject}</td>
                           <td style={{ padding: '0.5rem 0.6rem', border: '1px solid #cbd5e1' }}>{ex.time}</td>
-                          <td style={{ padding: '0.5rem 0.6rem', border: '1px solid #cbd5e1', fontWeight: 700, color: '#2563eb' }}>{ex.room || 'Hall 201'}</td>
+                          <td style={{ padding: '0.5rem 0.6rem', border: '1px solid #cbd5e1', fontWeight: 700, color: '#0B2348' }}>{ex.room || 'Hall 201'}</td>
                         </tr>
                       ))
                     )}

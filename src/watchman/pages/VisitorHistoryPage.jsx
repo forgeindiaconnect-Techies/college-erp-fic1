@@ -264,7 +264,7 @@ const VisitorHistoryPage = () => {
                   return (
                     <tr key={item._id}>
                       <td>
-                        <span style={{ fontFamily: 'monospace', fontWeight: 700, color: '#2563eb' }}>
+                        <span style={{ fontFamily: 'monospace', fontWeight: 700, color: '#0B2348' }}>
                           {passNum}
                         </span>
                       </td>
@@ -288,7 +288,7 @@ const VisitorHistoryPage = () => {
                             <div style={{ fontSize: '0.75rem', color: '#64748b' }}>
                               {new Date(item.entryTime).toLocaleDateString()}
                             </div>
-                            <div style={{ fontSize: '0.7rem', color: '#2563eb', fontWeight: 600, marginTop: '2px' }}>
+                            <div style={{ fontSize: '0.7rem', color: '#0B2348', fontWeight: 600, marginTop: '2px' }}>
                               {item.gate || 'Gate 1'} • {item.watchmanName || item.entryWatchmanName || 'Security'}
                             </div>
                           </>
@@ -361,7 +361,7 @@ const VisitorHistoryPage = () => {
             {/* Modal Header */}
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '16px 22px', borderBottom: '1px solid #f1f5f9', background: '#f8fafc' }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-                <div style={{ width: '34px', height: '34px', borderRadius: '8px', background: '#eff6ff', color: '#2563eb', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                <div style={{ width: '34px', height: '34px', borderRadius: '8px', background: '#eff6ff', color: '#0B2348', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
                   <Eye size={18} />
                 </div>
                 <h3 style={{ margin: 0, fontSize: '1.05rem', fontWeight: 800, color: '#0f172a' }}>
@@ -382,7 +382,7 @@ const VisitorHistoryPage = () => {
             <div style={{ padding: '22px', maxHeight: 'calc(85vh - 120px)', overflowY: 'auto' }}>
               {/* Profile Card */}
               <div style={{ display: 'flex', alignItems: 'center', gap: '16px', padding: '14px 18px', background: '#f8fafc', borderRadius: '12px', border: '1px solid #e2e8f0', marginBottom: '20px' }}>
-                <div style={{ width: 54, height: 54, borderRadius: '50%', background: 'linear-gradient(135deg, #3b82f6, #1d4ed8)', color: '#ffffff', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '1.35rem', fontWeight: 800, flexShrink: 0, boxShadow: '0 4px 6px -1px rgba(37,99,235,0.2)' }}>
+                <div style={{ width: 54, height: 54, borderRadius: '50%', background: 'linear-gradient(135deg, #163B75, #102F5E)', color: '#ffffff', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '1.35rem', fontWeight: 800, flexShrink: 0, boxShadow: '0 4px 6px -1px rgba(11, 35, 72,0.2)' }}>
                   {(selectedVisitor.name || selectedVisitor.visitorName || 'V')[0]?.toUpperCase()}
                 </div>
                 <div style={{ flex: 1, minWidth: 0 }}>
@@ -390,7 +390,7 @@ const VisitorHistoryPage = () => {
                     <h4 style={{ margin: 0, fontSize: '1.15rem', color: '#0f172a', fontWeight: 800 }}>
                       {selectedVisitor.name || selectedVisitor.visitorName || 'Visitor'}
                     </h4>
-                    <span style={{ fontFamily: 'monospace', fontWeight: 700, fontSize: '0.8rem', padding: '2px 8px', borderRadius: '6px', background: '#eff6ff', color: '#1d4ed8', border: '1px solid #bfdbfe' }}>
+                    <span style={{ fontFamily: 'monospace', fontWeight: 700, fontSize: '0.8rem', padding: '2px 8px', borderRadius: '6px', background: '#eff6ff', color: '#102F5E', border: '1px solid #bfdbfe' }}>
                       {selectedVisitor.passNumber || selectedVisitor.visitorId || 'PASS'}
                     </span>
                     <span style={{ fontSize: '0.72rem', fontWeight: 700, padding: '2px 8px', borderRadius: '12px', background: selectedVisitor.status === 'Inside' ? '#ecfdf5' : '#f1f5f9', color: selectedVisitor.status === 'Inside' ? '#059669' : '#475569', border: '1px solid', borderColor: selectedVisitor.status === 'Inside' ? '#a7f3d0' : '#cbd5e1' }}>
@@ -465,7 +465,7 @@ const VisitorHistoryPage = () => {
                       <strong style={{ fontSize: '0.85rem', color: '#0f172a', display: 'block' }}>
                         {selectedVisitor.entryTime ? new Date(selectedVisitor.entryTime).toLocaleString() : '—'}
                       </strong>
-                      <span style={{ fontSize: '0.72rem', color: '#2563eb' }}>
+                      <span style={{ fontSize: '0.72rem', color: '#0B2348' }}>
                         Gate: {selectedVisitor.gate || 'Gate 1'} • by {selectedVisitor.watchmanName || selectedVisitor.entryWatchmanName || 'Security'}
                       </span>
                     </div>

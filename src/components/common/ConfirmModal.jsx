@@ -10,7 +10,7 @@ const ConfirmModal = ({ isOpen, onClose, onConfirm, title, message, type = 'warn
       case 'danger': return <AlertCircle size={48} color="#ef4444" />;
       case 'success': return <CheckCircle2 size={48} color="#10b981" />;
       case 'info':
-      default: return <Info size={48} color="#3b82f6" />;
+      default: return <Info size={48} color="#163B75" />;
     }
   };
 
@@ -20,7 +20,7 @@ const ConfirmModal = ({ isOpen, onClose, onConfirm, title, message, type = 'warn
       case 'danger': return '#ef4444';
       case 'success': return '#10b981';
       case 'info':
-      default: return '#3b82f6';
+      default: return '#163B75';
     }
   };
 

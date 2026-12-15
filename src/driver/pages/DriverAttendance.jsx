@@ -100,8 +100,8 @@ const DriverAttendance = () => {
   const onLeave = attendance.filter(a => a.status === 'On Leave').length;
 
   if (loading) return (
-    <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', minHeight: '60vh', color: '#2563eb', fontFamily: 'Inter, sans-serif' }}>
-      <div style={{ width: '32px', height: '32px', border: '3px solid #e0e7ff', borderTopColor: '#2563eb', borderRadius: '50%', animation: 'spin 0.8s linear infinite', marginBottom: '0.75rem' }}></div>
+    <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', minHeight: '60vh', color: '#0B2348', fontFamily: 'Inter, sans-serif' }}>
+      <div style={{ width: '32px', height: '32px', border: '3px solid #e0e7ff', borderTopColor: '#0B2348', borderRadius: '50%', animation: 'spin 0.8s linear infinite', marginBottom: '0.75rem' }}></div>
       <p style={{ fontWeight: 600, fontSize: '0.88rem', color: '#475569' }}>Loading driver duty logs...</p>
     </div>
   );
@@ -180,19 +180,19 @@ const DriverAttendance = () => {
           </div>
         </div>
 
-        <div style={{ background: '#ffffff', border: '1px solid #e2e8f0', borderLeft: '4px solid #2563eb', padding: '16px 18px', borderRadius: '14px', boxShadow: '0 2px 8px rgba(0,0,0,0.02)' }}>
+        <div style={{ background: '#ffffff', border: '1px solid #e2e8f0', borderLeft: '4px solid #0B2348', padding: '16px 18px', borderRadius: '14px', boxShadow: '0 2px 8px rgba(0,0,0,0.02)' }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start' }}>
             <div>
               <span style={{ fontSize: '0.72rem', fontWeight: 700, color: '#64748b', textTransform: 'uppercase', letterSpacing: '0.04em' }}>Total Register Days</span>
               <div style={{ fontSize: '1.5rem', fontWeight: 800, color: '#0f172a', margin: '4px 0 2px' }}>{totalDays}</div>
             </div>
-            <div style={{ width: 44, height: 44, borderRadius: 12, background: 'rgba(37, 99, 235, 0.1)', color: '#2563eb', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+            <div style={{ width: 44, height: 44, borderRadius: 12, background: 'rgba(11, 35, 72, 0.1)', color: '#0B2348', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
               <CalendarDays size={22} />
             </div>
           </div>
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginTop: '10px', paddingTop: '10px', borderTop: '1px solid #f1f5f9', fontSize: '0.75rem' }}>
-            <span style={{ color: '#2563eb', fontWeight: 600 }}>Current Payroll Period</span>
-            <span style={{ color: '#2563eb', fontWeight: 700 }}>Timesheet →</span>
+            <span style={{ color: '#0B2348', fontWeight: 600 }}>Current Payroll Period</span>
+            <span style={{ color: '#0B2348', fontWeight: 700 }}>Timesheet →</span>
           </div>
         </div>
 
@@ -259,7 +259,7 @@ const DriverAttendance = () => {
               borderRadius: '6px',
               border: (!hasCheckedIn || hasCheckedOut) ? '1px solid #e2e8f0' : '1px solid #bfdbfe',
               background: (!hasCheckedIn || hasCheckedOut) ? '#f8fafc' : '#eff6ff',
-              color: (!hasCheckedIn || hasCheckedOut) ? '#94a3b8' : '#1d4ed8',
+              color: (!hasCheckedIn || hasCheckedOut) ? '#94a3b8' : '#102F5E',
               fontWeight: 700,
               fontSize: '0.82rem',
               cursor: (!hasCheckedIn || hasCheckedOut) ? 'not-allowed' : 'pointer'
@@ -275,7 +275,7 @@ const DriverAttendance = () => {
       <div style={{ background: '#ffffff', border: '1px solid #e2e8f0', borderRadius: '8px', overflow: 'hidden' }}>
         <div style={{ padding: '0.75rem 1rem', background: '#f8fafc', borderBottom: '1px solid #e2e8f0', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
           <h3 style={{ margin: 0, fontSize: '0.88rem', fontWeight: 800, color: '#0f172a', textTransform: 'uppercase', letterSpacing: '0.03em', display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
-            <Activity size={15} style={{ color: '#2563eb' }} /> Duty Attendance Audit Trail
+            <Activity size={15} style={{ color: '#0B2348' }} /> Duty Attendance Audit Trail
           </h3>
           <span style={{ fontSize: '0.72rem', color: '#64748b' }}>{attendance.length} Total Logs</span>
         </div>

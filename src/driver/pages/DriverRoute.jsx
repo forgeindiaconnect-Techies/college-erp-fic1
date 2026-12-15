@@ -186,8 +186,8 @@ const DriverRoute = () => {
 
   if (loading) {
     return (
-      <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', minHeight: '60vh', color: '#2563eb', fontFamily: 'Inter, sans-serif' }}>
-        <div style={{ width: '32px', height: '32px', border: '3px solid #e0e7ff', borderTopColor: '#2563eb', borderRadius: '50%', animation: 'spin 0.8s linear infinite', marginBottom: '0.75rem' }}></div>
+      <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', minHeight: '60vh', color: '#0B2348', fontFamily: 'Inter, sans-serif' }}>
+        <div style={{ width: '32px', height: '32px', border: '3px solid #e0e7ff', borderTopColor: '#0B2348', borderRadius: '50%', animation: 'spin 0.8s linear infinite', marginBottom: '0.75rem' }}></div>
         <p style={{ fontWeight: 600, fontSize: '0.88rem', color: '#475569' }}>Loading route master and manifest...</p>
       </div>
     );
@@ -252,7 +252,7 @@ const DriverRoute = () => {
         <div style={{ display: 'flex', alignItems: 'center', gap: '10px', flexWrap: 'wrap' }}>
           <Link 
             to="/driver/trip"
-            style={{ display: 'inline-flex', alignItems: 'center', gap: '0.4rem', padding: '8px 14px', backgroundColor: '#2563eb', color: '#ffffff', border: 'none', borderRadius: '8px', fontWeight: 700, fontSize: '0.82rem', textDecoration: 'none', cursor: 'pointer' }}
+            style={{ display: 'inline-flex', alignItems: 'center', gap: '0.4rem', padding: '8px 14px', backgroundColor: '#0B2348', color: '#ffffff', border: 'none', borderRadius: '8px', fontWeight: 700, fontSize: '0.82rem', textDecoration: 'none', cursor: 'pointer' }}
           >
             <Compass size={15} /> Start Trip Ops →
           </Link>
@@ -275,7 +275,7 @@ const DriverRoute = () => {
       {/* ── 4 ERP Key Metric Cards ── */}
       <div className="driver-stats-grid driver-kpi-grid" style={{ marginBottom: '1.25rem' }}>
         
-        <div style={{ background: '#ffffff', border: '1px solid #e2e8f0', borderLeft: '4px solid #6366F1', padding: '16px 18px', borderRadius: '14px', boxShadow: '0 2px 8px rgba(0,0,0,0.02)' }}>
+        <div style={{ background: '#ffffff', border: '1px solid #e2e8f0', borderLeft: '4px solid #163B75', padding: '16px 18px', borderRadius: '14px', boxShadow: '0 2px 8px rgba(0,0,0,0.02)' }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start' }}>
             <div>
               <span style={{ fontSize: '0.72rem', fontWeight: 700, color: '#64748b', textTransform: 'uppercase', letterSpacing: '0.04em' }}>Operating Bus</span>
@@ -283,13 +283,13 @@ const DriverRoute = () => {
                 {route.vehicle || 'TN 01 AB 1234'}
               </div>
             </div>
-            <div style={{ width: 44, height: 44, borderRadius: 12, background: 'rgba(99, 102, 241, 0.1)', color: '#6366F1', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+            <div style={{ width: 44, height: 44, borderRadius: 12, background: 'rgba(11, 35, 72, 0.1)', color: '#163B75', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
               <Bus size={22} />
             </div>
           </div>
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginTop: '10px', paddingTop: '10px', borderTop: '1px solid #f1f5f9', fontSize: '0.75rem' }}>
             <span style={{ color: '#16a34a', fontWeight: 700 }}>● Capacity: {route.capacity || 50} Seats</span>
-            <span style={{ color: '#6366F1', fontWeight: 700 }}>Vehicle Specs →</span>
+            <span style={{ color: '#163B75', fontWeight: 700 }}>Vehicle Specs →</span>
           </div>
         </div>
 
@@ -356,7 +356,7 @@ const DriverRoute = () => {
         <div style={{ background: '#ffffff', border: '1px solid #e2e8f0', borderRadius: '8px', overflow: 'hidden' }}>
           <div style={{ padding: '0.75rem 1rem', background: '#f8fafc', borderBottom: '1px solid #e2e8f0' }}>
             <h3 style={{ margin: 0, fontSize: '0.88rem', fontWeight: 800, color: '#0f172a', textTransform: 'uppercase', letterSpacing: '0.03em', display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
-              <RouteIcon size={15} style={{ color: '#2563eb' }} /> Route Parameters
+              <RouteIcon size={15} style={{ color: '#0B2348' }} /> Route Parameters
             </h3>
           </div>
 
@@ -384,7 +384,7 @@ const DriverRoute = () => {
               </tr>
               <tr>
                 <td style={{ padding: '0.65rem 1rem', color: '#64748b', fontWeight: 600, background: '#fcfdfd' }}>Assigned Bus</td>
-                <td style={{ padding: '0.65rem 1rem', color: '#2563eb', fontWeight: 700, fontFamily: 'monospace' }}>{route.vehicle || 'TN 01 AD 1234'}</td>
+                <td style={{ padding: '0.65rem 1rem', color: '#0B2348', fontWeight: 700, fontFamily: 'monospace' }}>{route.vehicle || 'TN 01 AD 1234'}</td>
               </tr>
             </tbody>
           </table>
@@ -394,7 +394,7 @@ const DriverRoute = () => {
         <div style={{ background: '#ffffff', border: '1px solid #e2e8f0', borderRadius: '8px', overflow: 'hidden' }}>
           <div style={{ padding: '0.75rem 1rem', background: '#f8fafc', borderBottom: '1px solid #e2e8f0', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
             <h3 style={{ margin: 0, fontSize: '0.88rem', fontWeight: 800, color: '#0f172a', textTransform: 'uppercase', letterSpacing: '0.03em', display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
-              <Navigation size={15} style={{ color: '#2563eb' }} /> Scheduled Waypoint Sequence
+              <Navigation size={15} style={{ color: '#0B2348' }} /> Scheduled Waypoint Sequence
             </h3>
             <span style={{ fontSize: '0.72rem', color: '#64748b' }}>{pointsList.length} Total Waypoints</span>
           </div>
@@ -473,15 +473,15 @@ const DriverRoute = () => {
         <div style={{ padding: '0.75rem 1rem', background: '#f8fafc', borderBottom: '1px solid #e2e8f0', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '0.5rem' }}>
           <div>
             <h3 style={{ margin: 0, fontSize: '0.88rem', fontWeight: 800, color: '#0f172a', textTransform: 'uppercase', letterSpacing: '0.03em', display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
-              <Users size={15} style={{ color: '#2563eb' }} /> Enrolled Passenger Manifest
+              <Users size={15} style={{ color: '#0B2348' }} /> Enrolled Passenger Manifest
             </h3>
           </div>
 
           <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
             {selectedStopFilter !== 'ALL' && (
-              <span style={{ background: '#eff6ff', color: '#1d4ed8', border: '1px solid #bfdbfe', padding: '0.2rem 0.55rem', borderRadius: '4px', fontSize: '0.75rem', fontWeight: 700, display: 'flex', alignItems: 'center', gap: '4px' }}>
+              <span style={{ background: '#eff6ff', color: '#102F5E', border: '1px solid #bfdbfe', padding: '0.2rem 0.55rem', borderRadius: '4px', fontSize: '0.75rem', fontWeight: 700, display: 'flex', alignItems: 'center', gap: '4px' }}>
                 Stop: {selectedStopFilter}
-                <button onClick={() => setSelectedStopFilter('ALL')} style={{ background: 'none', border: 'none', color: '#1d4ed8', cursor: 'pointer', fontWeight: 800, padding: 0 }}>✕</button>
+                <button onClick={() => setSelectedStopFilter('ALL')} style={{ background: 'none', border: 'none', color: '#102F5E', cursor: 'pointer', fontWeight: 800, padding: 0 }}>✕</button>
               </span>
             )}
             <div style={{ position: 'relative' }}>
@@ -530,7 +530,7 @@ const DriverRoute = () => {
                       </td>
                       <td style={{ padding: '0.65rem 1rem' }}>
                         <div style={{ display: 'flex', alignItems: 'center', gap: '0.35rem', color: '#334155', fontWeight: 600 }}>
-                          <MapPin size={13} style={{ color: '#2563eb' }} />
+                          <MapPin size={13} style={{ color: '#0B2348' }} />
                           {student.pickupPoint || 'Campus Gate'}
                         </div>
                       </td>
@@ -544,7 +544,7 @@ const DriverRoute = () => {
                         )}
                       </td>
                       <td style={{ padding: '0.65rem 1rem', textAlign: 'center' }}>
-                        <span style={{ padding: '0.15rem 0.55rem', borderRadius: '4px', fontSize: '0.72rem', fontWeight: 700, background: '#eff6ff', color: '#1d4ed8', border: '1px solid #bfdbfe' }}>
+                        <span style={{ padding: '0.15rem 0.55rem', borderRadius: '4px', fontSize: '0.72rem', fontWeight: 700, background: '#eff6ff', color: '#102F5E', border: '1px solid #bfdbfe' }}>
                           Registered
                         </span>
                       </td>

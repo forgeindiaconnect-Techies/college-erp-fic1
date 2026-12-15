@@ -16,9 +16,9 @@
 }
 
 .fs-kpi-card {
-  background: #ffffff;
+  background: var(--bg-card);
   border-radius: 14px;
-  border: 1px solid #e2e8f0;
+  border: 1px solid var(--border-color);
   padding: 16px 20px;
   box-shadow: 0 2px 4px rgba(0,0,0,0.02);
   display: flex;
@@ -154,9 +154,9 @@
 }
 
 .qm-kpi-card {
-  background: #ffffff;
+  background: var(--bg-card);
   border-radius: 10px;
-  border: 1px solid #e2e8f0;
+  border: 1px solid var(--border-color);
   padding: 14px 16px;
   display: flex;
   justify-content: space-between;
@@ -581,10 +581,10 @@
 
   .erp-history-item {
     flex: 0 0 160px !important;
-    border: 1px solid #e2e8f0 !important;
+    border: 1px solid var(--border-color) !important;
     border-radius: 8px !important;
     padding: 0.55rem 0.75rem !important;
-    background: #ffffff !important;
+    background: var(--bg-card) !important;
   }
 
   .erp-payslip-statement {
@@ -622,7 +622,7 @@
 
   .erp-ledger-col.border-right {
     border-right: none !important;
-    border-bottom: 1px solid #cbd5e1 !important;
+    border-bottom: 1px solid var(--border-color) !important;
   }
 
   .erp-net-statement-bar {
@@ -789,25 +789,40 @@
   position: sticky !important;
   left: 0 !important;
   z-index: 10 !important;
-  background: #f8fafc !important;
-  border-right: 1px solid #e2e8f0 !important;
+  background: #123568 !important;
+  color: #FFFFFF !important;
+  border-right: 1px solid rgba(255, 255, 255, 0.22) !important;
   box-shadow: 3px 0 6px -2px rgba(0, 0, 0, 0.12) !important;
+}
+
+.dark .salary-master-table th.salary-sticky-profile {
+  background: #203B5F !important;
+  color: #F8FAFC !important;
+  border-right: 1px solid #475569 !important;
 }
 
 .salary-master-table td.salary-sticky-profile {
   position: sticky !important;
   left: 0 !important;
   z-index: 4 !important;
-  border-right: 1px solid #e2e8f0 !important;
+  border-right: 1px solid #D0D9E5 !important;
   box-shadow: 3px 0 6px -2px rgba(0, 0, 0, 0.12) !important;
 }
 
+.dark .salary-master-table td.salary-sticky-profile {
+  border-right: 1px solid #475569 !important;
+}
+
 .salary-master-table tr:hover td {
-  background: #f8fafc;
+  background: #E8F1FF;
 }
 
 .salary-master-table tr:hover td.salary-sticky-profile {
-  background: #f1f5f9 !important;
+  background: #E8F1FF !important;
+}
+
+.dark .salary-master-table tr:hover td.salary-sticky-profile {
+  background: #223858 !important;
 }
 
 .doc-tracker-master-table {
@@ -819,8 +834,8 @@
   position: sticky !important;
   left: 0 !important;
   z-index: 10 !important;
-  background: #f8fafc !important;
-  border-right: 1px solid #e2e8f0 !important;
+  background: var(--bg-primary) !important;
+  border-right: 1px solid var(--border-color) !important;
   box-shadow: 3px 0 6px -2px rgba(0, 0, 0, 0.12) !important;
 }
 
@@ -828,12 +843,12 @@
   position: sticky !important;
   left: 0 !important;
   z-index: 4 !important;
-  border-right: 1px solid #e2e8f0 !important;
+  border-right: 1px solid var(--border-color) !important;
   box-shadow: 3px 0 6px -2px rgba(0, 0, 0, 0.12) !important;
 }
 
 .doc-tracker-master-table tr:hover td {
-  background: #f1f5f9;
+  background: var(--bg-primary);
 }
 
 .doc-tracker-master-table tr:hover td.doc-tracker-sticky-col {
@@ -850,8 +865,8 @@
   position: sticky !important;
   left: 0 !important;
   z-index: 10 !important;
-  background: #f8fafc !important;
-  border-right: 1px solid #e2e8f0 !important;
+  background: var(--bg-primary) !important;
+  border-right: 1px solid var(--border-color) !important;
   box-shadow: 3px 0 6px -2px rgba(0, 0, 0, 0.12) !important;
 }
 
@@ -859,16 +874,16 @@
   position: sticky !important;
   left: 0 !important;
   z-index: 4 !important;
-  border-right: 1px solid #e2e8f0 !important;
+  border-right: 1px solid var(--border-color) !important;
   box-shadow: 3px 0 6px -2px rgba(0, 0, 0, 0.12) !important;
 }
 
 .reports-dept-table tr:hover td {
-  background: #f8fafc;
+  background: var(--bg-primary);
 }
 
 .reports-dept-table tr:hover td.reports-sticky-dept {
-  background: #f1f5f9 !important;
+  background: var(--bg-primary) !important;
 }
 
 @media (max-width: 768px) {
@@ -963,8 +978,8 @@
   position: sticky !important;
   left: 0 !important;
   z-index: 10 !important;
-  background: #f8fafc !important;
-  border-right: 1px solid #e2e8f0 !important;
+  background: var(--bg-primary) !important;
+  border-right: 1px solid var(--border-color) !important;
   box-shadow: 3px 0 6px -2px rgba(0, 0, 0, 0.12) !important;
 }
 
@@ -972,7 +987,7 @@
   position: sticky !important;
   left: 0 !important;
   z-index: 4 !important;
-  border-right: 1px solid #e2e8f0 !important;
+  border-right: 1px solid var(--border-color) !important;
   box-shadow: 3px 0 6px -2px rgba(0, 0, 0, 0.12) !important;
 }
 
@@ -981,7 +996,7 @@
 }
 
 .fs-tariff-table tr:hover td.fs-sticky-dept {
-  background: #f1f5f9 !important;
+  background: var(--bg-primary) !important;
 }
 
 @media (max-width: 768px) {

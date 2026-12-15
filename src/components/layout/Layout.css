@@ -6,8 +6,13 @@
   height: 100dvh;
   min-height: 100vh;
   min-height: 100dvh;
-  background: #eef1f4;
+  background: #F1F6FF;
   overflow: hidden;
+}
+
+.dark .layout-container,
+.dark .main-content {
+  background: #0B1220 !important;
 }
 
 /* Area beside the sidebar */
@@ -31,11 +36,15 @@
   .main-wrapper.sidebar-open {
     margin-left: var(--sidebar-width, 280px);
     width: calc(100% - var(--sidebar-width, 280px));
+    max-width: calc(100% - var(--sidebar-width, 280px));
+    flex: 0 0 auto;
   }
 
   .main-wrapper:not(.sidebar-open) {
     margin-left: 0;
     width: 100%;
+    max-width: 100%;
+    flex: 1 1 auto;
   }
 }
 
@@ -47,7 +56,7 @@
   width: 100%;
   height: auto;
   padding: 18px 20px 28px;
-  background: #eef1f4;
+  background: #F1F6FF;
   overflow-x: hidden;
   overflow-y: auto !important;
   scrollbar-gutter: stable;
@@ -70,11 +79,12 @@
 }
 
 /* Shared page content width */
-.main-content > div,
+.main-content > *,
 .main-content .page-content {
   width: 100%;
   max-width: 100%;
   min-width: 0;
+  box-sizing: border-box;
 }
 
 /* Small & Medium Laptops (641px to 1366px) */

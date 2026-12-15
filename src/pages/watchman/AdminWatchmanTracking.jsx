@@ -903,7 +903,7 @@ const AdminWatchmanTracking = ({ defaultTab }) => {
       <div className="awt-header">
         <div className="awt-title-group">
           <h1 style={{ display: 'flex', alignItems: 'center', gap: '10px', flexWrap: 'wrap' }}>
-            <ShieldCheck size={26} style={{ color: '#2563eb' }} />
+            <ShieldCheck size={26} style={{ color: '#0B2348' }} />
             <span>Campus Gate Security & Access Monitoring</span>
             <div className="awt-live-pill" style={{ marginLeft: '4px' }}>
               <span className="awt-pulse-dot" />
@@ -928,7 +928,7 @@ const AdminWatchmanTracking = ({ defaultTab }) => {
           <button
             type="button"
             className="awt-btn awt-btn-primary"
-            style={{ background: '#2563eb', color: '#ffffff', border: 'none', display: 'inline-flex', alignItems: 'center', gap: '6px' }}
+            style={{ background: '#0B2348', color: '#ffffff', border: 'none', display: 'inline-flex', alignItems: 'center', gap: '6px' }}
             onClick={() => { setScanModalOpen(true); setScanResult(null); setScanError(''); setScanSuccessMsg(''); }}
             title="Scan or Verify Student QR & Visitor Gate Pass"
           >
@@ -1110,13 +1110,13 @@ const AdminWatchmanTracking = ({ defaultTab }) => {
           {/* 8 Real-Time Stat KPI Cards */}
           <div className="awt-kpi-grid">
             {/* 1. Students on Campus */}
-            <div className="awt-kpi-card" style={{ '--accent-bar': '#2563eb' }} onClick={() => setActiveTab('student_tracking')}>
+            <div className="awt-kpi-card" style={{ '--accent-bar': '#0B2348' }} onClick={() => setActiveTab('student_tracking')}>
               <div className="awt-kpi-info">
                 <h5>Students on Campus</h5>
-                <div className="val" style={{ color: '#2563eb' }}>{watchmanStats.studentsInside || stats.insideCampus || 0}</div>
+                <div className="val" style={{ color: '#0B2348' }}>{watchmanStats.studentsInside || stats.insideCampus || 0}</div>
                 <div className="sub">{qrDirectory.length || watchmanStats.todayTotalStudents || 0} total registered students</div>
               </div>
-              <div className="awt-kpi-icon" style={{ background: '#eff6ff', color: '#2563eb' }}>
+              <div className="awt-kpi-icon" style={{ background: '#eff6ff', color: '#0B2348' }}>
                 <GraduationCap size={24} />
               </div>
             </div>
@@ -1215,15 +1215,15 @@ const AdminWatchmanTracking = ({ defaultTab }) => {
             </div>
 
             {/* 8. Active Guards on Duty */}
-            <div className="awt-kpi-card" style={{ '--accent-bar': '#4f46e5' }} onClick={() => setActiveTab('attendance')}>
+            <div className="awt-kpi-card" style={{ '--accent-bar': '#0B2348' }} onClick={() => setActiveTab('attendance')}>
               <div className="awt-kpi-info">
                 <h5>Guards on Duty</h5>
-                <div className="val" style={{ color: '#4f46e5' }}>
+                <div className="val" style={{ color: '#0B2348' }}>
                   {attendanceList.filter(a => a.status === 'Active' || a.status === 'On Duty' || !a.clockOutTime).length || 1}
                 </div>
                 <div className="sub">Active gate shifts</div>
               </div>
-              <div className="awt-kpi-icon" style={{ background: '#eef2ff', color: '#4f46e5' }}>
+              <div className="awt-kpi-icon" style={{ background: '#eef2ff', color: '#0B2348' }}>
                 <ShieldCheck size={24} />
               </div>
             </div>
@@ -1594,7 +1594,7 @@ const AdminWatchmanTracking = ({ defaultTab }) => {
                               <div style={{ fontSize: '0.74rem', color: '#64748b' }}>ID: {m.personId}</div>
                             </td>
                             <td>
-                              <span style={{ fontSize: '0.75rem', fontWeight: 700, padding: '2px 8px', borderRadius: '10px', background: m.personType === 'Student' ? '#eff6ff' : '#ecfdf5', color: m.personType === 'Student' ? '#1d4ed8' : '#047857' }}>
+                              <span style={{ fontSize: '0.75rem', fontWeight: 700, padding: '2px 8px', borderRadius: '10px', background: m.personType === 'Student' ? '#eff6ff' : '#ecfdf5', color: m.personType === 'Student' ? '#102F5E' : '#047857' }}>
                                 {m.personType}
                               </span>
                               <div style={{ fontSize: '0.74rem', color: '#64748b', marginTop: '2px' }}>{m.department}</div>
@@ -1869,7 +1869,7 @@ const AdminWatchmanTracking = ({ defaultTab }) => {
           <div className="awt-table-card">
             <div className="awt-table-header">
               <h2>
-                <UserCheck size={18} style={{ color: '#2563eb' }} />
+                <UserCheck size={18} style={{ color: '#0B2348' }} />
                 <span>Pre-Registered Visitor Gate Pass Requests ({filteredVisitorApprovals.length})</span>
               </h2>
               <span style={{ fontSize: '0.8rem', color: '#64748b' }}>
@@ -1967,7 +1967,7 @@ const AdminWatchmanTracking = ({ defaultTab }) => {
                           <td>
                             <div style={{ fontWeight: 500, color: '#1e293b' }}>{p.purpose || 'General Visit'}</div>
                             {p.vehicleNumber && (
-                              <div style={{ fontSize: '0.75rem', color: '#2563eb', fontWeight: 600, marginTop: '2px', display: 'flex', alignItems: 'center', gap: '3px' }}>
+                              <div style={{ fontSize: '0.75rem', color: '#0B2348', fontWeight: 600, marginTop: '2px', display: 'flex', alignItems: 'center', gap: '3px' }}>
                                 <Car size={12} />
                                 <span>{p.vehicleNumber}</span>
                               </div>
@@ -2260,7 +2260,7 @@ const AdminWatchmanTracking = ({ defaultTab }) => {
           <div className="awt-table-card">
             <div className="awt-table-header">
               <h2>
-                <Users size={18} style={{ color: '#2563eb' }} />
+                <Users size={18} style={{ color: '#0B2348' }} />
                 <span>Student Entry & Exit Records ({trackingData.length})</span>
               </h2>
               <span style={{ fontSize: '0.8rem', color: '#64748b' }}>
@@ -2286,7 +2286,7 @@ const AdminWatchmanTracking = ({ defaultTab }) => {
                   {loadingTracking ? (
                     <tr>
                       <td colSpan="8" style={{ textAlign: 'center', padding: '3rem', color: '#64748b' }}>
-                        <RefreshCw size={24} className="awt-spin" style={{ margin: '0 auto 8px auto', display: 'block', color: '#2563eb' }} />
+                        <RefreshCw size={24} className="awt-spin" style={{ margin: '0 auto 8px auto', display: 'block', color: '#0B2348' }} />
                         Loading student gate records...
                       </td>
                     </tr>
@@ -2600,7 +2600,7 @@ const AdminWatchmanTracking = ({ defaultTab }) => {
                             <td>
                               <div style={{ fontWeight: 600 }}>{s.gate || 'Gate 1 (Main Entrance)'}</div>
                               {s.vehicleNumber && (
-                                <div style={{ fontSize: '0.74rem', color: '#2563eb', fontWeight: 600 }}>🚗 {s.vehicleNumber}</div>
+                                <div style={{ fontSize: '0.74rem', color: '#0B2348', fontWeight: 600 }}>🚗 {s.vehicleNumber}</div>
                               )}
                             </td>
 
@@ -2653,7 +2653,7 @@ const AdminWatchmanTracking = ({ defaultTab }) => {
           <div className="awt-table-card">
             <div className="awt-table-header">
               <h2>
-                <Clock size={18} style={{ color: '#2563eb' }} />
+                <Clock size={18} style={{ color: '#0B2348' }} />
                 <span>Watchman Daily Attendance & Duty Shifts ({attendanceList.length})</span>
               </h2>
               <button
@@ -2784,7 +2784,7 @@ const AdminWatchmanTracking = ({ defaultTab }) => {
             <div className="awt-table-card">
               <div className="awt-table-header">
                 <h2>
-                  <CalendarCheck size={18} style={{ color: '#2563eb' }} />
+                  <CalendarCheck size={18} style={{ color: '#0B2348' }} />
                   <span>Pre-Registered Visitors & Gate Pass Approvals ({preRegList.length})</span>
                 </h2>
                 <button
@@ -2841,7 +2841,7 @@ const AdminWatchmanTracking = ({ defaultTab }) => {
                             <td>
                               <div>{p.purpose}</div>
                               {p.vehicleNumber && (
-                                <div style={{ fontSize: '0.74rem', color: '#2563eb', fontWeight: 600 }}>🚗 {p.vehicleNumber}</div>
+                                <div style={{ fontSize: '0.74rem', color: '#0B2348', fontWeight: 600 }}>🚗 {p.vehicleNumber}</div>
                               )}
                             </td>
                             <td>
@@ -3143,7 +3143,7 @@ const AdminWatchmanTracking = ({ defaultTab }) => {
 
           {loadingReport ? (
             <div style={{ textAlign: 'center', padding: '4rem', background: '#ffffff', borderRadius: '12px' }}>
-              <RefreshCw size={28} className="awt-spin" style={{ margin: '0 auto 12px auto', display: 'block', color: '#2563eb' }} />
+              <RefreshCw size={28} className="awt-spin" style={{ margin: '0 auto 12px auto', display: 'block', color: '#0B2348' }} />
               <p style={{ color: '#64748b', fontWeight: 600 }}>Compiling campus entry and exit metrics...</p>
             </div>
           ) : dailyReport ? (
@@ -3189,7 +3189,7 @@ const AdminWatchmanTracking = ({ defaultTab }) => {
               {/* Department Breakdown */}
               <div className="awt-table-card">
                 <div className="awt-table-header">
-                  <h2><Building2 size={18} style={{ color: '#2563eb' }} /><span>Department Turnout Breakdown</span></h2>
+                  <h2><Building2 size={18} style={{ color: '#0B2348' }} /><span>Department Turnout Breakdown</span></h2>
                 </div>
                 <div className="awt-table-responsive">
                   <table className="awt-table">
@@ -3219,7 +3219,7 @@ const AdminWatchmanTracking = ({ defaultTab }) => {
                                     style={{
                                       width: `${dailyReport.summary?.totalScans ? Math.min(100, Math.round((dept.total / dailyReport.summary.totalScans) * 100)) : 0}%`,
                                       height: '100%',
-                                      background: '#2563eb'
+                                      background: '#0B2348'
                                     }}
                                   />
                                 </div>
@@ -3239,11 +3239,11 @@ const AdminWatchmanTracking = ({ defaultTab }) => {
               {/* Hourly Traffic Distribution with Visual Analytics */}
               <div className="awt-table-card">
                 <div className="awt-table-header" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '10px' }}>
-                  <h2><Clock size={18} style={{ color: '#2563eb' }} /><span>Hourly Traffic Distribution ({dailyReport.reportDate})</span></h2>
+                  <h2><Clock size={18} style={{ color: '#0B2348' }} /><span>Hourly Traffic Distribution ({dailyReport.reportDate})</span></h2>
                   
                   {dailyReport.summary?.peakHour && (
                     <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
-                      <span style={{ background: '#eff6ff', color: '#1e40af', padding: '4px 10px', borderRadius: '8px', fontSize: '0.78rem', fontWeight: 700, border: '1px solid #bfdbfe' }}>
+                      <span style={{ background: '#eff6ff', color: '#0B2348', padding: '4px 10px', borderRadius: '8px', fontSize: '0.78rem', fontWeight: 700, border: '1px solid #bfdbfe' }}>
                         🔥 Peak Slot: {dailyReport.summary.peakHour} ({dailyReport.summary.peakMovements || 0} movements)
                       </span>
                       <span style={{ background: '#f8fafc', color: '#475569', padding: '4px 10px', borderRadius: '8px', fontSize: '0.78rem', fontWeight: 600, border: '1px solid #e2e8f0' }}>
@@ -3272,7 +3272,7 @@ const AdminWatchmanTracking = ({ defaultTab }) => {
 
                         return (
                           <tr key={i} className={isHighlight ? 'awt-hour-row-highlight' : ''}>
-                            <td style={{ fontWeight: 700, fontFamily: 'monospace', color: isHighlight ? '#1d4ed8' : 'inherit' }}>
+                            <td style={{ fontWeight: 700, fontFamily: 'monospace', color: isHighlight ? '#102F5E' : 'inherit' }}>
                               {h.hour}
                             </td>
                             <td>
@@ -3288,7 +3288,7 @@ const AdminWatchmanTracking = ({ defaultTab }) => {
                             </td>
                             <td>
                               <span style={{
-                                color: h.checkOuts > 0 ? '#2563eb' : '#94a3b8',
+                                color: h.checkOuts > 0 ? '#0B2348' : '#94a3b8',
                                 fontWeight: h.checkOuts > 0 ? 800 : 500,
                                 background: h.checkOuts > 0 ? '#dbeafe' : 'transparent',
                                 padding: h.checkOuts > 0 ? '2px 8px' : '0',
@@ -3369,7 +3369,7 @@ const AdminWatchmanTracking = ({ defaultTab }) => {
           <div className="awt-table-card">
             <div className="awt-table-header">
               <h2>
-                <QrCode size={18} style={{ color: '#2563eb' }} />
+                <QrCode size={18} style={{ color: '#0B2348' }} />
                 <span>Registered Students & Permanent QR Passes ({qrDirectory.length})</span>
               </h2>
             </div>
@@ -3390,7 +3390,7 @@ const AdminWatchmanTracking = ({ defaultTab }) => {
                   {loadingDirectory ? (
                     <tr>
                       <td colSpan="6" style={{ textAlign: 'center', padding: '3rem', color: '#64748b' }}>
-                        <RefreshCw size={24} className="awt-spin" style={{ margin: '0 auto 8px auto', display: 'block', color: '#2563eb' }} />
+                        <RefreshCw size={24} className="awt-spin" style={{ margin: '0 auto 8px auto', display: 'block', color: '#0B2348' }} />
                         Loading student QR directory...
                       </td>
                     </tr>
@@ -3601,7 +3601,7 @@ const AdminWatchmanTracking = ({ defaultTab }) => {
           <div className="awt-table-card">
             <div className="awt-table-header">
               <h2>
-                <ArrowLeftRight size={18} style={{ color: '#2563eb' }} />
+                <ArrowLeftRight size={18} style={{ color: '#0B2348' }} />
                 <span>Campus Entry & Exit Records ({campusMovements.length})</span>
               </h2>
               <span style={{ fontSize: '0.8rem', color: '#64748b' }}>
@@ -3660,7 +3660,7 @@ const AdminWatchmanTracking = ({ defaultTab }) => {
                               borderRadius: 10,
                               fontWeight: 700,
                               background: m.personType === 'Student' ? '#eff6ff' : m.personType === 'Staff' ? '#ecfdf5' : '#fef3c7',
-                              color: m.personType === 'Student' ? '#1d4ed8' : m.personType === 'Staff' ? '#047857' : '#b45309'
+                              color: m.personType === 'Student' ? '#102F5E' : m.personType === 'Staff' ? '#047857' : '#b45309'
                             }}>
                               {m.personType || 'Personnel'}
                             </span>
@@ -3714,7 +3714,7 @@ const AdminWatchmanTracking = ({ defaultTab }) => {
                               <span style={{
                                 fontSize: '0.76rem',
                                 fontWeight: 700,
-                                color: '#2563eb',
+                                color: '#0B2348',
                                 background: '#eff6ff',
                                 padding: '2px 8px',
                                 borderRadius: 8
@@ -3729,7 +3729,7 @@ const AdminWatchmanTracking = ({ defaultTab }) => {
                           </td>
                           <td>
                             {m.vehicleNumber && (
-                              <div style={{ fontSize: '0.74rem', color: '#1d4ed8', fontWeight: 600 }}>
+                              <div style={{ fontSize: '0.74rem', color: '#102F5E', fontWeight: 600 }}>
                                 Veh: {m.vehicleNumber}
                               </div>
                             )}
@@ -3838,7 +3838,7 @@ const AdminWatchmanTracking = ({ defaultTab }) => {
                   {loadingIncidents ? (
                     <tr>
                       <td colSpan="9" style={{ textAlign: 'center', padding: '3rem' }}>
-                        <RefreshCw size={24} className="awt-spin" style={{ margin: '0 auto 8px auto', display: 'block', color: '#2563eb' }} />
+                        <RefreshCw size={24} className="awt-spin" style={{ margin: '0 auto 8px auto', display: 'block', color: '#0B2348' }} />
                         <span style={{ color: '#64748b', fontSize: '0.88rem' }}>Loading security incidents...</span>
                       </td>
                     </tr>
@@ -3853,7 +3853,7 @@ const AdminWatchmanTracking = ({ defaultTab }) => {
                   ) : (
                     incidentsList.map((inc) => {
                       const isClosed = inc.status === 'Resolved' || inc.status === 'Closed';
-                      const sevColor = inc.severity === 'Critical' ? '#dc2626' : inc.severity === 'High' ? '#ea580c' : inc.severity === 'Medium' ? '#d97706' : '#2563eb';
+                      const sevColor = inc.severity === 'Critical' ? '#dc2626' : inc.severity === 'High' ? '#ea580c' : inc.severity === 'Medium' ? '#d97706' : '#0B2348';
                       const sevBg = inc.severity === 'Critical' ? '#fef2f2' : inc.severity === 'High' ? '#fff7ed' : inc.severity === 'Medium' ? '#fffbeb' : '#eff6ff';
 
                       return (
@@ -3931,7 +3931,7 @@ const AdminWatchmanTracking = ({ defaultTab }) => {
                               type="button"
                               className="awt-btn"
                               style={{
-                                background: isClosed ? '#f1f5f9' : '#2563eb',
+                                background: isClosed ? '#f1f5f9' : '#0B2348',
                                 color: isClosed ? '#334155' : '#ffffff',
                                 border: isClosed ? '1px solid #cbd5e1' : 'none',
                                 padding: '6px 12px',
@@ -4002,7 +4002,7 @@ const AdminWatchmanTracking = ({ defaultTab }) => {
             <div className="awt-table-header" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
               <div>
                 <h2>
-                  <ShieldCheck size={18} style={{ color: '#2563eb' }} />
+                  <ShieldCheck size={18} style={{ color: '#0B2348' }} />
                   <span>Campus Security Personnel Directory</span>
                 </h2>
                 <p style={{ margin: '4px 0 0 0', fontSize: '0.8rem', color: '#64748b' }}>
@@ -4032,7 +4032,7 @@ const AdminWatchmanTracking = ({ defaultTab }) => {
                   {loadingPersonnel ? (
                     <tr>
                       <td colSpan="8" style={{ textAlign: 'center', padding: '3rem' }}>
-                        <RefreshCw size={24} className="awt-spin" style={{ margin: '0 auto 8px auto', display: 'block', color: '#2563eb' }} />
+                        <RefreshCw size={24} className="awt-spin" style={{ margin: '0 auto 8px auto', display: 'block', color: '#0B2348' }} />
                         <span style={{ color: '#64748b', fontSize: '0.88rem' }}>Loading watchman directory...</span>
                       </td>
                     </tr>
@@ -4075,7 +4075,7 @@ const AdminWatchmanTracking = ({ defaultTab }) => {
                                   height: '36px',
                                   borderRadius: '50%',
                                   background: '#eff6ff',
-                                  color: '#2563eb',
+                                  color: '#0B2348',
                                   display: 'flex',
                                   alignItems: 'center',
                                   justifyContent: 'center',
@@ -4153,7 +4153,7 @@ const AdminWatchmanTracking = ({ defaultTab }) => {
       {scanModalOpen && (
         <div className="awt-modal-overlay" onClick={() => { setScanModalOpen(false); setScanResult(null); }}>
           <div className="awt-modal" style={{ maxWidth: '520px' }} onClick={(e) => e.stopPropagation()}>
-            <div className="awt-modal-header" style={{ background: 'linear-gradient(135deg, #1e3a8a, #2563eb)', color: '#ffffff' }}>
+            <div className="awt-modal-header" style={{ background: 'linear-gradient(135deg, #1e3a8a, #0B2348)', color: '#ffffff' }}>
               <h3 style={{ color: '#ffffff' }}>
                 <QrCode size={20} />
                 <span>Gate Pass & QR Verification Terminal</span>
@@ -4213,7 +4213,7 @@ const AdminWatchmanTracking = ({ defaultTab }) => {
                   {scanResult.type === 'student' && (
                     <div>
                       <div style={{ display: 'flex', alignItems: 'center', gap: '14px', marginBottom: '12px' }}>
-                        <div style={{ width: '50px', height: '50px', borderRadius: '50%', background: '#eff6ff', color: '#2563eb', display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: 800, fontSize: '1.2rem', border: '2px solid #bfdbfe' }}>
+                        <div style={{ width: '50px', height: '50px', borderRadius: '50%', background: '#eff6ff', color: '#0B2348', display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: 800, fontSize: '1.2rem', border: '2px solid #bfdbfe' }}>
                           {scanResult.data.name?.charAt(0)?.toUpperCase() || 'S'}
                         </div>
                         <div>
@@ -4313,7 +4313,7 @@ const AdminWatchmanTracking = ({ defaultTab }) => {
           <div className="awt-modal" onClick={(e) => e.stopPropagation()}>
             <div className="awt-modal-header">
               <h3>
-                <QrCode size={20} style={{ color: '#2563eb' }} />
+                <QrCode size={20} style={{ color: '#0B2348' }} />
                 <span>Student Digital Campus Pass</span>
               </h3>
               <button
@@ -4327,15 +4327,15 @@ const AdminWatchmanTracking = ({ defaultTab }) => {
 
             <div className="awt-modal-body">
               <div className="awt-qr-card-preview" id="printable-qr-card">
-                <div style={{ fontSize: '0.75rem', fontWeight: 800, textTransform: 'uppercase', color: '#2563eb', letterSpacing: '0.08em', marginBottom: '8px' }}>
+                <div style={{ fontSize: '0.75rem', fontWeight: 800, textTransform: 'uppercase', color: '#0B2348', letterSpacing: '0.08em', marginBottom: '8px' }}>
                   Institutional Security Gate Pass
                 </div>
 
-                <div style={{ margin: '0 auto 12px auto', width: '64px', height: '64px', borderRadius: '50%', overflow: 'hidden', border: '3px solid #2563eb', background: '#eff6ff', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                <div style={{ margin: '0 auto 12px auto', width: '64px', height: '64px', borderRadius: '50%', overflow: 'hidden', border: '3px solid #0B2348', background: '#eff6ff', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
                   {selectedStudentForQr.photoUrl ? (
                     <img src={selectedStudentForQr.photoUrl} alt={selectedStudentForQr.name} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
                   ) : (
-                    <span style={{ fontSize: '1.5rem', fontWeight: 800, color: '#2563eb' }}>
+                    <span style={{ fontSize: '1.5rem', fontWeight: 800, color: '#0B2348' }}>
                       {selectedStudentForQr.name?.charAt(0)?.toUpperCase()}
                     </span>
                   )}
@@ -4366,7 +4366,7 @@ const AdminWatchmanTracking = ({ defaultTab }) => {
                   <span>{selectedStudentForQr.qrCode || `STU-QR-${selectedStudentForQr.id}`}</span>
                   <button
                     type="button"
-                    style={{ background: 'none', border: 'none', cursor: 'pointer', color: '#2563eb', display: 'flex', alignItems: 'center', gap: '4px', fontSize: '0.75rem', fontWeight: 600 }}
+                    style={{ background: 'none', border: 'none', cursor: 'pointer', color: '#0B2348', display: 'flex', alignItems: 'center', gap: '4px', fontSize: '0.75rem', fontWeight: 600 }}
                     onClick={() => handleCopyQr(selectedStudentForQr.qrCode || `STU-QR-${selectedStudentForQr.id}`)}
                   >
                     {copiedQr ? <Check size={14} color="#16a34a" /> : <Copy size={14} />}

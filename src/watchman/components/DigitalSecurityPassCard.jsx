@@ -154,12 +154,12 @@ const DigitalSecurityPassCard = ({
             width: '46px',
             height: '46px',
             borderRadius: '12px',
-            background: 'linear-gradient(135deg, #2563eb, #1d4ed8)',
+            background: 'linear-gradient(135deg, #0B2348, #102F5E)',
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'center',
             color: '#ffffff',
-            boxShadow: '0 4px 12px rgba(37, 99, 235, 0.4)',
+            boxShadow: '0 4px 12px rgba(11, 35, 72, 0.4)',
             flexShrink: 0
           }}>
             <ShieldCheck size={26} />
@@ -234,7 +234,7 @@ const DigitalSecurityPassCard = ({
         {/* Loading Spinner */}
         {loading && (
           <div style={{ textAlign: 'center', padding: '48px 20px' }}>
-            <RefreshCw size={40} className="wmn-spin" style={{ color: '#2563eb', margin: '0 auto 16px auto' }} />
+            <RefreshCw size={40} className="wmn-spin" style={{ color: '#0B2348', margin: '0 auto 16px auto' }} />
             <h4 style={{ margin: '0 0 6px', color: '#0f172a', fontSize: '1.15rem', fontWeight: 900 }}>
               Authenticating Security Pass...
             </h4>
@@ -331,7 +331,7 @@ const DigitalSecurityPassCard = ({
               <button
                 type="submit"
                 className="wmn-btn-primary"
-                style={{ background: '#2563eb', color: '#ffffff', padding: '12px 20px', borderRadius: '10px', fontWeight: 700, border: 'none', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '6px' }}
+                style={{ background: '#0B2348', color: '#ffffff', padding: '12px 20px', borderRadius: '10px', fontWeight: 700, border: 'none', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '6px' }}
               >
                 <Search size={16} />
                 <span>Verify</span>
@@ -379,12 +379,12 @@ const DigitalSecurityPassCard = ({
                 isMemberInside ? (
                   <CheckCircle2 size={30} style={{ color: '#059669', flexShrink: 0 }} />
                 ) : (
-                  <Clock size={30} style={{ color: '#2563eb', flexShrink: 0 }} />
+                  <Clock size={30} style={{ color: '#0B2348', flexShrink: 0 }} />
                 )
               ) : isVisitorInside ? (
                 <CheckCircle2 size={30} style={{ color: '#059669', flexShrink: 0 }} />
               ) : isVisitorApproved ? (
-                <CheckCircle2 size={30} style={{ color: '#2563eb', flexShrink: 0 }} />
+                <CheckCircle2 size={30} style={{ color: '#0B2348', flexShrink: 0 }} />
               ) : isVisitorPending ? (
                 <Clock size={30} style={{ color: '#d97706', flexShrink: 0 }} />
               ) : (
@@ -398,11 +398,11 @@ const DigitalSecurityPassCard = ({
                   letterSpacing: '0.02em',
                   textTransform: 'uppercase',
                   color: isMember
-                    ? (isMemberInside ? '#065f46' : '#1e40af')
+                    ? (isMemberInside ? '#065f46' : '#0B2348')
                     : (isVisitorInside
                         ? '#065f46'
                         : isVisitorApproved
-                          ? '#1e40af'
+                          ? '#0B2348'
                           : isVisitorPending
                             ? '#92400e'
                             : '#334155')
@@ -475,7 +475,7 @@ const DigitalSecurityPassCard = ({
                     justifyContent: 'center',
                     color: '#ffffff',
                     background: isMember
-                      ? (personType === 'HOD' ? 'linear-gradient(135deg, #f59e0b, #d97706)' : personType === 'Staff' ? 'linear-gradient(135deg, #2563eb, #1d4ed8)' : 'linear-gradient(135deg, #059669, #047857)')
+                      ? (personType === 'HOD' ? 'linear-gradient(135deg, #f59e0b, #d97706)' : personType === 'Staff' ? 'linear-gradient(135deg, #0B2348, #102F5E)' : 'linear-gradient(135deg, #059669, #047857)')
                       : 'linear-gradient(135deg, #7c3aed, #6d28d9)',
                     boxShadow: '0 6px 14px rgba(0, 0, 0, 0.12)',
                     flexShrink: 0
@@ -501,7 +501,7 @@ const DigitalSecurityPassCard = ({
                           ? (personType === 'HOD' ? '#fef3c7' : personType === 'Staff' ? '#eff6ff' : '#ecfdf5')
                           : '#f3e8ff',
                         color: isMember
-                          ? (personType === 'HOD' ? '#92400e' : personType === 'Staff' ? '#1e40af' : '#065f46')
+                          ? (personType === 'HOD' ? '#92400e' : personType === 'Staff' ? '#0B2348' : '#065f46')
                           : '#6b21a8',
                         border: `1.5px solid ${
                           isMember
@@ -570,7 +570,7 @@ const DigitalSecurityPassCard = ({
                     Contact Phone
                   </span>
                   {phone ? (
-                    <a href={`tel:${phone}`} style={{ color: '#2563eb', fontWeight: 800, textDecoration: 'none', display: 'flex', alignItems: 'center', gap: '4px' }}>
+                    <a href={`tel:${phone}`} style={{ color: '#0B2348', fontWeight: 800, textDecoration: 'none', display: 'flex', alignItems: 'center', gap: '4px' }}>
                       <Phone size={14} />
                       <span>{phone}</span>
                     </a>
@@ -583,7 +583,7 @@ const DigitalSecurityPassCard = ({
                   <span style={{ fontSize: '0.72rem', color: '#64748b', textTransform: 'uppercase', fontWeight: 800, display: 'block', marginBottom: '2px' }}>
                     Vehicle Registration
                   </span>
-                  <div style={{ color: vehicle ? '#2563eb' : '#334155', fontWeight: 800, display: 'flex', alignItems: 'center', gap: '5px' }}>
+                  <div style={{ color: vehicle ? '#0B2348' : '#334155', fontWeight: 800, display: 'flex', alignItems: 'center', gap: '5px' }}>
                     <Car size={15} />
                     <span>{vehicle || 'Pedestrian (No Vehicle)'}</span>
                   </div>
@@ -624,7 +624,7 @@ const DigitalSecurityPassCard = ({
                       <span style={{ fontSize: '0.72rem', color: '#64748b', textTransform: 'uppercase', fontWeight: 800, display: 'block', marginBottom: '2px' }}>
                         Purpose of Visit
                       </span>
-                      <strong style={{ color: '#2563eb' }}>
+                      <strong style={{ color: '#0B2348' }}>
                         {purpose}
                       </strong>
                     </div>
@@ -708,7 +708,7 @@ const DigitalSecurityPassCard = ({
                 marginBottom: '20px'
               }}>
                 <div style={{ fontSize: '0.8rem', fontWeight: 900, textTransform: 'uppercase', color: '#475569', letterSpacing: '0.04em', marginBottom: '12px', display: 'flex', alignItems: 'center', gap: '6px' }}>
-                  <Shield size={15} style={{ color: '#2563eb' }} />
+                  <Shield size={15} style={{ color: '#0B2348' }} />
                   <span>Security Gate Check-In & Departure Actions</span>
                 </div>
 
@@ -889,7 +889,7 @@ const DigitalSecurityPassCard = ({
                     borderRadius: '10px',
                     background: '#eff6ff',
                     border: '1.5px solid #bfdbfe',
-                    color: '#1e40af',
+                    color: '#0B2348',
                     fontSize: '0.86rem',
                     fontWeight: 700,
                     cursor: 'pointer',

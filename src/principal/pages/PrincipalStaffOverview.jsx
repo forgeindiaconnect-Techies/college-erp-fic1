@@ -171,7 +171,7 @@ export default function PrincipalStaffOverview() {
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '1rem', marginBottom: '1.75rem' }}>
         <div>
           <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-            <div style={{ width: 40, height: 40, borderRadius: 10, background: 'rgba(59, 130, 246, 0.12)', color: '#3b82f6', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+            <div style={{ width: 40, height: 40, borderRadius: 10, background: 'rgba(16, 47, 94, 0.12)', color: '#163B75', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
               <Users size={22} />
             </div>
             <div>
@@ -215,7 +215,7 @@ export default function PrincipalStaffOverview() {
       {/* 4 ERP KPI Cards */}
       <div className="principal-kpi-grid">
         {[
-          { label: 'Total Teaching Faculty', value: staffList.length, icon: <Users size={20} />, bgTint: 'rgba(59, 130, 246, 0.1)', iconColor: '#3b82f6', sub: 'Active academic staff' },
+          { label: 'Total Teaching Faculty', value: staffList.length, icon: <Users size={20} />, bgTint: 'rgba(16, 47, 94, 0.1)', iconColor: '#163B75', sub: 'Active academic staff' },
           { label: 'Active on Duty', value: staffList.filter(s => s.status === 'Active').length, icon: <CheckCircle size={20} />, bgTint: 'rgba(16, 185, 129, 0.1)', iconColor: '#10b981', sub: 'Engaged in classes' },
           { label: 'Top Performers (>90%)', value: staffList.filter(s => s.performance >= 90).length, icon: <Award size={20} />, bgTint: 'rgba(245, 158, 11, 0.1)', iconColor: '#f59e0b', sub: 'High student feedback' },
           { label: 'Avg Faculty Rating', value: staffList.length ? `${(staffList.reduce((a, s) => a + Number(s.rating || 0), 0) / staffList.length).toFixed(1)} / 5.0` : '0.0', icon: <Star size={20} />, bgTint: 'rgba(168, 85, 247, 0.1)', iconColor: '#a855f7', sub: 'Institutional benchmark' }
@@ -301,7 +301,7 @@ export default function PrincipalStaffOverview() {
           {/* Table */}
           {filteredStaff.length === 0 ? (
             <div style={{ padding: '3.5rem 1rem', textAlign: 'center', background: 'var(--bg-primary)', borderRadius: 12, border: '1px dashed var(--border-color)' }}>
-              <div style={{ width: 54, height: 54, borderRadius: 16, background: 'rgba(59, 130, 246, 0.1)', color: '#3b82f6', display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 12px auto' }}>
+              <div style={{ width: 54, height: 54, borderRadius: 16, background: 'rgba(16, 47, 94, 0.1)', color: '#163B75', display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 12px auto' }}>
                 <Users size={28} />
               </div>
               <h3 style={{ fontSize: '1.05rem', fontWeight: 700, color: 'var(--text-main)', margin: '0 0 4px 0' }}>
@@ -334,13 +334,13 @@ export default function PrincipalStaffOverview() {
                       style={{ 
                         borderBottom: '1px solid var(--border-color)', 
                         cursor: 'pointer',
-                        background: selectedStaff?.id === s.id ? 'rgba(59, 130, 246, 0.05)' : 'transparent',
+                        background: selectedStaff?.id === s.id ? 'rgba(16, 47, 94, 0.05)' : 'transparent',
                         transition: 'background 0.15s ease'
                       }}
                     >
                       <td style={{ padding: '12px 14px' }}>
                         <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-                          <div style={{ width: 34, height: 34, borderRadius: 8, background: '#3b82f6', color: '#fff', fontWeight: 800, fontSize: '0.85rem', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                          <div style={{ width: 34, height: 34, borderRadius: 8, background: '#163B75', color: '#fff', fontWeight: 800, fontSize: '0.85rem', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
                             {s.name.charAt(0)}
                           </div>
                           <div>
@@ -387,13 +387,13 @@ export default function PrincipalStaffOverview() {
                         <div style={{ display: 'inline-flex', gap: 6 }}>
                           <button 
                             onClick={() => { setSelectedStaff(s); setModalType('profile'); }} 
-                            style={{ padding: '5px 10px', background: 'rgba(59, 130, 246, 0.1)', color: '#3b82f6', border: 'none', borderRadius: 6, fontSize: '0.75rem', fontWeight: 700, cursor: 'pointer' }}
+                            style={{ padding: '5px 10px', background: 'rgba(16, 47, 94, 0.1)', color: '#163B75', border: 'none', borderRadius: 6, fontSize: '0.75rem', fontWeight: 700, cursor: 'pointer' }}
                           >
                             Profile
                           </button>
                           <button 
                             onClick={() => { setSelectedStaff(s); setModalType('meeting'); }} 
-                            style={{ padding: '5px 10px', background: 'rgba(99, 102, 241, 0.1)', color: '#6366f1', border: 'none', borderRadius: 6, fontSize: '0.75rem', fontWeight: 700, cursor: 'pointer' }}
+                            style={{ padding: '5px 10px', background: 'rgba(11, 35, 72, 0.1)', color: '#163B75', border: 'none', borderRadius: 6, fontSize: '0.75rem', fontWeight: 700, cursor: 'pointer' }}
                           >
                             Meeting
                           </button>
@@ -412,14 +412,14 @@ export default function PrincipalStaffOverview() {
           {selectedStaff ? (
             <div style={{ background: 'var(--bg-card)', borderRadius: 16, border: '1px solid var(--border-color)', padding: '1.5rem', boxShadow: 'var(--shadow-card)' }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: 12, marginBottom: '1.2rem' }}>
-                <div style={{ width: 48, height: 48, borderRadius: 12, background: '#3b82f6', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#fff', fontWeight: 800, fontSize: '1.2rem' }}>
+                <div style={{ width: 48, height: 48, borderRadius: 12, background: '#163B75', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#fff', fontWeight: 800, fontSize: '1.2rem' }}>
                   {selectedStaff.name.charAt(0)}
                 </div>
                 <div>
                   <h3 style={{ fontWeight: 800, color: 'var(--text-main)', fontSize: '1.05rem', margin: 0 }}>
                     {selectedStaff.name}
                   </h3>
-                  <p style={{ fontSize: '0.78rem', color: '#3b82f6', margin: '2px 0 0 0', fontWeight: 600 }}>
+                  <p style={{ fontSize: '0.78rem', color: '#163B75', margin: '2px 0 0 0', fontWeight: 600 }}>
                     {selectedStaff.designation} • {selectedStaff.dept}
                   </p>
                 </div>
@@ -447,7 +447,7 @@ export default function PrincipalStaffOverview() {
                 </div>
                 <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>
                   {selectedStaff.subjects.map((sub, idx) => (
-                    <span key={idx} style={{ background: 'rgba(59, 130, 246, 0.08)', color: '#3b82f6', padding: '4px 10px', borderRadius: 6, fontSize: '0.75rem', fontWeight: 600, border: '1px solid rgba(59, 130, 246, 0.18)' }}>
+                    <span key={idx} style={{ background: 'rgba(16, 47, 94, 0.08)', color: '#163B75', padding: '4px 10px', borderRadius: 6, fontSize: '0.75rem', fontWeight: 600, border: '1px solid rgba(16, 47, 94, 0.18)' }}>
                       {sub}
                     </span>
                   ))}
@@ -457,7 +457,7 @@ export default function PrincipalStaffOverview() {
               <div style={{ display: 'flex', gap: 8, marginTop: '1rem' }}>
                 <button 
                   onClick={() => setModalType('meeting')} 
-                  style={{ flex: 1, padding: '8px', background: '#3b82f6', color: '#fff', border: 'none', borderRadius: 8, fontSize: '0.8rem', fontWeight: 700, cursor: 'pointer' }}
+                  style={{ flex: 1, padding: '8px', background: '#163B75', color: '#fff', border: 'none', borderRadius: 8, fontSize: '0.8rem', fontWeight: 700, cursor: 'pointer' }}
                 >
                   📅 Schedule Review
                 </button>
@@ -479,7 +479,7 @@ export default function PrincipalStaffOverview() {
           {/* Department Faculty Distribution */}
           <div style={{ background: 'var(--bg-card)', borderRadius: 16, border: '1px solid var(--border-color)', padding: '1.25rem', boxShadow: 'var(--shadow-card)' }}>
             <h4 style={{ fontWeight: 700, color: 'var(--text-main)', fontSize: '0.88rem', margin: '0 0 1rem 0', display: 'flex', alignItems: 'center', gap: 6 }}>
-              <TrendingUp size={16} color="#3b82f6" /> Faculty per Department
+              <TrendingUp size={16} color="#163B75" /> Faculty per Department
             </h4>
             {deptChartData.length === 0 ? (
               <div style={{ padding: '2rem', textAlign: 'center', color: 'var(--text-muted)', fontSize: '0.8rem' }}>
@@ -492,7 +492,7 @@ export default function PrincipalStaffOverview() {
                   <XAxis dataKey="name" tick={{ fontSize: 10 }} stroke="var(--text-muted)" />
                   <YAxis allowDecimals={false} tick={{ fontSize: 10 }} stroke="var(--text-muted)" />
                   <Tooltip />
-                  <Bar dataKey="count" fill="#3b82f6" radius={[4, 4, 0, 0]} name="Faculty Members" />
+                  <Bar dataKey="count" fill="#163B75" radius={[4, 4, 0, 0]} name="Faculty Members" />
                 </BarChart>
               </ResponsiveContainer>
             )}
@@ -506,7 +506,7 @@ export default function PrincipalStaffOverview() {
           <div className="animate-fade-in" style={{ padding: '2rem', borderRadius: 16, width: 540, background: 'var(--bg-card)', border: '1px solid var(--border-color)', maxHeight: '85vh', overflowY: 'auto', boxShadow: '0 20px 50px rgba(0,0,0,0.3)' }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1.5rem' }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-                <div style={{ width: 38, height: 38, borderRadius: 10, background: '#3b82f6', color: '#fff', fontWeight: 800, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                <div style={{ width: 38, height: 38, borderRadius: 10, background: '#163B75', color: '#fff', fontWeight: 800, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
                   {selectedStaff.name.charAt(0)}
                 </div>
                 <div>
@@ -541,7 +541,7 @@ export default function PrincipalStaffOverview() {
               </div>
               <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>
                 {selectedStaff.subjects.map((s, idx) => (
-                  <span key={idx} style={{ background: 'rgba(59, 130, 246, 0.1)', color: '#3b82f6', padding: '4px 10px', borderRadius: 20, fontSize: '0.76rem', fontWeight: 600 }}>
+                  <span key={idx} style={{ background: 'rgba(16, 47, 94, 0.1)', color: '#163B75', padding: '4px 10px', borderRadius: 20, fontSize: '0.76rem', fontWeight: 600 }}>
                     {s}
                   </span>
                 ))}
@@ -549,7 +549,7 @@ export default function PrincipalStaffOverview() {
             </div>
 
             <div style={{ display: 'flex', gap: 8, marginTop: '1.5rem', justifyContent: 'flex-end' }}>
-              <button onClick={() => { setModalType('meeting'); }} style={{ padding: '8px 16px', background: '#3b82f6', color: '#fff', border: 'none', borderRadius: 8, fontWeight: 700, cursor: 'pointer', fontSize: '0.84rem' }}>📅 Schedule Review</button>
+              <button onClick={() => { setModalType('meeting'); }} style={{ padding: '8px 16px', background: '#163B75', color: '#fff', border: 'none', borderRadius: 8, fontWeight: 700, cursor: 'pointer', fontSize: '0.84rem' }}>📅 Schedule Review</button>
               <button onClick={() => setModalType(null)} style={{ padding: '8px 16px', background: 'var(--bg-primary)', color: 'var(--text-main)', border: '1px solid var(--border-color)', borderRadius: 8, fontWeight: 600, cursor: 'pointer', fontSize: '0.84rem' }}>Close</button>
             </div>
           </div>
@@ -606,7 +606,7 @@ export default function PrincipalStaffOverview() {
 
               <div style={{ display: 'flex', gap: 8, justifyContent: 'flex-end', marginTop: 8 }}>
                 <button type="button" onClick={() => setModalType(null)} style={{ padding: '8px 14px', borderRadius: 8, border: '1px solid var(--border-color)', background: 'transparent', color: 'var(--text-muted)', fontWeight: 600, cursor: 'pointer', fontSize: '0.85rem' }}>Cancel</button>
-                <button type="submit" style={{ padding: '8px 18px', background: '#3b82f6', color: '#fff', border: 'none', borderRadius: 8, fontWeight: 700, cursor: 'pointer', fontSize: '0.85rem' }}>⚡ Dispatch Schedule</button>
+                <button type="submit" style={{ padding: '8px 18px', background: '#163B75', color: '#fff', border: 'none', borderRadius: 8, fontWeight: 700, cursor: 'pointer', fontSize: '0.85rem' }}>⚡ Dispatch Schedule</button>
               </div>
             </form>
           </div>

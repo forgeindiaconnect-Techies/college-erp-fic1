@@ -32,7 +32,7 @@ const getHodSession = () => {
 };
 
 const SEMESTERS = ['Sem 1', 'Sem 2', 'Sem 3', 'Sem 4', 'Sem 5', 'Sem 6', 'Sem 7', 'Sem 8'];
-const AVATAR_COLORS = ['#3730A5', '#10b981', '#f59e0b', '#ec4899', '#2563eb', '#8b5cf6'];
+const AVATAR_COLORS = ['#102F5E', '#10b981', '#f59e0b', '#ec4899', '#0B2348', '#8b5cf6'];
 
 const isSameDepartment = (candidateDept, staffDept) => {
   if (!candidateDept || !staffDept) return true;
@@ -61,7 +61,7 @@ const normalizeSem = (semStr) => {
   return num ? `Sem ${num}` : String(semStr);
 };
 
-const getCgpaColor = (c) => c >= 8.5 ? '#10b981' : c >= 7.0 ? '#2563eb' : c >= 5.0 ? '#f59e0b' : '#ef4444';
+const getCgpaColor = (c) => c >= 8.5 ? '#10b981' : c >= 7.0 ? '#0B2348' : c >= 5.0 ? '#f59e0b' : '#ef4444';
 const getGradeLetter = (c) => c >= 9.0 ? 'O' : c >= 8.0 ? 'A+' : c >= 7.0 ? 'A' : c >= 6.0 ? 'B+' : c >= 5.0 ? 'B' : 'RA';
 
 const HodMarks = () => {
@@ -885,10 +885,10 @@ const HodMarks = () => {
           <td style="padding: 8px 12px; border: 1px solid #cbd5e1; text-align: center;">${c1}</td>
           <td style="padding: 8px 12px; border: 1px solid #cbd5e1; text-align: center;">${c2}</td>
           <td style="padding: 8px 12px; border: 1px solid #cbd5e1; text-align: center;">${c3}</td>
-          <td style="padding: 8px 12px; border: 1px solid #cbd5e1; text-align: center; font-weight: bold; background: #eff6ff; color: #2563eb;">${ciaTotal}</td>
+          <td style="padding: 8px 12px; border: 1px solid #cbd5e1; text-align: center; font-weight: bold; background: #eff6ff; color: #0B2348;">${ciaTotal}</td>
           <td style="padding: 8px 12px; border: 1px solid #cbd5e1; text-align: center; font-weight: bold; background: #f8fafc;">${internal}</td>
           <td style="padding: 8px 12px; border: 1px solid #cbd5e1; text-align: center;">${sem}</td>
-          <td style="padding: 8px 12px; border: 1px solid #cbd5e1; text-align: center; font-weight: bold; color: ${isPass ? '#2563eb' : '#dc2626'};">${total}</td>
+          <td style="padding: 8px 12px; border: 1px solid #cbd5e1; text-align: center; font-weight: bold; color: ${isPass ? '#0B2348' : '#dc2626'};">${total}</td>
           <td style="padding: 8px 12px; border: 1px solid #cbd5e1; text-align: center; font-weight: bold;">${grade}</td>
           <td style="padding: 8px 12px; border: 1px solid #cbd5e1; text-align: center; font-weight: bold; color: ${isPass ? '#15803d' : '#dc2626'};">${isPass ? 'PASS' : 'RA'}</td>
         </tr>
@@ -982,7 +982,7 @@ const HodMarks = () => {
             <h1 style={{ fontSize: '1.65rem', fontWeight: 800, margin: 0, color: '#0f172a' }}>
               Academic Marks, Grades & CGPA Console
             </h1>
-            <span style={{ fontSize: '0.75rem', fontWeight: 700, color: '#3730A5', background: '#e0e7ff', padding: '3px 10px', borderRadius: '20px' }}>
+            <span style={{ fontSize: '0.75rem', fontWeight: 700, color: '#102F5E', background: '#e0e7ff', padding: '3px 10px', borderRadius: '20px' }}>
               HOD Oversight
             </span>
           </div>
@@ -1006,7 +1006,7 @@ const HodMarks = () => {
           </button>
           <button 
             onClick={() => setEntryModalOpen(true)}
-            style={{ display: 'flex', alignItems: 'center', gap: '6px', background: '#3730A5', border: 'none', padding: '9px 18px', borderRadius: '10px', color: '#ffffff', fontWeight: 700, fontSize: '0.82rem', cursor: 'pointer', boxShadow: '0 4px 12px rgba(55,48,165,0.25)' }}
+            style={{ display: 'flex', alignItems: 'center', gap: '6px', background: '#102F5E', border: 'none', padding: '9px 18px', borderRadius: '10px', color: '#ffffff', fontWeight: 700, fontSize: '0.82rem', cursor: 'pointer', boxShadow: '0 4px 12px rgba(55,48,165,0.25)' }}
           >
             <Plus size={16} /> Enter Exam Marks
           </button>
@@ -1015,9 +1015,9 @@ const HodMarks = () => {
 
       {/* 4 Executive KPI Metric Cards */}
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '14px' }}>
-        <div style={{ padding: '16px 20px', borderRadius: '14px', background: '#ffffff', border: '1px solid #e2e8f0', borderLeft: '4px solid #3b82f6', boxShadow: '0 2px 6px rgba(0,0,0,0.02)' }}>
+        <div style={{ padding: '16px 20px', borderRadius: '14px', background: '#ffffff', border: '1px solid #e2e8f0', borderLeft: '4px solid #163B75', boxShadow: '0 2px 6px rgba(0,0,0,0.02)' }}>
           <div style={{ fontSize: '0.72rem', fontWeight: 700, color: '#64748b', textTransform: 'uppercase' }}>Average Department CGPA</div>
-          <div style={{ fontSize: '1.75rem', fontWeight: 800, color: '#2563eb', margin: '4px 0 2px' }}>{metrics.avgCgpa} <span style={{ fontSize: '0.85rem', color: '#64748b', fontWeight: 600 }}>/ 10.0</span></div>
+          <div style={{ fontSize: '1.75rem', fontWeight: 800, color: '#0B2348', margin: '4px 0 2px' }}>{metrics.avgCgpa} <span style={{ fontSize: '0.85rem', color: '#64748b', fontWeight: 600 }}>/ 10.0</span></div>
           <div style={{ fontSize: '0.75rem', color: '#64748b' }}>Cumulative across {metrics.total} Scholars</div>
         </div>
 
@@ -1049,7 +1049,7 @@ const HodMarks = () => {
         <div style={{ background: '#ffffff', borderRadius: '16px', border: '1px solid #e2e8f0', padding: '18px 22px', boxShadow: '0 2px 8px rgba(0,0,0,0.02)', display: 'flex', flexDirection: 'column', gap: '12px' }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '10px' }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-              <BookOpenCheck size={20} color="#3730A5" />
+              <BookOpenCheck size={20} color="#102F5E" />
               <h3 style={{ margin: 0, fontSize: '1.05rem', fontWeight: 800, color: '#0f172a' }}>
                 Continuous Assessment Submissions from Faculty
               </h3>
@@ -1073,14 +1073,14 @@ const HodMarks = () => {
                         <span style={{ fontWeight: 800, fontSize: '0.95rem', color: '#0f172a' }}>
                           {batch.subject}
                         </span>
-                        <span style={{ fontSize: '0.72rem', fontWeight: 700, background: '#e0e7ff', color: '#3730A5', padding: '2px 6px', borderRadius: '4px' }}>
+                        <span style={{ fontSize: '0.72rem', fontWeight: 700, background: '#e0e7ff', color: '#102F5E', padding: '2px 6px', borderRadius: '4px' }}>
                           {batch.semester}
                         </span>
                         <span style={{
                           fontSize: '0.70rem',
                           fontWeight: 700,
                           background: isSemBatch ? '#ecfdf5' : '#eff6ff',
-                          color: isSemBatch ? '#059669' : '#2563eb',
+                          color: isSemBatch ? '#059669' : '#0B2348',
                           padding: '2px 6px',
                           borderRadius: '4px',
                           border: `1px solid ${isSemBatch ? '#a7f3d0' : '#bfdbfe'}`
@@ -1105,7 +1105,7 @@ const HodMarks = () => {
                     </div>
                     <div>
                       <div style={{ fontSize: '0.65rem', color: '#64748b', fontWeight: 600 }}>Class Avg</div>
-                      <div style={{ fontSize: '0.85rem', fontWeight: 800, color: '#2563eb' }}>{batch.classAverage || 78}%</div>
+                      <div style={{ fontSize: '0.85rem', fontWeight: 800, color: '#0B2348' }}>{batch.classAverage || 78}%</div>
                     </div>
                     <div>
                       <div style={{ fontSize: '0.65rem', color: '#64748b', fontWeight: 600 }}>Pass Rate</div>
@@ -1171,7 +1171,7 @@ const HodMarks = () => {
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '14px' }}>
             <div>
               <h3 style={{ fontSize: '1.05rem', fontWeight: 800, color: '#0f172a', margin: 0, display: 'flex', alignItems: 'center', gap: '6px' }}>
-                <TrendingUp size={18} color="#2563eb" /> Semester CGPA Progression
+                <TrendingUp size={18} color="#0B2348" /> Semester CGPA Progression
               </h3>
               <p style={{ margin: '2px 0 0', fontSize: '0.78rem', color: '#64748b' }}>Average CGPA score achieved per semester cohort.</p>
             </div>
@@ -1182,15 +1182,15 @@ const HodMarks = () => {
               <AreaChart data={semPerformanceData} margin={{ top: 10, right: 10, left: -20, bottom: 0 }}>
                 <defs>
                   <linearGradient id="cgpaGrad" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="5%" stopColor="#2563eb" stopOpacity={0.25}/>
-                    <stop offset="95%" stopColor="#2563eb" stopOpacity={0.0}/>
+                    <stop offset="5%" stopColor="#0B2348" stopOpacity={0.25}/>
+                    <stop offset="95%" stopColor="#0B2348" stopOpacity={0.0}/>
                   </linearGradient>
                 </defs>
                 <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#f1f5f9" />
                 <XAxis dataKey="sem" stroke="#94a3b8" fontSize={11} />
                 <YAxis domain={[5, 10]} stroke="#94a3b8" fontSize={11} />
                 <Tooltip contentStyle={{ borderRadius: '10px', border: '1px solid #e2e8f0', background: '#fff', fontSize: '12px' }} />
-                <Area type="monotone" dataKey="avgCgpa" name="Avg CGPA" stroke="#2563eb" strokeWidth={3} fillOpacity={1} fill="url(#cgpaGrad)" />
+                <Area type="monotone" dataKey="avgCgpa" name="Avg CGPA" stroke="#0B2348" strokeWidth={3} fillOpacity={1} fill="url(#cgpaGrad)" />
               </AreaChart>
             </ResponsiveContainer>
           </div>
@@ -1235,15 +1235,15 @@ const HodMarks = () => {
             </div>
             <div style={{ display: 'flex', gap: '6px', height: '10px', borderRadius: '6px', overflow: 'hidden', background: '#f1f5f9' }}>
               <div style={{ width: `${(gradeDistribution.oGrade / metrics.total) * 100}%`, background: '#10b981' }} title={`O Grade: ${gradeDistribution.oGrade}`}></div>
-              <div style={{ width: `${(gradeDistribution.aPlus / metrics.total) * 100}%`, background: '#2563eb' }} title={`A+ Grade: ${gradeDistribution.aPlus}`}></div>
-              <div style={{ width: `${(gradeDistribution.aGrade / metrics.total) * 100}%`, background: '#6366f1' }} title={`A Grade: ${gradeDistribution.aGrade}`}></div>
+              <div style={{ width: `${(gradeDistribution.aPlus / metrics.total) * 100}%`, background: '#0B2348' }} title={`A+ Grade: ${gradeDistribution.aPlus}`}></div>
+              <div style={{ width: `${(gradeDistribution.aGrade / metrics.total) * 100}%`, background: '#163B75' }} title={`A Grade: ${gradeDistribution.aGrade}`}></div>
               <div style={{ width: `${(gradeDistribution.bPlus / metrics.total) * 100}%`, background: '#f59e0b' }} title={`B+ Grade: ${gradeDistribution.bPlus}`}></div>
               <div style={{ width: `${(gradeDistribution.arrear / metrics.total) * 100}%`, background: '#ef4444' }} title={`Arrears: ${gradeDistribution.arrear}`}></div>
             </div>
             <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.72rem', color: '#64748b', marginTop: '6px', fontWeight: 600 }}>
               <span style={{ color: '#10b981' }}>O: {gradeDistribution.oGrade}</span>
-              <span style={{ color: '#2563eb' }}>A+: {gradeDistribution.aPlus}</span>
-              <span style={{ color: '#6366f1' }}>A: {gradeDistribution.aGrade}</span>
+              <span style={{ color: '#0B2348' }}>A+: {gradeDistribution.aPlus}</span>
+              <span style={{ color: '#163B75' }}>A: {gradeDistribution.aGrade}</span>
               <span style={{ color: '#f59e0b' }}>B+: {gradeDistribution.bPlus}</span>
               <span style={{ color: '#ef4444' }}>RA: {gradeDistribution.arrear}</span>
             </div>
@@ -1260,7 +1260,7 @@ const HodMarks = () => {
         <div className="hod-tab-strip" style={{ display: 'flex', gap: '6px', overflowX: 'auto', width: '100%', WebkitOverflowScrolling: 'touch', paddingBottom: '4px', scrollbarWidth: 'none' }}>
           <button
             onClick={() => setSemFilter('All')}
-            style={{ padding: '6px 14px', borderRadius: '20px', fontSize: '0.78rem', fontWeight: 700, cursor: 'pointer', border: semFilter === 'All' ? '1px solid #3730A5' : '1px solid #e2e8f0', background: semFilter === 'All' ? '#3730A5' : '#f8fafc', color: semFilter === 'All' ? '#fff' : '#475569', flexShrink: 0, whiteSpace: 'nowrap' }}
+            style={{ padding: '6px 14px', borderRadius: '20px', fontSize: '0.78rem', fontWeight: 700, cursor: 'pointer', border: semFilter === 'All' ? '1px solid #102F5E' : '1px solid #e2e8f0', background: semFilter === 'All' ? '#102F5E' : '#f8fafc', color: semFilter === 'All' ? '#fff' : '#475569', flexShrink: 0, whiteSpace: 'nowrap' }}
           >
             All Semesters
           </button>
@@ -1268,7 +1268,7 @@ const HodMarks = () => {
             <button
               key={s}
               onClick={() => setSemFilter(s)}
-              style={{ padding: '6px 12px', borderRadius: '20px', fontSize: '0.78rem', fontWeight: 700, cursor: 'pointer', border: semFilter === s ? '1px solid #3730A5' : '1px solid #e2e8f0', background: semFilter === s ? '#3730A5' : '#f8fafc', color: semFilter === s ? '#fff' : '#475569', flexShrink: 0, whiteSpace: 'nowrap' }}
+              style={{ padding: '6px 12px', borderRadius: '20px', fontSize: '0.78rem', fontWeight: 700, cursor: 'pointer', border: semFilter === s ? '1px solid #102F5E' : '1px solid #e2e8f0', background: semFilter === s ? '#102F5E' : '#f8fafc', color: semFilter === s ? '#fff' : '#475569', flexShrink: 0, whiteSpace: 'nowrap' }}
             >
               {s}
             </button>
@@ -1306,7 +1306,7 @@ const HodMarks = () => {
       <div style={{ background: '#ffffff', borderRadius: '16px', border: '1px solid #e2e8f0', boxShadow: '0 2px 8px rgba(0,0,0,0.02)' }}>
         <div style={{ padding: '14px 20px', background: '#f8fafc', borderBottom: '1px solid #e2e8f0', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
           <div style={{ fontSize: '0.84rem', fontWeight: 700, color: '#334155' }}>
-            Department Academic Roster: <strong style={{ color: '#2563eb' }}>{HOD_DEPT}</strong> ({semFilter === 'All' ? 'All Semesters' : semFilter})
+            Department Academic Roster: <strong style={{ color: '#0B2348' }}>{HOD_DEPT}</strong> ({semFilter === 'All' ? 'All Semesters' : semFilter})
           </div>
           <div style={{ fontSize: '0.78rem', color: '#64748b', fontWeight: 600 }}>
             Showing {filteredRoster.length} Scholars
@@ -1361,7 +1361,7 @@ const HodMarks = () => {
                       </div>
                     </td>
                     <td style={{ padding: '12px 18px' }}>
-                      <span style={{ fontSize: '0.74rem', fontWeight: 700, color: '#4338ca', background: '#e0e7ff', padding: '3px 8px', borderRadius: '6px' }}>
+                      <span style={{ fontSize: '0.74rem', fontWeight: 700, color: '#102F5E', background: '#e0e7ff', padding: '3px 8px', borderRadius: '6px' }}>
                         {s.sem}
                       </span>
                     </td>
@@ -1405,7 +1405,7 @@ const HodMarks = () => {
                     <td style={{ padding: '12px 18px', textAlign: 'right' }}>
                       <button
                         onClick={() => setSelectedStudentForCard(s)}
-                        style={{ padding: '5px 12px', borderRadius: '6px', border: '1px solid #cbd5e1', background: '#f8fafc', color: '#2563eb', fontWeight: 700, fontSize: '0.75rem', cursor: 'pointer' }}
+                        style={{ padding: '5px 12px', borderRadius: '6px', border: '1px solid #cbd5e1', background: '#f8fafc', color: '#0B2348', fontWeight: 700, fontSize: '0.75rem', cursor: 'pointer' }}
                       >
                         Grade Card →
                       </button>
@@ -1428,7 +1428,7 @@ const HodMarks = () => {
             {/* Modal Header */}
             <div style={{ padding: '20px 24px', borderBottom: '1px solid #f1f5f9', display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', background: '#f8fafc', borderTopLeftRadius: '18px', borderTopRightRadius: '18px' }}>
               <div>
-                <span style={{ fontSize: '0.72rem', fontWeight: 800, textTransform: 'uppercase', color: '#4338ca', background: '#e0e7ff', padding: '3px 8px', borderRadius: '6px' }}>
+                <span style={{ fontSize: '0.72rem', fontWeight: 800, textTransform: 'uppercase', color: '#102F5E', background: '#e0e7ff', padding: '3px 8px', borderRadius: '6px' }}>
                   Official Academic Transcript
                 </span>
                 <h2 style={{ margin: '6px 0 2px', fontSize: '1.4rem', fontWeight: 800, color: '#0f172a' }}>
@@ -1453,14 +1453,14 @@ const HodMarks = () => {
               <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))', gap: '14px' }}>
                 <div style={{ background: '#f8fafc', padding: '14px', borderRadius: '12px', border: '1px solid #e2e8f0', textAlign: 'center' }}>
                   <div style={{ fontSize: '0.72rem', fontWeight: 700, color: '#64748b', textTransform: 'uppercase' }}>Overall CGPA</div>
-                  <div style={{ fontSize: '1.75rem', fontWeight: 900, color: '#2563eb', marginTop: '2px' }}>
+                  <div style={{ fontSize: '1.75rem', fontWeight: 900, color: '#0B2348', marginTop: '2px' }}>
                     {transcriptMetrics.cgpa}
                   </div>
                 </div>
 
                 <div style={{ background: '#f8fafc', padding: '14px', borderRadius: '12px', border: '1px solid #e2e8f0', textAlign: 'center' }}>
                   <div style={{ fontSize: '0.72rem', fontWeight: 700, color: '#64748b', textTransform: 'uppercase' }}>Letter Grade</div>
-                  <div style={{ fontSize: '1.75rem', fontWeight: 900, color: '#3730A5', marginTop: '2px' }}>
+                  <div style={{ fontSize: '1.75rem', fontWeight: 900, color: '#102F5E', marginTop: '2px' }}>
                     {transcriptMetrics.grade}
                   </div>
                 </div>
@@ -1488,7 +1488,7 @@ const HodMarks = () => {
                     {!isEditingTranscript ? (
                       <button
                         onClick={() => setIsEditingTranscript(true)}
-                        style={{ padding: '6px 14px', borderRadius: '8px', border: '1px solid #cbd5e1', background: '#ffffff', color: '#3730A5', fontWeight: 700, fontSize: '0.8rem', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '5px' }}
+                        style={{ padding: '6px 14px', borderRadius: '8px', border: '1px solid #cbd5e1', background: '#ffffff', color: '#102F5E', fontWeight: 700, fontSize: '0.8rem', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '5px' }}
                       >
                         ✏️ Edit / Enter Marks
                       </button>
@@ -1609,7 +1609,7 @@ const HodMarks = () => {
                               )}
                             </td>
 
-                            <td style={{ padding: '10px 8px', textAlign: 'center', fontWeight: 900, color: '#2563eb', background: '#eff6ff' }}>
+                            <td style={{ padding: '10px 8px', textAlign: 'center', fontWeight: 900, color: '#0B2348', background: '#eff6ff' }}>
                               {ciaTotal} / 75
                             </td>
 
@@ -1638,7 +1638,7 @@ const HodMarks = () => {
                               )}
                             </td>
 
-                            <td style={{ padding: '10px 8px', textAlign: 'center', fontWeight: 900, fontSize: '0.9rem', color: isPass ? '#2563eb' : '#dc2626', background: isPass ? '#eff6ff' : '#fef2f2' }}>
+                            <td style={{ padding: '10px 8px', textAlign: 'center', fontWeight: 900, fontSize: '0.9rem', color: isPass ? '#0B2348' : '#dc2626', background: isPass ? '#eff6ff' : '#fef2f2' }}>
                               {total}
                             </td>
 
@@ -1726,7 +1726,7 @@ const HodMarks = () => {
                   alert('Marks updated and synced across student portals!');
                   setEntryModalOpen(false);
                 }} 
-                style={{ padding: '8px 20px', borderRadius: '8px', border: 'none', background: '#3730A5', color: '#fff', fontWeight: 700, cursor: 'pointer' }}
+                style={{ padding: '8px 20px', borderRadius: '8px', border: 'none', background: '#102F5E', color: '#fff', fontWeight: 700, cursor: 'pointer' }}
               >
                 Save & Publish Marks
               </button>
@@ -1777,7 +1777,7 @@ const HodMarks = () => {
                   <h3 style={{ margin: 0, fontSize: '1.25rem', fontWeight: 800, color: '#0f172a' }}>
                     {selectedBatchModal.subject}
                   </h3>
-                  <span style={{ fontSize: '0.75rem', fontWeight: 700, background: '#e0e7ff', color: '#3730A5', padding: '2px 8px', borderRadius: '6px' }}>
+                  <span style={{ fontSize: '0.75rem', fontWeight: 700, background: '#e0e7ff', color: '#102F5E', padding: '2px 8px', borderRadius: '6px' }}>
                     {selectedBatchModal.semester}
                   </span>
                   <span style={{
@@ -1786,7 +1786,7 @@ const HodMarks = () => {
                     padding: '2px 8px',
                     borderRadius: '6px',
                     background: (selectedBatchModal.submissionType === 'semester' || selectedBatchModal.examType?.toLowerCase().includes('semester')) ? '#ecfdf5' : '#eff6ff',
-                    color: (selectedBatchModal.submissionType === 'semester' || selectedBatchModal.examType?.toLowerCase().includes('semester')) ? '#059669' : '#2563eb',
+                    color: (selectedBatchModal.submissionType === 'semester' || selectedBatchModal.examType?.toLowerCase().includes('semester')) ? '#059669' : '#0B2348',
                     border: `1px solid ${(selectedBatchModal.submissionType === 'semester' || selectedBatchModal.examType?.toLowerCase().includes('semester')) ? '#a7f3d0' : '#bfdbfe'}`
                   }}>
                     {(selectedBatchModal.submissionType === 'semester' || selectedBatchModal.examType?.toLowerCase().includes('semester')) ? '🎓 End-Semester Exam' : '📝 Continuous Internal Assessment (CIA)'}
@@ -1845,7 +1845,7 @@ const HodMarks = () => {
               </div>
 
               <div style={{ display: 'flex', gap: '12px', fontSize: '0.78rem', color: '#475569' }}>
-                <span>Class Avg: <strong style={{ color: '#2563eb' }}>{selectedBatchModal.classAverage || 78}%</strong></span>
+                <span>Class Avg: <strong style={{ color: '#0B2348' }}>{selectedBatchModal.classAverage || 78}%</strong></span>
                 <span>Pass Rate: <strong style={{ color: '#16a34a' }}>{selectedBatchModal.passPercentage || 95}%</strong></span>
               </div>
             </div>
@@ -1914,7 +1914,7 @@ const HodMarks = () => {
                                 <td style={{ padding: '8px 10px', textAlign: 'center', fontWeight: 700, color: '#1e293b' }}>
                                   {sem} / 75
                                 </td>
-                                <td style={{ padding: '8px 10px', textAlign: 'center', fontWeight: 900, color: isOverallPass ? '#2563eb' : '#dc2626', background: isOverallPass ? '#eff6ff' : '#fef2f2' }}>
+                                <td style={{ padding: '8px 10px', textAlign: 'center', fontWeight: 900, color: isOverallPass ? '#0B2348' : '#dc2626', background: isOverallPass ? '#eff6ff' : '#fef2f2' }}>
                                   {tot} / 100
                                 </td>
                                 <td style={{ padding: '8px 10px', textAlign: 'center', fontWeight: 800, color: '#0f172a' }}>
@@ -1941,7 +1941,7 @@ const HodMarks = () => {
                                 <td style={{ padding: '8px 10px', textAlign: 'center', color: '#1e293b' }}>{c1}</td>
                                 <td style={{ padding: '8px 10px', textAlign: 'center', color: '#1e293b' }}>{c2}</td>
                                 <td style={{ padding: '8px 10px', textAlign: 'center', color: '#1e293b' }}>{c3}</td>
-                                <td style={{ padding: '8px 10px', textAlign: 'center', fontWeight: 800, color: '#2563eb', background: '#eff6ff' }}>
+                                <td style={{ padding: '8px 10px', textAlign: 'center', fontWeight: 800, color: '#0B2348', background: '#eff6ff' }}>
                                   {ciaTotal} / 75
                                 </td>
                                 <td style={{ padding: '8px 10px', textAlign: 'center', fontWeight: 800, color: '#1e293b', background: '#f8fafc' }}>

@@ -21,7 +21,7 @@ const SECTIONS = ['A', 'B', 'C', 'D'];
 const ROOM_OPTIONS = ['C101', 'C102', 'C103', 'LAB-1', 'LAB-2', 'Room 201', 'Room 202', 'CS Lab 1', 'CS Lab 2', 'Seminar Hall'];
 
 const SUBJECT_COLORS = [
-  { bg: 'rgba(59, 130, 246, 0.08)', border: '#bfdbfe', text: '#1e40af', badge: '#2563eb' },
+  { bg: 'rgba(16, 47, 94, 0.08)', border: '#bfdbfe', text: '#0B2348', badge: '#0B2348' },
   { bg: 'rgba(16, 185, 129, 0.08)', border: '#a7f3d0', text: '#065f46', badge: '#059669' },
   { bg: 'rgba(139, 92, 246, 0.08)', border: '#ddd6fe', text: '#5b21b6', badge: '#7c3aed' },
   { bg: 'rgba(245, 158, 11, 0.08)', border: '#fef08a', text: '#92400e', badge: '#d97706' },
@@ -457,7 +457,7 @@ const HodTimetable = () => {
             <div className="tt-tracker-indicator">
               <span className="tt-dot-live"></span>
               <span>
-                Today is <strong style={{ color: '#2563eb' }}>{todayInfo.fullDateStr} (TODAY)</strong> • Tomorrow is <strong style={{ color: '#9333ea' }}>{tomorrowInfo.fullDateStr} (TOMORROW)</strong>
+                Today is <strong style={{ color: '#0B2348' }}>{todayInfo.fullDateStr} (TODAY)</strong> • Tomorrow is <strong style={{ color: '#9333ea' }}>{tomorrowInfo.fullDateStr} (TOMORROW)</strong>
               </span>
             </div>
             
@@ -487,8 +487,8 @@ const HodTimetable = () => {
                       className="tt-th-day"
                       style={{ 
                         background: info.isToday ? '#eff6ff' : info.isTomorrow ? '#faf5ff' : '#f8fafc', 
-                        color: info.isToday ? '#1d4ed8' : info.isTomorrow ? '#6b21a8' : '#1e293b',
-                        borderBottom: info.isToday ? '3px solid #2563eb' : info.isTomorrow ? '3px solid #9333ea' : '1px solid #e2e8f0'
+                        color: info.isToday ? '#102F5E' : info.isTomorrow ? '#6b21a8' : '#1e293b',
+                        borderBottom: info.isToday ? '3px solid #0B2348' : info.isTomorrow ? '3px solid #9333ea' : '1px solid #e2e8f0'
                       }}
                     >
                       <div className="tt-th-day-content">
@@ -593,11 +593,11 @@ const HodTimetable = () => {
                                               ✅ Completed
                                             </span>
                                           ) : slot.status === 'Live' || slot.session?.status === 'Live' ? (
-                                            <span style={{ fontSize: '9px', fontWeight: 800, color: '#1d4ed8', background: '#dbeafe', padding: '1px 4px', borderRadius: '4px', border: '1px solid #93c5fd' }}>
+                                            <span style={{ fontSize: '9px', fontWeight: 800, color: '#102F5E', background: '#dbeafe', padding: '1px 4px', borderRadius: '4px', border: '1px solid #93c5fd' }}>
                                               🟢 Live
                                             </span>
                                           ) : activeTab === 'my' ? (
-                                            <span style={{ fontSize: '9px', fontWeight: 800, color: '#2563eb', background: '#ffffff', padding: '1px 4px', borderRadius: '4px', border: '1px solid #bfdbfe' }}>
+                                            <span style={{ fontSize: '9px', fontWeight: 800, color: '#0B2348', background: '#ffffff', padding: '1px 4px', borderRadius: '4px', border: '1px solid #bfdbfe' }}>
                                               Start ▶
                                             </span>
                                           ) : null}
@@ -805,7 +805,7 @@ const HodTimetable = () => {
               <div>
                 <label style={{ display: 'block', fontSize: '0.75rem', fontWeight: 700, color: '#475569', marginBottom: '0.25rem' }}>Faculty Name</label>
                 <div style={{ width: '100%', padding: '0.55rem', fontSize: '0.85rem', background: '#f8fafc', border: '1px solid #cbd5e1', borderRadius: '8px', color: '#334155', fontWeight: 600, display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-                  <Users size={16} color="#2563eb" />
+                  <Users size={16} color="#0B2348" />
                   <span>{autoFaculty || 'Auto-filled upon subject selection'}</span>
                 </div>
               </div>
@@ -834,7 +834,7 @@ const HodTimetable = () => {
                 <button 
                   type="submit" 
                   disabled={saving || !autoFaculty}
-                  style={{ width: '50%', padding: '0.65rem', border: 'none', borderRadius: '8px', fontSize: '0.85rem', fontWeight: 700, background: '#2563eb', color: '#ffffff', cursor: (saving || !autoFaculty) ? 'not-allowed' : 'pointer', opacity: (saving || !autoFaculty) ? 0.6 : 1 }}
+                  style={{ width: '50%', padding: '0.65rem', border: 'none', borderRadius: '8px', fontSize: '0.85rem', fontWeight: 700, background: '#0B2348', color: '#ffffff', cursor: (saving || !autoFaculty) ? 'not-allowed' : 'pointer', opacity: (saving || !autoFaculty) ? 0.6 : 1 }}
                 >
                   {saving ? 'Saving...' : 'Save Class Slot'}
                 </button>

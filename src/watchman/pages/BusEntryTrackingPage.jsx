@@ -214,7 +214,7 @@ const BusEntryTrackingPage = () => {
           <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '4px' }}>
             <span style={{
               background: '#eff6ff',
-              color: '#2563eb',
+              color: '#0B2348',
               padding: '6px',
               borderRadius: '8px',
               display: 'inline-flex'
@@ -243,7 +243,7 @@ const BusEntryTrackingPage = () => {
             color: 'var(--text-main, #334155)',
             fontWeight: 600
           }}>
-            <MapPin size={15} style={{ color: '#2563eb' }} />
+            <MapPin size={15} style={{ color: '#0B2348' }} />
             <span>Gate:</span>
             <select
               value={selectedGate}
@@ -382,7 +382,7 @@ const BusEntryTrackingPage = () => {
         }}>
           <div>
             <div style={{ fontSize: '0.78rem', color: 'var(--text-muted, #64748b)', fontWeight: 600 }}>Departed Today</div>
-            <div style={{ fontSize: '1.6rem', fontWeight: 800, color: '#2563eb' }}>
+            <div style={{ fontSize: '1.6rem', fontWeight: 800, color: '#0B2348' }}>
               {stats.departedToday}
             </div>
             <div style={{ fontSize: '0.75rem', color: '#64748b', marginTop: '2px' }}>Left campus safely</div>
@@ -390,7 +390,7 @@ const BusEntryTrackingPage = () => {
           <div style={{
             background: '#eff6ff',
             border: '1px solid #bfdbfe',
-            color: '#2563eb',
+            color: '#0B2348',
             padding: '10px',
             borderRadius: '10px'
           }}>
@@ -593,7 +593,7 @@ const BusEntryTrackingPage = () => {
       }}>
         {loading && buses.length === 0 ? (
           <div style={{ padding: '60px 20px', textAlign: 'center', color: '#64748b' }}>
-            <RefreshCw size={28} className="animate-spin" style={{ margin: '0 auto 12px', color: '#2563eb' }} />
+            <RefreshCw size={28} className="animate-spin" style={{ margin: '0 auto 12px', color: '#0B2348' }} />
             <p style={{ margin: 0, fontWeight: 600 }}>Loading registered college buses...</p>
           </div>
         ) : filteredBuses.length === 0 ? (
@@ -688,7 +688,7 @@ const BusEntryTrackingPage = () => {
                             height: '38px',
                             borderRadius: '10px',
                             background: isArrived ? '#dcfce7' : isDeparted ? '#dbeafe' : '#fef3c7',
-                            color: isArrived ? '#15803d' : isDeparted ? '#1d4ed8' : '#b45309',
+                            color: isArrived ? '#15803d' : isDeparted ? '#102F5E' : '#b45309',
                             display: 'flex',
                             alignItems: 'center',
                             justifyContent: 'center',
@@ -725,7 +725,7 @@ const BusEntryTrackingPage = () => {
                           <User size={14} style={{ color: '#64748b' }} />
                           <span>{bus.driverName}</span>
                         </div>
-                        <div style={{ fontSize: '0.78rem', color: '#2563eb', display: 'flex', alignItems: 'center', gap: '4px', marginTop: '2px' }}>
+                        <div style={{ fontSize: '0.78rem', color: '#0B2348', display: 'flex', alignItems: 'center', gap: '4px', marginTop: '2px' }}>
                           <Phone size={13} />
                           <span>{bus.contactNumber}</span>
                         </div>
@@ -817,7 +817,7 @@ const BusEntryTrackingPage = () => {
                             alignItems: 'center',
                             gap: '5px',
                             background: '#eff6ff',
-                            color: '#1d4ed8',
+                            color: '#102F5E',
                             border: '1px solid #bfdbfe',
                             padding: '4px 10px',
                             borderRadius: '20px',
@@ -841,7 +841,7 @@ const BusEntryTrackingPage = () => {
                               </div>
                             )}
                             {bus.todayDeparture && (
-                              <div style={{ color: '#1d4ed8', fontWeight: 600 }}>
+                              <div style={{ color: '#102F5E', fontWeight: 600 }}>
                                 Exit: {new Date(bus.todayDeparture).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
                               </div>
                             )}

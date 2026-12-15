@@ -242,7 +242,7 @@ const RegisterPersonPage = () => {
             className="wmn-btn-sec"
             onClick={() => navigate('/watchman/qr-verification')}
           >
-            <QrCode size={16} style={{ color: '#2563eb' }} />
+            <QrCode size={16} style={{ color: '#0B2348' }} />
             <span>Open QR Scanner</span>
           </button>
           <button
@@ -298,7 +298,7 @@ const RegisterPersonPage = () => {
       {registeredPerson ? (
         <div style={{ display: 'grid', gridTemplateColumns: '1.2fr 0.8fr', gap: '24px', alignItems: 'start' }}>
           {/* Card Left: Official ID / Gate Pass */}
-          <div className="wmn-card" style={{ border: '2px solid #2563eb', padding: '24px' }}>
+          <div className="wmn-card" style={{ border: '2px solid #0B2348', padding: '24px' }}>
             <div style={{
               display: 'flex',
               justifyContent: 'space-between',
@@ -311,7 +311,7 @@ const RegisterPersonPage = () => {
                 <span style={{
                   display: 'inline-block',
                   background: '#eff6ff',
-                  color: '#1e40af',
+                  color: '#0B2348',
                   fontSize: '0.72rem',
                   fontWeight: 800,
                   textTransform: 'uppercase',
@@ -337,7 +337,7 @@ const RegisterPersonPage = () => {
                   border: '1px solid #cbd5e1',
                   padding: '6px 12px',
                   borderRadius: '6px',
-                  color: '#2563eb',
+                  color: '#0B2348',
                   display: 'block'
                 }}>
                   {registeredPerson.personId}
@@ -403,7 +403,7 @@ const RegisterPersonPage = () => {
                 className="wmn-btn-sec"
                 onClick={() => navigate(`/watchman/qr-verification?code=${encodeURIComponent(registeredPerson.personId)}`)}
               >
-                <QrCode size={16} style={{ color: '#2563eb' }} />
+                <QrCode size={16} style={{ color: '#0B2348' }} />
                 <span>Test in Scanner</span>
               </button>
 
@@ -423,7 +423,7 @@ const RegisterPersonPage = () => {
           <div className="wmn-card" style={{ textAlign: 'center', padding: '24px' }}>
             <h4 style={{ margin: '0 0 4px 0', color: '#0f172a' }}>Official QR Access Code</h4>
             <p style={{ margin: '0 0 16px 0', fontSize: '0.8rem', color: '#64748b' }}>
-              Linked to ID: <span style={{ fontFamily: 'monospace', fontWeight: 800, color: '#2563eb' }}>{registeredPerson.personId}</span>
+              Linked to ID: <span style={{ fontFamily: 'monospace', fontWeight: 800, color: '#0B2348' }}>{registeredPerson.personId}</span>
             </p>
 
             <div style={{
@@ -498,9 +498,9 @@ const RegisterPersonPage = () => {
                   fontWeight: 700,
                   cursor: 'pointer',
                   transition: 'all 0.15s ease',
-                  background: personType === tab.type ? '#2563eb' : 'transparent',
+                  background: personType === tab.type ? '#0B2348' : 'transparent',
                   color: personType === tab.type ? '#ffffff' : '#64748b',
-                  boxShadow: personType === tab.type ? '0 2px 8px rgba(37,99,235,0.25)' : 'none'
+                  boxShadow: personType === tab.type ? '0 2px 8px rgba(11, 35, 72,0.25)' : 'none'
                 }}
                 onClick={() => handleTypeChange(tab.type)}
               >
@@ -753,7 +753,7 @@ const RegisterPersonPage = () => {
           }}>
             <h3 style={{ margin: '0 0 4px 0', color: '#0f172a' }}>{registeredPerson.name}</h3>
             <p style={{ margin: '0 0 16px 0', fontSize: '0.85rem', color: '#64748b' }}>
-              {registeredPerson.personType} • <span style={{ fontFamily: 'monospace', fontWeight: 800, color: '#2563eb' }}>{registeredPerson.personId}</span>
+              {registeredPerson.personType} • <span style={{ fontFamily: 'monospace', fontWeight: 800, color: '#0B2348' }}>{registeredPerson.personId}</span>
             </p>
 
             <img

@@ -325,7 +325,7 @@
 
 .btn-icon:hover {
   color: var(--primary);
-  background: rgba(79, 70, 229, 0.08);
+  background: rgba(37, 99, 235, 0.08);
 }
 
 .btn-icon-danger:hover {
@@ -929,4 +929,67 @@
   .kpi-mockup-grid {
     grid-template-columns: 1fr;
   }
+}
+
+/* ── Dark Mode Dashboard Overrides ── */
+.dark .kpi-mockup-card,
+.dark .mockup-panel-card,
+.dark .academic-summary-card {
+  background: #17263D !important;
+  border-color: #334155 !important;
+  color: #F8FAFC !important;
+}
+
+.dark .kpi-mockup-label,
+.dark .academic-label {
+  color: #CBD5E1 !important;
+}
+
+.dark .kpi-mockup-value,
+.dark .academic-value-lg,
+.dark .academic-value-md,
+.dark .mockup-panel-title {
+  color: #F8FAFC !important;
+}
+
+.dark .quick-tile-btn {
+  background: #203B5F !important;
+  border-color: #334155 !important;
+}
+
+.dark .quick-tile-btn:hover {
+  background: #29466B !important;
+  border-color: #FFC83D !important;
+}
+
+.dark .quick-tile-label {
+  color: #F8FAFC !important;
+}
+
+.dark .mockup-view-all {
+  color: #FFC83D !important;
+}
+
+.dark .approval-row-item {
+  background: #203B5F !important;
+  border-color: #334155 !important;
+  color: #F8FAFC !important;
+}
+
+.dark .approval-row-item:hover {
+  background: #29466B !important;
+}
+
+.dark .activity-feed-item {
+  border-bottom-color: #334155 !important;
+  color: #F8FAFC !important;
+}
+
+.dark .education-quote-card {
+  background: linear-gradient(135deg, #17263D 0%, #203B5F 100%) !important;
+  border-color: #334155 !important;
+}
+
+.dark .education-quote-title {
+  color: #F8FAFC !important;
 }

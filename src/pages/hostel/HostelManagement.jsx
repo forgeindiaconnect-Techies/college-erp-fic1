@@ -162,7 +162,7 @@ const HostelManagement = () => {
     <div className="management-page animate-fade-in">
       {/* ── Real-Time ERP Header Card ── */}
       <div className="mgmt-header-card">
-        <div className="mgmt-header-bar" style={{ background: 'linear-gradient(90deg, #3730a5, #06b6d4, #10b981)' }}></div>
+        <div className="mgmt-header-bar" style={{ background: 'linear-gradient(90deg, #102F5E, #06b6d4, #10b981)' }}></div>
         
         <div className="mgmt-header-top">
           <div className="mgmt-header-title-area">
@@ -209,7 +209,7 @@ const HostelManagement = () => {
       {/* ── KPI Stat Cards ── */}
       <div className="mgmt-kpi-grid-4">
         <div className="mgmt-kpi-card">
-          <div className="mgmt-kpi-icon" style={{ background: 'rgba(55, 48, 165, 0.1)', color: '#3730a5' }}>
+          <div className="mgmt-kpi-icon" style={{ background: 'rgba(55, 48, 165, 0.1)', color: '#102F5E' }}>
             <Building size={22} />
           </div>
           <div className="mgmt-kpi-info">
@@ -219,12 +219,12 @@ const HostelManagement = () => {
         </div>
 
         <div className="mgmt-kpi-card">
-          <div className="mgmt-kpi-icon" style={{ background: 'rgba(59, 130, 246, 0.1)', color: '#3b82f6' }}>
+          <div className="mgmt-kpi-icon" style={{ background: 'rgba(16, 47, 94, 0.1)', color: '#163B75' }}>
             <Users size={22} />
           </div>
           <div className="mgmt-kpi-info">
             <span className="mgmt-kpi-label">Boys Wardens</span>
-            <h3 className="mgmt-kpi-value" style={{ color: '#3b82f6' }}>{boysWardens}</h3>
+            <h3 className="mgmt-kpi-value" style={{ color: '#163B75' }}>{boysWardens}</h3>
           </div>
         </div>
 
@@ -323,7 +323,7 @@ const HostelManagement = () => {
                               width: '38px', 
                               height: '38px', 
                               borderRadius: '10px', 
-                              background: isGirls ? 'linear-gradient(135deg, #ec4899, #db2777)' : 'linear-gradient(135deg, #3b82f6, #2563eb)', 
+                              background: isGirls ? 'linear-gradient(135deg, #ec4899, #db2777)' : 'linear-gradient(135deg, #163B75, #0B2348)', 
                               color: 'white', 
                               display: 'flex', 
                               alignItems: 'center', 
@@ -363,8 +363,8 @@ const HostelManagement = () => {
                             fontWeight: 700, 
                             padding: '0.25rem 0.65rem', 
                             borderRadius: '6px',
-                            background: isGirls ? 'rgba(236, 72, 153, 0.12)' : 'rgba(59, 130, 246, 0.12)',
-                            color: isGirls ? '#ec4899' : '#3b82f6'
+                            background: isGirls ? 'rgba(236, 72, 153, 0.12)' : 'rgba(16, 47, 94, 0.12)',
+                            color: isGirls ? '#ec4899' : '#163B75'
                           }}
                         >
                           <Building size={12} />
@@ -532,7 +532,7 @@ const HostelManagement = () => {
                 <button
                   type="submit"
                   disabled={submitting}
-                  style={{ display: 'inline-flex', alignItems: 'center', gap: '0.4rem', padding: '0.65rem 1.35rem', borderRadius: '8px', border: 'none', background: 'linear-gradient(135deg, #3730a5, #4f46e5)', color: '#ffffff', fontSize: '0.85rem', fontWeight: 700, cursor: 'pointer', fontFamily: 'inherit', boxShadow: '0 4px 12px rgba(55, 48, 165, 0.25)' }}
+                  style={{ display: 'inline-flex', alignItems: 'center', gap: '0.4rem', padding: '0.65rem 1.35rem', borderRadius: '8px', border: 'none', background: 'linear-gradient(135deg, #102F5E, #0B2348)', color: '#ffffff', fontSize: '0.85rem', fontWeight: 700, cursor: 'pointer', fontFamily: 'inherit', boxShadow: '0 4px 12px rgba(55, 48, 165, 0.25)' }}
                 >
                   {submitting ? 'Provisioning...' : 'Create Warden Credential'}
                 </button>

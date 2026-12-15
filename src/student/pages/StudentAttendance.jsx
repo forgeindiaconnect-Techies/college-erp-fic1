@@ -329,7 +329,7 @@ const StudentAttendance = () => {
       {/* Header */}
       <div className="attendance-header-s">
         <div>
-          <h2><CalendarCheck size={24} color="#6366F1" /> My Attendance Dashboard</h2>
+          <h2><CalendarCheck size={24} color="#163B75" /> My Attendance Dashboard</h2>
           <p>Track your subject-wise thresholds, monthly progress, and daily logs in real-time.</p>
         </div>
         <div className="student-info-pill">
@@ -378,7 +378,7 @@ const StudentAttendance = () => {
         <div className="glass-card table-section-card-s">
           <div className="table-header-row-s">
             <div>
-              <h3><BookOpen size={18} color="#6366F1" /> Subject-Wise Attendance</h3>
+              <h3><BookOpen size={18} color="#163B75" /> Subject-Wise Attendance</h3>
               <p style={{ margin: '2px 0 0', fontSize: '0.75rem', color: '#64748b' }}>
                 Subject-level lecture counts, percentage, and 75% exam eligibility status.
               </p>
@@ -451,7 +451,7 @@ const StudentAttendance = () => {
         <div className="glass-card table-section-card-s">
           <div className="table-header-row-s">
             <div>
-              <h3><Calendar size={18} color="#6366F1" /> Monthly Progress</h3>
+              <h3><Calendar size={18} color="#163B75" /> Monthly Progress</h3>
               <p style={{ margin: '2px 0 0', fontSize: '0.75rem', color: '#64748b' }}>
                 Monthly classes held vs. attended breakdown.
               </p>
@@ -552,7 +552,7 @@ const StudentAttendance = () => {
       <div className="glass-card table-section-card-s mt-6">
         <div className="table-header-row-s" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '8px' }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem' }}>
-            <Clock size={20} color="#6366F1" />
+            <Clock size={20} color="#163B75" />
             <div>
               <h3 style={{ margin: 0, fontSize: '1.05rem', fontWeight: 800 }}>Daily Period Attendance Logs</h3>
               <p style={{ margin: '2px 0 0', fontSize: '0.75rem', color: '#64748b' }}>Detailed record of each attended teaching period, subject, timing, venue, and faculty.</p>
@@ -587,7 +587,7 @@ const StudentAttendance = () => {
                       <div style={{ fontWeight: 800 }}>{log.date}</div>
                     </td>
                     <td>
-                      <div style={{ fontWeight: 800, color: '#1d4ed8' }}>{log.periodName}</div>
+                      <div style={{ fontWeight: 800, color: '#102F5E' }}>{log.periodName}</div>
                       <div style={{ fontSize: '0.72rem', color: '#64748b', fontWeight: 600 }}>{log.timeRange}</div>
                     </td>
                     <td>
@@ -599,7 +599,7 @@ const StudentAttendance = () => {
                     </td>
                     <td>
                       <div style={{ display: 'flex', alignItems: 'center', gap: '6px', fontWeight: 700, color: '#334155' }}>
-                        <span style={{ width: '22px', height: '22px', borderRadius: '50%', background: '#e0e7ff', color: '#3730A5', display: 'inline-flex', alignItems: 'center', justifyContent: 'center', fontSize: '10px', fontWeight: 800 }}>
+                        <span style={{ width: '22px', height: '22px', borderRadius: '50%', background: '#e0e7ff', color: '#102F5E', display: 'inline-flex', alignItems: 'center', justifyContent: 'center', fontSize: '10px', fontWeight: 800 }}>
                           {log.faculty.charAt(0).toUpperCase()}
                         </span>
                         <span>{log.faculty}</span>

@@ -12,7 +12,7 @@
 /* ── Enterprise Header & Meta Strip ── */
 .erp-finance-header-card {
   background: var(--bg-card, #ffffff);
-  border: 1px solid var(--border-color, #e2e8f0);
+  border: 1px solid var(--border-color, var(--border-color));
   border-radius: var(--border-radius, 14px);
   padding: 1.5rem 1.75rem;
   box-shadow: var(--shadow-sm, 0 1px 3px rgba(0,0,0,0.05));
@@ -30,7 +30,7 @@
   left: 0;
   right: 0;
   height: 4px;
-  background: linear-gradient(90deg, #3730a5, #06b6d4, #10b981);
+  background: linear-gradient(90deg, #102F5E, #06b6d4, #10b981);
 }
 
 .erp-header-main {
@@ -102,7 +102,7 @@
   gap: 0.4rem;
   padding: 0.55rem 0.9rem;
   border-radius: 8px;
-  border: 1px solid var(--border-color, #e2e8f0);
+  border: 1px solid var(--border-color, var(--border-color));
   background: var(--bg-secondary, #f8fafc);
   color: var(--text-main, #0f172a);
   font-size: 0.8rem;
@@ -113,7 +113,7 @@
 
 .btn-erp-refresh:hover {
   background: var(--bg-card, #ffffff);
-  border-color: #cbd5e1;
+  border-color: var(--border-color);
 }
 
 .btn-erp-refresh.spinning svg {
@@ -140,7 +140,7 @@
 }
 
 .btn-erp-action.primary {
-  background: linear-gradient(135deg, #3730a5, #4f46e5);
+  background: linear-gradient(135deg, #102F5E, #0B2348);
   color: #ffffff;
   box-shadow: 0 4px 12px rgba(55, 48, 165, 0.25);
 }
@@ -163,7 +163,7 @@
   gap: 1.5rem;
   flex-wrap: wrap;
   padding-top: 1rem;
-  border-top: 1px solid var(--border-color, #e2e8f0);
+  border-top: 1px solid var(--border-color, var(--border-color));
 }
 
 .meta-item {
@@ -208,7 +208,7 @@
 
 .erp-kpi-card {
   background: var(--bg-card, #ffffff);
-  border: 1px solid var(--border-color, #e2e8f0);
+  border: 1px solid var(--border-color, var(--border-color));
   border-radius: var(--border-radius, 12px);
   padding: 1.25rem 1rem;
   display: flex;
@@ -243,9 +243,9 @@
   flex-shrink: 0;
 }
 
-.kpi-icon-wrap.blue { background: rgba(59, 130, 246, 0.1); color: #3b82f6; }
+.kpi-icon-wrap.blue { background: rgba(16, 47, 94, 0.1); color: #163B75; }
 .kpi-icon-wrap.purple { background: rgba(139, 92, 246, 0.1); color: #8b5cf6; }
-.kpi-icon-wrap.indigo { background: rgba(79, 70, 229, 0.1); color: #4f46e5; }
+.kpi-icon-wrap.indigo { background: rgba(11, 35, 72, 0.1); color: var(--text-main); }
 .kpi-icon-wrap.green { background: rgba(16, 185, 129, 0.1); color: #10b981; }
 .kpi-icon-wrap.amber { background: rgba(245, 158, 11, 0.1); color: #f59e0b; }
 
@@ -315,7 +315,7 @@
 }
 
 .kpi-sub.success { color: #10b981; font-weight: 600; }
-.kpi-sub.info { color: #3b82f6; }
+.kpi-sub.info { color: #163B75; }
 
 .erp-mini-progress {
   width: 100%;
@@ -335,7 +335,7 @@
 
 /* ── Navigation Tabs ── */
 .erp-tabs-nav-container {
-  border-bottom: 1px solid var(--border-color, #e2e8f0);
+  border-bottom: 1px solid var(--border-color, var(--border-color));
 }
 
 .erp-tabs-nav {
@@ -368,8 +368,8 @@
 }
 
 .erp-tab-btn.active {
-  color: #3730a5;
-  border-bottom-color: #3730a5;
+  color: #102F5E;
+  border-bottom-color: #102F5E;
   font-weight: 700;
 }
 
@@ -401,7 +401,7 @@
 
 .erp-card-box {
   background: var(--bg-card, #ffffff);
-  border: 1px solid var(--border-color, #e2e8f0);
+  border: 1px solid var(--border-color, var(--border-color));
   border-radius: var(--border-radius, 14px);
   padding: 1.5rem;
   box-shadow: var(--shadow-sm, 0 1px 3px rgba(0,0,0,0.04));
@@ -430,7 +430,7 @@
   gap: 0.35rem;
   padding: 0.4rem 0.75rem;
   border-radius: 6px;
-  border: 1px solid var(--border-color, #e2e8f0);
+  border: 1px solid var(--border-color, var(--border-color));
   background: var(--bg-secondary, #f8fafc);
   color: var(--text-main, #0f172a);
   font-size: 0.75rem;
@@ -466,7 +466,7 @@
   font-size: 0.75rem;
   text-transform: uppercase;
   letter-spacing: 0.04em;
-  border-bottom: 1px solid var(--border-color, #e2e8f0);
+  border-bottom: 1px solid var(--border-color, var(--border-color));
 }
 
 .erp-ledger-table td {
@@ -498,8 +498,8 @@
 
 .subtotal-row td {
   background: var(--bg-secondary, #f8fafc);
-  border-top: 1px solid var(--border-color, #e2e8f0);
-  border-bottom: 1px solid var(--border-color, #e2e8f0);
+  border-top: 1px solid var(--border-color, var(--border-color));
+  border-bottom: 1px solid var(--border-color, var(--border-color));
   font-size: 0.88rem;
 }
 
@@ -509,15 +509,15 @@
 
 .net-total-row td {
   background: rgba(55, 48, 165, 0.05);
-  border-top: 2px solid #3730a5;
-  border-bottom: 2px solid #3730a5;
+  border-top: 2px solid #102F5E;
+  border-bottom: 2px solid #102F5E;
   padding: 1rem;
 }
 
 .net-price {
   font-size: 1.25rem;
   font-weight: 800;
-  color: #3730a5;
+  color: #102F5E;
 }
 
 .net-sub-text {
@@ -534,7 +534,7 @@
 
 .balance-summary-row td {
   background: var(--bg-secondary, #f8fafc);
-  border-top: 1px dashed var(--border-color, #e2e8f0);
+  border-top: 1px dashed var(--border-color, var(--border-color));
   padding: 1rem;
 }
 
@@ -582,7 +582,7 @@
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
-  background: linear-gradient(135deg, #3730a5, #4338ca);
+  background: linear-gradient(135deg, #102F5E, #102F5E);
   color: white;
   padding: 0.75rem 1.5rem;
   border-radius: 8px;
@@ -718,7 +718,7 @@
 
 .btn-quick-amt {
   padding: 0.65rem 1rem;
-  background: #3730a5;
+  background: #102F5E;
   color: white;
   border: none;
   border-radius: 8px;
@@ -732,7 +732,7 @@
 .btn-quick-amt.secondary {
   background: var(--bg-secondary, #f8fafc);
   color: var(--text-main, #0f172a);
-  border: 1px solid var(--border-color, #e2e8f0);
+  border: 1px solid var(--border-color, var(--border-color));
 }
 
 .btn-quick-amt:hover {
@@ -809,7 +809,7 @@
   width: 100%;
   padding: 0.5rem 0.85rem;
   font-size: 0.82rem;
-  border: 1px solid var(--border-color, #e2e8f0);
+  border: 1px solid var(--border-color, var(--border-color));
   border-radius: 8px;
   background: var(--bg-secondary, #f8fafc);
   color: var(--text-main, #0f172a);
@@ -855,7 +855,7 @@
   gap: 0.35rem;
   padding: 0.4rem 0.75rem;
   border-radius: 6px;
-  border: 1px solid var(--border-color, #e2e8f0);
+  border: 1px solid var(--border-color, var(--border-color));
   background: var(--bg-secondary, #f8fafc);
   color: var(--text-main, #0f172a);
   font-size: 0.75rem;
@@ -866,9 +866,9 @@
 }
 
 .btn-print-voucher:hover {
-  background: #3730a5;
+  background: #102F5E;
   color: white;
-  border-color: #3730a5;
+  border-color: #102F5E;
 }
 
 /* ── Scholarships Master View ── */
@@ -879,7 +879,7 @@
 }
 
 .scholarship-master-card {
-  background: linear-gradient(135deg, rgba(139, 92, 246, 0.05), rgba(79, 70, 229, 0.05));
+  background: linear-gradient(135deg, rgba(139, 92, 246, 0.05), rgba(11, 35, 72, 0.05));
   border: 1px solid rgba(139, 92, 246, 0.3);
   border-radius: 14px;
   padding: 1.5rem;
@@ -996,7 +996,7 @@
 
 .installment-card-box {
   background: var(--bg-card, #ffffff);
-  border: 1px solid var(--border-color, #e2e8f0);
+  border: 1px solid var(--border-color, var(--border-color));
   border-radius: 12px;
   padding: 1.5rem;
   display: flex;
@@ -1065,11 +1065,11 @@
   font-size: 0.78rem;
   color: var(--text-muted, #64748b);
   padding-top: 0.5rem;
-  border-top: 1px solid var(--border-color, #e2e8f0);
+  border-top: 1px solid var(--border-color, var(--border-color));
 }
 
 .btn-inst-pay {
-  background: #3730a5;
+  background: #102F5E;
   color: white;
   border: none;
   border-radius: 8px;
@@ -1083,7 +1083,7 @@
 }
 
 .btn-inst-pay:hover {
-  background: #4338ca;
+  background: #102F5E;
 }
 
 /* ── Modal Overlays & Receipts ── */
@@ -1122,14 +1122,14 @@
   gap: 0.75rem;
   padding: 0.9rem 1.25rem;
   background: var(--bg-secondary, #f8fafc);
-  border-bottom: 1px solid var(--border-color, #e2e8f0);
+  border-bottom: 1px solid var(--border-color, var(--border-color));
 }
 
 .btn-modal-print {
   display: inline-flex;
   align-items: center;
   gap: 0.4rem;
-  background: #3730a5;
+  background: #102F5E;
   color: white;
   border: none;
   padding: 0.5rem 1rem;
@@ -1151,8 +1151,8 @@
 .printable-receipt-sheet {
   padding: 2.25rem;
   overflow-y: auto;
-  color: #0f172a;
-  background: #ffffff;
+  color: var(--text-main);
+  background: var(--bg-card);
 }
 
 .receipt-header-branding {
@@ -1165,14 +1165,14 @@
 .receipt-logo-block h2 {
   font-size: 1.15rem;
   font-weight: 800;
-  color: #1e1b4b;
+  color: var(--text-main);
   margin: 0 0 0.2rem;
   letter-spacing: -0.01em;
 }
 
 .receipt-sub-inst {
   font-size: 0.75rem;
-  color: #64748b;
+  color: var(--text-muted);
   margin: 0;
 }
 
@@ -1186,7 +1186,7 @@
 .seal-tag {
   font-size: 0.7rem;
   font-weight: 800;
-  background: #3730a5;
+  background: #102F5E;
   color: white;
   padding: 0.2rem 0.5rem;
   border-radius: 4px;
@@ -1195,7 +1195,7 @@
 .seal-ref {
   font-family: monospace;
   font-size: 0.75rem;
-  color: #475569;
+  color: var(--text-muted);
 }
 
 .receipt-divider-line {
@@ -1219,7 +1219,7 @@
 
 .r-label {
   width: 140px;
-  color: #64748b;
+  color: var(--text-muted);
   font-weight: 500;
 }
 
@@ -1231,22 +1231,22 @@
 }
 
 .receipt-items-table th {
-  background: #f1f5f9;
+  background: var(--bg-primary);
   padding: 0.6rem 0.75rem;
   text-align: left;
   font-size: 0.75rem;
   text-transform: uppercase;
-  color: #475569;
-  border-bottom: 1px solid #cbd5e1;
+  color: var(--text-muted);
+  border-bottom: 1px solid var(--border-color);
 }
 
 .receipt-items-table td {
   padding: 0.75rem;
-  border-bottom: 1px solid #e2e8f0;
+  border-bottom: 1px solid var(--border-color);
 }
 
 .total-row-receipt td {
-  background: #f8fafc;
+  background: var(--bg-primary);
   border-top: 2px solid #0f172a;
   padding: 0.85rem 0.75rem;
 }
@@ -1273,13 +1273,13 @@
 .stamp-circle {
   width: 80px;
   height: 80px;
-  border: 2px dashed #3730a5;
+  border: 2px dashed #102F5E;
   border-radius: 50%;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  color: #3730a5;
+  color: #102F5E;
   font-size: 0.65rem;
   font-weight: 800;
   line-height: 1.1;
@@ -1294,15 +1294,15 @@
 
 .printable-certificate-sheet {
   padding: 2rem;
-  background: #ffffff;
-  color: #0f172a;
+  background: var(--bg-card);
+  color: var(--text-main);
   flex: 1 1 auto;
   min-height: 0;
   overflow-y: auto;
 }
 
 .cert-border-frame {
-  border: 3px double #1e1b4b;
+  border: 3px double #0B2348;
   padding: 2.5rem 2rem;
   display: flex;
   flex-direction: column;
@@ -1312,27 +1312,27 @@
 
 .cert-icon {
   margin: 0 auto 0.5rem;
-  color: #3730a5;
+  color: #102F5E;
 }
 
 .cert-header h2 {
   font-size: 1.35rem;
   font-weight: 900;
   margin: 0 0 0.2rem;
-  color: #1e1b4b;
+  color: var(--text-main);
 }
 
 .cert-header h4 {
   font-size: 0.82rem;
   font-weight: 700;
-  color: #64748b;
+  color: var(--text-muted);
   margin: 0 0 0.75rem;
   letter-spacing: 0.05em;
 }
 
 .cert-title-badge {
   display: inline-block;
-  background: #3730a5;
+  background: #102F5E;
   color: white;
   font-size: 0.85rem;
   font-weight: 800;
@@ -1344,24 +1344,24 @@
 .cert-body-text {
   font-size: 0.95rem;
   line-height: 1.7;
-  color: #334155;
+  color: var(--text-muted);
   text-align: justify;
 }
 
 .cert-sub-note {
   font-size: 0.85rem;
   margin-top: 0.75rem;
-  color: #475569;
+  color: var(--text-muted);
 }
 
 .cert-meta-table {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
   gap: 1rem;
-  background: #f8fafc;
+  background: var(--bg-primary);
   padding: 1rem;
   border-radius: 8px;
-  border: 1px solid #e2e8f0;
+  border: 1px solid var(--border-color);
 }
 
 .c-meta-item {
@@ -1371,7 +1371,7 @@
   font-size: 0.78rem;
 }
 
-.c-meta-item span { color: #64748b; }
+.c-meta-item span { color: var(--text-muted); }
 
 .cert-signatures {
   display: flex;
@@ -1387,7 +1387,7 @@
   width: 180px;
   font-size: 0.78rem;
   font-weight: 600;
-  color: #475569;
+  color: var(--text-muted);
 }
 
 .sig-line {
@@ -1430,7 +1430,7 @@
   justify-content: space-between;
   align-items: center;
   padding: 1rem 1.25rem;
-  border-bottom: 1px solid var(--border-color, #e2e8f0);
+  border-bottom: 1px solid var(--border-color, var(--border-color));
 }
 
 .checkout-title-area {
@@ -1444,7 +1444,7 @@
   height: 32px;
   border-radius: 8px;
   background: rgba(55, 48, 165, 0.1);
-  color: #3730a5;
+  color: #102F5E;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1493,7 +1493,7 @@
 
 .checkout-amount-display {
   background: var(--bg-secondary, #f8fafc);
-  border: 1px solid var(--border-color, #e2e8f0);
+  border: 1px solid var(--border-color, var(--border-color));
   border-radius: 10px;
   padding: 1rem;
   text-align: center;
@@ -1518,13 +1518,13 @@
 .currency-symbol {
   font-size: 1.75rem;
   font-weight: 800;
-  color: #3730a5;
+  color: #102F5E;
 }
 
 .checkout-amt-input {
   font-size: 1.85rem;
   font-weight: 800;
-  color: #3730a5;
+  color: #102F5E;
   border: none;
   background: transparent;
   width: 180px;
@@ -1562,7 +1562,7 @@
   gap: 0.35rem;
   padding: 0.75rem 0.5rem;
   background: var(--bg-secondary, #f8fafc);
-  border: 1px solid var(--border-color, #e2e8f0);
+  border: 1px solid var(--border-color, var(--border-color));
   border-radius: 8px;
   color: var(--text-main, #0f172a);
   font-size: 0.72rem;
@@ -1574,8 +1574,8 @@
 
 .channel-btn.active {
   background: rgba(55, 48, 165, 0.08);
-  border-color: #3730a5;
-  color: #3730a5;
+  border-color: #102F5E;
+  color: #102F5E;
   font-weight: 700;
 }
 
@@ -1597,14 +1597,14 @@
   align-items: center;
   gap: 0.4rem;
   padding: 0.75rem;
-  background: #ffffff;
-  border: 1px solid #e2e8f0;
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
   border-radius: 12px;
 }
 
 .qr-scan-text {
   font-size: 0.68rem;
-  color: #64748b;
+  color: var(--text-muted);
   font-weight: 500;
 }
 
@@ -1623,7 +1623,7 @@
 .erp-input-field {
   padding: 0.6rem 0.85rem;
   font-size: 0.85rem;
-  border: 1px solid var(--border-color, #e2e8f0);
+  border: 1px solid var(--border-color, var(--border-color));
   border-radius: 8px;
   background: var(--bg-secondary, #f8fafc);
   color: var(--text-main, #0f172a);
@@ -1632,7 +1632,7 @@
 }
 
 .erp-input-field:focus {
-  border-color: #3730a5;
+  border-color: #102F5E;
 }
 
 .form-row-2 {
@@ -1653,7 +1653,7 @@
 .btn-cancel-checkout {
   padding: 0.65rem 1.15rem;
   background: transparent;
-  border: 1px solid var(--border-color, #e2e8f0);
+  border: 1px solid var(--border-color, var(--border-color));
   border-radius: 8px;
   font-size: 0.82rem;
   font-weight: 600;
@@ -1666,7 +1666,7 @@
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
-  background: linear-gradient(135deg, #3730a5, #4338ca);
+  background: linear-gradient(135deg, #102F5E, #102F5E);
   color: white;
   border: none;
   padding: 0.65rem 1.35rem;

@@ -140,7 +140,7 @@ const PrincipalStaffSupport = () => {
           <div style={{
             padding: '14px',
             borderRadius: '14px',
-            background: 'rgba(99, 102, 241, 0.12)',
+            background: 'rgba(11, 35, 72, 0.12)',
             color: 'var(--primary)',
             display: 'flex',
             alignItems: 'center',
@@ -186,7 +186,7 @@ const PrincipalStaffSupport = () => {
             transition: 'all 0.2s ease',
             background: viewMode === 'Staff' ? 'var(--primary)' : 'transparent',
             color: viewMode === 'Staff' ? '#ffffff' : 'var(--text-muted)',
-            boxShadow: viewMode === 'Staff' ? '0 4px 12px rgba(79, 70, 229, 0.25)' : 'none'
+            boxShadow: viewMode === 'Staff' ? '0 4px 12px rgba(11, 35, 72, 0.25)' : 'none'
           }}
         >
           <Users size={18} /> Staff Requests ({staffRequests.length})
@@ -206,7 +206,7 @@ const PrincipalStaffSupport = () => {
             transition: 'all 0.2s ease',
             background: viewMode === 'HOD' ? 'var(--primary)' : 'transparent',
             color: viewMode === 'HOD' ? '#ffffff' : 'var(--text-muted)',
-            boxShadow: viewMode === 'HOD' ? '0 4px 12px rgba(79, 70, 229, 0.25)' : 'none'
+            boxShadow: viewMode === 'HOD' ? '0 4px 12px rgba(11, 35, 72, 0.25)' : 'none'
           }}
         >
           <Briefcase size={18} /> HOD Escalations ({hodRequests.length})
@@ -252,7 +252,7 @@ const PrincipalStaffSupport = () => {
             </div>
           </div>
           <div className="glass-card hover-scale" style={{ padding: '1.25rem', display: 'flex', alignItems: 'center', gap: '1rem', cursor: 'pointer', background: 'var(--bg-secondary)', borderColor: activeTab === 'Faculty Support' ? 'var(--primary)' : 'var(--border-color)', borderWidth: activeTab === 'Faculty Support' ? '2px' : '1px' }} onClick={() => setActiveTab('Faculty Support')}>
-            <div className="bg-blue-500/10 text-blue-500" style={{ padding: '12px', borderRadius: '12px', display: 'flex' }}>
+            <div className="bg-slate-800/10 text-blue-500" style={{ padding: '12px', borderRadius: '12px', display: 'flex' }}>
               <Users size={24} />
             </div>
             <div>
@@ -395,8 +395,8 @@ const PrincipalStaffSupport = () => {
                           display: 'inline-flex',
                           alignItems: 'center',
                           gap: '5px',
-                          background: r.status === 'Resolved' || r.status === 'Approved' ? 'rgba(16,185,129,0.12)' : r.status === 'Rejected' ? 'rgba(239,68,68,0.12)' : r.status === 'Pending' ? 'rgba(245,158,11,0.12)' : 'rgba(59,130,246,0.12)', 
-                          color: r.status === 'Resolved' || r.status === 'Approved' ? '#10b981' : r.status === 'Rejected' ? '#ef4444' : r.status === 'Pending' ? '#f59e0b' : '#3b82f6' 
+                          background: r.status === 'Resolved' || r.status === 'Approved' ? 'rgba(16,185,129,0.12)' : r.status === 'Rejected' ? 'rgba(239,68,68,0.12)' : r.status === 'Pending' ? 'rgba(245,158,11,0.12)' : 'rgba(16, 47, 94,0.12)', 
+                          color: r.status === 'Resolved' || r.status === 'Approved' ? '#10b981' : r.status === 'Rejected' ? '#ef4444' : r.status === 'Pending' ? '#f59e0b' : '#163B75' 
                         }}>
                           <span style={{ width: '6px', height: '6px', borderRadius: '50%', background: 'currentColor' }}></span>
                           {r.status}
@@ -406,7 +406,7 @@ const PrincipalStaffSupport = () => {
                         <div style={{ display: 'flex', gap: '0.5rem' }}>
                           <button 
                             onClick={() => { setSelectedRequest(r); setShowReplyModal(true); }} 
-                            style={{ padding: '6px 10px', borderRadius: '7px', background: 'rgba(79,70,229,0.1)', color: 'var(--primary)', border: 'none', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '4px', fontSize: '0.8rem', fontWeight: 600 }} 
+                            style={{ padding: '6px 10px', borderRadius: '7px', background: 'rgba(11, 35, 72,0.1)', color: 'var(--primary)', border: 'none', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '4px', fontSize: '0.8rem', fontWeight: 600 }} 
                             title="Reply to User"
                           >
                             <MessageSquare size={15} /> Reply
@@ -464,7 +464,7 @@ const PrincipalStaffSupport = () => {
               </div>
               <div style={{ display: 'flex', justifyContent: 'flex-end', gap: '0.75rem', marginTop: '1rem' }}>
                 <button type="button" onClick={() => setShowReplyModal(false)} style={{ padding: '0.5rem 1rem', borderRadius: '8px', fontWeight: 600, color: 'var(--text-muted)', background: 'transparent', border: '1px solid var(--border-color)', cursor: 'pointer' }}>Cancel</button>
-                <button type="submit" style={{ padding: '0.55rem 1.25rem', borderRadius: '8px', background: 'var(--primary)', color: 'white', fontWeight: 600, border: 'none', cursor: 'pointer', boxShadow: '0 4px 14px 0 rgba(79, 70, 229, 0.39)' }}>Send Reply</button>
+                <button type="submit" style={{ padding: '0.55rem 1.25rem', borderRadius: '8px', background: 'var(--primary)', color: 'white', fontWeight: 600, border: 'none', cursor: 'pointer', boxShadow: '0 4px 14px 0 rgba(11, 35, 72, 0.39)' }}>Send Reply</button>
               </div>
             </form>
           </div>

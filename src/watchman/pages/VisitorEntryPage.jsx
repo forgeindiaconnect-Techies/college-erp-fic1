@@ -173,7 +173,7 @@ const VisitorEntryPage = () => {
       <div className="wmn-page-header">
         <div className="wmn-page-title-group">
           <h2>
-            <UserPlus size={24} style={{ color: '#2563eb' }} />
+            <UserPlus size={24} style={{ color: '#0B2348' }} />
             <span>Visitor Entry & Individual QR Pass Generation</span>
           </h2>
           <p>Register campus visitors, generate individual QR passes, and manage entry/exit clearances</p>
@@ -187,7 +187,7 @@ const VisitorEntryPage = () => {
               onClick={() => navigate(`/watchman/qr-verification?type=visitor&code=${encodeURIComponent(createdPass.passNumber || createdPass.visitorId)}`)}
               title="Open pass in Visitor Pass Verification"
             >
-              <QrCode size={16} style={{ color: '#2563eb' }} />
+              <QrCode size={16} style={{ color: '#0B2348' }} />
               <span>Verify Visitor Pass</span>
             </button>
             <button type="button" className="wmn-btn-sec" onClick={handleDownloadQr} title="Download pass QR image">
@@ -245,7 +245,7 @@ const VisitorEntryPage = () => {
             borderRadius: '14px',
             padding: '20px',
             marginBottom: '20px',
-            boxShadow: '0 4px 12px rgba(37, 99, 235, 0.08)'
+            boxShadow: '0 4px 12px rgba(11, 35, 72, 0.08)'
           }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: '12px', marginBottom: '12px' }}>
               <div style={{
@@ -253,7 +253,7 @@ const VisitorEntryPage = () => {
                 height: '42px',
                 borderRadius: '50%',
                 background: createdPass.status === 'Inside Campus' || createdPass.status === 'Inside' ? '#dcfce7' : '#dbeafe',
-                color: createdPass.status === 'Inside Campus' || createdPass.status === 'Inside' ? '#166534' : '#1e40af',
+                color: createdPass.status === 'Inside Campus' || createdPass.status === 'Inside' ? '#166534' : '#0B2348',
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',
@@ -267,7 +267,7 @@ const VisitorEntryPage = () => {
                     ? 'Visitor Pass Issued & Logged Inside Campus!'
                     : 'Visitor Registered & Individual QR Pass Generated!'}
                 </h3>
-                <span style={{ fontSize: '0.82rem', color: createdPass.status === 'Inside Campus' || createdPass.status === 'Inside' ? '#166534' : '#1d4ed8' }}>
+                <span style={{ fontSize: '0.82rem', color: createdPass.status === 'Inside Campus' || createdPass.status === 'Inside' ? '#166534' : '#102F5E' }}>
                   Pass ID: <strong style={{ fontFamily: 'monospace' }}>{createdPass.passNumber}</strong> • Visitor: <strong>{createdPass.name}</strong> • Status: <strong>{createdPass.status || 'Registered'}</strong>
                 </span>
               </div>
@@ -294,7 +294,7 @@ const VisitorEntryPage = () => {
                 gap: '12px'
               }}>
                 <div>
-                  <div style={{ fontWeight: 800, color: '#1e40af', fontSize: '0.92rem' }}>
+                  <div style={{ fontWeight: 800, color: '#0B2348', fontSize: '0.92rem' }}>
                     🟢 Ready for Campus In (Login)?
                   </div>
                   <div style={{ fontSize: '0.78rem', color: '#475569', marginTop: '2px' }}>
@@ -319,7 +319,7 @@ const VisitorEntryPage = () => {
               <button
                 type="button"
                 className="wmn-btn-primary"
-                style={{ background: '#2563eb', justifyContent: 'center', fontSize: '0.84rem', padding: '10px 14px' }}
+                style={{ background: '#0B2348', justifyContent: 'center', fontSize: '0.84rem', padding: '10px 14px' }}
                 onClick={() => navigate(`/watchman/qr-verification?type=visitor&code=${encodeURIComponent(createdPass.passNumber || createdPass.visitorId)}`)}
               >
                 <QrCode size={16} />
@@ -370,7 +370,7 @@ const VisitorEntryPage = () => {
                 </div>
                 <div style={{ gridColumn: 'span 2' }}>
                   <span style={{ fontSize: '0.72rem', color: '#64748b', textTransform: 'uppercase' }}>Purpose of Visit</span>
-                  <strong style={{ display: 'block', color: '#2563eb' }}>{createdPass.purpose}</strong>
+                  <strong style={{ display: 'block', color: '#0B2348' }}>{createdPass.purpose}</strong>
                 </div>
                 <div>
                   <span style={{ fontSize: '0.72rem', color: '#64748b', textTransform: 'uppercase' }}>ID Proof Verified</span>
@@ -390,7 +390,7 @@ const VisitorEntryPage = () => {
                     padding: '2px 8px',
                     borderRadius: '12px',
                     background: createdPass.status === 'Inside Campus' || createdPass.status === 'Inside' ? '#dcfce7' : '#eff6ff',
-                    color: createdPass.status === 'Inside Campus' || createdPass.status === 'Inside' ? '#15803d' : '#1d4ed8',
+                    color: createdPass.status === 'Inside Campus' || createdPass.status === 'Inside' ? '#15803d' : '#102F5E',
                     border: `1px solid ${createdPass.status === 'Inside Campus' || createdPass.status === 'Inside' ? '#86efac' : '#bfdbfe'}`
                   }}>
                     {createdPass.status === 'Inside Campus' || createdPass.status === 'Inside' ? '🟢 Inside Campus' : '🔵 Registered (Pending Login)'}
@@ -449,7 +449,7 @@ const VisitorEntryPage = () => {
                   <button
                     type="button"
                     className="wmn-btn-sec"
-                    style={{ fontSize: '0.76rem', padding: '4px 10px', color: '#2563eb' }}
+                    style={{ fontSize: '0.76rem', padding: '4px 10px', color: '#0B2348' }}
                     onClick={() => navigate(`/watchman/qr-verification?type=visitor&code=${encodeURIComponent(createdPass.passNumber || createdPass.visitorId)}`)}
                   >
                     <ExternalLink size={13} />

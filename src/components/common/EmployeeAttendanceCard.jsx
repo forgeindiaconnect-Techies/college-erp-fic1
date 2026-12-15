@@ -152,7 +152,7 @@ const EmployeeAttendanceCard = ({ layout = 'bar' }) => {
         justifyContent: 'center',
         minHeight: '60px'
       }}>
-        <div style={{ animation: 'spin 1s linear infinite', border: '2px solid #f1f5f9', borderTopColor: '#4f46e5', borderRadius: '50%', width: '18px', height: '18px' }}></div>
+        <div style={{ animation: 'spin 1s linear infinite', border: '2px solid #f1f5f9', borderTopColor: '#0B2348', borderRadius: '50%', width: '18px', height: '18px' }}></div>
       </div>
     );
   }
@@ -169,7 +169,7 @@ const EmployeeAttendanceCard = ({ layout = 'bar' }) => {
   const getStatusBadgeStyle = () => {
     if (status === 'Present') return { bg: '#dcfce7', text: '#15803d', border: '#bbf7d0', dot: '#22c55e' };
     if (status === 'Late') return { bg: '#fef3c7', text: '#b45309', border: '#fde68a', dot: '#f59e0b' };
-    if (status === 'Half Day') return { bg: '#e0e7ff', text: '#4338ca', border: '#c7d2fe', dot: '#6366f1' };
+    if (status === 'Half Day') return { bg: '#e0e7ff', text: '#102F5E', border: '#c7d2fe', dot: '#163B75' };
     if (status === 'Absent' || status === 'LOP') return { bg: '#fee2e2', text: '#b91c1c', border: '#fecaca', dot: '#ef4444' };
     return { bg: '#f1f5f9', text: '#64748b', border: '#e2e8f0', dot: '#94a3b8' };
   };
@@ -196,8 +196,8 @@ const EmployeeAttendanceCard = ({ layout = 'bar' }) => {
               width: '38px',
               height: '38px',
               borderRadius: '10px',
-              background: isCheckedIn ? 'rgba(16, 185, 129, 0.1)' : 'rgba(79, 70, 229, 0.08)',
-              color: isCheckedIn ? '#10b981' : '#4f46e5',
+              background: isCheckedIn ? 'rgba(16, 185, 129, 0.1)' : 'rgba(11, 35, 72, 0.08)',
+              color: isCheckedIn ? '#10b981' : '#0B2348',
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'center'
@@ -267,7 +267,7 @@ const EmployeeAttendanceCard = ({ layout = 'bar' }) => {
                 alignItems: 'center',
                 justifyContent: 'center',
                 gap: '6px',
-                background: '#4f46e5',
+                background: '#0B2348',
                 color: '#ffffff',
                 border: 'none',
                 padding: '9px 16px',
@@ -275,7 +275,7 @@ const EmployeeAttendanceCard = ({ layout = 'bar' }) => {
                 fontWeight: 700,
                 fontSize: '0.82rem',
                 cursor: actionLoading ? 'wait' : 'pointer',
-                boxShadow: '0 2px 6px rgba(79, 70, 229, 0.25)'
+                boxShadow: '0 2px 6px rgba(11, 35, 72, 0.25)'
               }}
             >
               <LogIn size={15} /> {actionLoading ? 'Logging...' : 'Punch In (Present)'}
@@ -347,8 +347,8 @@ const EmployeeAttendanceCard = ({ layout = 'bar' }) => {
           width: '36px',
           height: '36px',
           borderRadius: '9px',
-          background: isCheckedIn ? 'rgba(16, 185, 129, 0.1)' : 'rgba(79, 70, 229, 0.08)',
-          color: isCheckedIn ? '#10b981' : '#4f46e5',
+          background: isCheckedIn ? 'rgba(16, 185, 129, 0.1)' : 'rgba(11, 35, 72, 0.08)',
+          color: isCheckedIn ? '#10b981' : '#0B2348',
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'center',
@@ -429,7 +429,7 @@ const EmployeeAttendanceCard = ({ layout = 'bar' }) => {
               display: 'inline-flex',
               alignItems: 'center',
               gap: '6px',
-              background: '#4f46e5',
+              background: '#0B2348',
               color: '#ffffff',
               border: 'none',
               padding: '7px 16px',
@@ -437,7 +437,7 @@ const EmployeeAttendanceCard = ({ layout = 'bar' }) => {
               fontWeight: 700,
               fontSize: '0.82rem',
               cursor: actionLoading ? 'wait' : 'pointer',
-              boxShadow: '0 2px 5px rgba(79, 70, 229, 0.25)',
+              boxShadow: '0 2px 5px rgba(11, 35, 72, 0.25)',
               transition: 'all 0.15s ease',
               whiteSpace: 'nowrap'
             }}

@@ -303,7 +303,7 @@ const HodStudents = () => {
         <button 
           id="add-student-btn" 
           className="btn-primary" 
-          style={{ background: 'linear-gradient(135deg, #4f46e5, #4338ca)', border: 'none', boxShadow: '0 4px 12px rgba(79, 70, 229, 0.28)', padding: '10px 18px', borderRadius: '10px', fontWeight: 700 }}
+          style={{ background: 'linear-gradient(135deg, #0B2348, #102F5E)', border: 'none', boxShadow: '0 4px 12px rgba(11, 35, 72, 0.28)', padding: '10px 18px', borderRadius: '10px', fontWeight: 700 }}
           onClick={openAdd}
         >
           <Plus size={18} /> Register Student
@@ -313,7 +313,7 @@ const HodStudents = () => {
       {/* Summary Row */}
       <div className="sm-summary-row" style={{ gap: '14px' }}>
         {[
-          { label: 'Total Students', value: myStudents.length, cls: '', accent: '#4f46e5' },
+          { label: 'Total Students', value: myStudents.length, cls: '', accent: '#0B2348' },
           { label: 'Active Students', value: myStudents.filter(s => !s.status || s.status.toLowerCase() === 'active').length, cls: 'text-success', accent: '#16a34a' },
           { label: 'High Attendance (≥90%)', value: myStudents.filter(s => parseFloat(s.attendance) >= 90).length, cls: 'gradient-text', accent: '#0284c7' },
           { label: 'Low Attendance (<75%)', value: myStudents.filter(s => parseFloat(s.attendance) < 75).length, cls: 'text-danger', accent: '#dc2626' },
@@ -680,7 +680,7 @@ const HodStudents = () => {
 
               <div className="modal-ft">
                 <button type="button" className="btn-ghost" onClick={closeModal}>Cancel</button>
-                <button type="submit" id="save-student-btn" className="btn-primary" style={{ background: '#3730A5', border: 'none', boxShadow: '0 4px 15px -5px rgba(55, 48, 165, 0.4)' }}>Save Student</button>
+                <button type="submit" id="save-student-btn" className="btn-primary" style={{ background: '#102F5E', border: 'none', boxShadow: '0 4px 15px -5px rgba(55, 48, 165, 0.4)' }}>Save Student</button>
               </div>
             </form>
           </div>

@@ -402,7 +402,7 @@ const AdminAssignments = () => {
                                         borderRadius: '6px',
                                         border: '1px solid #bfdbfe',
                                         background: '#eff6ff',
-                                        color: '#1d4ed8',
+                                        color: '#102F5E',
                                         fontWeight: 700,
                                         fontSize: '0.74rem',
                                         cursor: 'pointer'
@@ -486,7 +486,7 @@ const AdminAssignments = () => {
                               gap: '4px',
                               padding: '5px 10px',
                               borderRadius: '6px',
-                              background: '#2563eb',
+                              background: '#0B2348',
                               color: '#ffffff',
                               fontSize: '0.76rem',
                               fontWeight: 700,

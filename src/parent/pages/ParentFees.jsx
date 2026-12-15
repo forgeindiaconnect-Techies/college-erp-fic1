@@ -233,7 +233,7 @@ const ParentFees = () => {
 
       // Fee Breakdown Heads
       const heads = [
-        { name: 'Tuition & Academic Fee', allocated: Math.round(billed * 0.75), paid: Math.round(paid * 0.75), color: '#3b82f6' },
+        { name: 'Tuition & Academic Fee', allocated: Math.round(billed * 0.75), paid: Math.round(paid * 0.75), color: '#163B75' },
         { name: 'Semester Exam & Lab Assessment', allocated: Math.round(billed * 0.12), paid: Math.round(paid * 0.12), color: '#10b981' },
         { name: 'Library & Digital Resources', allocated: Math.round(billed * 0.08), paid: Math.round(paid * 0.08), color: '#a855f7' },
         { name: 'Campus Amenities & Technical Activities', allocated: Math.round(billed * 0.05), paid: Math.round(paid * 0.05), color: '#f59e0b' }
@@ -324,7 +324,7 @@ const ParentFees = () => {
       <div className="parent-kpi-grid" style={{ marginBottom: '1.5rem' }}>
         {/* Total Billed */}
         <div className="glass-card" style={{ padding: '1.25rem', background: 'var(--bg-card)', borderRadius: '14px', border: '1px solid var(--border-color)', display: 'flex', alignItems: 'center', gap: '14px' }}>
-          <div style={{ width: '48px', height: '48px', borderRadius: '12px', background: 'rgba(59, 130, 246, 0.12)', color: '#3b82f6', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
+          <div style={{ width: '48px', height: '48px', borderRadius: '12px', background: 'rgba(16, 47, 94, 0.12)', color: '#163B75', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
             <Building size={24} />
           </div>
           <div>
@@ -537,8 +537,8 @@ const ParentFees = () => {
                         onClick={() => handleOpenReceipt(fee)}
                         style={{ 
                           display: 'inline-flex', alignItems: 'center', gap: '6px',
-                          padding: '0.4rem 0.85rem', background: 'rgba(59, 130, 246, 0.1)', color: '#3b82f6',
-                          border: '1px solid rgba(59, 130, 246, 0.25)', borderRadius: '6px', fontSize: '0.8rem',
+                          padding: '0.4rem 0.85rem', background: 'rgba(16, 47, 94, 0.1)', color: '#163B75',
+                          border: '1px solid rgba(16, 47, 94, 0.25)', borderRadius: '6px', fontSize: '0.8rem',
                           fontWeight: 600, cursor: 'pointer', transition: 'all 0.15s ease'
                         }}
                       >
@@ -564,7 +564,7 @@ const ParentFees = () => {
                 <span style={{ fontWeight: 700, fontSize: '0.92rem' }}>Official Institutional Fee Receipt</span>
               </div>
               <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                <button onClick={handlePrintReceipt} style={{ display: 'flex', alignItems: 'center', gap: '5px', padding: '0.35rem 0.75rem', background: '#3b82f6', color: '#ffffff', border: 'none', borderRadius: '6px', fontSize: '0.78rem', fontWeight: 600, cursor: 'pointer' }}>
+                <button onClick={handlePrintReceipt} style={{ display: 'flex', alignItems: 'center', gap: '5px', padding: '0.35rem 0.75rem', background: '#163B75', color: '#ffffff', border: 'none', borderRadius: '6px', fontSize: '0.78rem', fontWeight: 600, cursor: 'pointer' }}>
                   <Printer size={13} /> Print
                 </button>
                 <button onClick={() => setReceiptModalOpen(false)} style={{ background: 'transparent', border: 'none', color: '#94a3b8', cursor: 'pointer', padding: '4px' }}>
@@ -604,7 +604,7 @@ const ParentFees = () => {
                 </div>
                 <div>
                   <div style={{ color: '#64748b', fontSize: '0.72rem', fontWeight: 600 }}>RECEIPT NUMBER & DATE</div>
-                  <div style={{ fontWeight: 800, color: '#3b82f6', marginTop: '1px' }}>{selectedReceipt.invoiceNo} • {selectedReceipt.date}</div>
+                  <div style={{ fontWeight: 800, color: '#163B75', marginTop: '1px' }}>{selectedReceipt.invoiceNo} • {selectedReceipt.date}</div>
                 </div>
               </div>
 

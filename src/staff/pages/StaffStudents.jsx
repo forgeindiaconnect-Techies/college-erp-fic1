@@ -8,7 +8,7 @@ import { getMyClass, getStudents, getAllAttendance } from '../../api/index';
 import useRealtimeSync from '../../hooks/useRealtimeSync';
 import './StaffStudents.css';
 
-const AVATAR_COLORS = ['#3730A5', '#10b981', '#f59e0b', '#ec4899', '#2563eb', '#8b5cf6'];
+const AVATAR_COLORS = ['#102F5E', '#10b981', '#f59e0b', '#ec4899', '#0B2348', '#8b5cf6'];
 const getInitials = (name) => (name || 'S').replace('Dr. ', '').replace('Prof. ', '').split(' ').map(n => n[0]).join('').slice(0, 2).toUpperCase();
 
 const isSameDepartment = (candidateDept, staffDept) => {
@@ -156,7 +156,7 @@ const StaffStudents = () => {
     return { total, safeCount, defaulterCount, avgCgpa };
   }, [enrichedStudents]);
 
-  const getAttColor = (p) => p >= 90 ? '#10b981' : p >= 75 ? '#2563eb' : '#ef4444';
+  const getAttColor = (p) => p >= 90 ? '#10b981' : p >= 75 ? '#0B2348' : '#ef4444';
   const getCgpaColor = (c) => c >= 8.5 ? '#7e22ce' : c >= 7.0 ? '#10b981' : '#ef4444';
 
   return (
@@ -179,7 +179,7 @@ const StaffStudents = () => {
               key={section.id || section._id || idx}
               style={{
                 background: 'rgba(55, 48, 165, 0.08)',
-                color: '#3730A5',
+                color: '#102F5E',
                 padding: '6px 12px',
                 borderRadius: '8px',
                 fontSize: '0.8rem',
@@ -195,7 +195,7 @@ const StaffStudents = () => {
             style={{
               padding: '6px 12px',
               borderRadius: '8px',
-              background: '#3730A5',
+              background: '#102F5E',
               color: '#fff',
               border: 'none',
               fontWeight: 700,

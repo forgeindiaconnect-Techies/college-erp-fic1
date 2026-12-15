@@ -16,6 +16,7 @@ import {
   getNotifications, getStudentFeeStructure, getClassAdvisorInfo, getMyProfile
 } from '../../api/index';
 import useRealtimeSync from '../../hooks/useRealtimeSync';
+import { RoleHeroSection } from '../../components/common/RoleDashboardUI';
 import './ParentDashboard.css';
 const ParentDashboard = () => {
   const navigate = useNavigate();
@@ -199,37 +200,27 @@ const ParentDashboard = () => {
 
   return (
     <div className="parent-dashboard animate-fade-in">
-      {/* Welcome Banner - Real-Time Clean ERP Card */}
-      <div className="parent-welcome-banner glass-card" style={{ background: 'var(--bg-card, #ffffff)', border: '1px solid var(--border-color, #e2e8f0)', padding: '1.15rem 1.4rem', display: 'flex', justifyContent: 'space-between', alignItems: 'center', color: 'var(--text-main, #1e293b)', borderRadius: '12px', boxShadow: '0 1px 3px rgba(0,0,0,0.05)' }}>
-        <div className="banner-left" style={{ display: 'flex', flexDirection: 'column', gap: '0.25rem' }}>
-          <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-            <GraduationCap size={24} color="#3b82f6" />
-            <h1 style={{ fontSize: '1.35rem', fontWeight: '700', margin: 0, lineHeight: 1.2, color: 'var(--text-main, #0f172a)' }}>
-              Welcome, {parentSession?.name || 'Parent'}!
-            </h1>
-          </div>
-          <p style={{ fontSize: '0.85rem', color: 'var(--text-muted, #64748b)', margin: 0, lineHeight: 1.4, fontWeight: 500 }}>
-            Child Overview: <strong style={{ color: 'var(--text-main, #0f172a)' }}>{childDetails.name}</strong> • {childDetails.dept} ({childDetails.sem}) • Live academic progress & alerts.
-          </p>
-        </div>
-        <div style={{ display: 'flex', alignItems: 'center', gap: '12px', flexWrap: 'wrap' }}>
-          <button 
-            onClick={() => fetchParentData()} 
-            style={{ background: 'var(--bg-muted, #f1f5f9)', border: '1px solid var(--border-color, #cbd5e1)', borderRadius: '8px', color: 'var(--text-main, #334155)', padding: '8px 14px', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '6px', fontSize: '0.85rem', fontWeight: 600 }}
-          >
-            <RefreshCw size={15} /> Refresh Live
-          </button>
-          <div className="parent-badge-number" style={{ background: 'var(--bg-subtle, #f8fafc)', border: '1px solid var(--border-color, #e2e8f0)', color: 'var(--text-muted, #475569)', padding: '6px 14px', borderRadius: '8px', fontSize: '0.85rem' }}>
-            <span>CHILD ID: <strong style={{ color: 'var(--text-main, #0f172a)' }}>{childDetails.id}</strong></span>
-          </div>
-        </div>
-      </div>
+      <RoleHeroSection
+        title={`Welcome, ${parentSession?.name || 'Parent'}`}
+        highlight="Parent Portal"
+        subtitle={`Child Overview: ${childDetails.name} • ${childDetails.dept} (${childDetails.sem})`}
+        ctaLabel="Refresh Live Data"
+        onCta={() => fetchParentData()}
+        ctaIcon={<RefreshCw size={15} />}
+        imageSrc="/parent_hero.jpg"
+        fallbackImageSrc="/college_campus_hero.jpg"
+        summaryRows={[
+          { icon: <GraduationCap size={18} />, iconBg: '#dbeafe', iconColor: '#2563eb', label: 'Linked Student', value: childDetails.name || 'Student', pillText: childDetails.id || 'ID' },
+          { icon: <Building size={18} />, iconBg: '#e0e7ff', iconColor: '#4f46e5', label: 'Department & Sem', value: `${childDetails.dept} (${childDetails.sem})` },
+          { icon: <Percent size={18} />, iconBg: '#dcfce7', iconColor: '#16a34a', label: 'Attendance Rate', value: `${childDetails.attendance ?? 0}%`, pillText: 'Live', pillTone: 'trend' },
+        ]}
+      />
 
 
       {/* Scholarship Alert Banner */}
       {scholarship && (
-        <div style={{ padding: '1rem', background: 'linear-gradient(to right, rgba(99, 102, 241, 0.1), rgba(16, 185, 129, 0.05))', border: '1px solid rgba(99, 102, 241, 0.3)', borderRadius: '12px', marginBottom: '1.5rem', display: 'flex', alignItems: 'center', gap: '15px' }}>
-          <div style={{ background: '#6366F1', color: 'white', padding: '10px', borderRadius: '50%' }}>
+        <div style={{ padding: '1rem', background: 'linear-gradient(to right, rgba(11, 35, 72, 0.1), rgba(16, 185, 129, 0.05))', border: '1px solid rgba(11, 35, 72, 0.3)', borderRadius: '12px', marginBottom: '1.5rem', display: 'flex', alignItems: 'center', gap: '15px' }}>
+          <div style={{ background: '#163B75', color: 'white', padding: '10px', borderRadius: '50%' }}>
             <AlertCircle size={24} />
           </div>
           <div>
@@ -322,8 +313,8 @@ const ParentDashboard = () => {
 
         {/* Class Advisor Card */}
         {classAdvisor && (
-          <div className="glass-card p-metric-card" style={{ gridColumn: '1 / -1', background: 'linear-gradient(to right, rgba(99, 102, 241, 0.05), rgba(168, 85, 247, 0.05))', border: '1px solid rgba(99, 102, 241, 0.2)' }}>
-            <div className="metric-icon-p" style={{ background: 'rgba(99, 102, 241, 0.1)', color: '#6366f1' }}>
+          <div className="glass-card p-metric-card" style={{ gridColumn: '1 / -1', background: 'linear-gradient(to right, rgba(11, 35, 72, 0.05), rgba(168, 85, 247, 0.05))', border: '1px solid rgba(11, 35, 72, 0.2)' }}>
+            <div className="metric-icon-p" style={{ background: 'rgba(11, 35, 72, 0.1)', color: '#163B75' }}>
               <BookOpen size={22} />
             </div>
             <div className="p-metric-details" style={{ width: '100%' }}>
@@ -356,7 +347,7 @@ const ParentDashboard = () => {
       }}>
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '1rem', flexWrap: 'wrap', gap: '8px' }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-            <div style={{ width: 28, height: 28, borderRadius: '8px', background: 'rgba(99, 102, 241, 0.1)', color: '#6366f1', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+            <div style={{ width: 28, height: 28, borderRadius: '8px', background: 'rgba(11, 35, 72, 0.1)', color: '#163B75', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
               <Zap size={16} />
             </div>
             <div>
@@ -368,7 +359,7 @@ const ParentDashboard = () => {
               </p>
             </div>
           </div>
-          <span style={{ fontSize: '0.72rem', fontWeight: 700, padding: '3px 10px', borderRadius: '12px', background: 'rgba(99, 102, 241, 0.1)', color: '#6366f1' }}>
+          <span style={{ fontSize: '0.72rem', fontWeight: 700, padding: '3px 10px', borderRadius: '12px', background: 'rgba(11, 35, 72, 0.1)', color: '#163B75' }}>
             Ward Shortcuts
           </span>
         </div>
@@ -407,7 +398,7 @@ const ParentDashboard = () => {
             onClick={() => navigate('/parent/fees')}
             style={{ display: 'flex', alignItems: 'center', gap: '10px', padding: '10px 14px', borderRadius: '10px', background: 'var(--bg-secondary, #f8fafc)', border: '1px solid var(--border-color, #e2e8f0)', cursor: 'pointer', textAlign: 'left', transition: 'all 0.15s ease' }}
           >
-            <div style={{ width: 34, height: 34, borderRadius: '8px', background: 'rgba(59, 130, 246, 0.12)', color: '#2563eb', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
+            <div style={{ width: 34, height: 34, borderRadius: '8px', background: 'rgba(16, 47, 94, 0.12)', color: '#0B2348', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
               <CreditCard size={18} />
             </div>
             <div>
@@ -435,7 +426,7 @@ const ParentDashboard = () => {
             onClick={() => navigate('/parent/timetable')}
             style={{ display: 'flex', alignItems: 'center', gap: '10px', padding: '10px 14px', borderRadius: '10px', background: 'var(--bg-secondary, #f8fafc)', border: '1px solid var(--border-color, #e2e8f0)', cursor: 'pointer', textAlign: 'left', transition: 'all 0.15s ease' }}
           >
-            <div style={{ width: 34, height: 34, borderRadius: '8px', background: 'rgba(99, 102, 241, 0.12)', color: '#4f46e5', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
+            <div style={{ width: 34, height: 34, borderRadius: '8px', background: 'rgba(11, 35, 72, 0.12)', color: '#0B2348', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
               <Calendar size={18} />
             </div>
             <div>
@@ -495,7 +486,7 @@ const ParentDashboard = () => {
                 <XAxis dataKey="name" stroke="var(--text-muted)" fontSize={11} />
                 <YAxis stroke="var(--text-muted)" fontSize={11} domain={[0, 10]} />
                 <Tooltip contentStyle={{ background: 'var(--bg-secondary)', borderColor: 'var(--border-color)', color: 'var(--text-main)' }} />
-                <Bar dataKey="CGPA" fill="#3b82f6" radius={[4, 4, 0, 0]} maxBarSize={30} />
+                <Bar dataKey="CGPA" fill="#163B75" radius={[4, 4, 0, 0]} maxBarSize={30} />
               </BarChart>
             </ResponsiveContainer>
           </div>
@@ -561,10 +552,10 @@ const ParentDashboard = () => {
         <div className="glass-card p-announcements-card" style={{ marginTop: 0 }}>
           <div className="p-announcements-header">
             <h3>
-              <Calendar size={18} style={{ color: '#6366F1' }} /> Child's Examination Timetable
+              <Calendar size={18} style={{ color: '#163B75' }} /> Child's Examination Timetable
             </h3>
             <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
-              <span className="p-notif-pill" style={{ background: 'rgba(99, 102, 241, 0.12)', color: '#6366F1', border: '1px solid rgba(99, 102, 241, 0.25)' }}>
+              <span className="p-notif-pill" style={{ background: 'rgba(11, 35, 72, 0.12)', color: '#163B75', border: '1px solid rgba(11, 35, 72, 0.25)' }}>
                 {childExams.length > 0 ? childExams.length : 6} SCHEDULED
               </span>
               <button 
@@ -607,7 +598,7 @@ const ParentDashboard = () => {
                   key={ex._id || ex.id || i} 
                   className="p-announcement-item" 
                   style={{ 
-                    borderLeft: '4px solid #6366F1', 
+                    borderLeft: '4px solid #163B75', 
                     padding: '0.9rem 1rem', 
                     cursor: 'pointer',
                     background: 'var(--bg-secondary)',
@@ -624,7 +615,7 @@ const ParentDashboard = () => {
                       <h4 style={{ fontSize: '0.92rem', fontWeight: 800, margin: '0 0 2px', color: 'var(--text-main)' }}>
                         {ex.subject || ex.name}
                       </h4>
-                      <span style={{ fontSize: '0.74rem', color: '#6366F1', fontWeight: 700 }}>
+                      <span style={{ fontSize: '0.74rem', color: '#163B75', fontWeight: 700 }}>
                         {ex.name && ex.name !== ex.subject ? `${ex.name} • ` : ''}{ex.sem || childDetails.sem || 'Sem 1'}
                       </span>
                     </div>
@@ -633,9 +624,9 @@ const ParentDashboard = () => {
                       fontWeight: 700, 
                       padding: '2px 8px', 
                       borderRadius: '6px', 
-                      background: 'rgba(99, 102, 241, 0.12)', 
-                      color: '#6366F1',
-                      border: '1px solid rgba(99, 102, 241, 0.25)',
+                      background: 'rgba(11, 35, 72, 0.12)', 
+                      color: '#163B75',
+                      border: '1px solid rgba(11, 35, 72, 0.25)',
                       whiteSpace: 'nowrap'
                     }}>
                       {ex.maxMarks || 100} Marks
@@ -644,17 +635,17 @@ const ParentDashboard = () => {
 
                   <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px 14px', fontSize: '0.78rem', marginTop: '8px', color: 'var(--text-muted)' }}>
                     <div style={{ display: 'flex', alignItems: 'center', gap: '5px' }}>
-                      <Calendar size={13} style={{ color: '#6366F1', flexShrink: 0 }} />
+                      <Calendar size={13} style={{ color: '#163B75', flexShrink: 0 }} />
                       <span><strong>{ex.date}</strong></span>
                     </div>
                     {ex.time && (
                       <div style={{ display: 'flex', alignItems: 'center', gap: '5px' }}>
-                        <Clock size={13} style={{ color: '#6366F1', flexShrink: 0 }} />
+                        <Clock size={13} style={{ color: '#163B75', flexShrink: 0 }} />
                         <span>{ex.time}</span>
                       </div>
                     )}
                     <div style={{ display: 'flex', alignItems: 'center', gap: '5px' }}>
-                      <Building size={13} style={{ color: '#6366F1', flexShrink: 0 }} />
+                      <Building size={13} style={{ color: '#163B75', flexShrink: 0 }} />
                       <span>Hall: <strong style={{ color: 'var(--text-main)' }}>{ex.room || ex.hall || 'Main Hall'}</strong></span>
                     </div>
                   </div>

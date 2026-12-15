@@ -39,9 +39,10 @@
 }
 
 .fm-tab.active {
-  background: rgba(79, 70, 229, 0.1);
-  color: var(--primary);
+  background: #0B2348;
+  color: #FFFFFF;
   font-weight: 600;
+  box-shadow: 0 2px 8px rgba(11, 35, 72, 0.25);
 }
 
 /* Tab Content */
@@ -249,7 +250,7 @@
 .fee-paid { background: rgba(16, 185, 129, 0.1); color: #10b981; }
 .fee-pending { background: rgba(239, 68, 68, 0.1); color: #ef4444; }
 .fee-partial { background: rgba(245, 158, 11, 0.1); color: #f59e0b; }
-.fee-waived { background: rgba(99, 102, 241, 0.1); color: var(--primary); }
+.fee-waived { background: rgba(11, 35, 72, 0.1); color: var(--primary); }
 
 .action-btns {
   display: flex;
@@ -270,9 +271,9 @@
 }
 
 .act-btn:hover {
-  background: rgba(79, 70, 229, 0.1);
+  background: rgba(11, 35, 72, 0.1);
   color: var(--primary);
-  border-color: rgba(79, 70, 229, 0.3);
+  border-color: rgba(11, 35, 72, 0.3);
 }
 
 .act-btn.download:hover {
@@ -421,7 +422,7 @@
 
 .erp-modal-container {
   background: var(--bg-card, #ffffff);
-  border: 1px solid var(--border-color, #e2e8f0);
+  border: 1px solid var(--border-color, var(--border-color));
   border-radius: 18px;
   width: 96vw;
   max-width: 980px;
@@ -438,7 +439,7 @@
   align-items: flex-start;
   padding: 1.5rem 1.75rem 1.25rem;
   border-bottom: 1px solid var(--border-color);
-  background: linear-gradient(180deg, rgba(79, 70, 229, 0.04) 0%, transparent 100%);
+  background: linear-gradient(180deg, rgba(11, 35, 72, 0.04) 0%, transparent 100%);
   gap: 1rem;
 }
 
@@ -472,14 +473,14 @@
   width: 48px;
   height: 48px;
   border-radius: 12px;
-  background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
+  background: linear-gradient(135deg, #0B2348 0%, #7c3aed 100%);
   color: #fff;
   font-weight: 800;
   font-size: 1.15rem;
   display: flex;
   align-items: center;
   justify-content: center;
-  box-shadow: 0 6px 16px rgba(79, 70, 229, 0.28);
+  box-shadow: 0 6px 16px rgba(11, 35, 72, 0.28);
   flex-shrink: 0;
 }
 
@@ -550,8 +551,8 @@
   font-family: monospace;
   font-weight: 700;
   color: var(--primary);
-  background: rgba(79, 70, 229, 0.08);
-  border-color: rgba(79, 70, 229, 0.2);
+  background: rgba(11, 35, 72, 0.08);
+  border-color: rgba(11, 35, 72, 0.2);
 }
 
 .erp-tag-quota {
@@ -660,7 +661,7 @@
 
 .erp-kpi-card.card-gross { border-top: 3px solid #64748b; }
 .erp-kpi-card.card-discount { border-top: 3px solid #10b981; background: rgba(16, 185, 129, 0.03); }
-.erp-kpi-card.card-net { border-top: 3px solid #4f46e5; background: rgba(79, 70, 229, 0.03); }
+.erp-kpi-card.card-net { border-top: 3px solid #0B2348; background: rgba(11, 35, 72, 0.03); }
 .erp-kpi-card.card-paid { border-top: 3px solid #0d9488; background: rgba(13, 148, 136, 0.03); }
 .erp-kpi-card.card-balance { border-top: 3px solid #e11d48; background: rgba(225, 29, 72, 0.03); }
 

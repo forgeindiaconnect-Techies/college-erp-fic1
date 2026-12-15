@@ -131,8 +131,8 @@ const DriverPayroll = () => {
 
   if (loading) {
     return (
-      <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', minHeight: '60vh', color: '#2563eb', fontFamily: 'Inter, sans-serif' }}>
-        <div style={{ width: '32px', height: '32px', border: '3px solid #e0e7ff', borderTopColor: '#2563eb', borderRadius: '50%', animation: 'spin 0.8s linear infinite', marginBottom: '0.75rem' }}></div>
+      <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', minHeight: '60vh', color: '#0B2348', fontFamily: 'Inter, sans-serif' }}>
+        <div style={{ width: '32px', height: '32px', border: '3px solid #e0e7ff', borderTopColor: '#0B2348', borderRadius: '50%', animation: 'spin 0.8s linear infinite', marginBottom: '0.75rem' }}></div>
         <p style={{ fontWeight: 600, fontSize: '0.88rem', color: '#475569' }}>Loading driver payroll statement...</p>
       </div>
     );
@@ -254,7 +254,7 @@ const DriverPayroll = () => {
               >
                 <div className="erp-history-top">
                   <span className="erp-history-month">
-                    <Calendar size={13} color="#2563eb" />
+                    <Calendar size={13} color="#0B2348" />
                     {record.billingMonth}
                   </span>
                   <span className={`erp-chip ${record.status === 'Disbursed' ? 'success' : 'warning'}`}>

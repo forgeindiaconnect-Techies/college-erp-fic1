@@ -35,8 +35,8 @@ const SettingsSecurity = () => {
     collegeName: '',
     timezone: 'Asia/Kolkata (IST)',
     collegeLogo: '',
-    primaryColor: '#4f46e5',
-    secondaryColor: '#3b82f6',
+    primaryColor: '#0B2348',
+    secondaryColor: '#163B75',
     attendanceEnabled: true,
     hostelEnabled: true,
     transportEnabled: true,
@@ -277,15 +277,15 @@ const SettingsSecurity = () => {
               <div className="form-group">
                 <label className="text-sm font-bold block mb-2">Primary Theme Color</label>
                 <div style={{ display: 'flex', gap: '10px', alignItems: 'center' }}>
-                  <input type="color" name="primaryColor" value={settings.primaryColor || '#4f46e5'} onChange={handleChange} style={{ width: '50px', height: '40px', padding: '0', border: 'none', borderRadius: '4px' }} />
-                  <input type="text" name="primaryColor" value={settings.primaryColor || '#4f46e5'} onChange={handleChange} className="w-full p-3 rounded-lg border border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-800" />
+                  <input type="color" name="primaryColor" value={settings.primaryColor || '#0B2348'} onChange={handleChange} style={{ width: '50px', height: '40px', padding: '0', border: 'none', borderRadius: '4px' }} />
+                  <input type="text" name="primaryColor" value={settings.primaryColor || '#0B2348'} onChange={handleChange} className="w-full p-3 rounded-lg border border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-800" />
                 </div>
               </div>
               <div className="form-group">
                 <label className="text-sm font-bold block mb-2">Secondary Theme Color</label>
                 <div style={{ display: 'flex', gap: '10px', alignItems: 'center' }}>
-                  <input type="color" name="secondaryColor" value={settings.secondaryColor || '#3b82f6'} onChange={handleChange} style={{ width: '50px', height: '40px', padding: '0', border: 'none', borderRadius: '4px' }} />
-                  <input type="text" name="secondaryColor" value={settings.secondaryColor || '#3b82f6'} onChange={handleChange} className="w-full p-3 rounded-lg border border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-800" />
+                  <input type="color" name="secondaryColor" value={settings.secondaryColor || '#163B75'} onChange={handleChange} style={{ width: '50px', height: '40px', padding: '0', border: 'none', borderRadius: '4px' }} />
+                  <input type="text" name="secondaryColor" value={settings.secondaryColor || '#163B75'} onChange={handleChange} className="w-full p-3 rounded-lg border border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-800" />
                 </div>
               </div>
             </div>

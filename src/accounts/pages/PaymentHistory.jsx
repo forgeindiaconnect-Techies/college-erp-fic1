@@ -170,7 +170,7 @@ const PaymentHistory = () => {
       {/* Top Header */}
       <div className="mb-6 flex justify-between items-center flex-wrap gap-4">
         <div className="flex items-center gap-3">
-          <div style={{ width: '42px', height: '42px', borderRadius: '12px', background: 'rgba(59,130,246,0.12)', color: '#3b82f6', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+          <div style={{ width: '42px', height: '42px', borderRadius: '12px', background: 'rgba(16, 47, 94,0.12)', color: '#163B75', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
             <History size={24} />
           </div>
           <div>
@@ -211,14 +211,14 @@ const PaymentHistory = () => {
           </div>
         </div>
 
-        <div className="glass-card" style={{ padding: '18px 20px', borderLeft: '4px solid #3b82f6' }}>
+        <div className="glass-card" style={{ padding: '18px 20px', borderLeft: '4px solid #163B75' }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
             <span style={{ fontSize: '0.8rem', fontWeight: 700, color: 'var(--text-muted)', textTransform: 'uppercase' }}>Transactions Count</span>
-            <div style={{ width: '32px', height: '32px', borderRadius: '8px', background: 'rgba(59,130,246,0.12)', color: '#3b82f6', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+            <div style={{ width: '32px', height: '32px', borderRadius: '8px', background: 'rgba(16, 47, 94,0.12)', color: '#163B75', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
               <FileText size={17} />
             </div>
           </div>
-          <div style={{ fontSize: '1.6rem', fontWeight: 900, color: '#3b82f6', marginTop: '6px' }}>
+          <div style={{ fontSize: '1.6rem', fontWeight: 900, color: '#163B75', marginTop: '6px' }}>
             {history.length} Receipts
           </div>
           <div style={{ fontSize: '0.75rem', color: 'var(--text-muted)', marginTop: '4px' }}>
@@ -241,14 +241,14 @@ const PaymentHistory = () => {
           </div>
         </div>
 
-        <div className="glass-card" style={{ padding: '18px 20px', borderLeft: '4px solid #6366f1' }}>
+        <div className="glass-card" style={{ padding: '18px 20px', borderLeft: '4px solid #163B75' }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
             <span style={{ fontSize: '0.8rem', fontWeight: 700, color: 'var(--text-muted)', textTransform: 'uppercase' }}>Credit Waivers Issued</span>
-            <div style={{ width: '32px', height: '32px', borderRadius: '8px', background: 'rgba(99,102,241,0.12)', color: '#6366f1', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+            <div style={{ width: '32px', height: '32px', borderRadius: '8px', background: 'rgba(11, 35, 72,0.12)', color: '#163B75', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
               <RotateCcw size={17} />
             </div>
           </div>
-          <div style={{ fontSize: '1.6rem', fontWeight: 900, color: '#6366f1', marginTop: '6px' }}>
+          <div style={{ fontSize: '1.6rem', fontWeight: 900, color: '#163B75', marginTop: '6px' }}>
             ₹{totalCreditsIssued.toLocaleString('en-IN')}
           </div>
           <div style={{ fontSize: '0.75rem', color: 'var(--text-muted)', marginTop: '4px' }}>
@@ -276,7 +276,7 @@ const PaymentHistory = () => {
               placeholder="Search by Receipt No, Student Name, Roll No, Txn ID..."
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              className="w-full bg-[var(--bg-primary)] border border-[var(--border-color)] text-[var(--text-main)] rounded-lg pl-10 pr-4 py-2 text-sm outline-none focus:border-[#3b82f6]"
+              className="w-full bg-[var(--bg-primary)] border border-[var(--border-color)] text-[var(--text-main)] rounded-lg pl-10 pr-4 py-2 text-sm outline-none focus:border-[#163B75]"
             />
             {search && (
               <button onClick={() => setSearch('')} className="absolute right-3 top-1/2 -translate-y-1/2 text-[var(--text-muted)] hover:text-[var(--text-main)]">
@@ -344,7 +344,7 @@ const PaymentHistory = () => {
                   return (
                     <tr key={txn._id || txn.receiptNo} className="border-b border-[var(--border-color)] last:border-0 hover:bg-[var(--bg-secondary)] transition-colors">
                       {/* Receipt No */}
-                      <td className="p-4 font-mono font-bold text-[#3b82f6]">
+                      <td className="p-4 font-mono font-bold text-[#163B75]">
                         <div className="flex items-center gap-1.5">
                           <FileText size={15} />
                           <span>{txn.receiptNo || 'REC-N/A'}</span>
@@ -366,7 +366,7 @@ const PaymentHistory = () => {
                         <div className="font-bold text-[var(--text-main)]">{txn.studentName}</div>
                         <div className="text-xs text-[var(--text-muted)]">{txn.studentId} • {txn.department}</div>
                         {scholarship && (
-                          <div style={{ marginTop: '3px', fontSize: '0.68rem', background: 'rgba(99, 102, 241,0.12)', color: '#6366F1', padding: '1px 6px', borderRadius: '4px', display: 'inline-block', fontWeight: 700 }}>
+                          <div style={{ marginTop: '3px', fontSize: '0.68rem', background: 'rgba(11, 35, 72,0.12)', color: '#163B75', padding: '1px 6px', borderRadius: '4px', display: 'inline-block', fontWeight: 700 }}>
                             🎓 {scholarship.type} ({scholarship.amount} off)
                           </div>
                         )}
@@ -375,7 +375,7 @@ const PaymentHistory = () => {
                       {/* Payment Mode */}
                       <td className="p-4">
                         <span className="inline-flex items-center gap-1.5 px-2.5 py-1 bg-[var(--bg-primary)] border border-[var(--border-color)] rounded-md text-xs font-semibold text-[var(--text-main)]">
-                          <CreditCard size={13} className="text-[#3b82f6]" /> {txn.paymentMode || 'Cash'}
+                          <CreditCard size={13} className="text-[#163B75]" /> {txn.paymentMode || 'Cash'}
                         </span>
                       </td>
 
@@ -452,7 +452,7 @@ const PaymentHistory = () => {
         <div className="glass-card mt-6 overflow-hidden" style={{ border: '1px solid var(--border-color)', borderRadius: '14px' }}>
           <div style={{ padding: '14px 20px', borderBottom: '1px solid var(--border-color)', background: 'var(--bg-secondary)', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
             <h3 style={{ fontWeight: 800, color: 'var(--text-main)', fontSize: '0.95rem', display: 'flex', alignItems: 'center', gap: 6, margin: 0 }}>
-              <RotateCcw size={16} style={{ color: '#6366F1' }} /> Credit & Refund Adjustment Records ({credits.length})
+              <RotateCcw size={16} style={{ color: '#163B75' }} /> Credit & Refund Adjustment Records ({credits.length})
             </h3>
             <span style={{ fontSize: '0.75rem', color: '#10b981', fontWeight: 700 }}>
               Total Refunded: ₹{credits.reduce((s, c) => s + c.refundAmount, 0).toLocaleString()}
@@ -474,19 +474,19 @@ const PaymentHistory = () => {
               <tbody>
                 {credits.map((c, i) => (
                   <tr key={c.id} style={{ borderBottom: i < credits.length - 1 ? '1px solid var(--border-color)' : 'none' }}>
-                    <td style={{ padding: '10px 12px', fontFamily: 'monospace', fontSize: '0.8rem', color: '#6366F1', fontWeight: 700 }}>{c.id}</td>
+                    <td style={{ padding: '10px 12px', fontFamily: 'monospace', fontSize: '0.8rem', color: '#163B75', fontWeight: 700 }}>{c.id}</td>
                     <td style={{ padding: '10px 12px' }}>
                       <div style={{ fontWeight: 600, color: 'var(--text-main)' }}>{c.studentName}</div>
                       <div style={{ fontSize: '0.72rem', color: 'var(--text-muted)' }}>{c.studentId} • {c.semester}</div>
                     </td>
                     <td style={{ padding: '10px 12px' }}>
-                      <span style={{ fontSize: '0.75rem', background: 'rgba(99, 102, 241,0.1)', color: '#6366F1', padding: '2px 8px', borderRadius: 5, fontWeight: 700 }}>
+                      <span style={{ fontSize: '0.75rem', background: 'rgba(11, 35, 72,0.1)', color: '#163B75', padding: '2px 8px', borderRadius: 5, fontWeight: 700 }}>
                         🎓 {c.scholarshipType} — {c.waiver}
                       </span>
                     </td>
                     <td style={{ padding: '10px 12px', fontWeight: 700, color: 'var(--text-main)' }}>₹{c.originalAmount.toLocaleString()}</td>
                     <td style={{ padding: '10px 12px', fontWeight: 800, color: '#10b981' }}>−₹{c.refundAmount.toLocaleString()}</td>
-                    <td style={{ padding: '10px 12px', fontWeight: 800, color: '#3b82f6' }}>₹{c.netPayable.toLocaleString()}</td>
+                    <td style={{ padding: '10px 12px', fontWeight: 800, color: '#163B75' }}>₹{c.netPayable.toLocaleString()}</td>
                     <td style={{ padding: '10px 12px', fontSize: '0.8rem', color: 'var(--text-muted)' }}>{c.date}</td>
                   </tr>
                 ))}
@@ -600,7 +600,7 @@ const PaymentHistory = () => {
               {/* Header */}
               <div style={{ padding: '16px 20px', borderBottom: '1px solid var(--border-color)', background: 'var(--bg-primary)', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
                 <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-                  <RotateCcw size={18} style={{ color: '#6366F1' }} />
+                  <RotateCcw size={18} style={{ color: '#163B75' }} />
                   <h3 style={{ fontWeight: 700, color: 'var(--text-main)', fontSize: '1rem', margin: 0 }}>Credit / Refund Adjustment</h3>
                 </div>
                 <button onClick={() => setAdjustModal(null)} style={{ background: 'none', border: 'none', cursor: 'pointer', color: 'var(--text-muted)', fontSize: '1.2rem' }}>✕</button>
@@ -612,7 +612,7 @@ const PaymentHistory = () => {
                     <div style={{ fontSize: '3rem', marginBottom: 8 }}>✅</div>
                     <div style={{ fontWeight: 700, color: 'var(--text-main)', fontSize: '1rem', marginBottom: 6 }}>{adjustSuccess}</div>
                     <div style={{ fontSize: '0.82rem', color: 'var(--text-muted)', marginBottom: 20 }}>Net payable amount: ₹{net.toLocaleString()}</div>
-                    <button onClick={() => setAdjustModal(null)} style={{ padding: '8px 24px', background: '#6366F1', color: 'white', border: 'none', borderRadius: 8, fontWeight: 700, cursor: 'pointer' }}>Close</button>
+                    <button onClick={() => setAdjustModal(null)} style={{ padding: '8px 24px', background: '#163B75', color: 'white', border: 'none', borderRadius: 8, fontWeight: 700, cursor: 'pointer' }}>Close</button>
                   </div>
                 ) : (
                   <>
@@ -624,8 +624,8 @@ const PaymentHistory = () => {
 
                     {/* Scholarship Info */}
                     {scholarship ? (
-                      <div style={{ background: 'rgba(99, 102, 241,0.08)', border: '1px solid rgba(99, 102, 241,0.25)', borderRadius: 10, padding: '12px 14px', marginBottom: 16 }}>
-                        <div style={{ fontSize: '0.78rem', color: '#6366F1', fontWeight: 700, marginBottom: 6, textTransform: 'uppercase', letterSpacing: 0.5 }}>Scholarship Found</div>
+                      <div style={{ background: 'rgba(11, 35, 72,0.08)', border: '1px solid rgba(11, 35, 72,0.25)', borderRadius: 10, padding: '12px 14px', marginBottom: 16 }}>
+                        <div style={{ fontSize: '0.78rem', color: '#163B75', fontWeight: 700, marginBottom: 6, textTransform: 'uppercase', letterSpacing: 0.5 }}>Scholarship Found</div>
                         <div style={{ fontWeight: 700, color: 'var(--text-main)', fontSize: '0.9rem' }}>🎓 {scholarship.type}</div>
                         <div style={{ fontSize: '0.78rem', color: 'var(--text-muted)', marginTop: 2 }}>Waiver: {scholarship.amount} • Status: {scholarship.status}</div>
                       </div>
@@ -653,7 +653,7 @@ const PaymentHistory = () => {
                       </div>
                       <div style={{ display: 'flex', justifyContent: 'space-between', marginTop: 4, fontSize: '0.82rem' }}>
                         <span style={{ color: 'var(--text-muted)' }}>Student's Net Payable:</span>
-                        <span style={{ fontWeight: 700, color: '#3b82f6' }}>₹{net.toLocaleString()}</span>
+                        <span style={{ fontWeight: 700, color: '#163B75' }}>₹{net.toLocaleString()}</span>
                       </div>
                     </div>
 
@@ -675,7 +675,7 @@ const PaymentHistory = () => {
                       <button
                         onClick={applyCredit}
                         disabled={!scholarship || refund === 0}
-                        style={{ padding: '8px 20px', background: scholarship && refund > 0 ? '#6366F1' : 'var(--border-color)', color: scholarship && refund > 0 ? 'white' : 'var(--text-muted)', border: 'none', borderRadius: 8, fontWeight: 700, cursor: scholarship && refund > 0 ? 'pointer' : 'not-allowed', fontSize: '0.88rem', display: 'flex', alignItems: 'center', gap: 6 }}
+                        style={{ padding: '8px 20px', background: scholarship && refund > 0 ? '#163B75' : 'var(--border-color)', color: scholarship && refund > 0 ? 'white' : 'var(--text-muted)', border: 'none', borderRadius: 8, fontWeight: 700, cursor: scholarship && refund > 0 ? 'pointer' : 'not-allowed', fontSize: '0.88rem', display: 'flex', alignItems: 'center', gap: 6 }}
                       >
                         <CheckCircle size={15} /> Issue Credit ₹{refund.toLocaleString()}
                       </button>

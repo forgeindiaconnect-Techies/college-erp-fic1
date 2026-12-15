@@ -80,7 +80,7 @@ export default function ReferrerReportModal({ isOpen, onClose, referrerId, onVie
         <div
           style={{
             padding: '18px 24px',
-            background: 'linear-gradient(135deg, #1e3a8a 0%, #1e40af 100%)',
+            background: 'linear-gradient(135deg, #1e3a8a 0%, #0B2348 100%)',
             color: '#ffffff',
             display: 'flex',
             justifyContent: 'space-between',
@@ -197,7 +197,7 @@ export default function ReferrerReportModal({ isOpen, onClose, referrerId, onVie
                 <div style={{ background: '#ffffff', padding: '12px 14px', borderRadius: '10px', border: '1px solid #e2e8f0' }}>
                   <div style={{ fontSize: '0.72rem', color: '#64748b', textTransform: 'uppercase', fontWeight: 700 }}>Total Referrals</div>
                   <div style={{ fontSize: '1.35rem', fontWeight: 800, color: '#0f172a', marginTop: '2px' }}>{summary.totalReferrals || 0}</div>
-                  <div style={{ fontSize: '0.72rem', color: '#2563eb', marginTop: '2px' }}>All categories submitted</div>
+                  <div style={{ fontSize: '0.72rem', color: '#0B2348', marginTop: '2px' }}>All categories submitted</div>
                 </div>
 
                 <div style={{ background: '#ffffff', padding: '12px 14px', borderRadius: '10px', border: '1px solid #e2e8f0' }}>
@@ -214,7 +214,7 @@ export default function ReferrerReportModal({ isOpen, onClose, referrerId, onVie
 
                 <div style={{ background: '#ffffff', padding: '12px 14px', borderRadius: '10px', border: '1px solid #e2e8f0' }}>
                   <div style={{ fontSize: '0.72rem', color: '#64748b', textTransform: 'uppercase', fontWeight: 700 }}>Total Eligible Incentive</div>
-                  <div style={{ fontSize: '1.35rem', fontWeight: 800, color: '#2563eb', marginTop: '2px' }}>₹{(summary.totalEligibleIncentive || 0).toLocaleString()}</div>
+                  <div style={{ fontSize: '1.35rem', fontWeight: 800, color: '#0B2348', marginTop: '2px' }}>₹{(summary.totalEligibleIncentive || 0).toLocaleString()}</div>
                   <div style={{ fontSize: '0.72rem', color: '#64748b', marginTop: '2px' }}>Configured rule rate</div>
                 </div>
 
@@ -239,7 +239,7 @@ export default function ReferrerReportModal({ isOpen, onClose, referrerId, onVie
                 <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '10px' }}>
                   {[
                     { key: 'Credit Card', label: 'Credit Cards', icon: CreditCard, color: '#7c3aed', bg: '#f5f3ff', border: '#ddd6fe' },
-                    { key: 'Insurance', label: 'Insurance', icon: Shield, color: '#2563eb', bg: '#eff6ff', border: '#bfdbfe' },
+                    { key: 'Insurance', label: 'Insurance', icon: Shield, color: '#0B2348', bg: '#eff6ff', border: '#bfdbfe' },
                     { key: 'Job', label: 'Jobs', icon: Briefcase, color: '#d97706', bg: '#fffbeb', border: '#fde68a' },
                     { key: 'Bank Account', label: 'Bank Accounts', icon: Landmark, color: '#059669', bg: '#ecfdf5', border: '#a7f3d0' },
                   ].map(cat => {
@@ -346,7 +346,7 @@ export default function ReferrerReportModal({ isOpen, onClose, referrerId, onVie
 
                           return (
                             <tr key={r._id}>
-                              <td style={{ padding: '8px 12px', fontFamily: 'monospace', fontWeight: 700, color: '#1e40af' }}>
+                              <td style={{ padding: '8px 12px', fontFamily: 'monospace', fontWeight: 700, color: '#0B2348' }}>
                                 <div style={{ display: 'flex', alignItems: 'center', gap: '4px' }}>
                                   <span>{r.referralCode}</span>
                                   <button
@@ -425,13 +425,13 @@ export default function ReferrerReportModal({ isOpen, onClose, referrerId, onVie
                                       </div>
                                     )}
                                     {incRecord?.payoutRef && (
-                                      <div style={{ fontSize: '0.66rem', color: '#2563eb', fontFamily: 'monospace' }}>
+                                      <div style={{ fontSize: '0.66rem', color: '#0B2348', fontFamily: 'monospace' }}>
                                         {incRecord.payoutRef}
                                       </div>
                                     )}
                                   </div>
                                 ) : r.incentiveStatus === 'Approved' ? (
-                                  <span className="ref-badge" style={{ background: '#dbeafe', color: '#1e40af' }}>Approved</span>
+                                  <span className="ref-badge" style={{ background: '#dbeafe', color: '#0B2348' }}>Approved</span>
                                 ) : r.incentiveStatus === 'Pending Approval' ? (
                                   <span className="ref-badge ref-badge-under-review">Pending Approval</span>
                                 ) : (
@@ -450,7 +450,7 @@ export default function ReferrerReportModal({ isOpen, onClose, referrerId, onVie
                                     borderRadius: '6px',
                                     border: '1px solid #cbd5e1',
                                     background: '#ffffff',
-                                    color: '#2563eb',
+                                    color: '#0B2348',
                                     fontSize: '0.75rem',
                                     cursor: 'pointer',
                                     fontWeight: 700,

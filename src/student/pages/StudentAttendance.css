@@ -27,7 +27,7 @@
 .analytics-card.success { border-left-color: #10b981; }
 .analytics-card.danger { border-left-color: #ef4444; }
 .analytics-card.warning { border-left-color: #f59e0b; }
-.analytics-card.info { border-left-color: #3b82f6; }
+.analytics-card.info { border-left-color: #163B75; }
 
 .analytics-card span { font-size: 0.8rem; font-weight: 600; color: var(--text-muted); text-transform: uppercase; }
 .analytics-card h2 { font-size: 1.8rem; font-weight: 800; margin: 0; color: var(--text-main); }
@@ -114,20 +114,20 @@ tbody tr:hover { background: rgba(0,0,0,0.01); }
 /* Subject Code pill */
 .subj-code-tag {
   display: inline-block;
-  background: #f1f5f9;
-  color: #475569;
+  background: var(--bg-primary);
+  color: var(--text-muted);
   font-size: 0.7rem;
   font-weight: 700;
   padding: 0.15rem 0.45rem;
   border-radius: 4px;
-  border: 1px solid #e2e8f0;
+  border: 1px solid var(--border-color);
   margin-left: 0.4rem;
 }
 
 /* Explanation / Guide Card */
 .attendance-guide-card {
-  background: #f8fafc;
-  border: 1px solid #e2e8f0;
+  background: var(--bg-primary);
+  border: 1px solid var(--border-color);
   border-radius: 12px;
   padding: 1rem 1.25rem;
   margin-top: 0.5rem;
@@ -142,7 +142,7 @@ tbody tr:hover { background: rgba(0,0,0,0.01); }
   display: flex;
   align-items: flex-start;
   gap: 0.5rem;
-  background: #ffffff;
+  background: var(--bg-card);
   padding: 0.6rem 0.8rem;
   border-radius: 8px;
   border: 1px solid #f1f5f9;
@@ -162,12 +162,12 @@ tbody tr:hover { background: rgba(0,0,0,0.01); }
   margin: 0;
   font-size: 0.8rem;
   font-weight: 700;
-  color: #1e293b;
+  color: var(--text-main);
 }
 .guide-item p {
   margin: 2px 0 0;
   font-size: 0.72rem;
-  color: #64748b;
+  color: var(--text-muted);
   line-height: 1.3;
 }
 
@@ -188,8 +188,8 @@ tbody tr:hover { background: rgba(0,0,0,0.01); }
   padding: 1rem 1.25rem;
 }
 .monthly-item-card {
-  background: #ffffff;
-  border: 1px solid #e2e8f0;
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
   border-radius: 12px;
   padding: 1.15rem;
   display: flex;
@@ -207,11 +207,11 @@ tbody tr:hover { background: rgba(0,0,0,0.01); }
 .monthly-item-title {
   font-size: 1.05rem;
   font-weight: 800;
-  color: #0f172a;
+  color: var(--text-main);
 }
 .monthly-item-subtitle {
   font-size: 0.75rem;
-  color: #64748b;
+  color: var(--text-muted);
   font-weight: 600;
 }
 .monthly-metrics-strip {
@@ -220,7 +220,7 @@ tbody tr:hover { background: rgba(0,0,0,0.01); }
   gap: 0.6rem;
 }
 .monthly-metric-box {
-  background: #f8fafc;
+  background: var(--bg-primary);
   border: 1px solid #f1f5f9;
   border-radius: 8px;
   padding: 0.5rem 0.65rem;
@@ -230,13 +230,13 @@ tbody tr:hover { background: rgba(0,0,0,0.01); }
   font-size: 0.68rem;
   text-transform: uppercase;
   font-weight: 700;
-  color: #64748b;
+  color: var(--text-muted);
   display: block;
 }
 .monthly-metric-box .val {
   font-size: 0.95rem;
   font-weight: 800;
-  color: #0f172a;
+  color: var(--text-main);
   margin-top: 2px;
   display: block;
 }
@@ -255,9 +255,9 @@ tbody tr:hover { background: rgba(0,0,0,0.01); }
 }
 .monthly-explainer-note {
   font-size: 0.72rem;
-  color: #64748b;
-  background: #f8fafc;
-  border-left: 3px solid #6366f1;
+  color: var(--text-muted);
+  background: var(--bg-primary);
+  border-left: 3px solid #163B75;
   padding: 0.4rem 0.65rem;
   border-radius: 4px;
   line-height: 1.35;
@@ -269,7 +269,7 @@ tbody tr:hover { background: rgba(0,0,0,0.01); }
   align-items: center;
   gap: 2rem;
   padding: 2.5rem;
-  background: linear-gradient(135deg, rgba(99, 102, 241, 0.05), rgba(16, 185, 129, 0.05));
+  background: linear-gradient(135deg, rgba(11, 35, 72, 0.05), rgba(16, 185, 129, 0.05));
   border-radius: 20px;
 }
 
@@ -277,7 +277,7 @@ tbody tr:hover { background: rgba(0,0,0,0.01); }
   width: 120px;
   height: 120px;
   border-radius: 50%;
-  background: white;
+  background: var(--bg-card);
   display: flex;
   align-items: center;
   justify-content: center;

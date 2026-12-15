@@ -270,7 +270,7 @@ const IncidentReportsPage = () => {
                           {inc.description}
                         </div>
                         {inc.actionTaken && (
-                          <div style={{ fontSize: '0.75rem', color: '#2563eb', marginTop: 6, lineHeight: '1.35', wordBreak: 'break-word' }}>
+                          <div style={{ fontSize: '0.75rem', color: '#0B2348', marginTop: 6, lineHeight: '1.35', wordBreak: 'break-word' }}>
                             <strong style={{ fontWeight: 600 }}>Action:</strong> {inc.actionTaken}
                           </div>
                         )}

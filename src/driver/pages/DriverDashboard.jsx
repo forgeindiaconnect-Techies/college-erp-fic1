@@ -14,6 +14,7 @@ import {
 } from '../../api/index';
 import useRealtimeSync from '../../hooks/useRealtimeSync';
 import EmployeeAttendanceCard from '../../components/common/EmployeeAttendanceCard';
+import { RoleHeroSection } from '../../components/common/RoleDashboardUI';
 import './DriverDashboard.css';
 
 const DAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
@@ -270,8 +271,8 @@ const DriverDashboard = () => {
 
   if (loading) {
     return (
-      <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', minHeight: '60vh', color: '#2563eb', fontFamily: 'Inter, sans-serif' }}>
-        <div style={{ width: '32px', height: '32px', border: '3px solid #e0e7ff', borderTopColor: '#2563eb', borderRadius: '50%', animation: 'spin 0.8s linear infinite', marginBottom: '0.75rem' }}></div>
+      <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', minHeight: '60vh', color: '#0B2348', fontFamily: 'Inter, sans-serif' }}>
+        <div style={{ width: '32px', height: '32px', border: '3px solid #e0e7ff', borderTopColor: '#0B2348', borderRadius: '50%', animation: 'spin 0.8s linear infinite', marginBottom: '0.75rem' }}></div>
         <p style={{ fontWeight: 600, fontSize: '0.88rem', color: '#475569' }}>Connecting Real-Time Fleet Systems...</p>
       </div>
     );
@@ -282,39 +283,21 @@ const DriverDashboard = () => {
   return (
     <div className="driver-page-container">
       
-      {/* ── Real-time Enterprise Header Bar (Matching Image 2 Reference) ── */}
-      <div className="page-header" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '14px', background: '#ffffff', padding: '18px 24px', borderRadius: '16px', border: '1px solid #e2e8f0', boxShadow: '0 2px 10px rgba(0,0,0,0.02)', marginBottom: '1.25rem' }}>
-        <div>
-          <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '4px' }}>
-            <h1 style={{ fontSize: '1.65rem', fontWeight: 800, margin: 0, color: '#0f172a', letterSpacing: '-0.02em' }}>
-              Fleet Operations Console
-            </h1>
-            <span style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', fontSize: '0.72rem', fontWeight: 700, color: '#047857', background: '#ecfdf5', padding: '4px 10px', borderRadius: '20px', border: '1px solid #a7f3d0' }}>
-              <span style={{ width: '7px', height: '7px', borderRadius: '50%', background: '#10b981', animation: 'pulse 2s infinite' }}></span>
-              LIVE GPS SYNC
-            </span>
-          </div>
-          <p style={{ margin: 0, color: '#64748b', fontSize: '0.88rem', fontWeight: 500 }}>
-            Fleet Operations • Driver <strong>{driverDisplayName}</strong> ({driverDisplayId}) • Assigned Vehicle <strong>{dashboardData.vehicle?.vehicleNumber || 'TN 01 AB 1234'}</strong>
-          </p>
-        </div>
-
-        <div style={{ display: 'flex', alignItems: 'center', gap: '12px', flexWrap: 'wrap' }}>
-          <div style={{ textAlign: 'right', background: '#f8fafc', padding: '6px 14px', borderRadius: '10px', border: '1px solid #e2e8f0' }}>
-            <div style={{ fontSize: '0.7rem', fontWeight: 700, color: '#64748b', textTransform: 'uppercase' }}>Academic Session 2026-27</div>
-            <div style={{ fontSize: '0.85rem', fontWeight: 800, color: '#1e293b' }}>
-              {liveTime.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit', second: '2-digit' })} • {DAYS[liveTime.getDay()]}, {liveTime.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })}
-            </div>
-          </div>
-          <button 
-            onClick={fetchDashboard}
-            title="Refresh Live Data"
-            style={{ display: 'flex', alignItems: 'center', gap: '6px', background: '#f1f5f9', border: '1px solid #cbd5e1', padding: '9px 14px', borderRadius: '10px', cursor: 'pointer', fontWeight: 700, fontSize: '0.82rem', color: '#334155' }}
-          >
-            <RefreshCw size={15} /> Refresh
-          </button>
-        </div>
-      </div>
+      <RoleHeroSection
+        title="Fleet Operations"
+        highlight="Console"
+        subtitle={`Driver ${driverDisplayName} (${driverDisplayId}) • Assigned Vehicle: ${dashboardData.vehicle?.vehicleNumber || 'Unassigned'}`}
+        ctaLabel="Refresh Live Data"
+        onCta={fetchDashboard}
+        ctaIcon={<RefreshCw size={15} />}
+        imageSrc="/driver_hero.jpg"
+        fallbackImageSrc="/college_campus_hero.jpg"
+        summaryRows={[
+          { icon: <Bus size={18} />, iconBg: '#dbeafe', iconColor: '#2563eb', label: 'Assigned Vehicle', value: dashboardData.vehicle?.vehicleNumber || 'Unassigned', pillText: tripStatus || 'Ready' },
+          { icon: <MapPin size={18} />, iconBg: '#e0e7ff', iconColor: '#4f46e5', label: 'Active Route', value: dashboardData.route?.name || 'No Route Assigned' },
+          { icon: <Users size={18} />, iconBg: '#dcfce7', iconColor: '#16a34a', label: 'Route Stops', value: `${stops?.length ?? 0} Stops`, pillText: 'Live', pillTone: 'trend' },
+        ]}
+      />
 
       {/* ── Transit Route & Shift Duty Alert Banner (Matching Image 2 ERP Banner) ── */}
       {dashboardData.route && (
@@ -330,7 +313,7 @@ const DriverDashboard = () => {
               <span style={{ background: '#dcfce7', color: '#166534', border: '1px solid #86efac', padding: '2px 8px', borderRadius: '12px', fontSize: '0.72rem', fontWeight: 800 }}>ACTIVE ROSTER</span>
             </div>
             <p style={{ margin: '0.2rem 0 0 0', color: '#475569', fontSize: '0.84rem' }}>
-              Upcoming: <strong style={{ color: '#0f172a' }}>{stops[0] || 'Origin'}</strong> → <strong style={{ color: '#0f172a' }}>{stops[stops.length - 1] || 'Campus Gate'}</strong> ({stops.length} Stops) • Vehicle: <strong style={{ color: '#0f172a' }}>{dashboardData.vehicle?.vehicleNumber || 'TN 01 AB 1234'}</strong> • Duty Status: <strong style={{ color: tripStatus === 'IN TRANSIT' ? '#2563eb' : tripStatus === 'ARRIVED' ? '#16a34a' : '#0d9488' }}>{tripStatus}</strong>
+              Upcoming: <strong style={{ color: '#0f172a' }}>{stops[0] || 'Origin'}</strong> → <strong style={{ color: '#0f172a' }}>{stops[stops.length - 1] || 'Campus Gate'}</strong> ({stops.length} Stops) • Vehicle: <strong style={{ color: '#0f172a' }}>{dashboardData.vehicle?.vehicleNumber || 'TN 01 AB 1234'}</strong> • Duty Status: <strong style={{ color: tripStatus === 'IN TRANSIT' ? '#0B2348' : tripStatus === 'ARRIVED' ? '#16a34a' : '#0d9488' }}>{tripStatus}</strong>
             </p>
           </div>
           <div style={{ marginLeft: 'auto', display: 'flex', gap: '0.6rem' }}>
@@ -355,7 +338,7 @@ const DriverDashboard = () => {
         {/* 1. Assigned Vehicle */}
         <div 
           onClick={() => navigate('/driver/vehicle')}
-          style={{ background: '#ffffff', border: '1px solid #e2e8f0', borderLeft: '4px solid #6366F1', padding: '16px 18px', borderRadius: '14px', cursor: 'pointer', transition: 'transform 0.2s, box-shadow 0.2s', boxShadow: '0 2px 8px rgba(0,0,0,0.02)' }}
+          style={{ background: '#ffffff', border: '1px solid #e2e8f0', borderLeft: '4px solid #163B75', padding: '16px 18px', borderRadius: '14px', cursor: 'pointer', transition: 'transform 0.2s, box-shadow 0.2s', boxShadow: '0 2px 8px rgba(0,0,0,0.02)' }}
         >
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start' }}>
             <div>
@@ -364,13 +347,13 @@ const DriverDashboard = () => {
                 {dashboardData.vehicle?.vehicleNumber || 'TN 01 AB 1234'}
               </div>
             </div>
-            <div style={{ width: 44, height: 44, borderRadius: 12, background: 'rgba(99, 102, 241, 0.1)', color: '#6366F1', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+            <div style={{ width: 44, height: 44, borderRadius: 12, background: 'rgba(11, 35, 72, 0.1)', color: '#163B75', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
               <Bus size={22} />
             </div>
           </div>
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginTop: '10px', paddingTop: '10px', borderTop: '1px solid #f1f5f9', fontSize: '0.75rem' }}>
             <span style={{ color: '#16a34a', fontWeight: 700 }}>● Ready (Cap: {capacity})</span>
-            <span style={{ color: '#6366F1', fontWeight: 700 }}>Vehicle Specs →</span>
+            <span style={{ color: '#163B75', fontWeight: 700 }}>Vehicle Specs →</span>
           </div>
         </div>
 
@@ -475,7 +458,7 @@ const DriverDashboard = () => {
       }}>
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '1rem', flexWrap: 'wrap', gap: '8px' }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-            <div style={{ width: 32, height: 32, borderRadius: '8px', background: 'rgba(37, 99, 235, 0.12)', color: '#2563eb', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+            <div style={{ width: 32, height: 32, borderRadius: '8px', background: 'rgba(11, 35, 72, 0.12)', color: '#0B2348', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
               <Users size={18} />
             </div>
             <div>
@@ -497,7 +480,7 @@ const DriverDashboard = () => {
               padding: '0.4rem 0.85rem',
               borderRadius: '6px',
               background: '#eff6ff',
-              color: '#1d4ed8',
+              color: '#102F5E',
               border: '1px solid #bfdbfe',
               fontSize: '0.78rem',
               fontWeight: 700,
@@ -574,7 +557,7 @@ const DriverDashboard = () => {
       }}>
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '1rem', flexWrap: 'wrap', gap: '8px' }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-            <div style={{ width: 28, height: 28, borderRadius: '8px', background: 'rgba(37, 99, 235, 0.1)', color: '#2563eb', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+            <div style={{ width: 28, height: 28, borderRadius: '8px', background: 'rgba(11, 35, 72, 0.1)', color: '#0B2348', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
               <Zap size={16} />
             </div>
             <div>
@@ -586,7 +569,7 @@ const DriverDashboard = () => {
               </p>
             </div>
           </div>
-          <span style={{ fontSize: '0.72rem', fontWeight: 700, padding: '3px 10px', borderRadius: '12px', background: 'rgba(37, 99, 235, 0.1)', color: '#2563eb' }}>
+          <span style={{ fontSize: '0.72rem', fontWeight: 700, padding: '3px 10px', borderRadius: '12px', background: 'rgba(11, 35, 72, 0.1)', color: '#0B2348' }}>
             Driver Shortcuts
           </span>
         </div>
@@ -597,7 +580,7 @@ const DriverDashboard = () => {
             onClick={() => navigate('/driver/trip')}
             style={{ display: 'flex', alignItems: 'center', gap: '10px', padding: '10px 14px', borderRadius: '10px', background: 'var(--bg-secondary, #f8fafc)', border: '1px solid var(--border-color, #e2e8f0)', cursor: 'pointer', textAlign: 'left', transition: 'all 0.15s ease' }}
           >
-            <div style={{ width: 34, height: 34, borderRadius: '8px', background: 'rgba(37, 99, 235, 0.12)', color: '#2563eb', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
+            <div style={{ width: 34, height: 34, borderRadius: '8px', background: 'rgba(11, 35, 72, 0.12)', color: '#0B2348', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
               <Navigation size={18} />
             </div>
             <div>
@@ -688,9 +671,9 @@ const DriverDashboard = () => {
           <div style={{ background: '#ffffff', border: '1px solid #e2e8f0', borderRadius: '8px', overflow: 'hidden' }}>
             <div style={{ padding: '0.75rem 1rem', background: '#f8fafc', borderBottom: '1px solid #e2e8f0', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
               <h3 style={{ margin: 0, fontSize: '0.88rem', fontWeight: 800, color: '#0f172a', textTransform: 'uppercase', letterSpacing: '0.03em', display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
-                <Navigation size={15} style={{ color: '#2563eb' }} /> Shift Dispatch Controls
+                <Navigation size={15} style={{ color: '#0B2348' }} /> Shift Dispatch Controls
               </h3>
-              <span style={{ fontSize: '0.72rem', fontWeight: 700, padding: '0.15rem 0.5rem', borderRadius: '4px', background: tripStatus === 'COMPLETED' ? '#dcfce7' : tripStatus === 'IN TRANSIT' ? '#dbeafe' : '#fef3c7', color: tripStatus === 'COMPLETED' ? '#166534' : tripStatus === 'IN TRANSIT' ? '#1d4ed8' : '#b45309' }}>
+              <span style={{ fontSize: '0.72rem', fontWeight: 700, padding: '0.15rem 0.5rem', borderRadius: '4px', background: tripStatus === 'COMPLETED' ? '#dcfce7' : tripStatus === 'IN TRANSIT' ? '#dbeafe' : '#fef3c7', color: tripStatus === 'COMPLETED' ? '#166534' : tripStatus === 'IN TRANSIT' ? '#102F5E' : '#b45309' }}>
                 ● {tripStatus}
               </span>
             </div>
@@ -699,7 +682,7 @@ const DriverDashboard = () => {
               {tripStatus === 'SCHEDULED' && (
                 <button 
                   onClick={() => updateTripStatus('IN TRANSIT')}
-                  style={{ display: 'inline-flex', alignItems: 'center', gap: '0.4rem', padding: '0.55rem 1.1rem', background: '#2563eb', color: '#ffffff', border: 'none', borderRadius: '6px', fontWeight: 700, fontSize: '0.82rem', cursor: 'pointer' }}
+                  style={{ display: 'inline-flex', alignItems: 'center', gap: '0.4rem', padding: '0.55rem 1.1rem', background: '#0B2348', color: '#ffffff', border: 'none', borderRadius: '6px', fontWeight: 700, fontSize: '0.82rem', cursor: 'pointer' }}
                 >
                   <Play size={14} /> Start Transit Shift
                 </button>
@@ -752,7 +735,7 @@ const DriverDashboard = () => {
           <div style={{ background: '#ffffff', border: '1px solid #e2e8f0', borderRadius: '8px', overflow: 'hidden' }}>
             <div style={{ padding: '0.75rem 1rem', background: '#f8fafc', borderBottom: '1px solid #e2e8f0', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
               <h3 style={{ margin: 0, fontSize: '0.88rem', fontWeight: 800, color: '#0f172a', textTransform: 'uppercase', letterSpacing: '0.03em', display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
-                <MapPin size={15} style={{ color: '#2563eb' }} /> Scheduled Waypoint Sequence
+                <MapPin size={15} style={{ color: '#0B2348' }} /> Scheduled Waypoint Sequence
               </h3>
               <span style={{ fontSize: '0.72rem', color: '#64748b' }}>{stops.length} Waypoints</span>
             </div>
@@ -782,7 +765,7 @@ const DriverDashboard = () => {
                           width: '24px',
                           height: '24px',
                           borderRadius: '50%',
-                          background: isPassed ? '#dcfce7' : isCurrent ? '#2563eb' : '#e2e8f0',
+                          background: isPassed ? '#dcfce7' : isCurrent ? '#0B2348' : '#e2e8f0',
                           color: isPassed ? '#166534' : isCurrent ? '#ffffff' : '#64748b',
                           fontSize: '0.72rem',
                           fontWeight: 800,
@@ -804,7 +787,7 @@ const DriverDashboard = () => {
                         {isCurrent ? (
                           <button 
                             onClick={() => setCurrentStopIndex(prev => Math.min(stops.length - 1, prev + 1))}
-                            style={{ padding: '0.2rem 0.55rem', background: '#2563eb', color: '#ffffff', border: 'none', borderRadius: '4px', fontSize: '0.72rem', fontWeight: 700, cursor: 'pointer' }}
+                            style={{ padding: '0.2rem 0.55rem', background: '#0B2348', color: '#ffffff', border: 'none', borderRadius: '4px', fontSize: '0.72rem', fontWeight: 700, cursor: 'pointer' }}
                           >
                             Mark Passed ➔
                           </button>
@@ -839,7 +822,7 @@ const DriverDashboard = () => {
               <h3 style={{ margin: 0, fontSize: '0.88rem', fontWeight: 800, color: '#0f172a', textTransform: 'uppercase', letterSpacing: '0.03em', display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
                 <ShieldCheck size={15} style={{ color: '#16a34a' }} /> Vehicle Compliance
               </h3>
-              <Link to="/driver/vehicle" style={{ fontSize: '0.72rem', fontWeight: 700, color: '#2563eb', textDecoration: 'none' }}>
+              <Link to="/driver/vehicle" style={{ fontSize: '0.72rem', fontWeight: 700, color: '#0B2348', textDecoration: 'none' }}>
                 Full Record ➔
               </Link>
             </div>
@@ -879,7 +862,7 @@ const DriverDashboard = () => {
                   <div style={{ fontSize: '0.8rem', fontWeight: 700, color: '#0f172a' }}>Transport Control Desk</div>
                   <div style={{ fontSize: '0.7rem', color: '#64748b' }}>Dispatch & Coordination</div>
                 </div>
-                <a href="tel:9876543210" style={{ padding: '0.25rem 0.55rem', background: '#eff6ff', color: '#1d4ed8', borderRadius: '4px', fontSize: '0.72rem', fontWeight: 700, textDecoration: 'none', border: '1px solid #bfdbfe' }}>
+                <a href="tel:9876543210" style={{ padding: '0.25rem 0.55rem', background: '#eff6ff', color: '#102F5E', borderRadius: '4px', fontSize: '0.72rem', fontWeight: 700, textDecoration: 'none', border: '1px solid #bfdbfe' }}>
                   📞 Call
                 </a>
               </div>

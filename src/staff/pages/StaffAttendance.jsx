@@ -11,7 +11,7 @@ import { getStudents, getAllAttendance, createAttendance, getMyTimetable } from 
 import useRealtimeSync from '../../hooks/useRealtimeSync';
 import './StaffAttendance.css';
 
-const AVATAR_COLORS = ['#3730A5', '#10b981', '#f59e0b', '#ec4899', '#2563eb', '#8b5cf6'];
+const AVATAR_COLORS = ['#102F5E', '#10b981', '#f59e0b', '#ec4899', '#0B2348', '#8b5cf6'];
 
 const DEFAULT_SESSION = {
   name: 'Faculty Member',
@@ -386,8 +386,8 @@ const StaffAttendance = () => {
         <title>Attendance Audit Sheet - ${selectedDate}</title>
         <style>
           body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; margin: 30px; color: #0f172a; }
-          .header { border-bottom: 2px solid #3730A5; padding-bottom: 15px; margin-bottom: 20px; }
-          .title { font-size: 20px; font-weight: 800; color: #3730A5; margin: 0; }
+          .header { border-bottom: 2px solid #102F5E; padding-bottom: 15px; margin-bottom: 20px; }
+          .title { font-size: 20px; font-weight: 800; color: #102F5E; margin: 0; }
           .meta { font-size: 13px; color: #64748b; margin-top: 5px; }
           .kpi-row { display: flex; gap: 15px; margin-bottom: 20px; }
           .kpi { flex: 1; border: 1px solid #cbd5e1; border-radius: 8px; padding: 10px; text-align: center; }
@@ -408,7 +408,7 @@ const StaffAttendance = () => {
           <div class="kpi"><div class="kpi-label">Enrolled</div><div class="kpi-val">${total}</div></div>
           <div class="kpi"><div class="kpi-label">Present</div><div class="kpi-val" style="color: #15803d;">${present}</div></div>
           <div class="kpi"><div class="kpi-label">Absent</div><div class="kpi-val" style="color: #b91c1c;">${absent}</div></div>
-          <div class="kpi"><div class="kpi-label">Turnout Rate</div><div class="kpi-val" style="color: #2563eb;">${rate}%</div></div>
+          <div class="kpi"><div class="kpi-label">Turnout Rate</div><div class="kpi-val" style="color: #0B2348;">${rate}%</div></div>
         </div>
         <table>
           <thead>
@@ -513,7 +513,7 @@ const StaffAttendance = () => {
               padding: '7px 14px',
               fontSize: '0.8rem',
               fontWeight: 700,
-              background: '#3730A5',
+              background: '#102F5E',
               color: '#ffffff',
               border: 'none',
               borderRadius: '8px',
@@ -568,14 +568,14 @@ const StaffAttendance = () => {
         </div>
 
         <div style={{ padding: '14px 18px', borderRadius: '12px', background: '#eff6ff', border: '1px solid #bfdbfe' }}>
-          <div style={{ fontSize: '0.75rem', fontWeight: 700, color: '#2563eb', textTransform: 'uppercase' }}>
+          <div style={{ fontSize: '0.75rem', fontWeight: 700, color: '#0B2348', textTransform: 'uppercase' }}>
             Session Turnout Rate
           </div>
-          <div style={{ fontSize: '1.45rem', fontWeight: 800, color: '#1d4ed8', marginTop: '4px' }}>
+          <div style={{ fontSize: '1.45rem', fontWeight: 800, color: '#102F5E', marginTop: '4px' }}>
             {turnoutRate}%
           </div>
           <div style={{ marginTop: '6px', background: '#dbeafe', height: '6px', borderRadius: '10px', overflow: 'hidden' }}>
-            <div style={{ width: `${Math.min(turnoutRate, 100)}%`, height: '100%', background: '#2563eb', borderRadius: '10px' }}></div>
+            <div style={{ width: `${Math.min(turnoutRate, 100)}%`, height: '100%', background: '#0B2348', borderRadius: '10px' }}></div>
           </div>
         </div>
       </div>
@@ -708,7 +708,7 @@ const StaffAttendance = () => {
               style={{
                 padding: '6px 10px',
                 borderRadius: '6px',
-                background: viewMode === 'table' ? '#3730A5' : 'var(--bg-secondary, #f8fafc)',
+                background: viewMode === 'table' ? '#102F5E' : 'var(--bg-secondary, #f8fafc)',
                 color: viewMode === 'table' ? '#ffffff' : 'var(--text-muted, #64748b)',
                 border: '1px solid var(--border-color, #e2e8f0)',
                 cursor: 'pointer',
@@ -726,7 +726,7 @@ const StaffAttendance = () => {
               style={{
                 padding: '6px 10px',
                 borderRadius: '6px',
-                background: viewMode === 'grid' ? '#3730A5' : 'var(--bg-secondary, #f8fafc)',
+                background: viewMode === 'grid' ? '#102F5E' : 'var(--bg-secondary, #f8fafc)',
                 color: viewMode === 'grid' ? '#ffffff' : 'var(--text-muted, #64748b)',
                 border: '1px solid var(--border-color, #e2e8f0)',
                 cursor: 'pointer',
@@ -745,8 +745,8 @@ const StaffAttendance = () => {
 
       {/* Notifications */}
       {isSessionAlreadyMarked() && (
-        <div style={{ background: '#eff6ff', border: '1px solid #bfdbfe', color: '#1d4ed8', padding: '10px 16px', borderRadius: '10px', fontSize: '0.82rem', fontWeight: 600, display: 'flex', alignItems: 'center', gap: '8px' }}>
-          <CheckCircle2 size={16} color="#2563eb" />
+        <div style={{ background: '#eff6ff', border: '1px solid #bfdbfe', color: '#102F5E', padding: '10px 16px', borderRadius: '10px', fontSize: '0.82rem', fontWeight: 600, display: 'flex', alignItems: 'center', gap: '8px' }}>
+          <CheckCircle2 size={16} color="#0B2348" />
           Attendance for this teaching slot on {selectedDate} has already been logged. You can modify marks and click Save to update.
         </div>
       )}
@@ -1074,7 +1074,7 @@ const StaffAttendance = () => {
               padding: '9px 24px',
               borderRadius: '10px',
               border: 'none',
-              background: '#3730A5',
+              background: '#102F5E',
               color: '#ffffff',
               fontWeight: 800,
               fontSize: '0.88rem',

@@ -499,7 +499,7 @@ const AdminDeliveryParcelManagement = () => {
               {loading ? (
                 <tr>
                   <td colSpan={8} style={{ textAlign: 'center', padding: '40px' }}>
-                    <RefreshCw size={24} className="animate-spin" style={{ margin: '0 auto 8px auto', color: '#2563eb' }} />
+                    <RefreshCw size={24} className="animate-spin" style={{ margin: '0 auto 8px auto', color: '#0B2348' }} />
                     <p style={{ margin: 0, color: '#64748b' }}>Loading delivery & parcel records...</p>
                   </td>
                 </tr>
@@ -652,7 +652,7 @@ const AdminDeliveryParcelManagement = () => {
           <div className="adm-modal-card">
             <div className="adm-modal-header">
               <div className="adm-modal-title">
-                <Package size={22} style={{ color: '#2563eb' }} />
+                <Package size={22} style={{ color: '#0B2348' }} />
                 <h3>Register Incoming Delivery / Parcel</h3>
               </div>
               <button
@@ -867,7 +867,7 @@ const AdminDeliveryParcelManagement = () => {
           <div className="adm-modal-card">
             <div className="adm-modal-header">
               <div className="adm-modal-title">
-                <Edit3 size={20} style={{ color: '#2563eb' }} />
+                <Edit3 size={20} style={{ color: '#0B2348' }} />
                 <h3>Edit Delivery / Parcel Record ({activeItem.parcelId})</h3>
               </div>
               <button

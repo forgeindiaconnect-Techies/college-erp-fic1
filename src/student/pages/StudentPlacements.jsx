@@ -638,7 +638,7 @@ const StudentPlacements = () => {
                   </h3>
 
                   <div className="job-role-info">
-                    <Briefcase size={15} color="#2563eb" />
+                    <Briefcase size={15} color="#0B2348" />
                     <span>{job.role}</span>
                   </div>
 
@@ -697,7 +697,7 @@ const StudentPlacements = () => {
                         onClick={() => handleApply(job)}
                         disabled={submitting}
                         className="btn-placement-apply"
-                        style={{ background: 'linear-gradient(135deg, #1e3a8a 0%, #1d4ed8 100%)', color: '#ffffff' }}
+                        style={{ background: 'linear-gradient(135deg, #1e3a8a 0%, #102F5E 100%)', color: '#ffffff' }}
                       >
                         Apply Now
                       </button>
@@ -773,7 +773,7 @@ const StudentPlacements = () => {
                     return (
                       <tr key={app._id || app.applicationId || idx}>
                         <td>
-                          <div style={{ fontWeight: 800, color: '#2563eb', fontSize: '0.92rem' }}>{app.company}</div>
+                          <div style={{ fontWeight: 800, color: '#0B2348', fontSize: '0.92rem' }}>{app.company}</div>
                           <div style={{ fontWeight: 600, color: 'var(--text-main, #0f172a)', fontSize: '0.82rem' }}>{app.role}</div>
                         </td>
                         <td style={{ textAlign: 'center' }}>
@@ -791,7 +791,7 @@ const StudentPlacements = () => {
                               ✕ Round {currRoundNum} (Not Shortlisted)
                             </span>
                           ) : (
-                            <span style={{ padding: '4px 10px', borderRadius: '8px', background: '#eff6ff', color: '#2563eb', fontWeight: 800, fontSize: '0.78rem' }}>
+                            <span style={{ padding: '4px 10px', borderRadius: '8px', background: '#eff6ff', color: '#0B2348', fontWeight: 800, fontSize: '0.78rem' }}>
                               ⏳ {currRoundObj?.name || `Round ${currRoundNum}`}
                             </span>
                           )}
@@ -868,7 +868,7 @@ const StudentPlacements = () => {
                     >
                       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start' }}>
                         <div>
-                          <div style={{ fontWeight: 800, fontSize: '1.1rem', color: '#2563eb' }}>{app.company}</div>
+                          <div style={{ fontWeight: 800, fontSize: '1.1rem', color: '#0B2348' }}>{app.company}</div>
                           <div style={{ fontSize: '0.84rem', fontWeight: 600, color: 'var(--text-main, #0f172a)' }}>{app.role}</div>
                           <div style={{ fontSize: '0.74rem', color: 'var(--text-muted)', marginTop: '2px' }}>
                             Package: <strong>{matchedJob?.ctc || 'Corporate Standard'}</strong> • Total: {totalRounds} Stages
@@ -893,8 +893,8 @@ const StudentPlacements = () => {
                           <span>Application evaluation concluded in Round {currRoundNum}. Keep participating in other open campus recruitment drives!</span>
                         </div>
                       ) : (
-                        <div style={{ padding: '10px 12px', borderRadius: '8px', background: '#eff6ff', border: '1px solid #bfdbfe', color: '#1e40af', fontSize: '0.8rem', fontWeight: 600, display: 'flex', alignItems: 'center', gap: '8px' }}>
-                          <Clock size={18} color="#2563eb" />
+                        <div style={{ padding: '10px 12px', borderRadius: '8px', background: '#eff6ff', border: '1px solid #bfdbfe', color: '#0B2348', fontSize: '0.8rem', fontWeight: 600, display: 'flex', alignItems: 'center', gap: '8px' }}>
+                          <Clock size={18} color="#0B2348" />
                           <span>Currently active in Round {currRoundNum}: {roundsList[currRoundNum - 1]?.name || 'Assessment'}. Awaiting evaluator confirmation.</span>
                         </div>
                       )}
@@ -910,11 +910,11 @@ const StudentPlacements = () => {
 
                           return (
                             <div key={rIdx} className="stage-step-item" style={{
-                              background: isPassed ? 'rgba(22,163,74,0.06)' : (isCurrent ? 'rgba(37,99,235,0.06)' : (isFailed ? 'rgba(220,38,38,0.06)' : '#f8fafc')),
+                              background: isPassed ? 'rgba(22,163,74,0.06)' : (isCurrent ? 'rgba(11, 35, 72,0.06)' : (isFailed ? 'rgba(220,38,38,0.06)' : '#f8fafc')),
                               border: isPassed ? '1px solid #bbf7d0' : (isCurrent ? '1px solid #bfdbfe' : (isFailed ? '1px solid #fecaca' : '1px solid #e2e8f0')),
                             }}>
                               <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-                                <span style={{ width: '24px', height: '24px', borderRadius: '50%', background: isPassed ? '#16a34a' : (isCurrent ? '#2563eb' : (isFailed ? '#dc2626' : '#cbd5e1')), color: '#fff', fontSize: '0.75rem', display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: 800 }}>
+                                <span style={{ width: '24px', height: '24px', borderRadius: '50%', background: isPassed ? '#16a34a' : (isCurrent ? '#0B2348' : (isFailed ? '#dc2626' : '#cbd5e1')), color: '#fff', fontSize: '0.75rem', display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: 800 }}>
                                   {isPassed ? '✓' : (isFailed ? '✕' : rNum)}
                                 </span>
                                 <div>
@@ -927,7 +927,7 @@ const StudentPlacements = () => {
                                 <span style={{ 
                                   fontSize: '0.74rem', 
                                   fontWeight: 800, 
-                                  color: isPassed ? '#15803d' : (isCurrent ? '#2563eb' : (isFailed ? '#dc2626' : '#94a3b8')),
+                                  color: isPassed ? '#15803d' : (isCurrent ? '#0B2348' : (isFailed ? '#dc2626' : '#94a3b8')),
                                   display: 'block'
                                 }}>
                                   {isPassed ? 'Passed ✓' : (isCurrent ? 'In Progress ⏳' : (isFailed ? 'Not Qualified ✕' : 'Upcoming'))}
@@ -987,13 +987,13 @@ const StudentPlacements = () => {
               <tbody>
                 {interviews.map((i, idx) => (
                   <tr key={i._id || i.interviewId || idx}>
-                    <td style={{ fontWeight: 800, color: '#2563eb' }}>{i.company}</td>
+                    <td style={{ fontWeight: 800, color: '#0B2348' }}>{i.company}</td>
                     <td style={{ fontWeight: 600 }}>{i.round}</td>
                     <td style={{ textAlign: 'center' }}>
                       {i.date ? new Date(i.date).toLocaleDateString() : 'TBA'} {i.time ? `• ${i.time}` : ''}
                     </td>
                     <td style={{ textAlign: 'center' }}>
-                      <span style={{ padding: '3px 8px', borderRadius: '6px', background: i.mode === 'Online' ? '#eff6ff' : '#f1f5f9', color: i.mode === 'Online' ? '#2563eb' : '#475569', fontWeight: 700, fontSize: '0.75rem' }}>
+                      <span style={{ padding: '3px 8px', borderRadius: '6px', background: i.mode === 'Online' ? '#eff6ff' : '#f1f5f9', color: i.mode === 'Online' ? '#0B2348' : '#475569', fontWeight: 700, fontSize: '0.75rem' }}>
                         {i.mode || i.venue || 'Auditorium'}
                       </span>
                     </td>
@@ -1063,7 +1063,7 @@ const StudentPlacements = () => {
                     <button 
                       type="button" 
                       onClick={() => navigate('/student/marks')}
-                      style={{ background: 'none', border: 'none', color: '#2563eb', fontWeight: 700, fontSize: '0.74rem', cursor: 'pointer', textDecoration: 'underline' }}
+                      style={{ background: 'none', border: 'none', color: '#0B2348', fontWeight: 700, fontSize: '0.74rem', cursor: 'pointer', textDecoration: 'underline' }}
                     >
                       View Full Marksheet →
                     </button>
@@ -1124,7 +1124,7 @@ const StudentPlacements = () => {
             <button
               type="button"
               onClick={() => navigate('/student/marks')}
-              style={{ width: '100%', marginTop: '20px', padding: '10px', background: '#eff6ff', color: '#2563eb', border: '1px solid #bfdbfe', borderRadius: '10px', fontWeight: 700, fontSize: '0.85rem', cursor: 'pointer' }}
+              style={{ width: '100%', marginTop: '20px', padding: '10px', background: '#eff6ff', color: '#0B2348', border: '1px solid #bfdbfe', borderRadius: '10px', fontWeight: 700, fontSize: '0.85rem', cursor: 'pointer' }}
             >
               View Full Semester Marks Sheet →
             </button>
@@ -1163,7 +1163,7 @@ const StudentPlacements = () => {
               {/* Modal Header */}
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', borderBottom: '1px solid var(--border-color, #e2e8f0)', paddingBottom: '16px' }}>
                 <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
-                  <div style={{ width: '48px', height: '48px', borderRadius: '14px', background: isSelected ? '#dcfce7' : (isRejected ? '#fee2e2' : '#eff6ff'), color: isSelected ? '#15803d' : (isRejected ? '#dc2626' : '#2563eb'), display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                  <div style={{ width: '48px', height: '48px', borderRadius: '14px', background: isSelected ? '#dcfce7' : (isRejected ? '#fee2e2' : '#eff6ff'), color: isSelected ? '#15803d' : (isRejected ? '#dc2626' : '#0B2348'), display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
                     <Building size={24} />
                   </div>
                   <div>
@@ -1171,7 +1171,7 @@ const StudentPlacements = () => {
                       {selectedAppForModal.company}
                     </h2>
                     <div style={{ fontSize: '0.85rem', fontWeight: 600, color: 'var(--text-muted, #64748b)' }}>
-                      {selectedAppForModal.role} • Package: <span style={{ color: '#2563eb', fontWeight: 700 }}>{modalJob?.ctc || 'Standard CTC'}</span>
+                      {selectedAppForModal.role} • Package: <span style={{ color: '#0B2348', fontWeight: 700 }}>{modalJob?.ctc || 'Standard CTC'}</span>
                     </div>
                   </div>
                 </div>
@@ -1243,9 +1243,9 @@ const StudentPlacements = () => {
                   display: 'flex',
                   alignItems: 'flex-start',
                   gap: '12px',
-                  color: '#1e40af'
+                  color: '#0B2348'
                 }}>
-                  <Clock size={24} style={{ color: '#2563eb', shrink: 0, marginTop: '2px' }} />
+                  <Clock size={24} style={{ color: '#0B2348', shrink: 0, marginTop: '2px' }} />
                   <div>
                     <div style={{ fontSize: '0.95rem', fontWeight: 800 }}>Active Recruitment in Progress</div>
                     <div style={{ fontSize: '0.82rem', marginTop: '4px', lineHeight: '1.4' }}>
@@ -1277,7 +1277,7 @@ const StudentPlacements = () => {
                         key={idx}
                         style={{
                           background: isPassed ? '#f0fdf4' : (isCurrent ? '#f8fafc' : (isFailed ? '#fef2f2' : '#ffffff')),
-                          border: isPassed ? '1px solid #bbf7d0' : (isCurrent ? '2px solid #3b82f6' : (isFailed ? '1px solid #fecaca' : '1px solid #e2e8f0')),
+                          border: isPassed ? '1px solid #bbf7d0' : (isCurrent ? '2px solid #163B75' : (isFailed ? '1px solid #fecaca' : '1px solid #e2e8f0')),
                           borderRadius: '12px',
                           padding: '14px',
                           display: 'flex',
@@ -1291,7 +1291,7 @@ const StudentPlacements = () => {
                               width: '26px',
                               height: '26px',
                               borderRadius: '50%',
-                              background: isPassed ? '#16a34a' : (isCurrent ? '#2563eb' : (isFailed ? '#dc2626' : '#cbd5e1')),
+                              background: isPassed ? '#16a34a' : (isCurrent ? '#0B2348' : (isFailed ? '#dc2626' : '#cbd5e1')),
                               color: '#fff',
                               fontSize: '0.78rem',
                               fontWeight: 800,
@@ -1317,7 +1317,7 @@ const StudentPlacements = () => {
                             fontSize: '0.75rem',
                             fontWeight: 800,
                             background: isPassed ? '#dcfce7' : (isCurrent ? '#eff6ff' : (isFailed ? '#fee2e2' : '#f1f5f9')),
-                            color: isPassed ? '#15803d' : (isCurrent ? '#2563eb' : (isFailed ? '#dc2626' : '#64748b'))
+                            color: isPassed ? '#15803d' : (isCurrent ? '#0B2348' : (isFailed ? '#dc2626' : '#64748b'))
                           }}>
                             {isPassed ? '✓ Cleared & Qualified' : (isCurrent ? '⏳ In Progress' : (isFailed ? '✕ Not Shortlisted' : 'Upcoming Stage'))}
                           </span>
@@ -1352,7 +1352,7 @@ const StudentPlacements = () => {
                   style={{
                     padding: '8px 22px',
                     borderRadius: '10px',
-                    background: '#2563eb',
+                    background: '#0B2348',
                     color: '#ffffff',
                     fontWeight: 700,
                     fontSize: '0.85rem',
@@ -1397,7 +1397,7 @@ const StudentPlacements = () => {
               <div className="modal-header">
                 <div>
                   <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '4px' }}>
-                    <span className="badge-package" style={{ background: '#eff6ff', color: '#2563eb', fontWeight: 800, padding: '3px 8px', borderRadius: '4px', fontSize: '0.8rem' }}>
+                    <span className="badge-package" style={{ background: '#eff6ff', color: '#0B2348', fontWeight: 800, padding: '3px 8px', borderRadius: '4px', fontSize: '0.8rem' }}>
                       {job.ctc || job.package || '4.5 LPA'}
                     </span>
                     <span style={{ fontSize: '0.75rem', fontWeight: 700, color: '#16a34a', background: '#dcfce7', padding: '2px 8px', borderRadius: '12px' }}>
@@ -1515,7 +1515,7 @@ const StudentPlacements = () => {
                     style={{
                       padding: '8px 22px',
                       borderRadius: '8px',
-                      background: '#2563eb',
+                      background: '#0B2348',
                       color: '#ffffff',
                       fontWeight: 700,
                       fontSize: '0.82rem',

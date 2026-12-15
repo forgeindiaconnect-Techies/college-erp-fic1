@@ -24,8 +24,8 @@ const SubAdminDashboard = () => {
 
   const moduleCards = [
     { module: 'view_departments', title: 'Departments', icon: <Building2 size={24} />, path: '/subadmin/departments', color: '#f59e0b' },
-    { module: 'manage_students', title: 'Students', icon: <Users size={24} />, path: '/subadmin/students', color: '#3b82f6' },
-    { module: 'manage_staff', title: 'Staff', icon: <GraduationCap size={24} />, path: '/subadmin/staff', color: '#6366F1' },
+    { module: 'manage_students', title: 'Students', icon: <Users size={24} />, path: '/subadmin/students', color: '#163B75' },
+    { module: 'manage_staff', title: 'Staff', icon: <GraduationCap size={24} />, path: '/subadmin/staff', color: '#163B75' },
     { module: 'view_attendance', title: 'Attendance', icon: <CalendarCheck size={24} />, path: '/subadmin/attendance', color: '#10b981' },
     { module: 'view_reports', title: 'Reports', icon: <FileBarChart size={24} />, path: '/subadmin/reports', color: '#ec4899' },
     { module: 'create_announcements', title: 'Announcements', icon: <Megaphone size={24} />, path: '/subadmin/announcements', color: '#ef4444' }
@@ -55,7 +55,7 @@ const SubAdminDashboard = () => {
           }}>
             <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '1rem', flexWrap: 'wrap', gap: '8px' }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                <div style={{ width: 28, height: 28, borderRadius: '8px', background: 'rgba(99, 102, 241, 0.1)', color: '#6366f1', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                <div style={{ width: 28, height: 28, borderRadius: '8px', background: 'rgba(11, 35, 72, 0.1)', color: '#163B75', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
                   <Zap size={16} />
                 </div>
                 <div>
@@ -67,7 +67,7 @@ const SubAdminDashboard = () => {
                   </p>
                 </div>
               </div>
-              <span style={{ fontSize: '0.72rem', fontWeight: 700, padding: '3px 10px', borderRadius: '12px', background: 'rgba(99, 102, 241, 0.1)', color: '#6366f1' }}>
+              <span style={{ fontSize: '0.72rem', fontWeight: 700, padding: '3px 10px', borderRadius: '12px', background: 'rgba(11, 35, 72, 0.1)', color: '#163B75' }}>
                 Quick Shortcuts
               </span>
             </div>

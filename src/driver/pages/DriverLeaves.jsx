@@ -118,7 +118,7 @@ const DriverLeaves = () => {
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '24px', flexWrap: 'wrap', gap: '14px' }}>
         <div>
           <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-            <div style={{ background: '#2563eb', color: '#fff', padding: '8px', borderRadius: '10px' }}>
+            <div style={{ background: '#0B2348', color: '#fff', padding: '8px', borderRadius: '10px' }}>
               <Calendar size={22} />
             </div>
             <div>
@@ -154,8 +154,8 @@ const DriverLeaves = () => {
 
       {/* KPI Cards */}
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '16px', marginBottom: '24px' }}>
-        <div style={{ background: '#fff', padding: '16px 20px', borderRadius: '14px', border: '1px solid #e2e8f0', borderLeft: '4px solid #3b82f6', boxShadow: '0 2px 4px rgba(0,0,0,0.02)' }}>
-          <div style={{ fontSize: '0.72rem', fontWeight: 800, color: '#2563eb', textTransform: 'uppercase' }}>Total Submissions</div>
+        <div style={{ background: '#fff', padding: '16px 20px', borderRadius: '14px', border: '1px solid #e2e8f0', borderLeft: '4px solid #163B75', boxShadow: '0 2px 4px rgba(0,0,0,0.02)' }}>
+          <div style={{ fontSize: '0.72rem', fontWeight: 800, color: '#0B2348', textTransform: 'uppercase' }}>Total Submissions</div>
           <div style={{ fontSize: '1.6rem', fontWeight: 800, color: '#0f172a', margin: '4px 0' }}>{leaves.length}</div>
           <div style={{ fontSize: '0.75rem', color: '#64748b' }}>All time leave requests</div>
         </div>
@@ -185,7 +185,7 @@ const DriverLeaves = () => {
         {/* Application Form */}
         <div style={{ background: '#ffffff', borderRadius: '16px', border: '1px solid #e2e8f0', padding: '24px', boxShadow: '0 4px 12px rgba(0,0,0,0.03)' }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '18px', paddingBottom: '12px', borderBottom: '1px solid #f1f5f9' }}>
-            <PlusCircle size={18} color="#2563eb" />
+            <PlusCircle size={18} color="#0B2348" />
             <h2 style={{ fontSize: '1.15rem', fontWeight: 800, margin: 0, color: '#0f172a' }}>
               Apply for Leave
             </h2>
@@ -284,7 +284,7 @@ const DriverLeaves = () => {
                 alignItems: 'center',
                 justifyContent: 'center',
                 gap: '8px',
-                background: '#2563eb',
+                background: '#0B2348',
                 color: '#ffffff',
                 border: 'none',
                 padding: '12px 18px',
@@ -292,7 +292,7 @@ const DriverLeaves = () => {
                 fontWeight: 800,
                 fontSize: '0.92rem',
                 cursor: submitting ? 'not-allowed' : 'pointer',
-                boxShadow: '0 4px 10px rgba(37,99,235,0.25)',
+                boxShadow: '0 4px 10px rgba(11, 35, 72,0.25)',
                 opacity: submitting ? 0.7 : 1
               }}
             >
@@ -305,7 +305,7 @@ const DriverLeaves = () => {
         <div style={{ background: '#ffffff', borderRadius: '16px', border: '1px solid #e2e8f0', padding: '24px', boxShadow: '0 4px 12px rgba(0,0,0,0.03)' }}>
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '18px', paddingBottom: '12px', borderBottom: '1px solid #f1f5f9' }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-              <Clock size={18} color="#2563eb" />
+              <Clock size={18} color="#0B2348" />
               <h2 style={{ fontSize: '1.15rem', fontWeight: 800, margin: 0, color: '#0f172a' }}>
                 My Leave History & Status
               </h2>
@@ -353,7 +353,7 @@ const DriverLeaves = () => {
                         <div style={{ fontSize: '0.76rem', color: '#64748b', display: 'flex', alignItems: 'center', gap: '6px', marginTop: '2px' }}>
                           <Calendar size={13} />
                           <span>{l.startDate} to {l.endDate}</span>
-                          {l.daysCount && <span style={{ fontWeight: 700, color: '#2563eb' }}>({l.daysCount} days)</span>}
+                          {l.daysCount && <span style={{ fontWeight: 700, color: '#0B2348' }}>({l.daysCount} days)</span>}
                         </div>
                       </div>
 
@@ -367,7 +367,7 @@ const DriverLeaves = () => {
                           <XCircle size={12} /> Rejected
                         </span>
                       ) : status === 'Transport Incharge Approved – Pending Admin Approval' ? (
-                        <span style={{ fontSize: '0.72rem', fontWeight: 800, padding: '4px 10px', borderRadius: '20px', background: '#eff6ff', color: '#1d4ed8', border: '1px solid #bfdbfe', display: 'flex', alignItems: 'center', gap: '4px' }}>
+                        <span style={{ fontSize: '0.72rem', fontWeight: 800, padding: '4px 10px', borderRadius: '20px', background: '#eff6ff', color: '#102F5E', border: '1px solid #bfdbfe', display: 'flex', alignItems: 'center', gap: '4px' }}>
                           <Clock size={12} /> Incharge Approved • Pending Admin
                         </span>
                       ) : (
@@ -385,7 +385,7 @@ const DriverLeaves = () => {
                         </div>
                       )}
                       {status === 'Transport Incharge Approved – Pending Admin Approval' && (
-                        <div style={{ marginTop: '6px', color: '#1d4ed8', fontSize: '0.74rem', fontWeight: 700, background: '#eff6ff', padding: '5px 8px', borderRadius: '6px', border: '1px solid #bfdbfe' }}>
+                        <div style={{ marginTop: '6px', color: '#102F5E', fontSize: '0.74rem', fontWeight: 700, background: '#eff6ff', padding: '5px 8px', borderRadius: '6px', border: '1px solid #bfdbfe' }}>
                           Step 1 Complete: Approved by Transport Incharge{l.hodApprovedBy ? ` (${l.hodApprovedBy})` : ''}. Awaiting final Admin approval.
                         </div>
                       )}

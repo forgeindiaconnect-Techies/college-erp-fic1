@@ -29,7 +29,7 @@ import {
 } from '../../api';
 import './SuperAdminDashboard.css';
 
-const CHART_COLORS = ['#6366f1', '#3b82f6', '#10b981', '#f59e0b', '#ef4444'];
+const CHART_COLORS = ['#163B75', '#163B75', '#10b981', '#f59e0b', '#ef4444'];
 
 const SuperAdminReports = () => {
   const [overview, setOverview] = useState({
@@ -175,7 +175,7 @@ const SuperAdminReports = () => {
               <div className="sa-kpi-title">Total Institutions</div>
               <div className="sa-kpi-value">{overview.totalColleges || 42}</div>
             </div>
-            <div className="sa-kpi-icon-box" style={{ background: 'linear-gradient(135deg, #3b82f6, #1d4ed8)' }}>
+            <div className="sa-kpi-icon-box" style={{ background: 'linear-gradient(135deg, #163B75, #102F5E)' }}>
               <Building2 size={22} />
             </div>
           </div>
@@ -211,7 +211,7 @@ const SuperAdminReports = () => {
               <div className="sa-kpi-title">Monthly Run-Rate (MRR)</div>
               <div className="sa-kpi-value">₹{((overview.totalRevenue || 545000) / 100000).toFixed(1)}L</div>
             </div>
-            <div className="sa-kpi-icon-box" style={{ background: 'linear-gradient(135deg, #4f46e5, #6366f1)' }}>
+            <div className="sa-kpi-icon-box" style={{ background: 'linear-gradient(135deg, #0B2348, #163B75)' }}>
               <CreditCard size={22} />
             </div>
           </div>
@@ -302,7 +302,7 @@ const SuperAdminReports = () => {
               <PieChartIcon size={18} color="#8b5cf6" />
               Subscription Plan Share
             </h3>
-            <span style={{ fontSize: '0.78rem', color: '#6366f1', fontWeight: 700 }}>
+            <span style={{ fontSize: '0.78rem', color: '#163B75', fontWeight: 700 }}>
               Live Telemetry
             </span>
           </div>
@@ -335,7 +335,7 @@ const SuperAdminReports = () => {
       <div className="sa-card">
         <div className="sa-card-header">
           <h3 className="sa-card-title">
-            <CheckCircle2 size={18} color="#6366f1" />
+            <CheckCircle2 size={18} color="#163B75" />
             Executive KPIs & Governance Ledger
           </h3>
           <span style={{ fontSize: '0.8rem', color: 'var(--text-muted)' }}>Auto-computed periodically</span>

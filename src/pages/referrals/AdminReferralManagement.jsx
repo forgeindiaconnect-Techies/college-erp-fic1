@@ -25,7 +25,7 @@ import '../admin/UserManagementCommon.css';
 export const CATEGORY_FLOW_CONFIG = {
   'Insurance': {
     name: 'Insurance Referral',
-    color: '#2563eb',
+    color: '#0B2348',
     icon: Shield,
     stepper: [
       { label: 'Submitted', desc: 'Lead Registered' },
@@ -1174,7 +1174,7 @@ export default function AdminReferralManagement({ initialCollegeId = null }) {
 
       {/* ── Standard ERP Header Card ── */}
       <div className="mgmt-header-card" style={{ marginBottom: '1.25rem' }}>
-        <div className="mgmt-header-bar" style={{ background: 'linear-gradient(90deg, #2563eb, #4f46e5)' }}></div>
+        <div className="mgmt-header-bar" style={{ background: 'linear-gradient(90deg, #0B2348, #0B2348)' }}></div>
         <div className="mgmt-header-top">
           <div className="mgmt-header-title-area">
             <div className="mgmt-sync-badge">
@@ -1246,7 +1246,7 @@ export default function AdminReferralManagement({ initialCollegeId = null }) {
               }}
               className={`ref-nav-tab-btn ${isActive ? 'active' : ''}`}
             >
-              <IconComp size={15} style={{ color: isActive ? '#2563eb' : '#64748b', flexShrink: 0 }} />
+              <IconComp size={15} style={{ color: isActive ? '#0B2348' : '#64748b', flexShrink: 0 }} />
               <span>{tab.label}</span>
               {tab.count !== null && (
                 <span className={`ref-nav-tab-badge ${isActive ? 'active' : ''}`}>
@@ -1268,7 +1268,7 @@ export default function AdminReferralManagement({ initialCollegeId = null }) {
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1.25rem', flexWrap: 'wrap', gap: '12px' }}>
                 <div>
                   <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                    <span style={{ background: '#eff6ff', color: '#1d4ed8', padding: '3px 8px', borderRadius: '6px', fontSize: '0.72rem', fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.5px', border: '1px solid #bfdbfe' }}>
+                    <span style={{ background: '#eff6ff', color: '#102F5E', padding: '3px 8px', borderRadius: '6px', fontSize: '0.72rem', fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.5px', border: '1px solid #bfdbfe' }}>
                       Admin Exclusive Report
                     </span>
                     <span style={{ fontSize: '0.78rem', color: '#64748b' }}>
@@ -1305,7 +1305,7 @@ export default function AdminReferralManagement({ initialCollegeId = null }) {
                     type="button"
                     className="mgmt-btn-primary"
                     onClick={() => handleExportReferrerReport('detailed')}
-                    style={{ display: 'flex', alignItems: 'center', gap: '6px', background: 'linear-gradient(135deg, #1e40af, #2563eb)' }}
+                    style={{ display: 'flex', alignItems: 'center', gap: '6px', background: 'linear-gradient(135deg, #0B2348, #0B2348)' }}
                   >
                     <Download size={14} /> <span>Export Detailed Candidate CSV</span>
                   </button>
@@ -1315,8 +1315,8 @@ export default function AdminReferralManagement({ initialCollegeId = null }) {
               {/* ── 2. Top Summary Cards (6 Cards) ── */}
               <div className="ref-kpi-grid" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))', gap: '14px', marginBottom: '1.5rem' }}>
                 {/* 1. Total Unique Referrers */}
-                <div className="mgmt-kpi-card" style={{ borderLeft: '4px solid #2563eb' }}>
-                  <div className="mgmt-kpi-icon" style={{ background: 'rgba(37, 99, 235, 0.1)', color: '#2563eb' }}>
+                <div className="mgmt-kpi-card" style={{ borderLeft: '4px solid #0B2348' }}>
+                  <div className="mgmt-kpi-icon" style={{ background: 'rgba(11, 35, 72, 0.1)', color: '#0B2348' }}>
                     <Users size={20} />
                   </div>
                   <div className="mgmt-kpi-info" style={{ minWidth: 0 }}>
@@ -1329,8 +1329,8 @@ export default function AdminReferralManagement({ initialCollegeId = null }) {
                 </div>
 
                 {/* 2. Total Candidates Registered */}
-                <div className="mgmt-kpi-card" style={{ borderLeft: '4px solid #4f46e5' }}>
-                  <div className="mgmt-kpi-icon" style={{ background: 'rgba(79, 70, 229, 0.1)', color: '#4f46e5' }}>
+                <div className="mgmt-kpi-card" style={{ borderLeft: '4px solid #0B2348' }}>
+                  <div className="mgmt-kpi-icon" style={{ background: 'rgba(11, 35, 72, 0.1)', color: '#0B2348' }}>
                     <FileText size={20} />
                   </div>
                   <div className="mgmt-kpi-info" style={{ minWidth: 0 }}>
@@ -1609,7 +1609,7 @@ export default function AdminReferralManagement({ initialCollegeId = null }) {
                       {referrerReportLoading ? (
                         <tr>
                           <td colSpan="9" style={{ textAlign: 'center', padding: '40px', color: '#64748b' }}>
-                            <RefreshCw size={24} className="animate-spin" style={{ margin: '0 auto 8px', display: 'block', color: '#2563eb' }} />
+                            <RefreshCw size={24} className="animate-spin" style={{ margin: '0 auto 8px', display: 'block', color: '#0B2348' }} />
                             Calculating real-time referrer groupings and eligible incentive balances...
                           </td>
                         </tr>
@@ -1643,7 +1643,7 @@ export default function AdminReferralManagement({ initialCollegeId = null }) {
                                     width: '36px',
                                     height: '36px',
                                     borderRadius: '50%',
-                                    background: 'linear-gradient(135deg, #1e40af, #3b82f6)',
+                                    background: 'linear-gradient(135deg, #0B2348, #163B75)',
                                     color: '#ffffff',
                                     display: 'flex',
                                     alignItems: 'center',
@@ -1675,7 +1675,7 @@ export default function AdminReferralManagement({ initialCollegeId = null }) {
                                     fontFamily: 'monospace',
                                     fontSize: '0.78rem',
                                     background: '#eff6ff',
-                                    color: '#1d4ed8',
+                                    color: '#102F5E',
                                     padding: '3px 8px',
                                     borderRadius: '6px',
                                     border: '1px solid #bfdbfe',
@@ -1731,7 +1731,7 @@ export default function AdminReferralManagement({ initialCollegeId = null }) {
 
                               {/* 6. Total Incentive */}
                               <td style={{ padding: '14px 16px', textAlign: 'right', whiteSpace: 'nowrap' }}>
-                                <span style={{ fontWeight: 800, color: '#1e40af', fontSize: '0.94rem' }}>
+                                <span style={{ fontWeight: 800, color: '#0B2348', fontSize: '0.94rem' }}>
                                   ₹{Number(row.totalIncentive).toLocaleString('en-IN')}
                                 </span>
                               </td>
@@ -1761,7 +1761,7 @@ export default function AdminReferralManagement({ initialCollegeId = null }) {
                                   className="ref-btn-sm ref-btn-view"
                                   onClick={() => handleOpenCandidateHistory(row)}
                                   style={{
-                                    background: 'linear-gradient(135deg, #1e40af, #2563eb)',
+                                    background: 'linear-gradient(135deg, #0B2348, #0B2348)',
                                     color: '#ffffff',
                                     border: 'none',
                                     padding: '6px 14px',
@@ -1771,7 +1771,7 @@ export default function AdminReferralManagement({ initialCollegeId = null }) {
                                     display: 'inline-flex',
                                     alignItems: 'center',
                                     gap: '6px',
-                                    boxShadow: '0 2px 4px rgba(37,99,235,0.2)',
+                                    boxShadow: '0 2px 4px rgba(11, 35, 72,0.2)',
                                   }}
                                 >
                                   <Eye size={14} /> View Details
@@ -1822,8 +1822,8 @@ export default function AdminReferralManagement({ initialCollegeId = null }) {
               {/* 8 Real-Time KPI Summary Cards: Balanced Responsive Grid */}
               <div className="ref-kpi-grid" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '14px', marginBottom: '1.5rem' }}>
                 {/* 1. Total Referrals */}
-                <div className="mgmt-kpi-card" style={{ borderLeft: '4px solid #2563eb' }}>
-                  <div className="mgmt-kpi-icon" style={{ background: 'rgba(37, 99, 235, 0.1)', color: '#2563eb' }}>
+                <div className="mgmt-kpi-card" style={{ borderLeft: '4px solid #0B2348' }}>
+                  <div className="mgmt-kpi-icon" style={{ background: 'rgba(11, 35, 72, 0.1)', color: '#0B2348' }}>
                     <FileText size={20} />
                   </div>
                   <div className="mgmt-kpi-info" style={{ minWidth: 0 }}>
@@ -1837,8 +1837,8 @@ export default function AdminReferralManagement({ initialCollegeId = null }) {
                 </div>
 
                 {/* 2. Submitted Applications */}
-                <div className="mgmt-kpi-card" style={{ borderLeft: '4px solid #3b82f6' }}>
-                  <div className="mgmt-kpi-icon" style={{ background: 'rgba(59, 130, 246, 0.1)', color: '#3b82f6' }}>
+                <div className="mgmt-kpi-card" style={{ borderLeft: '4px solid #163B75' }}>
+                  <div className="mgmt-kpi-icon" style={{ background: 'rgba(16, 47, 94, 0.1)', color: '#163B75' }}>
                     <Clock size={20} />
                   </div>
                   <div className="mgmt-kpi-info" style={{ minWidth: 0 }}>
@@ -1897,15 +1897,15 @@ export default function AdminReferralManagement({ initialCollegeId = null }) {
                 </div>
 
                 {/* 6. Total Eligible Incentives */}
-                <div className="mgmt-kpi-card" style={{ borderLeft: '4px solid #6366f1', background: '#faf5ff' }}>
-                  <div className="mgmt-kpi-icon" style={{ background: 'rgba(99, 102, 241, 0.12)', color: '#6366f1' }}>
+                <div className="mgmt-kpi-card" style={{ borderLeft: '4px solid #163B75', background: '#faf5ff' }}>
+                  <div className="mgmt-kpi-icon" style={{ background: 'rgba(11, 35, 72, 0.12)', color: '#163B75' }}>
                     <DollarSign size={20} />
                   </div>
                   <div className="mgmt-kpi-info" style={{ minWidth: 0 }}>
-                    <span className="mgmt-kpi-label-text" style={{ color: '#4f46e5' }}>
+                    <span className="mgmt-kpi-label-text" style={{ color: '#0B2348' }}>
                       Eligible Rewards
                     </span>
-                    <h3 className="mgmt-kpi-value" style={{ color: '#4f46e5', margin: '3px 0 0', fontSize: '1.45rem' }}>
+                    <h3 className="mgmt-kpi-value" style={{ color: '#0B2348', margin: '3px 0 0', fontSize: '1.45rem' }}>
                       ₹{(overview?.totalEligibleIncentives || ((overview?.financials?.totalPaid || 0) + (overview?.financials?.totalPendingApproval || 0) + (overview?.financials?.totalApprovedUnpaid || 0))).toLocaleString()}
                     </h3>
                   </div>
@@ -1950,7 +1950,7 @@ export default function AdminReferralManagement({ initialCollegeId = null }) {
                 <div className="ref-cat-summary-grid">
                   {[
                     { key: 'Credit Card', tab: 'creditcard', label: 'Credit Card Referrals', icon: CreditCard, color: '#7c3aed', bg: '#f5f3ff', border: '#ddd6fe' },
-                    { key: 'Insurance', tab: 'insurance', label: 'Insurance Referrals', icon: Shield, color: '#2563eb', bg: '#eff6ff', border: '#bfdbfe' },
+                    { key: 'Insurance', tab: 'insurance', label: 'Insurance Referrals', icon: Shield, color: '#0B2348', bg: '#eff6ff', border: '#bfdbfe' },
                     { key: 'Job', tab: 'job', label: 'Job Referrals', icon: Briefcase, color: '#ea580c', bg: '#fff7ed', border: '#fed7aa' },
                     { key: 'Bank Account', tab: 'bank', label: 'Account Opening Referrals', icon: Landmark, color: '#059669', bg: '#ecfdf5', border: '#a7f3d0' },
                   ].map(cat => {
@@ -2008,8 +2008,8 @@ export default function AdminReferralManagement({ initialCollegeId = null }) {
                             <div className="ref-stat-val" style={{ color: '#0f172a' }}>{total}</div>
                           </div>
                           <div className="ref-stat-box">
-                            <div className="ref-stat-label" style={{ color: '#3b82f6' }}>Submitted</div>
-                            <div className="ref-stat-val" style={{ color: '#3b82f6' }}>{submitted}</div>
+                            <div className="ref-stat-label" style={{ color: '#163B75' }}>Submitted</div>
+                            <div className="ref-stat-val" style={{ color: '#163B75' }}>{submitted}</div>
                           </div>
                           <div className="ref-stat-box">
                             <div className="ref-stat-label" style={{ color: '#059669' }}>Approved</div>
@@ -2062,10 +2062,10 @@ export default function AdminReferralManagement({ initialCollegeId = null }) {
                       <span style={{ fontWeight: 800, color: '#047857', fontSize: '1.15rem' }}>₹{(overview?.financials?.totalPaid || 0).toLocaleString()}</span>
                     </div>
                     <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '10px 14px', background: '#eff6ff', borderRadius: '8px', border: '1px solid #bfdbfe' }}>
-                      <div style={{ display: 'flex', alignItems: 'center', gap: '8px', color: '#1d4ed8', fontWeight: 700, fontSize: '0.85rem' }}>
+                      <div style={{ display: 'flex', alignItems: 'center', gap: '8px', color: '#102F5E', fontWeight: 700, fontSize: '0.85rem' }}>
                         <Clock size={16} /> <span>Approved (Awaiting Payout)</span>
                       </div>
-                      <span style={{ fontWeight: 800, color: '#1d4ed8', fontSize: '1.15rem' }}>₹{(overview?.financials?.totalApprovedUnpaid || 0).toLocaleString()}</span>
+                      <span style={{ fontWeight: 800, color: '#102F5E', fontSize: '1.15rem' }}>₹{(overview?.financials?.totalApprovedUnpaid || 0).toLocaleString()}</span>
                     </div>
                     <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '10px 14px', background: '#fff7ed', borderRadius: '8px', border: '1px solid #fed7aa' }}>
                       <div style={{ display: 'flex', alignItems: 'center', gap: '8px', color: '#c2410c', fontWeight: 700, fontSize: '0.85rem' }}>
@@ -2115,11 +2115,11 @@ export default function AdminReferralManagement({ initialCollegeId = null }) {
                           title="Click to view detailed individual referrer audit report"
                         >
                           <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-                            <div style={{ width: '28px', height: '28px', borderRadius: '50%', background: '#2563eb', color: '#ffffff', display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: 800, fontSize: '0.75rem' }}>
+                            <div style={{ width: '28px', height: '28px', borderRadius: '50%', background: '#0B2348', color: '#ffffff', display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: 800, fontSize: '0.75rem' }}>
                               #{idx + 1}
                             </div>
                             <div>
-                              <div style={{ fontWeight: 800, color: '#1d4ed8', fontSize: '0.85rem' }}>
+                              <div style={{ fontWeight: 800, color: '#102F5E', fontSize: '0.85rem' }}>
                                 {owner.name}
                               </div>
                               <div style={{ fontSize: '0.72rem', color: '#64748b' }}>
@@ -2282,14 +2282,14 @@ export default function AdminReferralManagement({ initialCollegeId = null }) {
                                 <td>
                                   <span
                                     onClick={() => handleOpenReferrer(r.submittedBy)}
-                                    style={{ fontWeight: 700, color: '#2563eb', cursor: 'pointer', textDecoration: 'underline' }}
+                                    style={{ fontWeight: 700, color: '#0B2348', cursor: 'pointer', textDecoration: 'underline' }}
                                     title="Click to view detailed individual referrer audit report"
                                   >
                                     {r.submitterName}
                                   </span>
                                   <div style={{ display: 'flex', alignItems: 'center', gap: '4px', marginTop: '2px' }}>
                                     <span style={{ fontSize: '0.7rem', color: '#64748b' }}>{r.submitterRole}</span>
-                                    <span style={{ fontFamily: 'monospace', fontSize: '0.72rem', background: '#eff6ff', color: '#1d4ed8', padding: '1px 5px', borderRadius: '4px', border: '1px solid #bfdbfe', fontWeight: 700 }}>
+                                    <span style={{ fontFamily: 'monospace', fontSize: '0.72rem', background: '#eff6ff', color: '#102F5E', padding: '1px 5px', borderRadius: '4px', border: '1px solid #bfdbfe', fontWeight: 700 }}>
                                       {getEmployeeId(r)}
                                     </span>
                                   </div>
@@ -2300,7 +2300,7 @@ export default function AdminReferralManagement({ initialCollegeId = null }) {
                                   {candPhone && <div style={{ fontSize: '0.72rem', color: '#64748b' }}>{candPhone}</div>}
                                 </td>
 
-                                <td style={{ fontFamily: 'monospace', fontSize: '0.76rem', color: '#1e40af' }}>
+                                <td style={{ fontFamily: 'monospace', fontSize: '0.76rem', color: '#0B2348' }}>
                                   {getPartnerAppDisplay(r) ? (
                                     <span style={{ background: '#eff6ff', padding: '2px 6px', borderRadius: '4px', border: '1px solid #dbeafe', fontWeight: 700 }}>
                                       {getPartnerAppDisplay(r)}
@@ -2355,7 +2355,7 @@ export default function AdminReferralManagement({ initialCollegeId = null }) {
                                       <button
                                         type="button"
                                         className="ref-btn-sm"
-                                        style={{ background: '#2563eb', color: '#ffffff', borderColor: '#1d4ed8', fontWeight: 700, padding: '4px 10px', display: 'inline-flex', alignItems: 'center', gap: '3px' }}
+                                        style={{ background: '#0B2348', color: '#ffffff', borderColor: '#102F5E', fontWeight: 700, padding: '4px 10px', display: 'inline-flex', alignItems: 'center', gap: '3px' }}
                                         onClick={() => handleApproveReferralIncentive(r)}
                                         title={`Approve eligible incentive of ₹${r.incentiveAmount || 750}`}
                                       >
@@ -2654,7 +2654,7 @@ export default function AdminReferralManagement({ initialCollegeId = null }) {
                                   <div>
                                     <span
                                       onClick={() => handleOpenReferrer(r.submittedBy)}
-                                      style={{ fontWeight: 700, color: '#2563eb', cursor: 'pointer', textDecoration: 'underline' }}
+                                      style={{ fontWeight: 700, color: '#0B2348', cursor: 'pointer', textDecoration: 'underline' }}
                                       title="Click to view detailed individual referrer audit report"
                                     >
                                       {r.submitterName}
@@ -2664,7 +2664,7 @@ export default function AdminReferralManagement({ initialCollegeId = null }) {
                                     <span style={{ fontSize: '0.7rem', color: '#475569', fontWeight: 600, background: '#f1f5f9', padding: '1px 6px', borderRadius: '4px' }}>
                                       {r.submitterRole || 'Staff'}
                                     </span>
-                                    <span style={{ fontFamily: 'monospace', fontSize: '0.72rem', background: '#eff6ff', color: '#1d4ed8', padding: '1px 6px', borderRadius: '4px', border: '1px solid #bfdbfe', fontWeight: 700 }}>
+                                    <span style={{ fontFamily: 'monospace', fontSize: '0.72rem', background: '#eff6ff', color: '#102F5E', padding: '1px 6px', borderRadius: '4px', border: '1px solid #bfdbfe', fontWeight: 700 }}>
                                       {empId}
                                     </span>
                                   </div>
@@ -2683,7 +2683,7 @@ export default function AdminReferralManagement({ initialCollegeId = null }) {
                                 {/* 4. Offering & Plan */}
                                 <td>
                                   <div style={{ fontWeight: 700, color: '#0f172a', fontSize: '0.84rem' }}>{offering.title}</div>
-                                  <div style={{ fontSize: '0.74rem', color: '#2563eb', fontWeight: 600 }}>{offering.sub}</div>
+                                  <div style={{ fontSize: '0.74rem', color: '#0B2348', fontWeight: 600 }}>{offering.sub}</div>
                                   {offering.extra && (
                                     <div style={{ fontSize: '0.7rem', color: '#64748b', marginTop: '2px' }}>{offering.extra}</div>
                                   )}
@@ -2692,7 +2692,7 @@ export default function AdminReferralManagement({ initialCollegeId = null }) {
                                 {/* 5. Policy Number / Partner App Ref */}
                                 <td>
                                   {partnerApp ? (
-                                    <span style={{ fontFamily: 'monospace', fontWeight: 700, color: '#1e40af', background: '#eff6ff', padding: '3px 8px', borderRadius: '4px', border: '1px solid #dbeafe', fontSize: '0.78rem' }}>
+                                    <span style={{ fontFamily: 'monospace', fontWeight: 700, color: '#0B2348', background: '#eff6ff', padding: '3px 8px', borderRadius: '4px', border: '1px solid #dbeafe', fontSize: '0.78rem' }}>
                                       {partnerApp}
                                     </span>
                                   ) : (
@@ -2762,7 +2762,7 @@ export default function AdminReferralManagement({ initialCollegeId = null }) {
                                       <button
                                         type="button"
                                         className="ref-btn-sm"
-                                        style={{ background: '#2563eb', color: '#ffffff', borderColor: '#1d4ed8', fontWeight: 700, padding: '4px 10px', display: 'inline-flex', alignItems: 'center', gap: '3px', boxShadow: '0 1px 2px rgba(37,99,235,0.2)' }}
+                                        style={{ background: '#0B2348', color: '#ffffff', borderColor: '#102F5E', fontWeight: 700, padding: '4px 10px', display: 'inline-flex', alignItems: 'center', gap: '3px', boxShadow: '0 1px 2px rgba(11, 35, 72,0.2)' }}
                                         onClick={() => handleApproveReferralIncentive(r)}
                                         title={`Approve eligible incentive of ₹${r.incentiveAmount || 750}`}
                                       >
@@ -2864,7 +2864,7 @@ export default function AdminReferralManagement({ initialCollegeId = null }) {
                 gap: '12px'
               }}>
                 <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-                  <div style={{ background: '#2563eb', color: '#ffffff', width: '28px', height: '28px', borderRadius: '50%', display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: 800, fontSize: '0.8rem', flexShrink: 0 }}>
+                  <div style={{ background: '#0B2348', color: '#ffffff', width: '28px', height: '28px', borderRadius: '50%', display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: 800, fontSize: '0.8rem', flexShrink: 0 }}>
                     ₹
                   </div>
                   <div style={{ fontSize: '0.83rem', color: '#1e3a8a', lineHeight: 1.45 }}>
@@ -2992,7 +2992,7 @@ export default function AdminReferralManagement({ initialCollegeId = null }) {
 
                             return (
                               <tr key={inc._id}>
-                                <td style={{ fontFamily: 'monospace', fontWeight: 800, color: '#1e40af' }}>
+                                <td style={{ fontFamily: 'monospace', fontWeight: 800, color: '#0B2348' }}>
                                   <div style={{ display: 'flex', alignItems: 'center', gap: '4px' }}>
                                     <span>{inc.incentiveCode}</span>
                                     <button
@@ -3009,7 +3009,7 @@ export default function AdminReferralManagement({ initialCollegeId = null }) {
                                 <td>
                                   <span
                                     onClick={() => handleOpenReferrer(inc.earnedBy)}
-                                    style={{ fontWeight: 700, color: '#2563eb', cursor: 'pointer', textDecoration: 'underline' }}
+                                    style={{ fontWeight: 700, color: '#0B2348', cursor: 'pointer', textDecoration: 'underline' }}
                                     title="Click to view detailed individual referrer audit report"
                                   >
                                     {inc.earnedByName}
@@ -3078,7 +3078,7 @@ export default function AdminReferralManagement({ initialCollegeId = null }) {
                                       <div style={{ fontWeight: 700, color: '#059669' }}>
                                         {inc.paidAt ? new Date(inc.paidAt).toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' }) : 'Settled'}
                                       </div>
-                                      <div style={{ fontFamily: 'monospace', color: '#2563eb', fontSize: '0.7rem' }}>
+                                      <div style={{ fontFamily: 'monospace', color: '#0B2348', fontSize: '0.7rem' }}>
                                         {inc.payoutRef || 'Bank Transfer'}
                                       </div>
                                     </div>
@@ -3207,7 +3207,7 @@ export default function AdminReferralManagement({ initialCollegeId = null }) {
                 gap: '12px'
               }}>
                 <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-                  <div style={{ background: '#2563eb', color: '#ffffff', width: '28px', height: '28px', borderRadius: '50%', display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: 800, fontSize: '0.8rem', flexShrink: 0 }}>
+                  <div style={{ background: '#0B2348', color: '#ffffff', width: '28px', height: '28px', borderRadius: '50%', display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: 800, fontSize: '0.8rem', flexShrink: 0 }}>
                     💡
                   </div>
                   <div style={{ fontSize: '0.83rem', color: '#1e3a8a', lineHeight: 1.45 }}>
@@ -3371,10 +3371,10 @@ export default function AdminReferralManagement({ initialCollegeId = null }) {
                 <div style={{ background: '#f8fafc', padding: '16px', borderRadius: '12px', border: '1px solid #e2e8f0' }}>
                   <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '12px', borderBottom: '1px solid #e2e8f0', paddingBottom: '8px' }}>
                     <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                      <User size={16} style={{ color: '#2563eb' }} />
+                      <User size={16} style={{ color: '#0B2348' }} />
                       <span style={{ fontSize: '0.88rem', fontWeight: 800, color: '#0f172a' }}>Referrer Institutional Profile</span>
                     </div>
-                    <span style={{ fontFamily: 'monospace', fontSize: '0.75rem', fontWeight: 800, background: '#eff6ff', color: '#1d4ed8', border: '1px solid #bfdbfe', padding: '2px 8px', borderRadius: '4px' }}>
+                    <span style={{ fontFamily: 'monospace', fontSize: '0.75rem', fontWeight: 800, background: '#eff6ff', color: '#102F5E', border: '1px solid #bfdbfe', padding: '2px 8px', borderRadius: '4px' }}>
                       ID: {getEmployeeId(selectedReferral)}
                     </span>
                   </div>
@@ -3385,7 +3385,7 @@ export default function AdminReferralManagement({ initialCollegeId = null }) {
                     </div>
                     <div>
                       <div style={{ color: '#64748b', fontSize: '0.72rem' }}>Institutional Role</div>
-                      <div style={{ fontWeight: 600, color: '#1e40af' }}>{selectedReferral.submitterRole || selectedReferral.submittedBy?.role || 'Staff'}</div>
+                      <div style={{ fontWeight: 600, color: '#0B2348' }}>{selectedReferral.submitterRole || selectedReferral.submittedBy?.role || 'Staff'}</div>
                     </div>
                     <div>
                       <div style={{ color: '#64748b', fontSize: '0.72rem' }}>Department</div>
@@ -3393,7 +3393,7 @@ export default function AdminReferralManagement({ initialCollegeId = null }) {
                     </div>
                     <div>
                       <div style={{ color: '#64748b', fontSize: '0.72rem' }}>Employee / Faculty ID</div>
-                      <div style={{ fontFamily: 'monospace', fontWeight: 700, color: '#1d4ed8' }}>{getEmployeeId(selectedReferral)}</div>
+                      <div style={{ fontFamily: 'monospace', fontWeight: 700, color: '#102F5E' }}>{getEmployeeId(selectedReferral)}</div>
                     </div>
                     <div>
                       <div style={{ color: '#64748b', fontSize: '0.72rem' }}>Official Email</div>
@@ -3496,7 +3496,7 @@ export default function AdminReferralManagement({ initialCollegeId = null }) {
                     </div>
                     <div>
                       <div style={{ color: '#64748b', fontSize: '0.72rem' }}>Insurance Category / Type</div>
-                      <div style={{ fontWeight: 600, color: '#2563eb' }}>{selectedReferral.insuranceDetails?.insuranceCategory || selectedReferral.insuranceDetails?.productType || 'Health Insurance'}</div>
+                      <div style={{ fontWeight: 600, color: '#0B2348' }}>{selectedReferral.insuranceDetails?.insuranceCategory || selectedReferral.insuranceDetails?.productType || 'Health Insurance'}</div>
                     </div>
                     <div>
                       <div style={{ color: '#64748b', fontSize: '0.72rem' }}>Offering Plan</div>
@@ -3518,7 +3518,7 @@ export default function AdminReferralManagement({ initialCollegeId = null }) {
                       <div style={{ color: '#64748b', fontSize: '0.72rem' }}>Official Policy Number</div>
                       <div>
                         {selectedReferral.insuranceDetails?.policyNumber ? (
-                          <span style={{ fontFamily: 'monospace', fontWeight: 800, color: '#1e40af', background: '#eff6ff', padding: '3px 8px', borderRadius: '4px', border: '1px solid #bfdbfe' }}>
+                          <span style={{ fontFamily: 'monospace', fontWeight: 800, color: '#0B2348', background: '#eff6ff', padding: '3px 8px', borderRadius: '4px', border: '1px solid #bfdbfe' }}>
                             {selectedReferral.insuranceDetails.policyNumber}
                           </span>
                         ) : (
@@ -3560,7 +3560,7 @@ export default function AdminReferralManagement({ initialCollegeId = null }) {
                       <div style={{ color: '#64748b', fontSize: '0.72rem' }}>Bank Application Number</div>
                       <div>
                         {selectedReferral.creditCardDetails?.applicationNumber ? (
-                          <span style={{ fontFamily: 'monospace', fontWeight: 800, color: '#1e40af', background: '#eff6ff', padding: '3px 8px', borderRadius: '4px', border: '1px solid #bfdbfe' }}>
+                          <span style={{ fontFamily: 'monospace', fontWeight: 800, color: '#0B2348', background: '#eff6ff', padding: '3px 8px', borderRadius: '4px', border: '1px solid #bfdbfe' }}>
                             {selectedReferral.creditCardDetails.applicationNumber}
                           </span>
                         ) : (
@@ -3596,7 +3596,7 @@ export default function AdminReferralManagement({ initialCollegeId = null }) {
                       <div style={{ color: '#64748b', fontSize: '0.72rem' }}>Masked Account Number</div>
                       <div>
                         {selectedReferral.bankAccountDetails?.accountNumberMasked ? (
-                          <span style={{ fontFamily: 'monospace', fontWeight: 800, color: '#1e40af', background: '#eff6ff', padding: '3px 8px', borderRadius: '4px', border: '1px solid #bfdbfe' }}>
+                          <span style={{ fontFamily: 'monospace', fontWeight: 800, color: '#0B2348', background: '#eff6ff', padding: '3px 8px', borderRadius: '4px', border: '1px solid #bfdbfe' }}>
                             {selectedReferral.bankAccountDetails.accountNumberMasked}
                           </span>
                         ) : (
@@ -3626,13 +3626,13 @@ export default function AdminReferralManagement({ initialCollegeId = null }) {
                     </div>
                     <div>
                       <div style={{ color: '#64748b', fontSize: '0.72rem' }}>Current Interview Stage</div>
-                      <div style={{ fontWeight: 700, color: '#2563eb' }}>{selectedReferral.jobDetails?.currentInterviewStage || 'Screening'}</div>
+                      <div style={{ fontWeight: 700, color: '#0B2348' }}>{selectedReferral.jobDetails?.currentInterviewStage || 'Screening'}</div>
                     </div>
                     <div>
                       <div style={{ color: '#64748b', fontSize: '0.72rem' }}>Job Requisition ID / Offer Ref</div>
                       <div>
                         {selectedReferral.jobDetails?.jobReferenceId ? (
-                          <span style={{ fontFamily: 'monospace', fontWeight: 800, color: '#1e40af', background: '#eff6ff', padding: '3px 8px', borderRadius: '4px', border: '1px solid #bfdbfe' }}>
+                          <span style={{ fontFamily: 'monospace', fontWeight: 800, color: '#0B2348', background: '#eff6ff', padding: '3px 8px', borderRadius: '4px', border: '1px solid #bfdbfe' }}>
                             {selectedReferral.jobDetails.jobReferenceId}
                           </span>
                         ) : (
@@ -3667,7 +3667,7 @@ export default function AdminReferralManagement({ initialCollegeId = null }) {
                     </div>
                     <div style={{ fontSize: '0.85rem', color: '#14532d', marginTop: '2px' }}>
                       Settlement Status:{' '}
-                      <strong style={{ color: selectedReferral.incentiveStatus === 'Paid' ? '#059669' : selectedReferral.incentiveStatus === 'Approved' ? '#2563eb' : '#d97706' }}>
+                      <strong style={{ color: selectedReferral.incentiveStatus === 'Paid' ? '#059669' : selectedReferral.incentiveStatus === 'Approved' ? '#0B2348' : '#d97706' }}>
                         {selectedReferral.incentiveStatus || 'Under Review'}
                       </strong>
                     </div>
@@ -3683,13 +3683,13 @@ export default function AdminReferralManagement({ initialCollegeId = null }) {
                 {/* Direct Approve Action if Pending Approval */}
                 {(selectedReferral.incentiveStatus === 'Pending Approval' || (!['Approved', 'Paid'].includes(selectedReferral.incentiveStatus) && ['Policy Issued', 'Approved', 'Activated', 'Account Opened', 'Joined'].includes(selectedReferral.status))) && (
                   <div style={{ marginTop: '12px', display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '10px' }}>
-                    <div style={{ fontSize: '0.82rem', color: '#1e40af' }}>
+                    <div style={{ fontSize: '0.82rem', color: '#0B2348' }}>
                       ⏳ <strong>Awaiting Authorization:</strong> Referral milestone is verified. Incentive reward qualifies for administrator approval.
                     </div>
                     <button
                       type="button"
                       className="ref-btn-primary"
-                      style={{ background: '#2563eb', borderColor: '#1d4ed8', fontSize: '0.84rem', padding: '6px 16px', fontWeight: 700, display: 'inline-flex', alignItems: 'center', gap: '6px' }}
+                      style={{ background: '#0B2348', borderColor: '#102F5E', fontSize: '0.84rem', padding: '6px 16px', fontWeight: 700, display: 'inline-flex', alignItems: 'center', gap: '6px' }}
                       onClick={() => {
                         setShowDetailModal(false);
                         handleApproveReferralIncentive(selectedReferral);
@@ -3742,7 +3742,7 @@ export default function AdminReferralManagement({ initialCollegeId = null }) {
                           Updated by <strong>{h.updatedBy || 'Administrator'}</strong> ({h.role || 'Admin'}) on {new Date(h.timestamp).toLocaleString('en-IN')}
                         </div>
                         {h.remarks && (
-                          <div className="ref-timeline-remarks" style={{ marginTop: '4px', background: '#f8fafc', padding: '4px 8px', borderRadius: '4px', borderLeft: '3px solid #2563eb' }}>
+                          <div className="ref-timeline-remarks" style={{ marginTop: '4px', background: '#f8fafc', padding: '4px 8px', borderRadius: '4px', borderLeft: '3px solid #0B2348' }}>
                             {h.remarks}
                           </div>
                         )}
@@ -3761,7 +3761,7 @@ export default function AdminReferralManagement({ initialCollegeId = null }) {
                   <div style={{ background: '#f8fafc', padding: '10px 14px', borderRadius: '8px', border: '1px solid #e2e8f0', maxHeight: '140px', overflowY: 'auto', fontSize: '0.76rem' }}>
                     {referralAuditLogs.map((log) => (
                       <div key={log._id} style={{ marginBottom: '6px', borderBottom: '1px dashed #e2e8f0', paddingBottom: '4px' }}>
-                        <span style={{ fontWeight: 700, color: '#2563eb' }}>[{log.action}]</span> {log.details} - by <strong>{log.performedByName}</strong> at {new Date(log.timestamp).toLocaleTimeString('en-IN')}
+                        <span style={{ fontWeight: 700, color: '#0B2348' }}>[{log.action}]</span> {log.details} - by <strong>{log.performedByName}</strong> at {new Date(log.timestamp).toLocaleTimeString('en-IN')}
                       </div>
                     ))}
                   </div>
@@ -3787,7 +3787,7 @@ export default function AdminReferralManagement({ initialCollegeId = null }) {
                   <button
                     type="button"
                     className="ref-btn-sm"
-                    style={{ background: '#2563eb', color: '#ffffff', borderColor: '#1d4ed8', fontWeight: 700, padding: '6px 14px', fontSize: '0.82rem', display: 'inline-flex', alignItems: 'center', gap: '4px' }}
+                    style={{ background: '#0B2348', color: '#ffffff', borderColor: '#102F5E', fontWeight: 700, padding: '6px 14px', fontSize: '0.82rem', display: 'inline-flex', alignItems: 'center', gap: '4px' }}
                     onClick={() => {
                       setShowDetailModal(false);
                       handleApproveReferralIncentive(selectedReferral);
@@ -3974,13 +3974,13 @@ export default function AdminReferralManagement({ initialCollegeId = null }) {
                 {/* Pending Incentive Approval Quick-Action Banner */}
                 {(reviewingReferral.incentiveStatus === 'Pending Approval' || (!['Approved', 'Paid'].includes(reviewingReferral.incentiveStatus) && ['Policy Issued', 'Approved', 'Activated', 'Account Opened', 'Joined'].includes(reviewingReferral.status))) && (
                   <div style={{ background: '#eff6ff', border: '1px solid #bfdbfe', borderRadius: '10px', padding: '12px 16px', marginBottom: '14px', display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '10px' }}>
-                    <div style={{ fontSize: '0.82rem', color: '#1e40af' }}>
+                    <div style={{ fontSize: '0.82rem', color: '#0B2348' }}>
                       <strong>Incentive Pending Approval:</strong> ₹{reviewingReferral.incentiveAmount || 750} reward qualifies for authorization.
                     </div>
                     <button
                       type="button"
                       className="ref-btn-primary"
-                      style={{ background: '#2563eb', borderColor: '#1d4ed8', fontSize: '0.78rem', padding: '5px 12px', display: 'inline-flex', alignItems: 'center', gap: '4px' }}
+                      style={{ background: '#0B2348', borderColor: '#102F5E', fontSize: '0.78rem', padding: '5px 12px', display: 'inline-flex', alignItems: 'center', gap: '4px' }}
                       onClick={() => {
                         setShowReviewModal(false);
                         handleApproveReferralIncentive(reviewingReferral);
@@ -4604,7 +4604,7 @@ export default function AdminReferralManagement({ initialCollegeId = null }) {
             <div
               style={{
                 padding: '18px 24px',
-                background: 'linear-gradient(135deg, #1e3a8a 0%, #1e40af 100%)',
+                background: 'linear-gradient(135deg, #1e3a8a 0%, #0B2348 100%)',
                 color: '#ffffff',
                 display: 'flex',
                 justifyContent: 'space-between',
@@ -4689,8 +4689,8 @@ export default function AdminReferralManagement({ initialCollegeId = null }) {
 
                 <div style={{ background: '#ffffff', padding: '14px', borderRadius: '10px', border: '1px solid #e2e8f0', boxShadow: '0 1px 3px rgba(0,0,0,0.05)' }}>
                   <div style={{ fontSize: '0.72rem', fontWeight: 700, color: '#64748b', textTransform: 'uppercase' }}>Total Incentive Earned</div>
-                  <div style={{ fontSize: '1.45rem', fontWeight: 800, color: '#1e40af', marginTop: '2px' }}>₹{Number(detailReferrer.totalIncentive).toLocaleString('en-IN')}</div>
-                  <div style={{ fontSize: '0.72rem', color: '#1e40af' }}>{detailReferrer.eligibleCandidates} × ₹{detailReferrer.incentivePerCandidate || 750}</div>
+                  <div style={{ fontSize: '1.45rem', fontWeight: 800, color: '#0B2348', marginTop: '2px' }}>₹{Number(detailReferrer.totalIncentive).toLocaleString('en-IN')}</div>
+                  <div style={{ fontSize: '0.72rem', color: '#0B2348' }}>{detailReferrer.eligibleCandidates} × ₹{detailReferrer.incentivePerCandidate || 750}</div>
                 </div>
 
                 <div style={{ background: '#ffffff', padding: '14px', borderRadius: '10px', border: '1px solid #e2e8f0', boxShadow: '0 1px 3px rgba(0,0,0,0.05)' }}>
@@ -4749,7 +4749,7 @@ export default function AdminReferralManagement({ initialCollegeId = null }) {
                                 fontFamily: 'monospace',
                                 fontSize: '0.76rem',
                                 background: '#eff6ff',
-                                color: '#1d4ed8',
+                                color: '#102F5E',
                                 padding: '2px 6px',
                                 borderRadius: '4px',
                                 border: '1px solid #bfdbfe',
@@ -4818,7 +4818,7 @@ export default function AdminReferralManagement({ initialCollegeId = null }) {
                           </td>
 
                           {/* Incentive Amount */}
-                          <td style={{ padding: '10px 14px', textAlign: 'right', fontWeight: 800, color: cand.isEligible ? '#1e40af' : '#94a3b8', fontSize: '0.84rem' }}>
+                          <td style={{ padding: '10px 14px', textAlign: 'right', fontWeight: 800, color: cand.isEligible ? '#0B2348' : '#94a3b8', fontSize: '0.84rem' }}>
                             ₹{cand.incentiveAmount}
                           </td>
 
@@ -4847,7 +4847,7 @@ export default function AdminReferralManagement({ initialCollegeId = null }) {
                               color:
                                 cand.paymentStatus === 'Paid' ? '#047857' :
                                 cand.paymentStatus === 'Partially Paid' ? '#b45309' :
-                                cand.paymentStatus === 'Pending' ? '#1d4ed8' : '#64748b',
+                                cand.paymentStatus === 'Pending' ? '#102F5E' : '#64748b',
                               border: `1px solid ${
                                 cand.paymentStatus === 'Paid' ? '#6ee7b7' :
                                 cand.paymentStatus === 'Partially Paid' ? '#fcd34d' :
@@ -5014,7 +5014,7 @@ export default function AdminReferralManagement({ initialCollegeId = null }) {
                 <div style={{ display: 'flex', justifyContent: 'space-between', borderTop: '1px dashed #cbd5e1', paddingTop: '8px' }}>
                   <div>
                     <div style={{ fontSize: '0.7rem', color: '#64748b' }}>Eligible Incentive</div>
-                    <div style={{ fontSize: '0.92rem', fontWeight: 800, color: '#1e40af' }}>₹{payingCandidate.incentiveAmount}</div>
+                    <div style={{ fontSize: '0.92rem', fontWeight: 800, color: '#0B2348' }}>₹{payingCandidate.incentiveAmount}</div>
                   </div>
                   <div>
                     <div style={{ fontSize: '0.7rem', color: '#64748b' }}>Already Paid</div>

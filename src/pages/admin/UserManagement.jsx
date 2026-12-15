@@ -148,7 +148,7 @@ export default function UserManagement() {
   return (
     <div className="management-page animate-fade-in">
       <div className="mgmt-header-card">
-        <div className="mgmt-header-bar" style={{ background: 'linear-gradient(90deg, #3730a5, #4f46e5, #06b6d4)' }}></div>
+        <div className="mgmt-header-bar" style={{ background: 'linear-gradient(90deg, #102F5E, #0B2348, #06b6d4)' }}></div>
         <div className="mgmt-header-top">
           <div className="mgmt-header-title-area">
             <h1>User Management</h1>
@@ -163,7 +163,7 @@ export default function UserManagement() {
                 display: 'inline-flex',
                 alignItems: 'center',
                 gap: '0.5rem',
-                background: 'linear-gradient(135deg, #3730a5, #4f46e5)',
+                background: 'linear-gradient(135deg, #102F5E, #0B2348)',
                 color: '#ffffff',
                 padding: '0.6rem 1.1rem',
                 borderRadius: '8px',
@@ -308,7 +308,7 @@ export default function UserManagement() {
                   padding: '0.65rem 1.35rem',
                   borderRadius: '8px',
                   border: 'none',
-                  background: 'linear-gradient(135deg, #3730a5, #4f46e5)',
+                  background: 'linear-gradient(135deg, #102F5E, #0B2348)',
                   color: '#ffffff',
                   fontSize: '0.85rem',
                   fontWeight: 700,
@@ -379,7 +379,7 @@ export default function UserManagement() {
                   <td style={{ fontWeight: 600 }}>{user.name}</td>
                   <td>{user.email}</td>
                   <td>
-                    <span style={{ padding: '0.2rem 0.55rem', borderRadius: '6px', fontSize: '0.75rem', fontWeight: 700, background: 'rgba(79, 70, 229, 0.1)', color: '#4f46e5' }}>
+                    <span style={{ padding: '0.2rem 0.55rem', borderRadius: '6px', fontSize: '0.75rem', fontWeight: 700, background: 'rgba(11, 35, 72, 0.1)', color: '#0B2348' }}>
                       {user.role}
                     </span>
                   </td>

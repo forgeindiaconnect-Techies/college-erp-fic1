@@ -236,10 +236,10 @@ const PlacementManagement = ({ defaultTab = 'Dashboard' }) => {
     <Border ss:Position="Right" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#CBD5E1"/>
    </Borders>
    <Font ss:FontName="Calibri" x:Family="Swiss" ss:Size="11" ss:Color="#FFFFFF" ss:Bold="1"/>
-   <Interior ss:Color="#1E40AF" ss:Pattern="Solid"/>
+   <Interior ss:Color="#0B2348" ss:Pattern="Solid"/>
   </Style>
   <Style ss:ID="Title">
-   <Font ss:FontName="Calibri" x:Family="Swiss" ss:Size="14" ss:Color="#1E40AF" ss:Bold="1"/>
+   <Font ss:FontName="Calibri" x:Family="Swiss" ss:Size="14" ss:Color="#0B2348" ss:Bold="1"/>
   </Style>
   <Style ss:ID="SubTitle">
    <Font ss:FontName="Calibri" x:Family="Swiss" ss:Size="10" ss:Color="#64748B" ss:Italic="1"/>
@@ -1496,7 +1496,7 @@ const PlacementManagement = ({ defaultTab = 'Dashboard' }) => {
       {/* ── Top Header ── */}
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '14px', borderBottom: '1px solid var(--border-color, #e2e8f0)', paddingBottom: '16px' }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
-          <div style={{ width: '44px', height: '44px', borderRadius: '12px', background: 'rgba(37,99,235,0.1)', color: '#2563eb', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+          <div style={{ width: '44px', height: '44px', borderRadius: '12px', background: 'rgba(11, 35, 72,0.1)', color: '#0B2348', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
             <Briefcase size={24} />
           </div>
           <div>
@@ -1513,7 +1513,7 @@ const PlacementManagement = ({ defaultTab = 'Dashboard' }) => {
           <button 
             type="button" 
             onClick={() => fetchPlacementData()} 
-            style={{ display: 'flex', alignItems: 'center', gap: '6px', padding: '7px 14px', background: '#2563eb', color: '#ffffff', border: 'none', borderRadius: '8px', fontSize: '0.82rem', fontWeight: 700, cursor: 'pointer' }}
+            style={{ display: 'flex', alignItems: 'center', gap: '6px', padding: '7px 14px', background: '#0B2348', color: '#ffffff', border: 'none', borderRadius: '8px', fontSize: '0.82rem', fontWeight: 700, cursor: 'pointer' }}
           >
             <RefreshCw size={14} className={loading ? "animate-spin" : ""} /> Sync Live Data
           </button>
@@ -1561,9 +1561,9 @@ const PlacementManagement = ({ defaultTab = 'Dashboard' }) => {
                   padding: '9px 16px',
                   borderRadius: '8px 8px 0 0',
                   border: 'none',
-                  borderBottom: isActive ? '3px solid #2563eb' : '3px solid transparent',
+                  borderBottom: isActive ? '3px solid #0B2348' : '3px solid transparent',
                   background: isActive ? 'var(--bg-card, #ffffff)' : 'transparent',
-                  color: isActive ? '#2563eb' : 'var(--text-muted, #64748b)',
+                  color: isActive ? '#0B2348' : 'var(--text-muted, #64748b)',
                   fontWeight: isActive ? 800 : 600,
                   fontSize: '0.84rem',
                   cursor: 'pointer',
@@ -1581,8 +1581,8 @@ const PlacementManagement = ({ defaultTab = 'Dashboard' }) => {
                     fontWeight: 700,
                     padding: '1px 7px',
                     borderRadius: '10px',
-                    background: isActive ? 'rgba(37,99,235,0.12)' : '#e2e8f0',
-                    color: isActive ? '#2563eb' : '#475569'
+                    background: isActive ? 'rgba(11, 35, 72,0.12)' : '#e2e8f0',
+                    color: isActive ? '#0B2348' : '#475569'
                   }}>
                     {tab.count}
                   </span>
@@ -1606,15 +1606,15 @@ const PlacementManagement = ({ defaultTab = 'Dashboard' }) => {
             style={{ background: 'var(--bg-card, #ffffff)', padding: '16px 18px', borderRadius: '14px', border: '1px solid var(--border-color, #e2e8f0)', boxShadow: '0 2px 6px rgba(0,0,0,0.02)', cursor: 'pointer', transition: 'transform 0.15s ease' }}
           >
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-              <span className="kpi-title" style={{ fontSize: '0.72rem', fontWeight: 700, color: '#2563eb', textTransform: 'uppercase' }}>Total Companies</span>
-              <div style={{ width: '32px', height: '32px', borderRadius: '8px', background: 'rgba(37,99,235,0.1)', color: '#2563eb', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+              <span className="kpi-title" style={{ fontSize: '0.72rem', fontWeight: 700, color: '#0B2348', textTransform: 'uppercase' }}>Total Companies</span>
+              <div style={{ width: '32px', height: '32px', borderRadius: '8px', background: 'rgba(11, 35, 72,0.1)', color: '#0B2348', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
                 <Building size={16} />
               </div>
             </div>
             <div className="kpi-num" style={{ fontSize: '1.65rem', fontWeight: 800, color: 'var(--text-main, #0f172a)', marginTop: '4px' }}>{companies.length}</div>
             <div className="kpi-footer" style={{ fontSize: '0.72rem', color: 'var(--text-muted, #64748b)', marginTop: '2px', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
               <span>Corporate Partners</span>
-              <span style={{ color: '#2563eb', fontWeight: 700 }}>View →</span>
+              <span style={{ color: '#0B2348', fontWeight: 700 }}>View →</span>
             </div>
           </div>
 
@@ -1721,7 +1721,7 @@ const PlacementManagement = ({ defaultTab = 'Dashboard' }) => {
                 <h3 style={{ margin: 0, fontSize: '1rem', fontWeight: 800, color: 'var(--text-main, #0f172a)' }}>
                   Cumulative Hiring Trends (YTD)
                 </h3>
-                <span style={{ fontSize: '0.75rem', fontWeight: 700, color: '#2563eb', background: '#eff6ff', padding: '2px 8px', borderRadius: '6px' }}>
+                <span style={{ fontSize: '0.75rem', fontWeight: 700, color: '#0B2348', background: '#eff6ff', padding: '2px 8px', borderRadius: '6px' }}>
                   {selections.length} Total Offers
                 </span>
               </div>
@@ -1730,15 +1730,15 @@ const PlacementManagement = ({ defaultTab = 'Dashboard' }) => {
                   <AreaChart data={CHART_DATA_FALLBACK}>
                     <defs>
                       <linearGradient id="colorPlaced" x1="0" y1="0" x2="0" y2="1">
-                        <stop offset="5%" stopColor="#2563eb" stopOpacity={0.4}/>
-                        <stop offset="95%" stopColor="#2563eb" stopOpacity={0}/>
+                        <stop offset="5%" stopColor="#0B2348" stopOpacity={0.4}/>
+                        <stop offset="95%" stopColor="#0B2348" stopOpacity={0}/>
                       </linearGradient>
                     </defs>
                     <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="var(--border-color, #f1f5f9)" />
                     <XAxis dataKey="month" stroke="var(--text-muted, #64748b)" fontSize={12} tickLine={false} />
                     <YAxis stroke="var(--text-muted, #64748b)" fontSize={12} tickLine={false} />
                     <Tooltip contentStyle={{ background: 'var(--bg-card, #fff)', border: '1px solid var(--border-color, #cbd5e1)', borderRadius: 8, fontSize: '0.8rem' }} />
-                    <Area type="monotone" dataKey="placed" stroke="#2563eb" strokeWidth={2} fillOpacity={1} fill="url(#colorPlaced)" />
+                    <Area type="monotone" dataKey="placed" stroke="#0B2348" strokeWidth={2} fillOpacity={1} fill="url(#colorPlaced)" />
                   </AreaChart>
                 </ResponsiveContainer>
               </div>
@@ -1781,7 +1781,7 @@ const PlacementManagement = ({ defaultTab = 'Dashboard' }) => {
                 <button 
                   type="button"
                   onClick={() => setShowCompanyModal(true)}
-                  style={{ padding: '12px', background: 'rgba(37,99,235,0.06)', border: '1px solid rgba(37,99,235,0.2)', borderRadius: '10px', color: '#2563eb', fontWeight: 700, fontSize: '0.82rem', cursor: 'pointer', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '6px' }}
+                  style={{ padding: '12px', background: 'rgba(11, 35, 72,0.06)', border: '1px solid rgba(11, 35, 72,0.2)', borderRadius: '10px', color: '#0B2348', fontWeight: 700, fontSize: '0.82rem', cursor: 'pointer', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '6px' }}
                 >
                   <Plus size={18} /> Add Recruiter
                 </button>
@@ -1817,7 +1817,7 @@ const PlacementManagement = ({ defaultTab = 'Dashboard' }) => {
                 <button 
                   type="button" 
                   onClick={() => handleTabClick('Interviews')}
-                  style={{ background: 'none', border: 'none', color: '#2563eb', fontWeight: 700, fontSize: '0.78rem', cursor: 'pointer' }}
+                  style={{ background: 'none', border: 'none', color: '#0B2348', fontWeight: 700, fontSize: '0.78rem', cursor: 'pointer' }}
                 >
                   View All →
                 </button>
@@ -1829,7 +1829,7 @@ const PlacementManagement = ({ defaultTab = 'Dashboard' }) => {
                       <div style={{ fontWeight: 800, fontSize: '0.88rem', color: 'var(--text-main)' }}>{int.company} • {int.role}</div>
                       <div style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}>{int.round} • {int.date ? new Date(int.date).toLocaleDateString() : 'TBA'} ({int.time || '10:00 AM'})</div>
                     </div>
-                    <span style={{ fontSize: '0.72rem', fontWeight: 700, padding: '3px 8px', borderRadius: '4px', background: '#eff6ff', color: '#2563eb' }}>
+                    <span style={{ fontSize: '0.72rem', fontWeight: 700, padding: '3px 8px', borderRadius: '4px', background: '#eff6ff', color: '#0B2348' }}>
                       {int.mode || 'Online'}
                     </span>
                   </div>
@@ -1849,7 +1849,7 @@ const PlacementManagement = ({ defaultTab = 'Dashboard' }) => {
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '10px' }}>
               <div>
                 <h3 style={{ margin: 0, fontSize: '1.1rem', fontWeight: 800, color: 'var(--text-main, #0f172a)', display: 'flex', alignItems: 'center', gap: '8px' }}>
-                  <Briefcase size={20} color="#2563eb" /> Active Campus Recruitment Drives ({jobs.length})
+                  <Briefcase size={20} color="#0B2348" /> Active Campus Recruitment Drives ({jobs.length})
                 </h3>
                 <p style={{ margin: '2px 0 0 0', fontSize: '0.78rem', color: 'var(--text-muted, #64748b)' }}>
                   Live corporate hiring drives with CTC compensation, cutoff requirements, and deadlines.
@@ -1860,7 +1860,7 @@ const PlacementManagement = ({ defaultTab = 'Dashboard' }) => {
                 <button
                   type="button"
                   onClick={() => setShowJobModal(true)}
-                  style={{ display: 'flex', alignItems: 'center', gap: '6px', padding: '7px 14px', background: '#2563eb', color: '#ffffff', border: 'none', borderRadius: '8px', fontSize: '0.8rem', fontWeight: 700, cursor: 'pointer' }}
+                  style={{ display: 'flex', alignItems: 'center', gap: '6px', padding: '7px 14px', background: '#0B2348', color: '#ffffff', border: 'none', borderRadius: '8px', fontSize: '0.8rem', fontWeight: 700, cursor: 'pointer' }}
                 >
                   <Plus size={15} /> Post New Drive
                 </button>
@@ -1897,7 +1897,7 @@ const PlacementManagement = ({ defaultTab = 'Dashboard' }) => {
                           <span style={{ fontSize: '0.75rem', fontWeight: 800, padding: '2px 8px', borderRadius: '6px', background: '#dcfce7', color: '#15803d', border: '1px solid #bbf7d0' }}>
                             💰 {job.ctc || '4.5 LPA'}
                           </span>
-                          <span style={{ fontSize: '0.72rem', fontWeight: 700, padding: '2px 7px', borderRadius: '5px', background: '#eff6ff', color: '#2563eb' }}>
+                          <span style={{ fontSize: '0.72rem', fontWeight: 700, padding: '2px 7px', borderRadius: '5px', background: '#eff6ff', color: '#0B2348' }}>
                             {jobApps.length} Applicants
                           </span>
                         </div>
@@ -1906,7 +1906,7 @@ const PlacementManagement = ({ defaultTab = 'Dashboard' }) => {
                           {job.role}
                         </h4>
 
-                        <div style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: '0.85rem', fontWeight: 700, color: '#2563eb', marginBottom: '8px' }}>
+                        <div style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: '0.85rem', fontWeight: 700, color: '#0B2348', marginBottom: '8px' }}>
                           <Building size={14} />
                           <span>{job.company}</span>
                         </div>
@@ -1924,7 +1924,7 @@ const PlacementManagement = ({ defaultTab = 'Dashboard' }) => {
                             setSelectedEligibleJob(job._id || job.jobId || job.id);
                             handleTabClick('Eligibility Tracker');
                           }}
-                          style={{ padding: '4px 10px', background: '#ffffff', border: '1px solid #cbd5e1', borderRadius: '6px', color: '#2563eb', fontWeight: 700, fontSize: '0.74rem', cursor: 'pointer' }}
+                          style={{ padding: '4px 10px', background: '#ffffff', border: '1px solid #cbd5e1', borderRadius: '6px', color: '#0B2348', fontWeight: 700, fontSize: '0.74rem', cursor: 'pointer' }}
                         >
                           Check Eligible Students →
                         </button>
@@ -1971,7 +1971,7 @@ const PlacementManagement = ({ defaultTab = 'Dashboard' }) => {
             <button 
               type="button" 
               onClick={() => setShowCompanyModal(true)} 
-              style={{ display: 'flex', alignItems: 'center', gap: '6px', padding: '8px 16px', background: '#2563eb', color: '#ffffff', border: 'none', borderRadius: '8px', fontSize: '0.85rem', fontWeight: 700, cursor: 'pointer' }}
+              style={{ display: 'flex', alignItems: 'center', gap: '6px', padding: '8px 16px', background: '#0B2348', color: '#ffffff', border: 'none', borderRadius: '8px', fontSize: '0.85rem', fontWeight: 700, cursor: 'pointer' }}
             >
               <Plus size={16} /> Add Partner Recruiter
             </button>
@@ -2004,7 +2004,7 @@ const PlacementManagement = ({ defaultTab = 'Dashboard' }) => {
                             width: '44px',
                             height: '44px',
                             borderRadius: '12px',
-                            background: 'linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%)',
+                            background: 'linear-gradient(135deg, #163B75 0%, #102F5E 100%)',
                             color: '#ffffff',
                             display: 'flex',
                             alignItems: 'center',
@@ -2012,7 +2012,7 @@ const PlacementManagement = ({ defaultTab = 'Dashboard' }) => {
                             fontWeight: 800,
                             fontSize: '1.1rem',
                             letterSpacing: '0.5px',
-                            boxShadow: '0 4px 10px rgba(37,99,235,0.2)'
+                            boxShadow: '0 4px 10px rgba(11, 35, 72,0.2)'
                           }}>
                             {initials}
                           </div>
@@ -2020,7 +2020,7 @@ const PlacementManagement = ({ defaultTab = 'Dashboard' }) => {
                             <h3 style={{ margin: 0, fontSize: '1.2rem', fontWeight: 800, color: 'var(--text-main, #0f172a)', letterSpacing: '-0.01em' }}>
                               {comp.name}
                             </h3>
-                            <span style={{ fontSize: '0.78rem', fontWeight: 700, color: '#2563eb' }}>
+                            <span style={{ fontSize: '0.78rem', fontWeight: 700, color: '#0B2348' }}>
                               {comp.sector || 'Technology & IT Services'}
                             </span>
                           </div>
@@ -2054,7 +2054,7 @@ const PlacementManagement = ({ defaultTab = 'Dashboard' }) => {
                         )}
                         {comp.hrEmail && (
                           <div style={{ display: 'flex', alignItems: 'center', gap: '7px' }}>
-                            <Mail size={14} color="#64748b" /> <span style={{ color: '#2563eb' }}>{comp.hrEmail}</span>
+                            <Mail size={14} color="#64748b" /> <span style={{ color: '#0B2348' }}>{comp.hrEmail}</span>
                           </div>
                         )}
                       </div>
@@ -2065,7 +2065,7 @@ const PlacementManagement = ({ defaultTab = 'Dashboard' }) => {
                           <span style={{ fontSize: '0.74rem', fontWeight: 800, color: '#1e293b', textTransform: 'uppercase', letterSpacing: '0.5px' }}>
                             Campus Recruitment Drives ({compJobs.length})
                           </span>
-                          <span style={{ fontSize: '0.72rem', fontWeight: 700, padding: '2px 8px', borderRadius: '6px', background: compJobs.length > 0 ? '#dbeafe' : '#f1f5f9', color: compJobs.length > 0 ? '#1d4ed8' : '#64748b' }}>
+                          <span style={{ fontSize: '0.72rem', fontWeight: 700, padding: '2px 8px', borderRadius: '6px', background: compJobs.length > 0 ? '#dbeafe' : '#f1f5f9', color: compJobs.length > 0 ? '#102F5E' : '#64748b' }}>
                             {compJobs.length > 0 ? `${compJobs.length} Active` : 'None Open'}
                           </span>
                         </div>
@@ -2076,7 +2076,7 @@ const PlacementManagement = ({ defaultTab = 'Dashboard' }) => {
                               <div key={j._id || j.jobId || jIdx} style={{ background: '#f8fafc', padding: '10px 12px', borderRadius: '9px', border: '1px solid #e2e8f0', display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '8px' }}>
                                 <div style={{ overflow: 'hidden' }}>
                                   <div style={{ fontWeight: 800, fontSize: '0.85rem', color: '#0f172a', display: 'flex', alignItems: 'center', gap: '6px' }}>
-                                    <Briefcase size={13} color="#2563eb" /> {j.role}
+                                    <Briefcase size={13} color="#0B2348" /> {j.role}
                                     <span style={{ fontSize: '0.72rem', fontWeight: 800, color: '#15803d', background: '#dcfce7', padding: '2px 7px', borderRadius: '6px', border: '1px solid #bbf7d0' }}>
                                       {j.ctc}
                                     </span>
@@ -2092,7 +2092,7 @@ const PlacementManagement = ({ defaultTab = 'Dashboard' }) => {
                                       setSelectedEligibleJob(j._id || j.jobId || j.id);
                                       handleTabClick('Eligibility Tracker');
                                     }}
-                                    style={{ padding: '5px 10px', background: '#eff6ff', border: '1px solid #bfdbfe', borderRadius: '7px', color: '#2563eb', fontWeight: 700, fontSize: '0.72rem', cursor: 'pointer' }}
+                                    style={{ padding: '5px 10px', background: '#eff6ff', border: '1px solid #bfdbfe', borderRadius: '7px', color: '#0B2348', fontWeight: 700, fontSize: '0.72rem', cursor: 'pointer' }}
                                     title="Check Eligible Students"
                                   >
                                     Eligible →
@@ -2133,7 +2133,7 @@ const PlacementManagement = ({ defaultTab = 'Dashboard' }) => {
                           setJobForm(prev => ({ ...prev, company: comp.name }));
                           setShowJobModal(true);
                         }}
-                        style={{ padding: '7px 16px', background: 'linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%)', border: 'none', borderRadius: '8px', color: '#ffffff', fontWeight: 700, fontSize: '0.8rem', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '6px', boxShadow: '0 2px 6px rgba(37,99,235,0.25)' }}
+                        style={{ padding: '7px 16px', background: 'linear-gradient(135deg, #0B2348 0%, #102F5E 100%)', border: 'none', borderRadius: '8px', color: '#ffffff', fontWeight: 700, fontSize: '0.8rem', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '6px', boxShadow: '0 2px 6px rgba(11, 35, 72,0.25)' }}
                       >
                         <Plus size={14} /> Schedule Drive
                       </button>
@@ -2169,7 +2169,7 @@ const PlacementManagement = ({ defaultTab = 'Dashboard' }) => {
             <button 
               type="button" 
               onClick={() => setShowJobModal(true)} 
-              style={{ display: 'flex', alignItems: 'center', gap: '6px', padding: '8px 16px', background: '#2563eb', color: '#ffffff', border: 'none', borderRadius: '8px', fontSize: '0.85rem', fontWeight: 700, cursor: 'pointer' }}
+              style={{ display: 'flex', alignItems: 'center', gap: '6px', padding: '8px 16px', background: '#0B2348', color: '#ffffff', border: 'none', borderRadius: '8px', fontSize: '0.85rem', fontWeight: 700, cursor: 'pointer' }}
             >
               <Plus size={16} /> Post New Campus Drive
             </button>
@@ -2191,7 +2191,7 @@ const PlacementManagement = ({ defaultTab = 'Dashboard' }) => {
                         <span style={{ fontSize: '0.82rem', fontWeight: 800, padding: '3px 10px', borderRadius: '6px', background: '#dcfce7', color: '#15803d' }}>
                           💰 {job.ctc || 'Not Disclosed'}
                         </span>
-                        <span style={{ fontSize: '0.72rem', fontWeight: 700, padding: '3px 8px', borderRadius: '6px', background: '#eff6ff', color: '#2563eb' }}>
+                        <span style={{ fontSize: '0.72rem', fontWeight: 700, padding: '3px 8px', borderRadius: '6px', background: '#eff6ff', color: '#0B2348' }}>
                           {job.status || 'Active Drive'}
                         </span>
                       </div>
@@ -2200,7 +2200,7 @@ const PlacementManagement = ({ defaultTab = 'Dashboard' }) => {
                         {job.role}
                       </h3>
 
-                      <div style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: '0.9rem', fontWeight: 700, color: '#2563eb', marginBottom: '10px' }}>
+                      <div style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: '0.9rem', fontWeight: 700, color: '#0B2348', marginBottom: '10px' }}>
                         <Building size={15} />
                         <span>{job.company}</span>
                       </div>
@@ -2263,7 +2263,7 @@ const PlacementManagement = ({ defaultTab = 'Dashboard' }) => {
                             setSelectedEligibleJob(job._id || job.jobId || job.id);
                             handleTabClick('Eligibility Tracker');
                           }}
-                          style={{ padding: '6px 12px', background: '#2563eb', color: '#ffffff', border: 'none', borderRadius: '6px', fontWeight: 700, fontSize: '0.75rem', cursor: 'pointer' }}
+                          style={{ padding: '6px 12px', background: '#0B2348', color: '#ffffff', border: 'none', borderRadius: '6px', fontWeight: 700, fontSize: '0.75rem', cursor: 'pointer' }}
                         >
                           Eligibility →
                         </button>
@@ -2349,8 +2349,8 @@ const PlacementManagement = ({ defaultTab = 'Dashboard' }) => {
                       <td style={{ padding: '12px 18px', fontFamily: 'monospace', fontWeight: 600, color: 'var(--text-muted)' }}>{app.regNo || app.registerNo || app.rollNo || 'N/A'}</td>
                       <td style={{ padding: '12px 18px', fontWeight: 800, color: 'var(--text-main)' }}>{app.student || app.studentName || app.name || 'Candidate'}</td>
                       <td style={{ padding: '12px 18px', textAlign: 'center', color: 'var(--text-muted)' }}>{app.dept || app.department || 'TAMIL'}</td>
-                      <td style={{ padding: '12px 18px', textAlign: 'center', fontWeight: 700, color: '#2563eb' }}>{app.cgpa !== undefined && app.cgpa !== null ? app.cgpa : '0.0'}</td>
-                      <td style={{ padding: '12px 18px', fontWeight: 800, color: '#2563eb' }}>{app.company}</td>
+                      <td style={{ padding: '12px 18px', textAlign: 'center', fontWeight: 700, color: '#0B2348' }}>{app.cgpa !== undefined && app.cgpa !== null ? app.cgpa : '0.0'}</td>
+                      <td style={{ padding: '12px 18px', fontWeight: 800, color: '#0B2348' }}>{app.company}</td>
                       <td style={{ padding: '12px 18px', fontWeight: 600 }}>{app.role}</td>
                       <td style={{ padding: '12px 18px', textAlign: 'right' }}>
                         <select 
@@ -2362,7 +2362,7 @@ const PlacementManagement = ({ defaultTab = 'Dashboard' }) => {
                                         app.status === 'Rejected' ? '#fee2e2' : '#eff6ff', 
                             color: app.status === 'Shortlisted' ? '#b45309' : 
                                    app.status === 'Selected' ? '#15803d' : 
-                                   app.status === 'Rejected' ? '#dc2626' : '#2563eb', 
+                                   app.status === 'Rejected' ? '#dc2626' : '#0B2348', 
                             padding: '5px 10px', borderRadius: 6, fontSize: '0.78rem', fontWeight: 700, border: '1px solid var(--border-color, #e2e8f0)', outline: 'none', cursor: 'pointer'
                           }}
                         >
@@ -2453,7 +2453,7 @@ const PlacementManagement = ({ defaultTab = 'Dashboard' }) => {
                       <td style={{ padding: '12px 18px', fontFamily: 'monospace', fontWeight: 600, color: 'var(--text-muted)' }}>{st.id || st.rollNo}</td>
                       <td style={{ padding: '12px 18px', fontWeight: 800, color: 'var(--text-main)' }}>{st.name}</td>
                       <td style={{ padding: '12px 18px', textAlign: 'center', color: 'var(--text-muted)' }}>{st.dept || 'TAMIL'}</td>
-                      <td style={{ padding: '12px 18px', textAlign: 'center', fontWeight: 800, color: '#2563eb' }}>{st.cgpa ?? 'N/A'}</td>
+                      <td style={{ padding: '12px 18px', textAlign: 'center', fontWeight: 800, color: '#0B2348' }}>{st.cgpa ?? 'N/A'}</td>
                       <td style={{ padding: '12px 18px', textAlign: 'center', fontWeight: 700, color: '#15803d' }}>{st.arrears ?? '0'}</td>
                       <td style={{ padding: '12px 18px', textAlign: 'center', fontWeight: 600, color: '#15803d' }}>{st.attendance || '100%'}</td>
                       <td style={{ padding: '12px 18px', textAlign: 'right' }}>
@@ -2541,12 +2541,12 @@ const PlacementManagement = ({ defaultTab = 'Dashboard' }) => {
                   width: '42px', 
                   height: '42px', 
                   borderRadius: '12px', 
-                  background: 'linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%)', 
+                  background: 'linear-gradient(135deg, #0B2348 0%, #102F5E 100%)', 
                   color: '#ffffff', 
                   display: 'flex', 
                   alignItems: 'center', 
                   justifyContent: 'center',
-                  boxShadow: '0 3px 8px rgba(37,99,235,0.25)',
+                  boxShadow: '0 3px 8px rgba(11, 35, 72,0.25)',
                   flexShrink: 0
                 }}>
                   <Briefcase size={20} />
@@ -2628,14 +2628,14 @@ const PlacementManagement = ({ defaultTab = 'Dashboard' }) => {
                     alignItems: 'center', 
                     gap: '7px', 
                     padding: '9px 18px', 
-                    background: '#2563eb', 
+                    background: '#0B2348', 
                     color: '#ffffff', 
                     border: 'none', 
                     borderRadius: '8px', 
                     fontSize: '0.84rem', 
                     fontWeight: 700, 
                     cursor: 'pointer',
-                    boxShadow: '0 2px 6px rgba(37,99,235,0.25)',
+                    boxShadow: '0 2px 6px rgba(11, 35, 72,0.25)',
                     transition: 'all 0.15s ease'
                   }}
                 >
@@ -2661,7 +2661,7 @@ const PlacementManagement = ({ defaultTab = 'Dashboard' }) => {
                       padding: '3px 10px', 
                       borderRadius: '6px', 
                       background: '#eff6ff', 
-                      color: '#1e40af', 
+                      color: '#0B2348', 
                       fontSize: '0.78rem', 
                       fontWeight: 800, 
                       border: '1px solid #bfdbfe' 
@@ -2712,7 +2712,7 @@ const PlacementManagement = ({ defaultTab = 'Dashboard' }) => {
                     borderRadius: '10px',
                     minWidth: '110px'
                   }}>
-                    <div style={{ fontSize: '1.5rem', fontWeight: 800, color: '#2563eb' }}>
+                    <div style={{ fontSize: '1.5rem', fontWeight: 800, color: '#0B2348' }}>
                       {currentJobApplications.length}
                     </div>
                     <div style={{ fontSize: '0.72rem', color: '#64748b', fontWeight: 700, textTransform: 'uppercase' }}>
@@ -2781,9 +2781,9 @@ const PlacementManagement = ({ defaultTab = 'Dashboard' }) => {
                       style={{
                         padding: '12px 18px',
                         borderRadius: '12px',
-                        border: isSelected ? '2px solid #2563eb' : '1px solid #e2e8f0',
+                        border: isSelected ? '2px solid #0B2348' : '1px solid #e2e8f0',
                         background: isSelected ? '#ffffff' : '#f8fafc',
-                        color: isSelected ? '#1e40af' : '#475569',
+                        color: isSelected ? '#0B2348' : '#475569',
                         cursor: 'pointer',
                         display: 'flex',
                         alignItems: 'center',
@@ -2791,7 +2791,7 @@ const PlacementManagement = ({ defaultTab = 'Dashboard' }) => {
                         minWidth: '240px',
                         flexShrink: 0,
                         whiteSpace: 'nowrap',
-                        boxShadow: isSelected ? '0 4px 12px rgba(37,99,235,0.1)' : 'none',
+                        boxShadow: isSelected ? '0 4px 12px rgba(11, 35, 72,0.1)' : 'none',
                         transition: 'all 0.15s ease',
                         textAlign: 'left'
                       }}
@@ -2800,7 +2800,7 @@ const PlacementManagement = ({ defaultTab = 'Dashboard' }) => {
                         width: '32px', 
                         height: '32px', 
                         borderRadius: '10px',
-                        background: isSelected ? '#2563eb' : '#e2e8f0',
+                        background: isSelected ? '#0B2348' : '#e2e8f0',
                         color: isSelected ? '#ffffff' : '#64748b',
                         display: 'flex', 
                         alignItems: 'center', 
@@ -2815,7 +2815,7 @@ const PlacementManagement = ({ defaultTab = 'Dashboard' }) => {
                           {rnd.name || `Round ${idx + 1}`}
                         </div>
                         <div style={{ fontSize: '0.72rem', color: '#64748b', marginTop: '2px' }}>
-                          {rnd.type || 'Assessment'} • <strong style={{ color: isSelected ? '#2563eb' : '#475569' }}>{candidateCount} Candidates</strong>
+                          {rnd.type || 'Assessment'} • <strong style={{ color: isSelected ? '#0B2348' : '#475569' }}>{candidateCount} Candidates</strong>
                         </div>
                       </div>
                     </button>
@@ -2862,7 +2862,7 @@ const PlacementManagement = ({ defaultTab = 'Dashboard' }) => {
                     }}>
                       <div>
                         <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                          <span style={{ fontSize: '0.72rem', fontWeight: 800, padding: '3px 8px', borderRadius: '6px', background: '#2563eb', color: '#ffffff' }}>
+                          <span style={{ fontSize: '0.72rem', fontWeight: 800, padding: '3px 8px', borderRadius: '6px', background: '#0B2348', color: '#ffffff' }}>
                             Round {selectedRoundIndex + 1} of {currentJobRounds.length}
                           </span>
                           <h3 style={{ margin: 0, fontSize: '1.05rem', fontWeight: 800, color: '#0f172a' }}>
@@ -2878,7 +2878,7 @@ const PlacementManagement = ({ defaultTab = 'Dashboard' }) => {
 
                       {/* 4 Clean Round KPIs */}
                       <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
-                        <span style={{ padding: '5px 12px', borderRadius: '8px', background: '#eff6ff', color: '#1e40af', fontSize: '0.78rem', fontWeight: 700, border: '1px solid #bfdbfe' }}>
+                        <span style={{ padding: '5px 12px', borderRadius: '8px', background: '#eff6ff', color: '#0B2348', fontSize: '0.78rem', fontWeight: 700, border: '1px solid #bfdbfe' }}>
                           Total: <strong>{roundCandidates.length}</strong>
                         </span>
                         <span style={{ padding: '5px 12px', borderRadius: '8px', background: '#ecfdf5', color: '#065f46', fontSize: '0.78rem', fontWeight: 700, border: '1px solid #a7f3d0' }}>
@@ -2967,7 +2967,7 @@ const PlacementManagement = ({ defaultTab = 'Dashboard' }) => {
                             background: '#eff6ff', 
                             border: '1px solid #bfdbfe', 
                             borderRadius: '8px', 
-                            color: '#2563eb', 
+                            color: '#0B2348', 
                             fontSize: '0.8rem', 
                             fontWeight: 700, 
                             cursor: 'pointer' 
@@ -3027,7 +3027,7 @@ const PlacementManagement = ({ defaultTab = 'Dashboard' }) => {
                                       {app.dept || 'General'}
                                     </span>
                                   </td>
-                                  <td style={{ padding: '14px 16px', textAlign: 'center', fontWeight: 800, color: '#2563eb' }}>
+                                  <td style={{ padding: '14px 16px', textAlign: 'center', fontWeight: 800, color: '#0B2348' }}>
                                     {app.cgpa ?? 'N/A'}
                                   </td>
                                   <td style={{ padding: '14px 16px', textAlign: 'center', fontWeight: 700, color: (app.arrears || 0) === 0 ? '#15803d' : '#dc2626' }}>
@@ -3079,7 +3079,7 @@ const PlacementManagement = ({ defaultTab = 'Dashboard' }) => {
                                           currentStatus === 'Qualified' ? '#065f46' : 
                                           currentStatus === 'Selected' ? '#92400e' : 
                                           currentStatus === 'Rejected' ? '#991b1b' : 
-                                          currentStatus === 'Absent' ? '#64748b' : '#1e40af'
+                                          currentStatus === 'Absent' ? '#64748b' : '#0B2348'
                                       }}
                                     >
                                       <option value="Pending">⏳ Pending Evaluation</option>
@@ -3118,7 +3118,7 @@ const PlacementManagement = ({ defaultTab = 'Dashboard' }) => {
                                         alignItems: 'center', 
                                         gap: '6px', 
                                         padding: '9px 18px', 
-                                        background: '#2563eb', 
+                                        background: '#0B2348', 
                                         color: '#ffffff', 
                                         border: 'none', 
                                         borderRadius: '8px', 
@@ -3168,16 +3168,16 @@ const PlacementManagement = ({ defaultTab = 'Dashboard' }) => {
                 <tbody>
                   {interviews.map((int, idx) => (
                     <tr key={int._id || int.interviewId || idx} style={{ borderBottom: '1px solid var(--border-color, #f1f5f9)' }}>
-                      <td style={{ padding: '12px 18px', fontWeight: 800, color: '#2563eb' }}>{int.company}</td>
+                      <td style={{ padding: '12px 18px', fontWeight: 800, color: '#0B2348' }}>{int.company}</td>
                       <td style={{ padding: '12px 18px', fontWeight: 600 }}>{int.role}</td>
                       <td style={{ padding: '12px 18px' }}>
-                        <span style={{ padding: '3px 8px', borderRadius: 4, background: '#eff6ff', color: '#2563eb', fontWeight: 700, fontSize: '0.75rem' }}>
+                        <span style={{ padding: '3px 8px', borderRadius: 4, background: '#eff6ff', color: '#0B2348', fontWeight: 700, fontSize: '0.75rem' }}>
                           {int.round}
                         </span>
                       </td>
                       <td style={{ padding: '12px 18px', textAlign: 'center' }}>{int.date ? new Date(int.date).toLocaleDateString() : 'TBA'} ({int.time || '10:00 AM'})</td>
                       <td style={{ padding: '12px 18px', textAlign: 'center' }}>
-                        <span style={{ padding: '3px 8px', borderRadius: 6, background: int.mode === 'Online' ? '#eff6ff' : '#f1f5f9', color: int.mode === 'Online' ? '#2563eb' : '#475569', fontWeight: 700, fontSize: '0.75rem' }}>
+                        <span style={{ padding: '3px 8px', borderRadius: 6, background: int.mode === 'Online' ? '#eff6ff' : '#f1f5f9', color: int.mode === 'Online' ? '#0B2348' : '#475569', fontWeight: 700, fontSize: '0.75rem' }}>
                           {int.mode || 'Online'} • {int.venue}
                         </span>
                       </td>
@@ -3185,7 +3185,7 @@ const PlacementManagement = ({ defaultTab = 'Dashboard' }) => {
                         <button 
                           type="button" 
                           onClick={() => showToast(`Notification dispatched to candidates for ${int.company} interview!`)}
-                          style={{ padding: '5px 12px', background: '#eff6ff', border: '1px solid #bfdbfe', borderRadius: '6px', color: '#2563eb', fontWeight: 700, fontSize: '0.75rem', cursor: 'pointer' }}
+                          style={{ padding: '5px 12px', background: '#eff6ff', border: '1px solid #bfdbfe', borderRadius: '6px', color: '#0B2348', fontWeight: 700, fontSize: '0.75rem', cursor: 'pointer' }}
                         >
                           Notify Candidates
                         </button>
@@ -3235,7 +3235,7 @@ const PlacementManagement = ({ defaultTab = 'Dashboard' }) => {
               <button 
                 type="button" 
                 onClick={() => setShowTrainingModal(true)} 
-                style={{ display: 'flex', alignItems: 'center', gap: '6px', padding: '8px 16px', background: '#2563eb', color: '#ffffff', border: 'none', borderRadius: '8px', fontSize: '0.85rem', fontWeight: 700, cursor: 'pointer' }}
+                style={{ display: 'flex', alignItems: 'center', gap: '6px', padding: '8px 16px', background: '#0B2348', color: '#ffffff', border: 'none', borderRadius: '8px', fontSize: '0.85rem', fontWeight: 700, cursor: 'pointer' }}
               >
                 <Plus size={16} /> Schedule Training Program
               </button>
@@ -3246,8 +3246,8 @@ const PlacementManagement = ({ defaultTab = 'Dashboard' }) => {
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '14px' }}>
             <div style={{ background: 'var(--bg-card, #ffffff)', padding: '16px 18px', borderRadius: '14px', border: '1px solid var(--border-color, #e2e8f0)', boxShadow: '0 2px 6px rgba(0,0,0,0.02)' }}>
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                <span style={{ fontSize: '0.72rem', fontWeight: 700, color: '#2563eb', textTransform: 'uppercase' }}>Total Modules</span>
-                <div style={{ width: '32px', height: '32px', borderRadius: '8px', background: 'rgba(37,99,235,0.1)', color: '#2563eb', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                <span style={{ fontSize: '0.72rem', fontWeight: 700, color: '#0B2348', textTransform: 'uppercase' }}>Total Modules</span>
+                <div style={{ width: '32px', height: '32px', borderRadius: '8px', background: 'rgba(11, 35, 72,0.1)', color: '#0B2348', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
                   <BookOpen size={16} />
                 </div>
               </div>
@@ -3311,8 +3311,8 @@ const PlacementManagement = ({ defaultTab = 'Dashboard' }) => {
                 style={{
                   padding: '6px 14px',
                   borderRadius: '8px',
-                  border: trainingRoundFilter === f.id ? '1px solid #2563eb' : '1px solid var(--border-color, #cbd5e1)',
-                  background: trainingRoundFilter === f.id ? '#2563eb' : 'var(--bg-primary, #ffffff)',
+                  border: trainingRoundFilter === f.id ? '1px solid #0B2348' : '1px solid var(--border-color, #cbd5e1)',
+                  background: trainingRoundFilter === f.id ? '#0B2348' : 'var(--bg-primary, #ffffff)',
                   color: trainingRoundFilter === f.id ? '#ffffff' : 'var(--text-main, #0f172a)',
                   fontWeight: 700,
                   fontSize: '0.78rem',
@@ -3365,7 +3365,7 @@ const PlacementManagement = ({ defaultTab = 'Dashboard' }) => {
                               String(prog.targetRound || prog.title).toLowerCase().includes('tech') || String(prog.targetRound || prog.title).toLowerCase().includes('round 2') ? '#f5f3ff' :
                               String(prog.targetRound || prog.title).toLowerCase().includes('hr') || String(prog.targetRound || prog.title).toLowerCase().includes('round 3') ? '#fef3c7' : '#f0fdf4',
                             color: 
-                              String(prog.targetRound || prog.title).toLowerCase().includes('aptitude') || String(prog.targetRound || prog.title).toLowerCase().includes('round 1') ? '#1d4ed8' :
+                              String(prog.targetRound || prog.title).toLowerCase().includes('aptitude') || String(prog.targetRound || prog.title).toLowerCase().includes('round 1') ? '#102F5E' :
                               String(prog.targetRound || prog.title).toLowerCase().includes('tech') || String(prog.targetRound || prog.title).toLowerCase().includes('round 2') ? '#6d28d9' :
                               String(prog.targetRound || prog.title).toLowerCase().includes('hr') || String(prog.targetRound || prog.title).toLowerCase().includes('round 3') ? '#b45309' : '#15803d',
                             fontWeight: 800, fontSize: '0.75rem' 
@@ -3377,11 +3377,11 @@ const PlacementManagement = ({ defaultTab = 'Dashboard' }) => {
                             )}
                           </span>
                         </td>
-                        <td style={{ padding: '12px 18px', fontWeight: 600, color: '#2563eb' }}>
+                        <td style={{ padding: '12px 18px', fontWeight: 600, color: '#0B2348' }}>
                           {prog.trainer}
                         </td>
                         <td style={{ padding: '12px 18px' }}>
-                          <span style={{ padding: '3px 8px', borderRadius: '6px', background: '#eff6ff', color: '#2563eb', fontWeight: 700, fontSize: '0.75rem' }}>
+                          <span style={{ padding: '3px 8px', borderRadius: '6px', background: '#eff6ff', color: '#0B2348', fontWeight: 700, fontSize: '0.75rem' }}>
                             {prog.targetDepartment}
                           </span>
                         </td>
@@ -3393,7 +3393,7 @@ const PlacementManagement = ({ defaultTab = 'Dashboard' }) => {
                           <span style={{ 
                             padding: '3px 8px', borderRadius: '6px', 
                             background: prog.mode === 'Online' ? '#e0e7ff' : prog.mode === 'Hybrid' ? '#fef3c7' : '#f1f5f9', 
-                            color: prog.mode === 'Online' ? '#4338ca' : prog.mode === 'Hybrid' ? '#b45309' : '#334155', 
+                            color: prog.mode === 'Online' ? '#102F5E' : prog.mode === 'Hybrid' ? '#b45309' : '#334155', 
                             fontWeight: 700, fontSize: '0.75rem' 
                           }}>
                             {prog.mode} • {prog.venue}
@@ -3403,7 +3403,7 @@ const PlacementManagement = ({ defaultTab = 'Dashboard' }) => {
                           <span style={{ 
                             padding: '3px 8px', borderRadius: '6px', 
                             background: prog.status === 'Completed' ? '#dcfce7' : '#eff6ff', 
-                            color: prog.status === 'Completed' ? '#15803d' : '#2563eb', 
+                            color: prog.status === 'Completed' ? '#15803d' : '#0B2348', 
                             fontWeight: 800, fontSize: '0.75rem' 
                           }}>
                             {prog.status}
@@ -3414,7 +3414,7 @@ const PlacementManagement = ({ defaultTab = 'Dashboard' }) => {
                             <button
                               type="button"
                               onClick={() => setSelectedTrainingForAttendance(prog)}
-                              style={{ padding: '5px 10px', fontSize: '0.75rem', fontWeight: 700, borderRadius: '6px', background: '#2563eb', color: '#ffffff', border: 'none', cursor: 'pointer' }}
+                              style={{ padding: '5px 10px', fontSize: '0.75rem', fontWeight: 700, borderRadius: '6px', background: '#0B2348', color: '#ffffff', border: 'none', cursor: 'pointer' }}
                             >
                               Student Roster
                             </button>
@@ -3495,7 +3495,7 @@ const PlacementManagement = ({ defaultTab = 'Dashboard' }) => {
                     <tr key={sel._id || sel.selectionId || idx} style={{ borderBottom: '1px solid var(--border-color, #f1f5f9)' }}>
                       <td style={{ padding: '12px 18px', fontFamily: 'monospace', fontWeight: 600, color: 'var(--text-muted)' }}>{sel.regNo}</td>
                       <td style={{ padding: '12px 18px', fontWeight: 800, color: 'var(--text-main)' }}>{sel.student}</td>
-                      <td style={{ padding: '12px 18px', fontWeight: 800, color: '#2563eb' }}>{sel.company}</td>
+                      <td style={{ padding: '12px 18px', fontWeight: 800, color: '#0B2348' }}>{sel.company}</td>
                       <td style={{ padding: '12px 18px', fontWeight: 600 }}>{sel.role}</td>
                       <td style={{ padding: '12px 18px', textAlign: 'center' }}>
                         <span style={{ padding: '3px 8px', borderRadius: '6px', background: '#dcfce7', color: '#15803d', fontWeight: 800, fontSize: '0.8rem' }}>
@@ -3943,7 +3943,7 @@ const PlacementManagement = ({ defaultTab = 'Dashboard' }) => {
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '14px' }}>
                 <div>
                   <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-                    <div style={{ width: '38px', height: '38px', borderRadius: '10px', background: 'linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%)', color: '#ffffff', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                    <div style={{ width: '38px', height: '38px', borderRadius: '10px', background: 'linear-gradient(135deg, #0B2348 0%, #102F5E 100%)', color: '#ffffff', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
                       <FileText size={20} />
                     </div>
                     <div>
@@ -4119,9 +4119,9 @@ const PlacementManagement = ({ defaultTab = 'Dashboard' }) => {
                       padding: '10px 16px',
                       borderRadius: '8px 8px 0 0',
                       border: 'none',
-                      borderBottom: isActive ? '3px solid #2563eb' : '3px solid transparent',
+                      borderBottom: isActive ? '3px solid #0B2348' : '3px solid transparent',
                       background: isActive ? '#ffffff' : 'transparent',
-                      color: isActive ? '#2563eb' : '#64748b',
+                      color: isActive ? '#0B2348' : '#64748b',
                       fontWeight: isActive ? 800 : 600,
                       fontSize: '0.84rem',
                       cursor: 'pointer',
@@ -4137,8 +4137,8 @@ const PlacementManagement = ({ defaultTab = 'Dashboard' }) => {
                         fontWeight: 700,
                         padding: '1px 6px',
                         borderRadius: '10px',
-                        background: isActive ? 'rgba(37,99,235,0.12)' : '#e2e8f0',
-                        color: isActive ? '#2563eb' : '#475569'
+                        background: isActive ? 'rgba(11, 35, 72,0.12)' : '#e2e8f0',
+                        color: isActive ? '#0B2348' : '#475569'
                       }}>
                         {sub.count}
                       </span>
@@ -4156,7 +4156,7 @@ const PlacementManagement = ({ defaultTab = 'Dashboard' }) => {
                 <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '14px' }}>
                   
                   <div style={{ background: '#ffffff', padding: '16px 20px', borderRadius: '14px', border: '1px solid #e2e8f0', boxShadow: '0 2px 6px rgba(0,0,0,0.02)' }}>
-                    <span style={{ fontSize: '0.72rem', fontWeight: 800, color: '#2563eb', textTransform: 'uppercase' }}>1. Total Enrolled</span>
+                    <span style={{ fontSize: '0.72rem', fontWeight: 800, color: '#0B2348', textTransform: 'uppercase' }}>1. Total Enrolled</span>
                     <div style={{ fontSize: '1.75rem', fontWeight: 800, color: '#0f172a', marginTop: '4px' }}>{totalStudentsCount}</div>
                     <div style={{ fontSize: '0.75rem', color: '#64748b', marginTop: '2px' }}>Graduating Scholars Batch</div>
                   </div>
@@ -4186,7 +4186,7 @@ const PlacementManagement = ({ defaultTab = 'Dashboard' }) => {
                   </div>
 
                   <div style={{ background: '#ffffff', padding: '16px 20px', borderRadius: '14px', border: '1px solid #e2e8f0', boxShadow: '0 2px 6px rgba(0,0,0,0.02)' }}>
-                    <span style={{ fontSize: '0.72rem', fontWeight: 800, color: '#4338ca', textTransform: 'uppercase' }}>6. Total Job Openings</span>
+                    <span style={{ fontSize: '0.72rem', fontWeight: 800, color: '#102F5E', textTransform: 'uppercase' }}>6. Total Job Openings</span>
                     <div style={{ fontSize: '1.75rem', fontWeight: 800, color: '#3730a3', marginTop: '4px' }}>{totalJobDrivesCount}</div>
                     <div style={{ fontSize: '0.75rem', color: '#64748b', marginTop: '2px' }}>Published Campus Drives</div>
                   </div>
@@ -4198,8 +4198,8 @@ const PlacementManagement = ({ defaultTab = 'Dashboard' }) => {
                   </div>
 
                   <div style={{ background: '#ffffff', padding: '16px 20px', borderRadius: '14px', border: '1px solid #e2e8f0', boxShadow: '0 2px 6px rgba(0,0,0,0.02)' }}>
-                    <span style={{ fontSize: '0.72rem', fontWeight: 800, color: '#2563eb', textTransform: 'uppercase' }}>8. Attending Rounds</span>
-                    <div style={{ fontSize: '1.75rem', fontWeight: 800, color: '#1e40af', marginTop: '4px' }}>{totalAttendingRoundsCount}</div>
+                    <span style={{ fontSize: '0.72rem', fontWeight: 800, color: '#0B2348', textTransform: 'uppercase' }}>8. Attending Rounds</span>
+                    <div style={{ fontSize: '1.75rem', fontWeight: 800, color: '#0B2348', marginTop: '4px' }}>{totalAttendingRoundsCount}</div>
                     <div style={{ fontSize: '0.75rem', color: '#64748b', marginTop: '2px' }}>Active in Interview Rounds</div>
                   </div>
 
@@ -4210,9 +4210,9 @@ const PlacementManagement = ({ defaultTab = 'Dashboard' }) => {
                   </div>
 
                   <div style={{ background: '#eff6ff', padding: '16px 20px', borderRadius: '14px', border: '1.5px solid #bfdbfe', boxShadow: '0 2px 6px rgba(0,0,0,0.02)' }}>
-                    <span style={{ fontSize: '0.72rem', fontWeight: 800, color: '#1e40af', textTransform: 'uppercase' }}>10. Overall Placement %</span>
-                    <div style={{ fontSize: '1.75rem', fontWeight: 800, color: '#1e40af', marginTop: '4px' }}>{overallPlacementRate}%</div>
-                    <div style={{ fontSize: '0.75rem', color: '#1e40af', marginTop: '2px', fontWeight: 700 }}>NIRF Accredited Benchmark</div>
+                    <span style={{ fontSize: '0.72rem', fontWeight: 800, color: '#0B2348', textTransform: 'uppercase' }}>10. Overall Placement %</span>
+                    <div style={{ fontSize: '1.75rem', fontWeight: 800, color: '#0B2348', marginTop: '4px' }}>{overallPlacementRate}%</div>
+                    <div style={{ fontSize: '0.75rem', color: '#0B2348', marginTop: '2px', fontWeight: 700 }}>NIRF Accredited Benchmark</div>
                   </div>
 
                 </div>
@@ -4255,7 +4255,7 @@ const PlacementManagement = ({ defaultTab = 'Dashboard' }) => {
                             <tr key={d.dept} style={{ borderBottom: '1px solid #f1f5f9' }}>
                               <td style={{ padding: '12px 18px', fontWeight: 800, color: '#0f172a' }}>{d.dept}</td>
                               <td style={{ padding: '12px 18px', textAlign: 'center' }}>{d.total}</td>
-                              <td style={{ padding: '12px 18px', textAlign: 'center', fontWeight: 700, color: '#2563eb' }}>{deptApplied}</td>
+                              <td style={{ padding: '12px 18px', textAlign: 'center', fontWeight: 700, color: '#0B2348' }}>{deptApplied}</td>
                               <td style={{ padding: '12px 18px', textAlign: 'center', fontWeight: 800, color: '#059669' }}>{d.placed}</td>
                               <td style={{ padding: '12px 18px', textAlign: 'center' }}>
                                 <span style={{ padding: '3px 8px', borderRadius: '6px', background: '#ecfdf5', color: '#065f46', fontWeight: 800 }}>
@@ -4298,7 +4298,7 @@ const PlacementManagement = ({ defaultTab = 'Dashboard' }) => {
                       const rows = deptWiseRows.map(r => [r.dept, r.student, r.regNo, r.batch, r.company, r.role, r.appDate, r.currentRound, r.totalRounds, r.status, r.offerStatus]);
                       exportCSV(`Department_Wise_Placement_Report_${reportDeptFilter}`, headers, rows);
                     }}
-                    style={{ padding: '6px 14px', background: '#2563eb', color: '#ffffff', border: 'none', borderRadius: '8px', fontSize: '0.8rem', fontWeight: 700, cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '6px' }}
+                    style={{ padding: '6px 14px', background: '#0B2348', color: '#ffffff', border: 'none', borderRadius: '8px', fontSize: '0.8rem', fontWeight: 700, cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '6px' }}
                   >
                     <Download size={14} /> Export Department Sheet (.CSV)
                   </button>
@@ -4324,14 +4324,14 @@ const PlacementManagement = ({ defaultTab = 'Dashboard' }) => {
                       {deptWiseRows.map(row => (
                         <tr key={row.id} style={{ borderBottom: '1px solid #f1f5f9' }}>
                           <td style={{ padding: '12px 16px', fontWeight: 800, color: '#0f172a' }}>
-                            <span style={{ padding: '2px 8px', borderRadius: '6px', background: '#eff6ff', color: '#2563eb', fontSize: '0.74rem' }}>
+                            <span style={{ padding: '2px 8px', borderRadius: '6px', background: '#eff6ff', color: '#0B2348', fontSize: '0.74rem' }}>
                               {row.dept}
                             </span>
                           </td>
                           <td style={{ padding: '12px 16px', fontWeight: 800, color: '#0f172a' }}>{row.student}</td>
                           <td style={{ padding: '12px 16px', fontFamily: 'monospace', fontWeight: 700, color: '#64748b' }}>{row.regNo}</td>
                           <td style={{ padding: '12px 16px', color: '#64748b' }}>{row.batch}</td>
-                          <td style={{ padding: '12px 16px', fontWeight: 700, color: '#2563eb' }}>{row.company}</td>
+                          <td style={{ padding: '12px 16px', fontWeight: 700, color: '#0B2348' }}>{row.company}</td>
                           <td style={{ padding: '12px 16px' }}>{row.role}</td>
                           <td style={{ padding: '12px 16px', textAlign: 'center', color: '#64748b' }}>{row.appDate}</td>
                           <td style={{ padding: '12px 16px', textAlign: 'center' }}>
@@ -4343,7 +4343,7 @@ const PlacementManagement = ({ defaultTab = 'Dashboard' }) => {
                             <span style={{
                               padding: '3px 8px', borderRadius: '6px', fontSize: '0.75rem', fontWeight: 800,
                               background: row.status === 'Selected' ? '#ecfdf5' : row.status === 'Rejected' ? '#fef2f2' : '#eff6ff',
-                              color: row.status === 'Selected' ? '#065f46' : row.status === 'Rejected' ? '#991b1b' : '#1e40af'
+                              color: row.status === 'Selected' ? '#065f46' : row.status === 'Rejected' ? '#991b1b' : '#0B2348'
                             }}>
                               {row.status === 'Selected' ? '🏆 Selected' : row.status === 'Rejected' ? '❌ Rejected' : '⏳ In Progress'}
                             </span>
@@ -4393,7 +4393,7 @@ const PlacementManagement = ({ defaultTab = 'Dashboard' }) => {
                       const rows = companyWiseRows.map(r => [r.company, r.role, r.openings, r.applied, r.shortlisted, r.r1Passed, r.r2Passed, r.r3Passed, r.rejected, r.completedAll, r.finalSelected, r.offersReleased, r.offersAccepted, r.offersDeclinedOrPending]);
                       exportCSV('Company_Wise_Placement_Analytics', headers, rows);
                     }}
-                    style={{ padding: '6px 14px', background: '#2563eb', color: '#ffffff', border: 'none', borderRadius: '8px', fontSize: '0.8rem', fontWeight: 700, cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '6px' }}
+                    style={{ padding: '6px 14px', background: '#0B2348', color: '#ffffff', border: 'none', borderRadius: '8px', fontSize: '0.8rem', fontWeight: 700, cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '6px' }}
                   >
                     <Download size={14} /> Export Company Sheet (.CSV)
                   </button>
@@ -4424,7 +4424,7 @@ const PlacementManagement = ({ defaultTab = 'Dashboard' }) => {
                           <td style={{ padding: '12px 14px', fontWeight: 800, color: '#0f172a' }}>{r.company}</td>
                           <td style={{ padding: '12px 14px', color: '#475569' }}>{r.role}</td>
                           <td style={{ padding: '12px 14px', textAlign: 'center' }}>{r.openings}</td>
-                          <td style={{ padding: '12px 14px', textAlign: 'center', fontWeight: 700, color: '#2563eb' }}>{r.applied}</td>
+                          <td style={{ padding: '12px 14px', textAlign: 'center', fontWeight: 700, color: '#0B2348' }}>{r.applied}</td>
                           <td style={{ padding: '12px 14px', textAlign: 'center' }}>{r.shortlisted}</td>
                           <td style={{ padding: '12px 14px', textAlign: 'center', color: '#059669', fontWeight: 700 }}>{r.r1Passed}</td>
                           <td style={{ padding: '12px 14px', textAlign: 'center', color: '#059669', fontWeight: 700 }}>{r.r2Passed}</td>
@@ -4484,7 +4484,7 @@ const PlacementManagement = ({ defaultTab = 'Dashboard' }) => {
                       const rows = roundWiseData.map(r => [r.roundNum, r.roundName, r.type, r.attended, r.selectedNext, r.rejected, r.awaiting]);
                       exportCSV(`Round_Wise_Report_${activeReportJob?.company || 'Drive'}`, headers, rows);
                     }}
-                    style={{ padding: '6px 14px', background: '#2563eb', color: '#ffffff', border: 'none', borderRadius: '8px', fontSize: '0.8rem', fontWeight: 700, cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '6px' }}
+                    style={{ padding: '6px 14px', background: '#0B2348', color: '#ffffff', border: 'none', borderRadius: '8px', fontSize: '0.8rem', fontWeight: 700, cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '6px' }}
                   >
                     <Download size={14} /> Export Round Summary (.CSV)
                   </button>
@@ -4495,7 +4495,7 @@ const PlacementManagement = ({ defaultTab = 'Dashboard' }) => {
                   {roundWiseData.map(r => (
                     <div key={r.roundNum} style={{ background: '#ffffff', borderRadius: '14px', border: '1px solid #e2e8f0', padding: '18px', display: 'flex', flexDirection: 'column', gap: '12px', boxShadow: '0 2px 6px rgba(0,0,0,0.02)' }}>
                       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                        <span style={{ padding: '3px 8px', borderRadius: '6px', background: '#2563eb', color: '#ffffff', fontSize: '0.74rem', fontWeight: 800 }}>
+                        <span style={{ padding: '3px 8px', borderRadius: '6px', background: '#0B2348', color: '#ffffff', fontSize: '0.74rem', fontWeight: 800 }}>
                           Round {r.roundNum}
                         </span>
                         <span style={{ fontSize: '0.74rem', color: '#64748b', fontWeight: 700 }}>
@@ -4509,7 +4509,7 @@ const PlacementManagement = ({ defaultTab = 'Dashboard' }) => {
 
                       <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '8px', paddingTop: '6px', borderTop: '1px solid #f1f5f9' }}>
                         <div style={{ background: '#f8fafc', padding: '8px', borderRadius: '8px', textAlign: 'center' }}>
-                          <div style={{ fontSize: '1.2rem', fontWeight: 800, color: '#2563eb' }}>{r.attended}</div>
+                          <div style={{ fontSize: '1.2rem', fontWeight: 800, color: '#0B2348' }}>{r.attended}</div>
                           <div style={{ fontSize: '0.7rem', color: '#64748b', fontWeight: 700 }}>Attended</div>
                         </div>
                         <div style={{ background: '#ecfdf5', padding: '8px', borderRadius: '8px', textAlign: 'center' }}>
@@ -4545,9 +4545,9 @@ const PlacementManagement = ({ defaultTab = 'Dashboard' }) => {
                   </div>
 
                   <div style={{ background: '#ffffff', padding: '16px 20px', borderRadius: '14px', border: '1px solid #bfdbfe', boxShadow: '0 2px 6px rgba(0,0,0,0.02)' }}>
-                    <span style={{ fontSize: '0.72rem', fontWeight: 800, color: '#2563eb', textTransform: 'uppercase' }}>Average CTC (Mean)</span>
-                    <div style={{ fontSize: '1.75rem', fontWeight: 800, color: '#1e40af', marginTop: '4px' }}>₹ {avgPackageVal} LPA</div>
-                    <div style={{ fontSize: '0.74rem', color: '#1e40af', marginTop: '2px' }}>Overall Placed Average</div>
+                    <span style={{ fontSize: '0.72rem', fontWeight: 800, color: '#0B2348', textTransform: 'uppercase' }}>Average CTC (Mean)</span>
+                    <div style={{ fontSize: '1.75rem', fontWeight: 800, color: '#0B2348', marginTop: '4px' }}>₹ {avgPackageVal} LPA</div>
+                    <div style={{ fontSize: '0.74rem', color: '#0B2348', marginTop: '2px' }}>Overall Placed Average</div>
                   </div>
 
                   <div style={{ background: '#ffffff', padding: '16px 20px', borderRadius: '14px', border: '1px solid #e2e8f0', boxShadow: '0 2px 6px rgba(0,0,0,0.02)' }}>
@@ -4590,7 +4590,7 @@ const PlacementManagement = ({ defaultTab = 'Dashboard' }) => {
                         const rows = salaryRows.map(r => [r.student, r.regNo, r.dept, r.company, r.role, r.ctcDisplay, r.monthlySalary, r.offerDate, r.status]);
                         exportCSV('Salary_Packages_Report', headers, rows);
                       }}
-                      style={{ padding: '6px 14px', background: '#2563eb', color: '#ffffff', border: 'none', borderRadius: '8px', fontSize: '0.8rem', fontWeight: 700, cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '6px' }}
+                      style={{ padding: '6px 14px', background: '#0B2348', color: '#ffffff', border: 'none', borderRadius: '8px', fontSize: '0.8rem', fontWeight: 700, cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '6px' }}
                     >
                       <Download size={14} /> Export Salary Roll (.CSV)
                     </button>
@@ -4617,11 +4617,11 @@ const PlacementManagement = ({ defaultTab = 'Dashboard' }) => {
                             <td style={{ padding: '12px 18px', fontWeight: 800, color: '#0f172a' }}>{row.student}</td>
                             <td style={{ padding: '12px 18px', fontFamily: 'monospace', fontWeight: 700, color: '#64748b' }}>{row.regNo}</td>
                             <td style={{ padding: '12px 18px', textAlign: 'center' }}>
-                              <span style={{ padding: '2px 8px', borderRadius: '6px', background: '#eff6ff', color: '#2563eb', fontWeight: 700, fontSize: '0.75rem' }}>
+                              <span style={{ padding: '2px 8px', borderRadius: '6px', background: '#eff6ff', color: '#0B2348', fontWeight: 700, fontSize: '0.75rem' }}>
                                 {row.dept}
                               </span>
                             </td>
-                            <td style={{ padding: '12px 18px', fontWeight: 700, color: '#2563eb' }}>{row.company}</td>
+                            <td style={{ padding: '12px 18px', fontWeight: 700, color: '#0B2348' }}>{row.company}</td>
                             <td style={{ padding: '12px 18px' }}>{row.role}</td>
                             <td style={{ padding: '12px 18px', textAlign: 'center' }}>
                               <span style={{ padding: '3px 8px', borderRadius: '6px', background: '#ecfdf5', color: '#065f46', fontWeight: 800 }}>
@@ -4677,7 +4677,7 @@ const PlacementManagement = ({ defaultTab = 'Dashboard' }) => {
                       const rows = offerLetterRows.map(r => [r.student, r.regNo, r.dept, r.company, r.role, r.interviewDate, r.offerReleaseDate, r.letterStatus, r.acceptanceStatus, r.joiningDate]);
                       exportCSV('Offer_Letters_Tracking_Roll', headers, rows);
                     }}
-                    style={{ padding: '6px 14px', background: '#2563eb', color: '#ffffff', border: 'none', borderRadius: '8px', fontSize: '0.8rem', fontWeight: 700, cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '6px' }}
+                    style={{ padding: '6px 14px', background: '#0B2348', color: '#ffffff', border: 'none', borderRadius: '8px', fontSize: '0.8rem', fontWeight: 700, cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '6px' }}
                   >
                     <Download size={14} /> Export Offer Letters (.CSV)
                   </button>
@@ -4709,7 +4709,7 @@ const PlacementManagement = ({ defaultTab = 'Dashboard' }) => {
                               {row.dept}
                             </span>
                           </td>
-                          <td style={{ padding: '12px 18px', fontWeight: 700, color: '#2563eb' }}>{row.company}</td>
+                          <td style={{ padding: '12px 18px', fontWeight: 700, color: '#0B2348' }}>{row.company}</td>
                           <td style={{ padding: '12px 18px' }}>{row.role}</td>
                           <td style={{ padding: '12px 18px', textAlign: 'center', color: '#64748b' }}>{row.interviewDate}</td>
                           <td style={{ padding: '12px 18px', textAlign: 'center', fontWeight: 700, color: '#059669' }}>{row.offerReleaseDate}</td>
@@ -4719,7 +4719,7 @@ const PlacementManagement = ({ defaultTab = 'Dashboard' }) => {
                             </span>
                           </td>
                           <td style={{ padding: '12px 18px', textAlign: 'center' }}>
-                            <span style={{ padding: '3px 8px', borderRadius: '6px', background: '#eff6ff', color: '#1e40af', fontSize: '0.75rem', fontWeight: 800 }}>
+                            <span style={{ padding: '3px 8px', borderRadius: '6px', background: '#eff6ff', color: '#0B2348', fontSize: '0.75rem', fontWeight: 800 }}>
                               {row.acceptanceStatus}
                             </span>
                           </td>
@@ -4755,7 +4755,7 @@ const PlacementManagement = ({ defaultTab = 'Dashboard' }) => {
             
             <div className="erp-modal-header">
               <div className="erp-modal-header-info">
-                <div className="erp-modal-icon-badge" style={{ background: 'rgba(37,99,235,0.1)', color: '#2563eb' }}>
+                <div className="erp-modal-icon-badge" style={{ background: 'rgba(11, 35, 72,0.1)', color: '#0B2348' }}>
                   <Building size={20} />
                 </div>
                 <div>
@@ -4773,7 +4773,7 @@ const PlacementManagement = ({ defaultTab = 'Dashboard' }) => {
                 <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: '10px' }}>
                   <div className="erp-form-group">
                     <label className="erp-form-label">
-                      <Building size={14} color="#2563eb" /> Company Name <span className="req">*</span>
+                      <Building size={14} color="#0B2348" /> Company Name <span className="req">*</span>
                     </label>
                     <div className="erp-input-group">
                       <div className="erp-input-icon-box">
@@ -4792,7 +4792,7 @@ const PlacementManagement = ({ defaultTab = 'Dashboard' }) => {
 
                   <div className="erp-form-group">
                     <label className="erp-form-label">
-                      <Briefcase size={14} color="#2563eb" /> Industry Sector
+                      <Briefcase size={14} color="#0B2348" /> Industry Sector
                     </label>
                     <div className="erp-input-group">
                       <div className="erp-input-icon-box">
@@ -4812,7 +4812,7 @@ const PlacementManagement = ({ defaultTab = 'Dashboard' }) => {
                 <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: '10px' }}>
                   <div className="erp-form-group">
                     <label className="erp-form-label">
-                      <MapPin size={14} color="#2563eb" /> Location (HQ)
+                      <MapPin size={14} color="#0B2348" /> Location (HQ)
                     </label>
                     <div className="erp-input-group">
                       <div className="erp-input-icon-box">
@@ -4830,7 +4830,7 @@ const PlacementManagement = ({ defaultTab = 'Dashboard' }) => {
 
                   <div className="erp-form-group">
                     <label className="erp-form-label">
-                      <Users size={14} color="#2563eb" /> HR Lead Name
+                      <Users size={14} color="#0B2348" /> HR Lead Name
                     </label>
                     <div className="erp-input-group">
                       <div className="erp-input-icon-box">
@@ -4850,7 +4850,7 @@ const PlacementManagement = ({ defaultTab = 'Dashboard' }) => {
                 <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: '10px' }}>
                   <div className="erp-form-group">
                     <label className="erp-form-label">
-                      <Phone size={14} color="#2563eb" /> HR Contact Phone
+                      <Phone size={14} color="#0B2348" /> HR Contact Phone
                     </label>
                     <div className="erp-input-group">
                       <div className="erp-input-icon-box">
@@ -4871,7 +4871,7 @@ const PlacementManagement = ({ defaultTab = 'Dashboard' }) => {
 
                   <div className="erp-form-group">
                     <label className="erp-form-label">
-                      <Mail size={14} color="#2563eb" /> HR Official Email
+                      <Mail size={14} color="#0B2348" /> HR Official Email
                     </label>
                     <div className="erp-input-group">
                       <div className="erp-input-icon-box">
@@ -5582,7 +5582,7 @@ const PlacementManagement = ({ defaultTab = 'Dashboard' }) => {
             
             <div className="erp-modal-header">
               <div className="erp-modal-header-info">
-                <div className="erp-modal-icon-badge" style={{ background: 'rgba(37,99,235,0.1)', color: '#2563eb' }}>
+                <div className="erp-modal-icon-badge" style={{ background: 'rgba(11, 35, 72,0.1)', color: '#0B2348' }}>
                   <FileText size={22} />
                 </div>
                 <div>
@@ -5658,7 +5658,7 @@ const PlacementManagement = ({ defaultTab = 'Dashboard' }) => {
             
             <div className="erp-modal-header" style={{ display: 'flex', flexDirection: 'row', justifyContent: 'space-between', alignItems: 'flex-start', padding: '14px 20px', borderBottom: '1px solid #e2e8f0', background: '#f8fafc', flexWrap: 'nowrap', gap: '12px', flexShrink: 0 }}>
               <div className="erp-modal-header-info" style={{ display: 'flex', alignItems: 'center', gap: '12px', flex: 1, minWidth: 0 }}>
-                <div className="erp-modal-icon-badge" style={{ background: 'rgba(37,99,235,0.1)', color: '#2563eb', flexShrink: 0, width: '40px', height: '40px', borderRadius: '10px', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                <div className="erp-modal-icon-badge" style={{ background: 'rgba(11, 35, 72,0.1)', color: '#0B2348', flexShrink: 0, width: '40px', height: '40px', borderRadius: '10px', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
                   <BookOpen size={20} />
                 </div>
                 <div style={{ minWidth: 0 }}>
@@ -5681,7 +5681,7 @@ const PlacementManagement = ({ defaultTab = 'Dashboard' }) => {
               <div className="erp-modal-body" style={{ flex: '1 1 auto', overflowY: 'auto', padding: '16px 20px', display: 'flex', flexDirection: 'column', gap: '12px', boxSizing: 'border-box' }}>
                 <div className="erp-form-group">
                   <label className="erp-form-label">
-                    <BookOpen size={14} color="#2563eb" /> Module / Program Title <span className="req" style={{ color: '#ef4444' }}>*</span>
+                    <BookOpen size={14} color="#0B2348" /> Module / Program Title <span className="req" style={{ color: '#ef4444' }}>*</span>
                   </label>
                   <div className="erp-input-group">
                     <div className="erp-input-icon-box">
@@ -5701,7 +5701,7 @@ const PlacementManagement = ({ defaultTab = 'Dashboard' }) => {
                 <div className="erp-modal-2col">
                   <div className="erp-form-group">
                     <label className="erp-form-label">
-                      <Users size={14} color="#2563eb" /> Trainer / Training Partner <span className="req" style={{ color: '#ef4444' }}>*</span>
+                      <Users size={14} color="#0B2348" /> Trainer / Training Partner <span className="req" style={{ color: '#ef4444' }}>*</span>
                     </label>
                     <div className="erp-input-group">
                       <div className="erp-input-icon-box">
@@ -5720,7 +5720,7 @@ const PlacementManagement = ({ defaultTab = 'Dashboard' }) => {
 
                   <div className="erp-form-group">
                     <label className="erp-form-label">
-                      <Building size={14} color="#2563eb" /> Target Department
+                      <Building size={14} color="#0B2348" /> Target Department
                     </label>
                     <div className="erp-input-group">
                       <div className="erp-input-icon-box">
@@ -5747,7 +5747,7 @@ const PlacementManagement = ({ defaultTab = 'Dashboard' }) => {
                 <div className="erp-modal-2col">
                   <div className="erp-form-group">
                     <label className="erp-form-label">
-                      <Calendar size={14} color="#2563eb" /> Scheduled Date <span className="req" style={{ color: '#ef4444' }}>*</span>
+                      <Calendar size={14} color="#0B2348" /> Scheduled Date <span className="req" style={{ color: '#ef4444' }}>*</span>
                     </label>
                     <div className="erp-input-group">
                       <div className="erp-input-icon-box">
@@ -5765,7 +5765,7 @@ const PlacementManagement = ({ defaultTab = 'Dashboard' }) => {
 
                   <div className="erp-form-group">
                     <label className="erp-form-label">
-                      <Clock size={14} color="#2563eb" /> Timing / Duration
+                      <Clock size={14} color="#0B2348" /> Timing / Duration
                     </label>
                     <div className="erp-input-group">
                       <div className="erp-input-icon-box">
@@ -5785,7 +5785,7 @@ const PlacementManagement = ({ defaultTab = 'Dashboard' }) => {
                 <div className="erp-modal-2col">
                   <div className="erp-form-group">
                     <label className="erp-form-label">
-                      <Target size={14} color="#2563eb" /> Target Interview Round
+                      <Target size={14} color="#0B2348" /> Target Interview Round
                     </label>
                     <div className="erp-input-group">
                       <div className="erp-input-icon-box">
@@ -5806,7 +5806,7 @@ const PlacementManagement = ({ defaultTab = 'Dashboard' }) => {
 
                   <div className="erp-form-group">
                     <label className="erp-form-label">
-                      <Award size={14} color="#2563eb" /> Delivery Mode
+                      <Award size={14} color="#0B2348" /> Delivery Mode
                     </label>
                     <div className="erp-input-group">
                       <div className="erp-input-icon-box">
@@ -5827,7 +5827,7 @@ const PlacementManagement = ({ defaultTab = 'Dashboard' }) => {
 
                 <div className="erp-form-group">
                   <label className="erp-form-label">
-                    <MapPin size={14} color="#2563eb" /> Venue / Room / Virtual Link
+                    <MapPin size={14} color="#0B2348" /> Venue / Room / Virtual Link
                   </label>
                   <div className="erp-input-group">
                     <div className="erp-input-icon-box">
@@ -5845,7 +5845,7 @@ const PlacementManagement = ({ defaultTab = 'Dashboard' }) => {
 
                 <div className="erp-form-group">
                   <label className="erp-form-label">
-                    <FileText size={14} color="#2563eb" /> Syllabus / Description
+                    <FileText size={14} color="#0B2348" /> Syllabus / Description
                   </label>
                   <div className="erp-input-group" style={{ height: 'auto', padding: '4px 0' }}>
                     <div className="erp-input-icon-box" style={{ alignSelf: 'flex-start', paddingTop: '8px' }}>
@@ -5867,7 +5867,7 @@ const PlacementManagement = ({ defaultTab = 'Dashboard' }) => {
                 <button 
                   type="submit" 
                   className="erp-btn-submit"
-                  style={{ width: '100%', padding: '10px 16px', background: '#2563eb', color: '#ffffff', border: 'none', borderRadius: '8px', fontWeight: 700, fontSize: '0.88rem', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '6px', boxShadow: '0 4px 6px -1px rgba(37, 99, 235, 0.2)' }}
+                  style={{ width: '100%', padding: '10px 16px', background: '#0B2348', color: '#ffffff', border: 'none', borderRadius: '8px', fontWeight: 700, fontSize: '0.88rem', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '6px', boxShadow: '0 4px 6px -1px rgba(11, 35, 72, 0.2)' }}
                 >
                   <CheckCircle size={16} /> Schedule Program
                 </button>
@@ -5893,7 +5893,7 @@ const PlacementManagement = ({ defaultTab = 'Dashboard' }) => {
             
             <div className="erp-modal-header">
               <div className="erp-modal-header-info">
-                <div className="erp-modal-icon-badge" style={{ background: 'rgba(37,99,235,0.1)', color: '#2563eb' }}>
+                <div className="erp-modal-icon-badge" style={{ background: 'rgba(11, 35, 72,0.1)', color: '#0B2348' }}>
                   <Users size={22} />
                 </div>
                 <div>
@@ -5935,7 +5935,7 @@ const PlacementManagement = ({ defaultTab = 'Dashboard' }) => {
                               style={{ 
                                 padding: '4px 10px', borderRadius: 6, fontSize: '0.78rem', fontWeight: 700,
                                 background: status === 'Completed' ? '#d1fae5' : status === 'Absent' ? '#fee2e2' : status === 'Present' ? '#eff6ff' : '#fef3c7',
-                                color: status === 'Completed' ? '#065f46' : status === 'Absent' ? '#991b1b' : status === 'Present' ? '#1e40af' : '#92400e',
+                                color: status === 'Completed' ? '#065f46' : status === 'Absent' ? '#991b1b' : status === 'Present' ? '#0B2348' : '#92400e',
                                 border: '1px solid var(--border-color, #e2e8f0)', outline: 'none', cursor: 'pointer'
                               }}
                             >

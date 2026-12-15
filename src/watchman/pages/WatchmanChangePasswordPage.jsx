@@ -112,7 +112,7 @@ const WatchmanChangePasswordPage = () => {
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'center',
-              color: '#2563eb'
+              color: '#0B2348'
             }}>
               <ShieldCheck size={22} />
             </div>

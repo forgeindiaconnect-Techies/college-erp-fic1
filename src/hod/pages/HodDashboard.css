@@ -3,24 +3,24 @@
 /* Welcome Banner */
 .hod-welcome-banner {
   display: flex; justify-content: space-between; align-items: center;
-  background: #3730A5;
-    box-shadow: 0 10px 25px -5px rgba(99, 102, 241, 0.3);
+  background: linear-gradient(118deg, #0B2348 0%, #102F5E 55%, #102F5E 100%);
+  box-shadow: 0 10px 25px -5px rgba(11, 35, 72, 0.28);
   border: none;
   color: white;
-  border-radius: var(--border-radius-lg); padding: 1rem 1.5rem;
+  border-radius: 16px; padding: 1.2rem 1.5rem;
   position: relative; overflow: hidden;
-  gap: 1rem; align-items: center;
+  gap: 1rem;
 }
 .hod-welcome-banner::before {
   content: ''; position: absolute; top: -60px; right: -60px;
-  width: 200px; height: 200px; background: radial-gradient(circle, rgba(79, 70, 229,0.15), transparent 70%);
+  width: 220px; height: 220px; background: radial-gradient(circle, rgba(255, 198, 41, 0.2), transparent 70%);
   border-radius: 50%;
 }
 .hod-welcome-tag {
   display: inline-flex; align-items: center; gap: 0.4rem;
-  background: rgba(79, 70, 229,0.15); border: 1px solid rgba(79, 70, 229,0.3);
-  color: #a78bfa; padding: 0.3rem 0.75rem; border-radius: 20px;
-  font-size: 0.78rem; font-weight: 600; margin-bottom: 0.4rem;
+  background: rgba(255, 198, 41, 0.16); border: 1px solid rgba(255, 198, 41, 0.38);
+  color: #FFC629; padding: 0.3rem 0.75rem; border-radius: 20px;
+  font-size: 0.78rem; font-weight: 700; margin-bottom: 0.4rem;
 }
 .hod-welcome-text h1 { font-size: 1.7rem; margin-bottom: 0.4rem; }
 .hod-welcome-sub { color: rgba(255,255,255,0.9); font-size: 0.92rem; }
@@ -30,20 +30,20 @@
 
 .hod-btn-primary {
   display: flex; align-items: center; gap: 0.5rem;
-  background: linear-gradient(135deg, #4F46E5, var(--primary)); color: white;
-  padding: 0.65rem 1.3rem; border-radius: 10px; font-weight: 600;
-  font-size: 0.88rem; border: none; cursor: pointer; font-family: inherit;
-  transition: all 0.3s ease; box-shadow: 0 4px 12px rgba(79, 70, 229,0.35);
+  background: linear-gradient(135deg, #FFC83D 0%, #F5B800 100%); color: #09234A;
+  padding: 0.65rem 1.3rem; border-radius: 10px; font-weight: 700;
+  font-size: 0.88rem; border: 1px solid #EAB308; cursor: pointer; font-family: inherit;
+  transition: all 0.3s ease; box-shadow: 0 4px 12px rgba(255, 200, 61, 0.3);
 }
-.hod-btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(79, 70, 229,0.4); }
+.hod-btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(255, 200, 61, 0.42); }
 .hod-btn-ghost {
   display: flex; align-items: center; gap: 0.5rem;
-  background: transparent; color: #4F46E5;
+  background: rgba(255, 255, 255, 0.12); color: #FFFFFF;
   padding: 0.65rem 1.3rem; border-radius: 10px; font-weight: 600;
-  font-size: 0.88rem; border: 1px solid rgba(79, 70, 229,0.35); cursor: pointer; font-family: inherit;
+  font-size: 0.88rem; border: 1px solid rgba(255, 255, 255, 0.28); cursor: pointer; font-family: inherit;
   transition: all 0.3s ease;
 }
-.hod-btn-ghost:hover { background: rgba(79, 70, 229,0.08); }
+.hod-btn-ghost:hover { background: rgba(255, 255, 255, 0.2); }
 
 /* Stat Cards */
 .hod-stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.2rem; }
@@ -62,8 +62,8 @@
   width: 42px; height: 42px; border-radius: 10px; flex-shrink: 0;
   display: flex; align-items: center; justify-content: center;
 }
-/* Forced Deep Indigo aesthetic */
-.hod-stat-icon { background: rgba(55, 48, 165, 0.1); color: #3730A5; }
+/* Royal Blue Icon Accent */
+.hod-stat-icon { background: #DBEAFE; color: #0B2348; border-radius: 50%; }
 
 
 
@@ -120,7 +120,7 @@
 .hod-table-header h3 { font-size: 1rem; font-weight: 600; display: flex; align-items: center; gap: 0.5rem; margin: 0; }
 .hod-link-btn {
   display: flex; align-items: center; gap: 0.3rem;
-  background: transparent; border: none; color: #4F46E5;
+  background: transparent; border: none; color: #0B2348;
   font-size: 0.85rem; font-weight: 600; cursor: pointer; font-family: inherit;
   transition: all 0.3s ease; padding: 0;
 }
@@ -128,13 +128,13 @@
 .hod-table { width: 100%; border-collapse: separate; border-spacing: 0; }
 .hod-table th { text-align: left; padding: 0.7rem 1rem; font-size: 0.75rem; color: var(--text-muted); border-bottom: 1px solid var(--border-color); font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; background: rgba(0,0,0,0.01); }
 .hod-table td { padding: 0.75rem 1rem; font-size: 0.88rem; border-bottom: 1px solid var(--border-color); transition: background 0.15s; }
-.hod-table tr:hover td { background: rgba(79, 70, 229,0.03); }
+.hod-table tr:hover td { background: rgba(11, 35, 72,0.03); }
 .hod-table tr:last-child td { border-bottom: none; }
 
 .hod-name-cell { display: flex; align-items: center; gap: 0.6rem; }
 .hod-mini-avatar { width: 28px; height: 28px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 0.75rem; color: white; flex-shrink: 0; }
 .hod-sem-badge { padding: 0.2rem 0.6rem; border-radius: 6px; border: 1px solid var(--border-color); background: var(--bg-primary); font-size: 0.78rem; color: var(--text-muted); font-weight: 500; }
-.hod-role-badge { padding: 0.2rem 0.6rem; border-radius: 6px; background: rgba(79, 70, 229,0.1); color: #4F46E5; font-size: 0.78rem; font-weight: 600; }
+.hod-role-badge { padding: 0.2rem 0.6rem; border-radius: 6px; background: rgba(11, 35, 72,0.1); color: #0B2348; font-size: 0.78rem; font-weight: 600; }
 .hod-status { padding: 0.2rem 0.6rem; border-radius: 20px; font-size: 0.75rem; font-weight: 600; display: inline-block; }
 .hod-badge-active { background: rgba(16,185,129,0.12); color: #10b981; border: 1px solid rgba(16,185,129,0.2); }
 .hod-badge-warn { background: rgba(245,158,11,0.12); color: #f59e0b; border: 1px solid rgba(245,158,11,0.2); }
@@ -142,7 +142,7 @@
 
 /* Avatar helpers */
 .avatar-xs { width: 28px; height: 28px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 0.75rem; color: white; flex-shrink: 0; }
-.bg-gradient-blue   { background: linear-gradient(135deg,#3b82f6,#2563eb); }
+.bg-gradient-blue   { background: linear-gradient(135deg,#163B75,#0B2348); }
 .bg-gradient-purple { background: linear-gradient(135deg,#a855f7,#7e22ce); }
 .bg-gradient-green  { background: linear-gradient(135deg,#10b981,#059669); }
 .bg-gradient-orange { background: linear-gradient(135deg,#f97316,#ea580c); }

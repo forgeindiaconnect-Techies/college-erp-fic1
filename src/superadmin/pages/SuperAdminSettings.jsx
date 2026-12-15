@@ -102,7 +102,7 @@ const SuperAdminSettings = () => {
             <span>Global Multi-Tenant Engine Config</span>
           </div>
           <h1 className="sa-header-title">
-            <Settings size={28} color="#6366f1" />
+            <Settings size={28} color="#163B75" />
             Platform & Engine Settings
           </h1>
           <p className="sa-header-subtitle">
@@ -149,7 +149,7 @@ const SuperAdminSettings = () => {
                   }}
                   className={`sa-settings-tab ${isActive ? 'active' : ''}`}
                 >
-                  <Icon size={18} className="sa-settings-tab-icon" color={isActive ? '#6366f1' : 'var(--text-muted)'} />
+                  <Icon size={18} className="sa-settings-tab-icon" color={isActive ? '#163B75' : 'var(--text-muted)'} />
                   <div>
                     <div className="sa-settings-tab-title">{tab.label}</div>
                     <div className="sa-settings-tab-desc">{tab.desc}</div>
@@ -313,7 +313,7 @@ const SuperAdminSettings = () => {
                 </div>
 
                 <div style={{ background: 'var(--bg-primary)', padding: '14px', borderRadius: '10px', border: '1px solid var(--border-color)' }}>
-                  <label style={{ fontSize: '0.85rem', fontWeight: 700, color: '#3b82f6' }}>Premium Standard (₹/mo)</label>
+                  <label style={{ fontSize: '0.85rem', fontWeight: 700, color: '#163B75' }}>Premium Standard (₹/mo)</label>
                   <input 
                     type="number"
                     name="premiumPrice"
@@ -324,7 +324,7 @@ const SuperAdminSettings = () => {
                 </div>
 
                 <div style={{ background: 'var(--bg-primary)', padding: '14px', borderRadius: '10px', border: '1px solid var(--border-color)' }}>
-                  <label style={{ fontSize: '0.85rem', fontWeight: 700, color: '#6366f1' }}>Enterprise Elite (₹/mo)</label>
+                  <label style={{ fontSize: '0.85rem', fontWeight: 700, color: '#163B75' }}>Enterprise Elite (₹/mo)</label>
                   <input 
                     type="number"
                     name="elitePrice"

@@ -3,47 +3,47 @@
 /* Welcome Banner */
 .staff-welcome-banner {
   display: flex; justify-content: space-between; align-items: center;
-  background: #3730A5;
-    box-shadow: 0 10px 25px -5px rgba(99, 102, 241, 0.3);
+  background: linear-gradient(118deg, #0B2348 0%, #102F5E 55%, #102F5E 100%);
+  box-shadow: 0 10px 25px -5px rgba(11, 35, 72, 0.28);
   color: white;
   border: none;
-  border-radius: var(--border-radius-lg); padding: 1.25rem 1.5rem;
+  border-radius: 16px; padding: 1.25rem 1.5rem;
   position: relative; overflow: hidden;
   gap: 1.5rem; flex-wrap: wrap;
 }
 .staff-welcome-banner::before {
   content: ''; position: absolute; top: -60px; right: -60px;
-  width: 200px; height: 200px; background: radial-gradient(circle, rgba(59, 130, 246, 0.15), transparent 70%);
+  width: 220px; height: 220px; background: radial-gradient(circle, rgba(255, 198, 41, 0.2), transparent 70%);
   border-radius: 50%;
 }
 .staff-welcome-tag {
   display: inline-flex; align-items: center; gap: 0.4rem;
-  background: rgba(59, 130, 246, 0.15); border: 1px solid rgba(59, 130, 246, 0.3);
-  color: #93c5fd; padding: 0.3rem 0.75rem; border-radius: 20px;
-  font-size: 0.78rem; font-weight: 600; margin-bottom: 0.75rem;
+  background: rgba(255, 198, 41, 0.16); border: 1px solid rgba(255, 198, 41, 0.38);
+  color: #FFC629; padding: 0.3rem 0.75rem; border-radius: 20px;
+  font-size: 0.78rem; font-weight: 700; margin-bottom: 0.75rem;
 }
 .staff-welcome-text h1 { font-size: 1.7rem; margin-bottom: 0.4rem; margin-top: 0; }
 .staff-welcome-sub { color: rgba(255,255,255,0.9); font-size: 0.92rem; margin: 0; }
 .staff-welcome-sub strong { color: white; }
-.gradient-text-blue { background: linear-gradient(135deg, #3b82f6, #60a5fa); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+.gradient-text-blue { background: linear-gradient(135deg, #163B75, #60a5fa); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
 .staff-welcome-actions { display: flex; gap: 0.75rem; flex-wrap: wrap; }
 
 .staff-btn-primary {
   display: flex; align-items: center; gap: 0.5rem;
-  background: linear-gradient(135deg, #3b82f6, var(--primary)); color: white;
-  padding: 0.65rem 1.3rem; border-radius: 10px; font-weight: 600;
-  font-size: 0.88rem; border: none; cursor: pointer; font-family: inherit;
-  transition: all 0.3s ease; box-shadow: 0 4px 12px rgba(59, 130, 246, 0.35);
+  background: linear-gradient(135deg, #FFC83D 0%, #F5B800 100%); color: #09234A;
+  padding: 0.65rem 1.3rem; border-radius: 10px; font-weight: 700;
+  font-size: 0.88rem; border: 1px solid #EAB308; cursor: pointer; font-family: inherit;
+  transition: all 0.3s ease; box-shadow: 0 4px 12px rgba(255, 200, 61, 0.3);
 }
-.staff-btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(59, 130, 246, 0.45); }
+.staff-btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(255, 200, 61, 0.42); }
 .staff-btn-ghost {
   display: flex; align-items: center; gap: 0.5rem;
-  background: transparent; color: #3b82f6;
+  background: rgba(255, 255, 255, 0.12); color: #FFFFFF;
   padding: 0.65rem 1.3rem; border-radius: 10px; font-weight: 600;
-  font-size: 0.88rem; border: 1px solid rgba(59, 130, 246, 0.35); cursor: pointer; font-family: inherit;
+  font-size: 0.88rem; border: 1px solid rgba(255, 255, 255, 0.28); cursor: pointer; font-family: inherit;
   transition: all 0.3s ease;
 }
-.staff-btn-ghost:hover { background: rgba(59, 130, 246, 0.08); }
+.staff-btn-ghost:hover { background: rgba(255, 255, 255, 0.2); }
 
 /* Stats grid */
 .staff-stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.2rem; }
@@ -61,8 +61,8 @@
   width: 42px; height: 42px; border-radius: 10px; flex-shrink: 0;
   display: flex; align-items: center; justify-content: center;
 }
-/* Forced Deep Indigo aesthetic */
-.staff-stat-icon { background: rgba(55, 48, 165, 0.1); color: #3730A5; }
+/* Royal Blue Icon Accent */
+.staff-stat-icon { background: #DBEAFE; color: #0B2348; border-radius: 50%; }
 
 
 
@@ -92,7 +92,7 @@
 .staff-card-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; }
 .staff-card-header h3 { font-size: 1rem; font-weight: 600; margin: 0; display: flex; align-items: center; gap: 0.5rem; }
 
-.badge-blue { background: rgba(59, 130, 246, 0.1); color: #3b82f6; font-size: 0.75rem; font-weight: 600; padding: 0.2rem 0.6rem; border-radius: 20px; }
+.badge-blue { background: rgba(16, 47, 94, 0.1); color: #163B75; font-size: 0.75rem; font-weight: 600; padding: 0.2rem 0.6rem; border-radius: 20px; }
 .badge-green { background: rgba(16, 185, 129, 0.1); color: #10b981; font-size: 0.75rem; font-weight: 600; padding: 0.2rem 0.6rem; border-radius: 20px; }
 
 .staff-list { display: flex; flex-direction: column; gap: 0.75rem; }
@@ -104,7 +104,7 @@
   width: 32px; height: 32px; border-radius: 50%;
   display: flex; align-items: center; justify-content: center;
 }
-.item-icon-circle.blue { background: rgba(59, 130, 246, 0.1); color: #3b82f6; }
+.item-icon-circle.blue { background: rgba(16, 47, 94, 0.1); color: #163B75; }
 .item-icon-circle.green { background: rgba(16, 185, 129, 0.1); color: #10b981; }
 
 .item-info { flex: 1; }
@@ -145,8 +145,8 @@
   padding: 1rem; background: var(--bg-primary); border: 1px solid var(--border-color); border-radius: 12px;
   cursor: pointer; transition: all 0.3s ease; color: var(--text-main);
 }
-.action-btn:hover { border-color: #3b82f6; background: rgba(59, 130, 246, 0.05); transform: translateY(-2px); }
-.action-btn svg { color: #3b82f6; }
+.action-btn:hover { border-color: #163B75; background: rgba(16, 47, 94, 0.05); transform: translateY(-2px); }
+.action-btn svg { color: #163B75; }
 .action-btn span { font-size: 0.8rem; font-weight: 600; }
 
 /* Modal overlay & styles */
@@ -183,7 +183,7 @@
   background: var(--bg-primary); border: 1px solid var(--border-color); border-radius: 8px;
   padding: 0.6rem 0.8rem; font-size: 0.9rem; color: var(--text-main); outline: none; font-family: inherit;
 }
-.form-group input:focus, .form-group select:focus, .form-group textarea:focus { border-color: #3b82f6; }
+.form-group input:focus, .form-group select:focus, .form-group textarea:focus { border-color: #163B75; }
 
 .modal-actions { display: flex; justify-content: flex-end; gap: 0.75rem; margin-top: 1rem; }
 .btn-ghost {

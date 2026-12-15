@@ -131,8 +131,8 @@ const StaffPayroll = () => {
 
   if (loading) {
     return (
-      <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', minHeight: '60vh', color: '#2563eb', fontFamily: 'Inter, sans-serif' }}>
-        <div style={{ width: '32px', height: '32px', border: '3px solid #e0e7ff', borderTopColor: '#2563eb', borderRadius: '50%', animation: 'spin 0.8s linear infinite', marginBottom: '0.75rem' }}></div>
+      <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', minHeight: '60vh', color: '#0B2348', fontFamily: 'Inter, sans-serif' }}>
+        <div style={{ width: '32px', height: '32px', border: '3px solid #e0e7ff', borderTopColor: '#0B2348', borderRadius: '50%', animation: 'spin 0.8s linear infinite', marginBottom: '0.75rem' }}></div>
         <p style={{ fontWeight: 600, fontSize: '0.88rem', color: '#475569' }}>Loading faculty payroll statement...</p>
       </div>
     );
@@ -200,7 +200,7 @@ const StaffPayroll = () => {
           </button>
           <button 
             onClick={handlePrint}
-            style={{ display: 'inline-flex', alignItems: 'center', gap: '0.4rem', padding: '0.5rem 1rem', borderRadius: '6px', border: '1px solid #1d4ed8', background: '#2563eb', color: '#ffffff', fontSize: '0.82rem', fontWeight: 700, cursor: 'pointer', boxShadow: '0 1px 2px rgba(37,99,235,0.2)' }}
+            style={{ display: 'inline-flex', alignItems: 'center', gap: '0.4rem', padding: '0.5rem 1rem', borderRadius: '6px', border: '1px solid #102F5E', background: '#0B2348', color: '#ffffff', fontSize: '0.82rem', fontWeight: 700, cursor: 'pointer', boxShadow: '0 1px 2px rgba(11, 35, 72,0.2)' }}
           >
             <Printer size={15} />
             Print / Download Payslip
@@ -219,7 +219,7 @@ const StaffPayroll = () => {
         <div style={{ background: '#ffffff', border: '1px solid #e2e8f0', borderRadius: '8px', padding: '0.85rem 1rem' }}>
           <div style={{ fontSize: '0.72rem', fontWeight: 700, color: '#64748b', textTransform: 'uppercase' }}>Gross Earnings</div>
           <div style={{ fontSize: '1.3rem', fontWeight: 800, color: '#0f172a', marginTop: '0.2rem' }}>₹{Number(totalEarnings).toLocaleString('en-IN')}</div>
-          <div style={{ fontSize: '0.72rem', color: '#2563eb', fontWeight: 600, marginTop: '0.15rem' }}>Basic + Academic Allowances</div>
+          <div style={{ fontSize: '0.72rem', color: '#0B2348', fontWeight: 600, marginTop: '0.15rem' }}>Basic + Academic Allowances</div>
         </div>
 
         <div style={{ background: '#ffffff', border: '1px solid #e2e8f0', borderRadius: '8px', padding: '0.85rem 1rem' }}>
@@ -252,7 +252,7 @@ const StaffPayroll = () => {
               >
                 <div className="erp-history-top">
                   <span className="erp-history-month">
-                    <Calendar size={13} color="#2563eb" />
+                    <Calendar size={13} color="#0B2348" />
                     {record.billingMonth}
                   </span>
                   <span className={`erp-chip ${record.status === 'Disbursed' ? 'success' : 'warning'}`}>

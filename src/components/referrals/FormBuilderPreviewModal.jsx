@@ -397,7 +397,7 @@ export default function FormBuilderPreviewModal({
                   <div className="cc-review-card">
                     <div className="cc-review-header">
                       <div className="cc-review-title">
-                        <User size={15} style={{ color: '#2563eb' }} />
+                        <User size={15} style={{ color: '#0B2348' }} />
                         <span>Step 1: Applicant Information</span>
                       </div>
                       <button type="button" className="cc-edit-btn" onClick={() => setCurrentStep(1)}>
@@ -474,7 +474,7 @@ export default function FormBuilderPreviewModal({
                     <ArrowRight size={15} />
                   </button>
                 ) : (
-                  <button type="button" className="cc-btn-pri" style={{ background: '#059669', borderColor: '#059669' }} onClick={handleTestSubmit}>
+                  <button type="button" className="cc-btn-pri" onClick={handleTestSubmit}>
                     <Sparkles size={16} />
                     <span>Test Submit Referral</span>
                   </button>

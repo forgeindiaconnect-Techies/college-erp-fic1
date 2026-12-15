@@ -16,7 +16,7 @@ import './TimetableManagement.css';
 const DAYS = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
 
 const SUBJECT_COLORS = [
-  { bg: 'rgba(59, 130, 246, 0.08)', border: '#bfdbfe', text: '#1e40af', badge: '#2563eb' },
+  { bg: 'rgba(16, 47, 94, 0.08)', border: '#bfdbfe', text: '#0B2348', badge: '#0B2348' },
   { bg: 'rgba(16, 185, 129, 0.08)', border: '#a7f3d0', text: '#065f46', badge: '#059669' },
   { bg: 'rgba(139, 92, 246, 0.08)', border: '#ddd6fe', text: '#5b21b6', badge: '#7c3aed' },
   { bg: 'rgba(245, 158, 11, 0.08)', border: '#fef08a', text: '#92400e', badge: '#d97706' },
@@ -353,7 +353,7 @@ export default function TimetableManagement() {
           style={{
             padding: '0.65rem 1.25rem',
             borderRadius: '10px',
-            background: '#2563eb',
+            background: '#0B2348',
             color: '#ffffff',
             fontWeight: 700,
             border: 'none',
@@ -361,7 +361,7 @@ export default function TimetableManagement() {
             display: 'flex',
             alignItems: 'center',
             gap: '0.5rem',
-            boxShadow: '0 4px 12px rgba(37,99,235,0.25)'
+            boxShadow: '0 4px 12px rgba(11, 35, 72,0.25)'
           }}
         >
           <Plus size={18} /> Add Class Slot
@@ -769,7 +769,7 @@ export default function TimetableManagement() {
               <div>
                 <label style={{ display: 'block', fontSize: '0.75rem', fontWeight: 700, color: '#475569', marginBottom: '0.25rem' }}>Faculty Name</label>
                 <div style={{ width: '100%', padding: '0.55rem', fontSize: '0.85rem', background: '#f8fafc', border: '1px solid #cbd5e1', borderRadius: '8px', color: '#334155', fontWeight: 600, display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-                  <Users size={16} color="#2563eb" />
+                  <Users size={16} color="#0B2348" />
                   <span>{autoFaculty || 'Auto-filled upon subject selection'}</span>
                 </div>
               </div>
@@ -797,7 +797,7 @@ export default function TimetableManagement() {
                 <button 
                   type="submit" 
                   disabled={saving || !autoFaculty}
-                  style={{ width: '50%', padding: '0.65rem', border: 'none', borderRadius: '8px', fontSize: '0.85rem', fontWeight: 700, background: '#2563eb', color: '#ffffff', cursor: (saving || !autoFaculty) ? 'not-allowed' : 'pointer', opacity: (saving || !autoFaculty) ? 0.6 : 1 }}
+                  style={{ width: '50%', padding: '0.65rem', border: 'none', borderRadius: '8px', fontSize: '0.85rem', fontWeight: 700, background: '#0B2348', color: '#ffffff', cursor: (saving || !autoFaculty) ? 'not-allowed' : 'pointer', opacity: (saving || !autoFaculty) ? 0.6 : 1 }}
                 >
                   {saving ? 'Saving...' : 'Save Class Slot'}
                 </button>

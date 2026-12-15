@@ -10,7 +10,7 @@
 .timetable-legend { display: flex; gap: 1.25rem; }
 .legend-item { display: flex; align-items: center; gap: 0.4rem; font-size: 0.8rem; font-weight: 500; color: var(--text-muted); }
 .legend-dot { width: 8px; height: 8px; border-radius: 50%; }
-.legend-dot.active { background: #3b82f6; }
+.legend-dot.active { background: #163B75; }
 .legend-dot.empty { background: rgba(0,0,0,0.03); border: 1px dashed var(--border-color); }
 
 .timetable-grid-scroll { width: 100%; overflow-x: auto; border-radius: 12px; border: 1px solid var(--border-color); }
@@ -48,15 +48,15 @@
 }
 
 .timetable-slot.active {
-  background: rgba(59, 130, 246, 0.08); border: 1px solid rgba(59, 130, 246, 0.25);
-  box-shadow: 0 2px 8px rgba(59, 130, 246, 0.05);
+  background: rgba(16, 47, 94, 0.08); border: 1px solid rgba(16, 47, 94, 0.25);
+  box-shadow: 0 2px 8px rgba(16, 47, 94, 0.05);
 }
 .timetable-slot.active:hover {
-  background: rgba(59, 130, 246, 0.12); border-color: #3b82f6;
-  transform: translateY(-1px); box-shadow: 0 4px 12px rgba(59, 130, 246, 0.1);
+  background: rgba(16, 47, 94, 0.12); border-color: #163B75;
+  transform: translateY(-1px); box-shadow: 0 4px 12px rgba(16, 47, 94, 0.1);
 }
 
-.slot-subject { font-size: 0.82rem; font-weight: 700; color: #2563eb; margin: 0; text-align: center; }
+.slot-subject { font-size: 0.82rem; font-weight: 700; color: var(--text-main); margin: 0; text-align: center; }
 .slot-class { font-size: 0.72rem; font-weight: 600; color: var(--text-muted); margin: 0; text-align: center; }
 .slot-classroom {
   font-size: 0.7rem; color: var(--text-muted); margin: 0; text-align: center;

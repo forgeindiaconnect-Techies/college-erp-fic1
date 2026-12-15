@@ -338,9 +338,9 @@ export default function PrincipalCommunicationCenter() {
     switch (priority) {
       case 'Emergency': return { bg: 'rgba(239, 68, 68, 0.1)', color: '#ef4444' };
       case 'High': return { bg: 'rgba(245, 158, 11, 0.1)', color: '#f59e0b' };
-      case 'Medium': return { bg: 'rgba(59, 130, 246, 0.1)', color: '#3b82f6' };
+      case 'Medium': return { bg: 'rgba(16, 47, 94, 0.1)', color: '#163B75' };
       case 'Low': return { bg: 'rgba(107, 114, 128, 0.1)', color: '#6b7280' };
-      default: return { bg: 'rgba(59, 130, 246, 0.1)', color: '#3b82f6' };
+      default: return { bg: 'rgba(16, 47, 94, 0.1)', color: '#163B75' };
     }
   };
 
@@ -348,7 +348,7 @@ export default function PrincipalCommunicationCenter() {
     switch (status) {
       case 'Sent': return { bg: 'rgba(16, 185, 129, 0.1)', color: '#10b981' };
       case 'Delivering': return { bg: 'rgba(6, 182, 212, 0.1)', color: '#06b6d4', class: 'animate-pulse' };
-      case 'Scheduled': return { bg: 'rgba(99, 102, 241, 0.1)', color: '#6366F1' };
+      case 'Scheduled': return { bg: 'rgba(11, 35, 72, 0.1)', color: '#163B75' };
       case 'Draft': return { bg: 'rgba(107, 114, 128, 0.1)', color: '#6b7280' };
       default: return { bg: 'rgba(16, 185, 129, 0.1)', color: '#10b981' };
     }
@@ -365,9 +365,9 @@ export default function PrincipalCommunicationCenter() {
           right: '20px',
           padding: '1rem 1.5rem',
           borderRadius: '12px',
-          background: toast.type === 'success' ? 'rgba(16, 185, 129, 0.15)' : toast.type === 'warning' ? 'rgba(239, 68, 68, 0.15)' : 'rgba(59, 130, 246, 0.15)',
-          color: toast.type === 'success' ? '#10b981' : toast.type === 'warning' ? '#ef4444' : '#3b82f6',
-          border: `1.5px solid ${toast.type === 'success' ? '#10b981' : toast.type === 'warning' ? '#ef4444' : '#3b82f6'}`,
+          background: toast.type === 'success' ? 'rgba(16, 185, 129, 0.15)' : toast.type === 'warning' ? 'rgba(239, 68, 68, 0.15)' : 'rgba(16, 47, 94, 0.15)',
+          color: toast.type === 'success' ? '#10b981' : toast.type === 'warning' ? '#ef4444' : '#163B75',
+          border: `1.5px solid ${toast.type === 'success' ? '#10b981' : toast.type === 'warning' ? '#ef4444' : '#163B75'}`,
           backdropFilter: 'blur(10px)',
           boxShadow: '0 10px 25px rgba(0,0,0,0.1)',
           zIndex: 1200,
@@ -385,7 +385,7 @@ export default function PrincipalCommunicationCenter() {
       <div className="flex justify-between items-center mb-6 flex-wrap gap-4 animate-fade-in">
         <div>
           <h1 className="text-2xl font-bold" style={{ color: 'var(--text-main)', display: 'flex', alignItems: 'center', gap: '0.6rem' }}>
-            <Megaphone style={{ color: '#3730A5' }} size={28} /> Communication & Announcements Center
+            <Megaphone style={{ color: '#102F5E' }} size={28} /> Communication & Announcements Center
           </h1>
           <p style={{ color: 'var(--text-muted)', fontSize: '0.9rem', marginTop: '0.2rem' }}>
             Broadcasting circulars, critical SMS alerts, event schedules, and syllabus revisions across institutional divisions.
@@ -393,8 +393,8 @@ export default function PrincipalCommunicationCenter() {
         </div>
 
         {/* Security / Permissions bound badge */}
-        <div className="glass-card" style={{ padding: '0.5rem 1rem', display: 'flex', alignItems: 'center', gap: '0.5rem', borderRadius: '10px', borderLeft: '3px solid #3730A5' }}>
-          <CheckCircle size={18} style={{ color: '#3730A5' }} />
+        <div className="glass-card" style={{ padding: '0.5rem 1rem', display: 'flex', alignItems: 'center', gap: '0.5rem', borderRadius: '10px', borderLeft: '3px solid #102F5E' }}>
+          <CheckCircle size={18} style={{ color: '#102F5E' }} />
           <div>
             <span style={{ fontSize: '0.7rem', display: 'block', color: 'var(--text-muted)', fontWeight: 600, textTransform: 'uppercase' }}>Scope Rights</span>
             <strong style={{ fontSize: '0.8rem', color: 'var(--text-main)' }}>College Broadcaster Clearance</strong>
@@ -420,9 +420,9 @@ export default function PrincipalCommunicationCenter() {
         <button 
           onClick={() => setIsScheduleOpen(true)}
           className="glass-card flex justify-center items-center gap-2 p-4 cursor-pointer hover-scale"
-          style={{ borderLeft: '4px solid #6366F1', background: 'var(--bg-secondary)', border: '1px solid var(--border-color)', borderLeft: '4px solid #6366F1', borderRadius: '12px', transition: 'all 0.3s ease' }}
+          style={{ borderLeft: '4px solid #163B75', background: 'var(--bg-secondary)', border: '1px solid var(--border-color)', borderLeft: '4px solid #163B75', borderRadius: '12px', transition: 'all 0.3s ease' }}
         >
-          <Clock className="text-[#6366F1]" size={20} />
+          <Clock className="text-[#163B75]" size={20} />
           <div style={{ textAlign: 'left' }}>
             <strong style={{ display: 'block', fontSize: '0.88rem', color: 'var(--text-main)' }}>Schedule Notification</strong>
             <span style={{ fontSize: '0.72rem', color: 'var(--text-muted)' }}>Set future calendar dates</span>
@@ -459,7 +459,7 @@ export default function PrincipalCommunicationCenter() {
       <div className="stats-grid mb-6 animate-fade-in" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '1rem' }}>
         
         <div className="stat-card">
-          <div className="stat-icon-wrapper text-white" style={{ background: 'linear-gradient(135deg, var(--primary), #3b82f6)' }}><Megaphone size={18} /></div>
+          <div className="stat-icon-wrapper text-white" style={{ background: 'linear-gradient(135deg, var(--primary), #163B75)' }}><Megaphone size={18} /></div>
           <div className="stat-details">
             <h3>Total Announcements</h3>
             <p className="stat-value">{totalAnnouncements}</p>
@@ -499,7 +499,7 @@ export default function PrincipalCommunicationCenter() {
           <div className="stat-details">
             <h3>Unread / Scheduled</h3>
             <p className="stat-value">{unreadCount}</p>
-            <span style={{ fontSize: '0.72rem', color: '#6366F1', fontWeight: 600 }}>Active delivering pipeline</span>
+            <span style={{ fontSize: '0.72rem', color: '#163B75', fontWeight: 600 }}>Active delivering pipeline</span>
           </div>
         </div>
 
@@ -601,7 +601,7 @@ export default function PrincipalCommunicationCenter() {
                           <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
                             {log.category === 'Emergency Alerts' ? <AlertTriangle size={15} style={{ color: '#ef4444' }} /> :
                              log.category === 'Circulars' ? <FileText size={15} style={{ color: '#10b981' }} /> :
-                             log.category === 'Meeting Notifications' ? <Users size={15} style={{ color: '#3b82f6' }} /> :
+                             log.category === 'Meeting Notifications' ? <Users size={15} style={{ color: '#163B75' }} /> :
                              <Megaphone size={15} />}
                             <div>
                               <strong style={{ color: 'var(--text-main)', fontSize: '0.88rem' }}>{log.title}</strong>
@@ -683,13 +683,13 @@ export default function PrincipalCommunicationCenter() {
             ) : (
               <div style={{ display: 'flex', flexDirection: 'column', gap: '0.65rem' }}>
                 {logs.filter(l => l.status === 'Scheduled').map(s => (
-                  <div key={s.id} style={{ background: 'var(--bg-secondary)', padding: '0.65rem', borderRadius: '8px', borderLeft: '3px solid #6366F1' }}>
+                  <div key={s.id} style={{ background: 'var(--bg-secondary)', padding: '0.65rem', borderRadius: '8px', borderLeft: '3px solid #163B75' }}>
                     <h4 style={{ fontSize: '0.8rem', fontWeight: 700, color: 'var(--text-main)', margin: '0 0 0.2rem 0', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
                       {s.title.replace('[Scheduled] ', '')}
                     </h4>
                     <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.68rem', color: 'var(--text-muted)' }}>
                       <span>Audience: <strong>{s.audience}</strong></span>
-                      <span style={{ color: '#6366F1', fontWeight: 600 }}>On: {s.date}</span>
+                      <span style={{ color: '#163B75', fontWeight: 600 }}>On: {s.date}</span>
                     </div>
                   </div>
                 ))}
@@ -834,7 +834,7 @@ export default function PrincipalCommunicationCenter() {
                         const next = e.target.checked ? [...announcementForm.channels, 'Email'] : announcementForm.channels.filter(c => c !== 'Email');
                         setAnnouncementForm({ ...announcementForm, channels: next });
                       }}
-                    /> <Mail size={13} style={{ color: '#3b82f6' }} /> Email
+                    /> <Mail size={13} style={{ color: '#163B75' }} /> Email
                   </label>
                   <label style={{ display: 'flex', alignItems: 'center', gap: '5px', fontSize: '0.8rem', color: 'var(--text-main)', fontWeight: 600, cursor: 'pointer' }}>
                     <input 
@@ -854,7 +854,7 @@ export default function PrincipalCommunicationCenter() {
                         const next = e.target.checked ? [...announcementForm.channels, 'Push'] : announcementForm.channels.filter(c => c !== 'Push');
                         setAnnouncementForm({ ...announcementForm, channels: next });
                       }}
-                    /> <Bell size={13} style={{ color: '#6366F1' }} /> Push Notice
+                    /> <Bell size={13} style={{ color: '#163B75' }} /> Push Notice
                   </label>
                 </div>
               </div>
@@ -884,7 +884,7 @@ export default function PrincipalCommunicationCenter() {
 
               <div className="modal-actions" style={{ marginTop: '1.25rem' }}>
                 <button type="button" className="btn-ghost" onClick={() => setIsCreateOpen(false)}>Cancel</button>
-                <button type="submit" className="btn-primary" style={{ background: 'linear-gradient(135deg, var(--primary), #3b82f6)' }}>
+                <button type="submit" className="btn-primary" style={{ background: 'linear-gradient(135deg, var(--primary), #163B75)' }}>
                   {editTarget ? 'Publish Updates' : 'Broadcast Announcement'}
                 </button>
               </div>
@@ -972,7 +972,7 @@ export default function PrincipalCommunicationCenter() {
 
               <div className="modal-actions" style={{ marginTop: '1.5rem' }}>
                 <button type="button" className="btn-ghost" onClick={() => setIsScheduleOpen(false)}>Cancel</button>
-                <button type="submit" className="btn-primary" style={{ background: '#6366F1' }}>Save & Schedule Notice</button>
+                <button type="submit" className="btn-primary" style={{ background: '#163B75' }}>Save & Schedule Notice</button>
               </div>
 
             </form>
@@ -1157,7 +1157,7 @@ export default function PrincipalCommunicationCenter() {
           <div className="modal-card glass-card animate-fade-in" onClick={e => e.stopPropagation()} style={{ maxWidth: '640px', background: 'var(--bg-secondary)', border: '1px solid var(--border-color)' }}>
             <div className="modal-header">
               <div>
-                <span style={{ backgroundColor: 'rgba(79, 70, 229, 0.08)', color: 'var(--primary)', padding: '2px 6px', borderRadius: '4px', fontSize: '0.7rem', fontWeight: 700 }}>
+                <span style={{ backgroundColor: 'rgba(11, 35, 72, 0.08)', color: 'var(--primary)', padding: '2px 6px', borderRadius: '4px', fontSize: '0.7rem', fontWeight: 700 }}>
                   ID: {activeLog.id} • {activeLog.category}
                 </span>
                 <h2 style={{ fontSize: '1.25rem', fontWeight: 700, color: 'var(--text-main)', marginTop: '0.2rem' }}>
@@ -1188,7 +1188,7 @@ export default function PrincipalCommunicationCenter() {
                   {activeLog.channels.includes('Email') && (
                     <div>
                       <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.78rem', color: 'var(--text-main)', marginBottom: '0.2rem' }}>
-                        <span style={{ display: 'flex', alignItems: 'center', gap: '3px' }}><Mail size={13} className="text-[#3b82f6]" /> SMTP Email Server Delivery</span>
+                        <span style={{ display: 'flex', alignItems: 'center', gap: '3px' }}><Mail size={13} className="text-[#163B75]" /> SMTP Email Server Delivery</span>
                         <strong>{activeLog.delivery.email}%</strong>
                       </div>
                       <div style={{ width: '100%', height: '8px', background: 'var(--bg-primary)', borderRadius: '4px', overflow: 'hidden' }}>
@@ -1212,7 +1212,7 @@ export default function PrincipalCommunicationCenter() {
                   {activeLog.channels.includes('Push') && (
                     <div>
                       <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.78rem', color: 'var(--text-main)', marginBottom: '0.2rem' }}>
-                        <span style={{ display: 'flex', alignItems: 'center', gap: '3px' }}><Bell size={13} className="text-[#6366F1]" /> Web Push Notification Dispatch</span>
+                        <span style={{ display: 'flex', alignItems: 'center', gap: '3px' }}><Bell size={13} className="text-[#163B75]" /> Web Push Notification Dispatch</span>
                         <strong>{activeLog.delivery.push}%</strong>
                       </div>
                       <div style={{ width: '100%', height: '8px', background: 'var(--bg-primary)', borderRadius: '4px', overflow: 'hidden' }}>

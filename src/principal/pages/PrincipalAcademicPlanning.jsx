@@ -553,9 +553,9 @@ export default function PrincipalAcademicPlanning() {
       {/* Embedded Animations CSS style tag */}
       <style dangerouslySetInnerHTML={{__html: `
         @keyframes pulseGlow {
-          0% { box-shadow: 0 0 5px rgba(79, 70, 229, 0.4); }
-          50% { box-shadow: 0 0 15px rgba(79, 70, 229, 0.8); }
-          100% { box-shadow: 0 0 5px rgba(79, 70, 229, 0.4); }
+          0% { box-shadow: 0 0 5px rgba(11, 35, 72, 0.4); }
+          50% { box-shadow: 0 0 15px rgba(11, 35, 72, 0.8); }
+          100% { box-shadow: 0 0 5px rgba(11, 35, 72, 0.4); }
         }
         .ai-glow-btn {
           animation: pulseGlow 2.5s infinite ease-in-out;
@@ -572,7 +572,7 @@ export default function PrincipalAcademicPlanning() {
           background: var(--bg-secondary);
         }
         .calendar-cell-plan:hover {
-          background: rgba(79, 70, 229, 0.04);
+          background: rgba(11, 35, 72, 0.04);
         }
         .calendar-tag-plan {
           font-size: 0.65rem;
@@ -631,7 +631,7 @@ export default function PrincipalAcademicPlanning() {
       <div className="flex justify-between items-center mb-6 flex-wrap gap-4">
         <div>
           <h1 className="text-2xl font-bold" style={{ color: 'var(--text-main)', display: 'flex', alignItems: 'center', gap: '0.6rem' }}>
-            <CalendarCheck style={{ color: '#3730A5' }} size={28} /> Academic Calendar & Planning Center
+            <CalendarCheck style={{ color: '#102F5E' }} size={28} /> Academic Calendar & Planning Center
           </h1>
           <p style={{ color: 'var(--text-muted)', fontSize: '0.9rem', marginTop: '0.2rem' }}>
             Manage the master calendar, schedule semesters and exams, set institutional holidays, and coordinate with departments.
@@ -639,8 +639,8 @@ export default function PrincipalAcademicPlanning() {
         </div>
 
         {/* Oversight Bounds Clearance Info */}
-        <div className="glass-card" style={{ padding: '0.5rem 1rem', display: 'flex', alignItems: 'center', gap: '0.5rem', borderRadius: '10px', borderLeft: '3px solid #3730A5', transition: 'none' }}>
-          <Users size={18} style={{ color: '#3730A5' }} />
+        <div className="glass-card" style={{ padding: '0.5rem 1rem', display: 'flex', alignItems: 'center', gap: '0.5rem', borderRadius: '10px', borderLeft: '3px solid #102F5E', transition: 'none' }}>
+          <Users size={18} style={{ color: '#102F5E' }} />
           <div>
             <span style={{ fontSize: '0.7rem', display: 'block', color: 'var(--text-muted)', fontWeight: 600, textTransform: 'uppercase' }}>Oversight Bounds</span>
             <strong style={{ fontSize: '0.8rem', color: 'var(--text-main)' }}>Principal Account - Master Planner</strong>
@@ -674,7 +674,7 @@ export default function PrincipalAcademicPlanning() {
           onClick={() => { setActiveView('list'); }}
           style={{
             padding: '0.6rem 1.2rem', borderRadius: '8px', fontSize: '0.85rem', fontWeight: 700,
-            backgroundColor: activeView === 'list' ? '#3730A5' : 'transparent',
+            backgroundColor: activeView === 'list' ? '#102F5E' : 'transparent',
             color: activeView === 'list' ? 'white' : 'var(--text-muted)', transition: 'all 0.2s ease'
           }}
         >
@@ -684,7 +684,7 @@ export default function PrincipalAcademicPlanning() {
           onClick={() => { setActiveView('calendar'); }}
           style={{
             padding: '0.6rem 1.2rem', borderRadius: '8px', fontSize: '0.85rem', fontWeight: 700,
-            backgroundColor: activeView === 'calendar' ? '#3730A5' : 'transparent',
+            backgroundColor: activeView === 'calendar' ? '#102F5E' : 'transparent',
             color: activeView === 'calendar' ? 'white' : 'var(--text-muted)', transition: 'all 0.2s ease'
           }}
         >
@@ -695,7 +695,7 @@ export default function PrincipalAcademicPlanning() {
           className="ai-glow-btn"
           style={{
             padding: '0.6rem 1.2rem', borderRadius: '8px', fontSize: '0.85rem', fontWeight: 700,
-            backgroundColor: activeView === 'planner' ? '#3730A5' : 'transparent',
+            backgroundColor: activeView === 'planner' ? '#102F5E' : 'transparent',
             color: activeView === 'planner' ? 'white' : 'var(--text-muted)', transition: 'all 0.2s ease',
             display: 'flex', alignItems: 'center', gap: '5px'
           }}
@@ -778,7 +778,7 @@ export default function PrincipalAcademicPlanning() {
                     onClick={() => setSelectedTab(tab)}
                     style={{
                       padding: '0.5rem 1rem', borderRadius: '8px', fontSize: '0.85rem', fontWeight: 600,
-                      backgroundColor: selectedTab === tab ? '#3730A5' : 'transparent',
+                      backgroundColor: selectedTab === tab ? '#102F5E' : 'transparent',
                       color: selectedTab === tab ? 'white' : 'var(--text-muted)',
                       border: selectedTab === tab ? 'none' : '1px solid var(--border-color)',
                       transition: 'all 0.2s ease'
@@ -841,7 +841,7 @@ export default function PrincipalAcademicPlanning() {
                     filteredSchedules.map(item => (
                       <tr 
                         key={item.id} 
-                        style={{ cursor: 'pointer', background: selectedEvent && selectedEvent.id === item.id ? 'rgba(79, 70, 229, 0.05)' : '' }}
+                        style={{ cursor: 'pointer', background: selectedEvent && selectedEvent.id === item.id ? 'rgba(11, 35, 72, 0.05)' : '' }}
                         onClick={() => setSelectedEvent(item)}
                       >
                         <td>
@@ -852,7 +852,7 @@ export default function PrincipalAcademicPlanning() {
                         </td>
                         <td>
                           <span style={{
-                            backgroundColor: 'rgba(79, 70, 229, 0.08)', color: 'var(--primary)',
+                            backgroundColor: 'rgba(11, 35, 72, 0.08)', color: 'var(--primary)',
                             padding: '3px 8px', borderRadius: '6px', fontSize: '0.72rem', fontWeight: 700
                           }}>
                             {item.department}
@@ -932,7 +932,7 @@ export default function PrincipalAcademicPlanning() {
                 <div className="animate-fade-in">
                   <div className="flex justify-between items-start mb-3">
                     <div>
-                      <span style={{ fontSize: '0.7rem', backgroundColor: 'rgba(79, 70, 229, 0.08)', color: 'var(--primary)', padding: '2px 6px', borderRadius: '4px', fontWeight: 700 }}>
+                      <span style={{ fontSize: '0.7rem', backgroundColor: 'rgba(11, 35, 72, 0.08)', color: 'var(--primary)', padding: '2px 6px', borderRadius: '4px', fontWeight: 700 }}>
                         {selectedEvent.type.toUpperCase()}
                       </span>
                       <h3 style={{ fontSize: '1.1rem', fontWeight: 700, color: 'var(--text-main)', marginTop: '4px' }}>
@@ -996,7 +996,7 @@ export default function PrincipalAcademicPlanning() {
               <div style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1fr) minmax(0, 1fr)', gap: '0.5rem' }}>
                 <button
                   onClick={() => triggerToast('📅 Synced! Master calendar pushed to student & parent mobile app queues.')}
-                  style={{ padding: '0.5rem', background: '#3b82f6', border: 'none', color: 'white', borderRadius: '6px', fontSize: '0.7rem', fontWeight: 700, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '3px', cursor: 'pointer' }}
+                  style={{ padding: '0.5rem', background: '#163B75', border: 'none', color: 'white', borderRadius: '6px', fontSize: '0.7rem', fontWeight: 700, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '3px', cursor: 'pointer' }}
                 >
                   <CalendarCheck size={12} /> Google Calendar
                 </button>
@@ -1113,11 +1113,11 @@ export default function PrincipalAcademicPlanning() {
                     {/* Tag list */}
                     <div style={{ display: 'flex', flexDirection: 'column', gap: '2px', overflowY: 'hidden', maxHeight: '55px' }}>
                       {dayEvents.slice(0, 3).map(ev => {
-                        let bg = '#3b82f6';
+                        let bg = '#163B75';
                         if (ev.type === 'Semester Planning') bg = 'var(--primary)';
                         if (ev.type === 'Holiday Management') bg = '#10b981';
                         if (ev.type === 'Exam Calendar') bg = '#ef4444';
-                        if (ev.type === 'Department Schedule') bg = '#6366F1';
+                        if (ev.type === 'Department Schedule') bg = '#163B75';
 
                         return (
                           <div
@@ -1147,7 +1147,7 @@ export default function PrincipalAcademicPlanning() {
               <div style={{ display: 'flex', alignItems: 'center', gap: '4px' }}><span style={{ display: 'inline-block', width: '10px', height: '10px', borderRadius: '2px', backgroundColor: 'var(--primary)' }}></span> Semester Planning</div>
               <div style={{ display: 'flex', alignItems: 'center', gap: '4px' }}><span style={{ display: 'inline-block', width: '10px', height: '10px', borderRadius: '2px', backgroundColor: '#10b981' }}></span> Holidays</div>
               <div style={{ display: 'flex', alignItems: 'center', gap: '4px' }}><span style={{ display: 'inline-block', width: '10px', height: '10px', borderRadius: '2px', backgroundColor: '#ef4444' }}></span> Exam Calendar</div>
-              <div style={{ display: 'flex', alignItems: 'center', gap: '4px' }}><span style={{ display: 'inline-block', width: '10px', height: '10px', borderRadius: '2px', backgroundColor: '#6366F1' }}></span> Department Workloads</div>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '4px' }}><span style={{ display: 'inline-block', width: '10px', height: '10px', borderRadius: '2px', backgroundColor: '#163B75' }}></span> Department Workloads</div>
             </div>
 
           </div>
@@ -1158,7 +1158,7 @@ export default function PrincipalAcademicPlanning() {
               <div className="glass-card" style={{ padding: '1.5rem', borderRadius: '16px', transition: 'none' }}>
                 <div className="flex justify-between items-start mb-3">
                   <div>
-                    <span style={{ fontSize: '0.7rem', backgroundColor: 'rgba(79, 70, 229, 0.08)', color: 'var(--primary)', padding: '2px 6px', borderRadius: '4px', fontWeight: 700 }}>
+                    <span style={{ fontSize: '0.7rem', backgroundColor: 'rgba(11, 35, 72, 0.08)', color: 'var(--primary)', padding: '2px 6px', borderRadius: '4px', fontWeight: 700 }}>
                       {selectedEvent.type.toUpperCase()}
                     </span>
                     <h3 style={{ fontSize: '1.1rem', fontWeight: 700, color: 'var(--text-main)', marginTop: '4px' }}>
@@ -1309,7 +1309,7 @@ export default function PrincipalAcademicPlanning() {
                 {plannerProposal.map((prop, idx) => (
                   <div key={idx} style={{ padding: '1rem', background: 'var(--bg-primary)', borderRadius: '10px', border: '1px solid var(--border-color)' }}>
                     <div className="flex justify-between items-center mb-1">
-                      <span style={{ fontSize: '0.7rem', textTransform: 'uppercase', letterSpacing: '1px', background: 'rgba(79, 70, 229, 0.08)', color: 'var(--primary)', padding: '2px 6px', borderRadius: '4px', fontWeight: 700 }}>
+                      <span style={{ fontSize: '0.7rem', textTransform: 'uppercase', letterSpacing: '1px', background: 'rgba(11, 35, 72, 0.08)', color: 'var(--primary)', padding: '2px 6px', borderRadius: '4px', fontWeight: 700 }}>
                         {prop.type}
                       </span>
                       <span style={{ fontSize: '0.78rem', fontWeight: 700, color: 'var(--text-main)' }}>

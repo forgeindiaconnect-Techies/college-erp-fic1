@@ -158,8 +158,8 @@ const DepartmentManagement = () => {
       {/* Summary Row */}
       <div className="sm-summary-row" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '1.25rem', marginBottom: '2rem' }}>
         <div className="glass-card" style={{ padding: '1.5rem', borderRadius: '16px', display: 'flex', alignItems: 'center', gap: '1.25rem' }}>
-          <div style={{ background: 'linear-gradient(135deg, rgba(79, 70, 229, 0.1), rgba(79, 70, 229, 0.2))', padding: '1rem', borderRadius: '12px' }}>
-            <Building2 size={24} color="#4F46E5" />
+          <div style={{ background: 'linear-gradient(135deg, rgba(11, 35, 72, 0.1), rgba(11, 35, 72, 0.2))', padding: '1rem', borderRadius: '12px' }}>
+            <Building2 size={24} color="#0B2348" />
           </div>
           <div>
             <span style={{ fontSize: '0.75rem', fontWeight: 700, textTransform: 'uppercase', color: 'var(--text-muted)', letterSpacing: '0.05em' }}>Total Divisions</span>
@@ -188,12 +188,12 @@ const DepartmentManagement = () => {
         </div>
 
         <div className="glass-card" style={{ padding: '1.5rem', borderRadius: '16px', display: 'flex', alignItems: 'center', gap: '1.25rem' }}>
-          <div style={{ background: 'linear-gradient(135deg, rgba(59, 130, 246, 0.1), rgba(59, 130, 246, 0.2))', padding: '1rem', borderRadius: '12px' }}>
-            <CheckCircle size={24} color="#3b82f6" />
+          <div style={{ background: 'linear-gradient(135deg, rgba(16, 47, 94, 0.1), rgba(16, 47, 94, 0.2))', padding: '1rem', borderRadius: '12px' }}>
+            <CheckCircle size={24} color="#163B75" />
           </div>
           <div>
             <span style={{ fontSize: '0.75rem', fontWeight: 700, textTransform: 'uppercase', color: 'var(--text-muted)', letterSpacing: '0.05em' }}>Active Departments</span>
-            <div style={{ fontSize: '1.8rem', fontWeight: 800, color: '#3b82f6', lineHeight: '1.2' }}>{depts.filter(d => d.status === 'Active').length}</div>
+            <div style={{ fontSize: '1.8rem', fontWeight: 800, color: '#163B75', lineHeight: '1.2' }}>{depts.filter(d => d.status === 'Active').length}</div>
           </div>
         </div>
       </div>
@@ -455,7 +455,7 @@ const DepartmentManagement = () => {
                 </button>
                 <button
                   type="submit"
-                  style={{ display: 'inline-flex', alignItems: 'center', gap: '0.4rem', padding: '0.65rem 1.35rem', borderRadius: '8px', border: 'none', background: 'linear-gradient(135deg, #3730a5, #4f46e5)', color: '#ffffff', fontSize: '0.85rem', fontWeight: 700, cursor: 'pointer', fontFamily: 'inherit', boxShadow: '0 4px 12px rgba(55, 48, 165, 0.25)' }}
+                  style={{ display: 'inline-flex', alignItems: 'center', gap: '0.4rem', padding: '0.65rem 1.35rem', borderRadius: '8px', border: 'none', background: 'linear-gradient(135deg, #102F5E, #0B2348)', color: '#ffffff', fontSize: '0.85rem', fontWeight: 700, cursor: 'pointer', fontFamily: 'inherit', boxShadow: '0 4px 12px rgba(55, 48, 165, 0.25)' }}
                 >
                   {editTarget ? 'Save Changes' : 'Add Department'}
                 </button>

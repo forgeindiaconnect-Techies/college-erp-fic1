@@ -32,6 +32,7 @@ import {
 import useRealtimeSync from '../../hooks/useRealtimeSync';
 import EmployeeAttendanceCard from '../../components/common/EmployeeAttendanceCard';
 import MyDocumentChecklist from '../../components/common/MyDocumentChecklist';
+import { RoleHeroSection } from '../../components/common/RoleDashboardUI';
 import './HodDashboard.css';
 import CollegeInfoCard from '../../components/common/CollegeInfoCard';
 
@@ -798,45 +799,19 @@ const HodDashboard = () => {
   return (
     <div className={`hod-dashboard ${animate ? 'animate-fade-in' : ''}`}>
       
-      {/* Header with Department Badge */}
-      <div className="page-header" style={{ marginBottom: '1.25rem', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '12px' }}>
-        <div>
-          <h1 style={{ fontSize: '1.75rem', fontWeight: 800, margin: '0 0 4px 0', display: 'flex', alignItems: 'center', gap: '8px', color: 'var(--text-main, #0f172a)' }}>
-            Department Executive Dashboard
-          </h1>
-          <p style={{ margin: 0, color: 'var(--text-muted, #64748b)', fontSize: '0.9rem', fontWeight: 500 }}>
-            Real-Time Academic & Administrative Control Center • Scoped to <strong>{deptName}</strong>
-          </p>
-        </div>
-
-        <div style={{ display: 'flex', alignItems: 'center', gap: '10px', flexWrap: 'wrap' }}>
-          <div style={{ display: 'flex', alignItems: 'center', gap: '8px', background: 'rgba(55, 48, 165, 0.08)', padding: '6px 14px', borderRadius: '10px', border: '1px solid rgba(55, 48, 165, 0.2)' }}>
-            <ShieldCheck size={16} color="#3730A5" />
-            <span style={{ fontSize: '0.8rem', fontWeight: 700, color: '#3730A5' }}>
-              Only {deptName} Records Active
-            </span>
-          </div>
-
-          <button
-            onClick={() => fetchLiveData()}
-            style={{
-              display: 'flex',
-              alignItems: 'center',
-              gap: '6px',
-              padding: '7px 14px',
-              fontSize: '0.8rem',
-              fontWeight: 700,
-              background: '#3730A5',
-              color: '#ffffff',
-              border: 'none',
-              borderRadius: '8px',
-              cursor: 'pointer'
-            }}
-          >
-            <RefreshCw size={14} className={loading ? 'animate-spin' : ''} /> Sync Live Data
-          </button>
-        </div>
-      </div>
+      <RoleHeroSection
+        title="Department Executive"
+        highlight="Control Center"
+        subtitle={`Real-time academic & administrative oversight scoped strictly to ${deptName}.`}
+        ctaLabel="Sync Live Data"
+        onCta={() => fetchLiveData()}
+        ctaIcon={<RefreshCw size={15} className={loading ? 'animate-spin' : ''} />}
+        summaryRows={[
+          { icon: <ShieldCheck size={18} />, iconBg: '#dbeafe', iconColor: '#2563eb', label: 'Active Department', value: deptName || 'Department', pillText: 'Isolated' },
+          { icon: <GraduationCap size={18} />, iconBg: '#e0e7ff', iconColor: '#4f46e5', label: 'Dept. Students', value: String(departmentStudents.length) },
+          { icon: <Users size={18} />, iconBg: '#dcfce7', iconColor: '#16a34a', label: 'Dept. Faculty', value: String(departmentStaff.length), pillText: `${departmentSubjects.length} Subjects`, pillTone: 'trend' },
+        ]}
+      />
 
       {/* HOD Duty Attendance Card */}
       <div style={{ marginBottom: '1.25rem' }}>
@@ -911,7 +886,7 @@ const HodDashboard = () => {
       }}>
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '1rem', flexWrap: 'wrap', gap: '8px' }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-            <div style={{ width: 36, height: 36, borderRadius: '10px', background: 'linear-gradient(135deg, #4f46e5 0%, #3730a3 100%)', color: '#ffffff', display: 'flex', alignItems: 'center', justifyContent: 'center', boxShadow: '0 4px 10px rgba(79,70,229,0.25)' }}>
+            <div style={{ width: 36, height: 36, borderRadius: '10px', background: 'linear-gradient(135deg, #0B2348 0%, #3730a3 100%)', color: '#ffffff', display: 'flex', alignItems: 'center', justifyContent: 'center', boxShadow: '0 4px 10px rgba(11, 35, 72,0.25)' }}>
               <Calendar size={18} />
             </div>
             <div>
@@ -919,7 +894,7 @@ const HodDashboard = () => {
                 <h3 style={{ margin: 0, fontSize: '1rem', fontWeight: 800, color: 'var(--text-main, #0f172a)' }}>
                   Principal Executive Review Meetings
                 </h3>
-                <span style={{ fontSize: '0.72rem', fontWeight: 700, padding: '2px 8px', borderRadius: '10px', background: 'rgba(99, 102, 241, 0.1)', color: '#4f46e5' }}>
+                <span style={{ fontSize: '0.72rem', fontWeight: 700, padding: '2px 8px', borderRadius: '10px', background: 'rgba(11, 35, 72, 0.1)', color: '#0B2348' }}>
                   {myMeetings.length} Scheduled
                 </span>
               </div>
@@ -998,7 +973,7 @@ const HodDashboard = () => {
                       {mtg.agenda || 'Discussion on academic pass rates and department activities.'}
                     </div>
                     {mtg.venue && (
-                      <div style={{ marginTop: '6px', fontSize: '0.74rem', color: '#6366f1', display: 'flex', alignItems: 'center', gap: '4px', fontWeight: 600 }}>
+                      <div style={{ marginTop: '6px', fontSize: '0.74rem', color: '#163B75', display: 'flex', alignItems: 'center', gap: '4px', fontWeight: 600 }}>
                         <MapPin size={12} /> {mtg.venue}
                       </div>
                     )}
@@ -1008,7 +983,7 @@ const HodDashboard = () => {
                   <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '8px', paddingTop: '8px', borderTop: '1px dashed var(--border-color, #e2e8f0)', fontSize: '0.78rem' }}>
                     <div style={{ display: 'flex', alignItems: 'center', gap: '12px', color: 'var(--text-muted, #475569)' }}>
                       <span style={{ display: 'inline-flex', alignItems: 'center', gap: '4px', fontWeight: 600 }}>
-                        <Calendar size={13} color="#4f46e5" /> {mtg.date}
+                        <Calendar size={13} color="#0B2348" /> {mtg.date}
                       </span>
                       <span style={{ display: 'inline-flex', alignItems: 'center', gap: '4px', fontWeight: 600 }}>
                         <Clock size={13} color="#d97706" /> {mtg.time}
@@ -1049,7 +1024,7 @@ const HodDashboard = () => {
       }}>
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '1rem', flexWrap: 'wrap', gap: '8px' }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-            <div style={{ width: 28, height: 28, borderRadius: '8px', background: 'rgba(55, 48, 165, 0.1)', color: '#3730A5', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+            <div style={{ width: 28, height: 28, borderRadius: '8px', background: 'rgba(55, 48, 165, 0.1)', color: '#102F5E', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
               <Zap size={16} />
             </div>
             <div>
@@ -1061,7 +1036,7 @@ const HodDashboard = () => {
               </p>
             </div>
           </div>
-          <span style={{ fontSize: '0.72rem', fontWeight: 700, padding: '3px 10px', borderRadius: '12px', background: 'rgba(55, 48, 165, 0.1)', color: '#3730A5' }}>
+          <span style={{ fontSize: '0.72rem', fontWeight: 700, padding: '3px 10px', borderRadius: '12px', background: 'rgba(55, 48, 165, 0.1)', color: '#102F5E' }}>
             HOD Shortcuts
           </span>
         </div>
@@ -1072,7 +1047,7 @@ const HodDashboard = () => {
             onClick={() => navigate('/hod/attendance')}
             style={{ display: 'flex', alignItems: 'center', gap: '10px', padding: '10px 14px', borderRadius: '10px', background: 'var(--bg-secondary, #f8fafc)', border: '1px solid var(--border-color, #e2e8f0)', cursor: 'pointer', textAlign: 'left', transition: 'all 0.15s ease' }}
           >
-            <div style={{ width: 34, height: 34, borderRadius: '8px', background: 'rgba(59, 130, 246, 0.12)', color: '#2563eb', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
+            <div style={{ width: 34, height: 34, borderRadius: '8px', background: 'rgba(16, 47, 94, 0.12)', color: '#0B2348', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
               <CalendarCheck size={18} />
             </div>
             <div>
@@ -1114,7 +1089,7 @@ const HodDashboard = () => {
             onClick={() => navigate('/hod/timetable')}
             style={{ display: 'flex', alignItems: 'center', gap: '10px', padding: '10px 14px', borderRadius: '10px', background: 'var(--bg-secondary, #f8fafc)', border: '1px solid var(--border-color, #e2e8f0)', cursor: 'pointer', textAlign: 'left', transition: 'all 0.15s ease' }}
           >
-            <div style={{ width: 34, height: 34, borderRadius: '8px', background: 'rgba(99, 102, 241, 0.12)', color: '#4f46e5', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
+            <div style={{ width: 34, height: 34, borderRadius: '8px', background: 'rgba(11, 35, 72, 0.12)', color: '#0B2348', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
               <Calendar size={18} />
             </div>
             <div>
@@ -1220,7 +1195,7 @@ const HodDashboard = () => {
               : 'var(--bg-card, #ffffff)' 
           }}
         >
-          <BookOpenCheck size={22} color={marksSubmissions.some(s => s.status === 'Pending HOD Approval' || s.status === 'Submitted to HOD') ? '#d97706' : '#3730A5'} />
+          <BookOpenCheck size={22} color={marksSubmissions.some(s => s.status === 'Pending HOD Approval' || s.status === 'Submitted to HOD') ? '#d97706' : '#102F5E'} />
           <span>Pending Marks Approvals</span>
           <strong style={{ color: marksSubmissions.some(s => s.status === 'Pending HOD Approval' || s.status === 'Submitted to HOD') ? '#b45309' : 'inherit' }}>
             {marksSubmissions.filter(s => s.status === 'Pending HOD Approval' || s.status === 'Submitted to HOD').length}
@@ -1242,7 +1217,7 @@ const HodDashboard = () => {
           onClick={() => navigate('/hod/timetable')}
           className="hod-summary-card"
         >
-          <Calendar size={22} color="#2563eb" />
+          <Calendar size={22} color="#0B2348" />
           <span>Class Timetable</span>
           <strong>Weekly Matrix</strong>
         </button>
@@ -1385,7 +1360,7 @@ const HodDashboard = () => {
       }}>
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '12px' }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-            <div style={{ width: '40px', height: '40px', borderRadius: '10px', background: '#e0e7ff', color: '#3730A5', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+            <div style={{ width: '40px', height: '40px', borderRadius: '10px', background: '#e0e7ff', color: '#102F5E', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
               <BookOpenCheck size={22} />
             </div>
             <div>
@@ -1415,7 +1390,7 @@ const HodDashboard = () => {
               fontSize: '0.82rem',
               fontWeight: 700,
               background: '#f8fafc',
-              color: '#3730A5',
+              color: '#102F5E',
               border: '1px solid #cbd5e1',
               borderRadius: '8px',
               cursor: 'pointer'
@@ -1462,14 +1437,14 @@ const HodDashboard = () => {
                         <span style={{ fontWeight: 800, fontSize: '1rem', color: '#0f172a' }}>
                           {batch.subject}
                         </span>
-                        <span style={{ fontSize: '0.72rem', fontWeight: 700, background: '#e0e7ff', color: '#3730A5', padding: '2px 8px', borderRadius: '6px' }}>
+                        <span style={{ fontSize: '0.72rem', fontWeight: 700, background: '#e0e7ff', color: '#102F5E', padding: '2px 8px', borderRadius: '6px' }}>
                           {batch.semester}
                         </span>
                         <span style={{
                           fontSize: '0.70rem',
                           fontWeight: 700,
                           background: (batch.submissionType === 'semester' || batch.examType?.toLowerCase().includes('semester')) ? '#ecfdf5' : '#eff6ff',
-                          color: (batch.submissionType === 'semester' || batch.examType?.toLowerCase().includes('semester')) ? '#059669' : '#2563eb',
+                          color: (batch.submissionType === 'semester' || batch.examType?.toLowerCase().includes('semester')) ? '#059669' : '#0B2348',
                           padding: '2px 6px',
                           borderRadius: '4px',
                           border: `1px solid ${(batch.submissionType === 'semester' || batch.examType?.toLowerCase().includes('semester')) ? '#a7f3d0' : '#bfdbfe'}`
@@ -1503,7 +1478,7 @@ const HodDashboard = () => {
                     </div>
                     <div>
                       <div style={{ fontSize: '0.68rem', color: '#64748b', fontWeight: 600 }}>Class Avg</div>
-                      <div style={{ fontSize: '0.9rem', fontWeight: 800, color: '#2563eb' }}>{batch.classAverage || 78}%</div>
+                      <div style={{ fontSize: '0.9rem', fontWeight: 800, color: '#0B2348' }}>{batch.classAverage || 78}%</div>
                     </div>
                     <div>
                       <div style={{ fontSize: '0.68rem', color: '#64748b', fontWeight: 600 }}>Pass Rate</div>
@@ -1608,7 +1583,7 @@ const HodDashboard = () => {
         {/* Section Header */}
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '12px' }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-            <div style={{ width: '40px', height: '40px', borderRadius: '10px', background: 'rgba(55, 48, 165, 0.1)', color: '#3730A5', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+            <div style={{ width: '40px', height: '40px', borderRadius: '10px', background: 'rgba(55, 48, 165, 0.1)', color: '#102F5E', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
               <Users size={22} />
             </div>
             <div>
@@ -1649,7 +1624,7 @@ const HodDashboard = () => {
                 padding: '7px 14px',
                 fontSize: '0.8rem',
                 fontWeight: 700,
-                background: '#3730A5',
+                background: '#102F5E',
                 color: '#ffffff',
                 border: 'none',
                 borderRadius: '8px',
@@ -1874,7 +1849,7 @@ const HodDashboard = () => {
                             height: '34px',
                             borderRadius: '8px',
                             background: 'rgba(55, 48, 165, 0.1)',
-                            color: '#3730A5',
+                            color: '#102F5E',
                             fontWeight: 800,
                             fontSize: '0.8rem',
                             display: 'flex',
@@ -1957,7 +1932,7 @@ const HodDashboard = () => {
                             gap: '4px',
                             padding: '5px 10px',
                             background: 'rgba(55, 48, 165, 0.08)',
-                            color: '#3730A5',
+                            color: '#102F5E',
                             border: '1px solid rgba(55, 48, 165, 0.2)',
                             borderRadius: '6px',
                             fontSize: '0.74rem',
@@ -2075,14 +2050,14 @@ const HodDashboard = () => {
 
           {/* Recovery Rate */}
           <div style={{ padding: '14px 18px', borderRadius: '12px', background: '#eff6ff', border: '1px solid #bfdbfe' }}>
-            <div style={{ fontSize: '0.75rem', fontWeight: 700, color: '#2563eb', textTransform: 'uppercase' }}>
+            <div style={{ fontSize: '0.75rem', fontWeight: 700, color: '#0B2348', textTransform: 'uppercase' }}>
               Department Clearance Rate
             </div>
-            <div style={{ fontSize: '1.45rem', fontWeight: 800, color: '#1d4ed8', marginTop: '4px' }}>
+            <div style={{ fontSize: '1.45rem', fontWeight: 800, color: '#102F5E', marginTop: '4px' }}>
               {feeMetrics.clearanceRate}%
             </div>
             <div style={{ marginTop: '6px', background: '#dbeafe', height: '6px', borderRadius: '10px', overflow: 'hidden' }}>
-              <div style={{ width: `${Math.min(feeMetrics.clearanceRate, 100)}%`, height: '100%', background: '#2563eb', borderRadius: '10px' }}></div>
+              <div style={{ width: `${Math.min(feeMetrics.clearanceRate, 100)}%`, height: '100%', background: '#0B2348', borderRadius: '10px' }}></div>
             </div>
           </div>
         </div>
@@ -2223,7 +2198,7 @@ const HodDashboard = () => {
                     </td>
                     <td style={{ padding: '12px 14px', fontSize: '0.78rem', color: 'var(--text-muted, #64748b)' }}>
                       <div>{st.lastPaymentDate !== 'N/A' ? st.lastPaymentDate : 'No payment recorded'}</div>
-                      {st.receiptNo !== 'N/A' && <div style={{ fontSize: '0.7rem', color: '#2563eb' }}>{st.receiptNo}</div>}
+                      {st.receiptNo !== 'N/A' && <div style={{ fontSize: '0.7rem', color: '#0B2348' }}>{st.receiptNo}</div>}
                     </td>
                   </tr>
                 ))
@@ -2245,7 +2220,7 @@ const HodDashboard = () => {
           <div className="flex items-center gap-2">
             <button 
               onClick={() => navigate('/hod/timetable')}
-              className="px-3 py-1.5 bg-blue-600 hover:bg-blue-700 text-white rounded-lg text-xs font-bold transition-all flex items-center gap-1 shadow-xs"
+              className="px-3 py-1.5 bg-slate-900 hover:bg-slate-800 text-white rounded-lg text-xs font-bold transition-all flex items-center gap-1 shadow-xs"
             >
               <Calendar size={14} /> Full Class Timetable
             </button>
@@ -2396,7 +2371,7 @@ const HodDashboard = () => {
                   width: '44px',
                   height: '44px',
                   borderRadius: '12px',
-                  background: '#3730A5',
+                  background: '#102F5E',
                   color: '#ffffff',
                   fontWeight: 800,
                   fontSize: '1.1rem',
@@ -2537,7 +2512,7 @@ const HodDashboard = () => {
                   padding: '8px 16px',
                   borderRadius: '8px',
                   border: 'none',
-                  background: '#3730A5',
+                  background: '#102F5E',
                   color: '#ffffff',
                   fontWeight: 700,
                   fontSize: '0.82rem',
@@ -2594,7 +2569,7 @@ const HodDashboard = () => {
                   <h3 style={{ margin: 0, fontSize: '1.25rem', fontWeight: 800, color: '#0f172a' }}>
                     {selectedBatchModal.subject}
                   </h3>
-                  <span style={{ fontSize: '0.75rem', fontWeight: 700, background: '#e0e7ff', color: '#3730A5', padding: '2px 8px', borderRadius: '6px' }}>
+                  <span style={{ fontSize: '0.75rem', fontWeight: 700, background: '#e0e7ff', color: '#102F5E', padding: '2px 8px', borderRadius: '6px' }}>
                     {selectedBatchModal.semester}
                   </span>
                   <span style={{
@@ -2603,7 +2578,7 @@ const HodDashboard = () => {
                     padding: '2px 8px',
                     borderRadius: '6px',
                     background: (selectedBatchModal.submissionType === 'semester' || selectedBatchModal.examType?.toLowerCase().includes('semester')) ? '#ecfdf5' : '#eff6ff',
-                    color: (selectedBatchModal.submissionType === 'semester' || selectedBatchModal.examType?.toLowerCase().includes('semester')) ? '#059669' : '#2563eb',
+                    color: (selectedBatchModal.submissionType === 'semester' || selectedBatchModal.examType?.toLowerCase().includes('semester')) ? '#059669' : '#0B2348',
                     border: `1px solid ${(selectedBatchModal.submissionType === 'semester' || selectedBatchModal.examType?.toLowerCase().includes('semester')) ? '#a7f3d0' : '#bfdbfe'}`
                   }}>
                     {(selectedBatchModal.submissionType === 'semester' || selectedBatchModal.examType?.toLowerCase().includes('semester')) ? '🎓 End-Semester Exam' : '📝 Continuous Internal Assessment (CIA)'}
@@ -2662,7 +2637,7 @@ const HodDashboard = () => {
               </div>
 
               <div style={{ display: 'flex', gap: '12px', fontSize: '0.78rem', color: '#475569' }}>
-                <span>Class Avg: <strong style={{ color: '#2563eb' }}>{selectedBatchModal.classAverage || 78}%</strong></span>
+                <span>Class Avg: <strong style={{ color: '#0B2348' }}>{selectedBatchModal.classAverage || 78}%</strong></span>
                 <span>Pass Rate: <strong style={{ color: '#16a34a' }}>{selectedBatchModal.passPercentage || 95}%</strong></span>
               </div>
             </div>
@@ -2731,7 +2706,7 @@ const HodDashboard = () => {
                                 <td style={{ padding: '8px 10px', textAlign: 'center', fontWeight: 700, color: '#1e293b' }}>
                                   {sem} / 75
                                 </td>
-                                <td style={{ padding: '8px 10px', textAlign: 'center', fontWeight: 900, color: isOverallPass ? '#2563eb' : '#dc2626', background: isOverallPass ? '#eff6ff' : '#fef2f2' }}>
+                                <td style={{ padding: '8px 10px', textAlign: 'center', fontWeight: 900, color: isOverallPass ? '#0B2348' : '#dc2626', background: isOverallPass ? '#eff6ff' : '#fef2f2' }}>
                                   {tot} / 100
                                 </td>
                                 <td style={{ padding: '8px 10px', textAlign: 'center', fontWeight: 800, color: '#0f172a' }}>
@@ -2758,7 +2733,7 @@ const HodDashboard = () => {
                                 <td style={{ padding: '8px 10px', textAlign: 'center', color: '#1e293b' }}>{c1}</td>
                                 <td style={{ padding: '8px 10px', textAlign: 'center', color: '#1e293b' }}>{c2}</td>
                                 <td style={{ padding: '8px 10px', textAlign: 'center', color: '#1e293b' }}>{c3}</td>
-                                <td style={{ padding: '8px 10px', textAlign: 'center', fontWeight: 800, color: '#2563eb', background: '#eff6ff' }}>
+                                <td style={{ padding: '8px 10px', textAlign: 'center', fontWeight: 800, color: '#0B2348', background: '#eff6ff' }}>
                                   {ciaTotal} / 75
                                 </td>
                                 <td style={{ padding: '8px 10px', textAlign: 'center', fontWeight: 800, color: '#1e293b', background: '#f8fafc' }}>

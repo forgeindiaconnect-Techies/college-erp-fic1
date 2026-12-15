@@ -247,7 +247,7 @@ const ResolveComplaintPage = () => {
 
   if (loading) return (
     <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', minHeight: '60vh', color: '#6b7280' }}>
-      <div style={{ width: '3rem', height: '3rem', border: '4px solid #bfdbfe', borderTopColor: '#2563eb', borderRadius: '50%', animation: 'spin 1s linear infinite', marginBottom: '1rem' }}></div>
+      <div style={{ width: '3rem', height: '3rem', border: '4px solid #bfdbfe', borderTopColor: '#0B2348', borderRadius: '50%', animation: 'spin 1s linear infinite', marginBottom: '1rem' }}></div>
       <p style={{ fontWeight: 'bold' }}>Loading Complaint Details...</p>
     </div>
   );
@@ -261,7 +261,7 @@ const ResolveComplaintPage = () => {
       <p style={{ color: '#6b7280', marginBottom: '1.5rem' }}>The complaint you are looking for does not exist or was removed.</p>
       <button 
         onClick={handleBack} 
-        style={{ padding: '0.5rem 1rem', background: '#2563eb', color: 'white', borderRadius: '6px', border: 'none', cursor: 'pointer', fontWeight: 600 }}
+        style={{ padding: '0.5rem 1rem', background: '#0B2348', color: 'white', borderRadius: '6px', border: 'none', cursor: 'pointer', fontWeight: 600 }}
       >
         Go Back
       </button>
@@ -296,7 +296,7 @@ const ResolveComplaintPage = () => {
             
             <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '1rem', marginBottom: '1.5rem' }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
-                <div style={{ width: '3rem', height: '3rem', borderRadius: '0.75rem', backgroundColor: '#eff6ff', color: '#2563eb', display: 'flex', alignItems: 'center', justifyContent: 'center', border: '1px solid #dbeafe', flexShrink: 0 }}>
+                <div style={{ width: '3rem', height: '3rem', borderRadius: '0.75rem', backgroundColor: '#eff6ff', color: '#0B2348', display: 'flex', alignItems: 'center', justifyContent: 'center', border: '1px solid #dbeafe', flexShrink: 0 }}>
                   <Wrench size={24} />
                 </div>
                 <div>
@@ -335,7 +335,7 @@ const ResolveComplaintPage = () => {
                       setResolutionNoteInput(complaint.resolutionNote || '');
                       setShowStatusModal(true);
                     }}
-                    style={{ display: 'flex', alignItems: 'center', gap: '0.4rem', padding: '0.5rem 0.85rem', backgroundColor: '#2563eb', color: 'white', fontSize: '0.82rem', fontWeight: 700, borderRadius: '0.5rem', border: 'none', cursor: 'pointer' }}
+                    style={{ display: 'flex', alignItems: 'center', gap: '0.4rem', padding: '0.5rem 0.85rem', backgroundColor: '#0B2348', color: 'white', fontSize: '0.82rem', fontWeight: 700, borderRadius: '0.5rem', border: 'none', cursor: 'pointer' }}
                   >
                     <Edit2 size={14} /> Update Status
                   </button>
@@ -370,7 +370,7 @@ const ResolveComplaintPage = () => {
               <div style={{ minWidth: '130px', flex: '1 1 0' }}>
                 <p style={{ fontSize: '0.65rem', color: '#94a3b8', textTransform: 'uppercase', fontWeight: 800, margin: '0 0 0.25rem 0' }}>Reporter / Driver</p>
                 <div style={{ display: 'flex', alignItems: 'center', gap: '0.375rem', color: '#0f172a', fontWeight: 700, fontSize: '0.88rem' }}>
-                  <User size={14} style={{ color: '#2563eb' }} />
+                  <User size={14} style={{ color: '#0B2348' }} />
                   <span>{complaint.name} <span style={{ fontWeight: 500, color: '#64748b' }}>({complaint.studentId || complaint.reporterType})</span></span>
                 </div>
               </div>
@@ -384,7 +384,7 @@ const ResolveComplaintPage = () => {
               <div style={{ minWidth: '130px', flex: '1 1 0' }}>
                 <p style={{ fontSize: '0.65rem', color: '#94a3b8', textTransform: 'uppercase', fontWeight: 800, margin: '0 0 0.25rem 0' }}>Vehicle</p>
                 <div style={{ display: 'flex', alignItems: 'center', gap: '0.375rem', color: '#0f172a', fontWeight: 700, fontSize: '0.88rem' }}>
-                  <Bus size={14} style={{ color: '#3b82f6' }} />
+                  <Bus size={14} style={{ color: '#163B75' }} />
                   <span>{complaint.busNumber || 'N/A'}</span>
                 </div>
               </div>
@@ -397,7 +397,7 @@ const ResolveComplaintPage = () => {
               </div>
               <div style={{ minWidth: '130px', flex: '1 1 0' }}>
                 <p style={{ fontSize: '0.65rem', color: '#94a3b8', textTransform: 'uppercase', fontWeight: 800, margin: '0 0 0.25rem 0' }}>Assigned To</p>
-                <div style={{ display: 'flex', alignItems: 'center', gap: '0.375rem', color: '#2563eb', fontWeight: 800, fontSize: '0.88rem' }}>
+                <div style={{ display: 'flex', alignItems: 'center', gap: '0.375rem', color: '#0B2348', fontWeight: 800, fontSize: '0.88rem' }}>
                   <UserCheck size={14} />
                   <span>{complaint.assignedTo || 'Unassigned'}</span>
                 </div>
@@ -456,7 +456,7 @@ const ResolveComplaintPage = () => {
                   
                   return (
                     <div key={idx} style={{ display: 'flex', gap: '0.75rem', alignItems: 'flex-start' }}>
-                      <div style={{ width: '2rem', height: '2rem', borderRadius: '50%', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '0.75rem', fontWeight: 800, color: 'white', backgroundColor: isAdmin ? '#2563eb' : '#16a34a', flexShrink: 0 }}>
+                      <div style={{ width: '2rem', height: '2rem', borderRadius: '50%', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '0.75rem', fontWeight: 800, color: 'white', backgroundColor: isAdmin ? '#0B2348' : '#16a34a', flexShrink: 0 }}>
                         {(reply.sender || 'U').charAt(0).toUpperCase()}
                       </div>
                       
@@ -471,7 +471,7 @@ const ResolveComplaintPage = () => {
                         <div style={{ 
                           padding: '0.65rem 0.85rem', 
                           backgroundColor: isAdmin ? '#eff6ff' : 'white', 
-                          color: isAdmin ? '#1e40af' : '#1e293b', 
+                          color: isAdmin ? '#0B2348' : '#1e293b', 
                           borderRadius: '0.5rem',
                           border: isAdmin ? '1px solid #dbeafe' : '1px solid #e2e8f0',
                           fontSize: '0.85rem',
@@ -512,7 +512,7 @@ const ResolveComplaintPage = () => {
                 <button 
                   type="submit" 
                   disabled={isSubmitting || !replyMessage.trim()}
-                  style={{ padding: '0.65rem 1.25rem', borderRadius: '0.5rem', backgroundColor: '#2563eb', color: 'white', fontWeight: 700, border: 'none', cursor: isSubmitting || !replyMessage.trim() ? 'not-allowed' : 'pointer', opacity: isSubmitting || !replyMessage.trim() ? 0.5 : 1, fontSize: '0.85rem' }}
+                  style={{ padding: '0.65rem 1.25rem', borderRadius: '0.5rem', backgroundColor: '#0B2348', color: 'white', fontWeight: 700, border: 'none', cursor: isSubmitting || !replyMessage.trim() ? 'not-allowed' : 'pointer', opacity: isSubmitting || !replyMessage.trim() ? 0.5 : 1, fontSize: '0.85rem' }}
                 >
                   Send
                 </button>
@@ -525,7 +525,7 @@ const ResolveComplaintPage = () => {
         <div>
           <div style={{ backgroundColor: 'white', border: '1px solid #e2e8f0', borderRadius: '0.75rem', padding: '1.25rem', boxShadow: '0 1px 3px 0 rgba(0, 0, 0, 0.05)' }}>
             <h3 style={{ fontSize: '0.92rem', fontWeight: 800, color: '#0f172a', margin: '0 0 1rem 0', display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
-              <Clock size={16} color="#2563eb" /> Audit Timeline & History
+              <Clock size={16} color="#0B2348" /> Audit Timeline & History
             </h3>
 
             {(!complaint.timeline || complaint.timeline.length === 0) ? (
@@ -534,7 +534,7 @@ const ResolveComplaintPage = () => {
               <div style={{ position: 'relative', paddingLeft: '1rem', borderLeft: '2px solid #e2e8f0', display: 'flex', flexDirection: 'column', gap: '1rem' }}>
                 {complaint.timeline.map((item, idx) => (
                   <div key={idx} style={{ position: 'relative' }}>
-                    <div style={{ position: 'absolute', left: '-1.35rem', top: '0.2rem', width: '8px', height: '8px', borderRadius: '50%', background: '#2563eb' }}></div>
+                    <div style={{ position: 'absolute', left: '-1.35rem', top: '0.2rem', width: '8px', height: '8px', borderRadius: '50%', background: '#0B2348' }}></div>
                     <div style={{ fontSize: '0.82rem', fontWeight: 700, color: '#0f172a' }}>{item.action}</div>
                     <div style={{ fontSize: '0.75rem', color: '#475569', marginTop: '2px' }}>{item.details}</div>
                     <div style={{ fontSize: '0.68rem', color: '#94a3b8', marginTop: '2px' }}>
@@ -606,7 +606,7 @@ const ResolveComplaintPage = () => {
                 <button 
                   type="submit" 
                   disabled={isActionLoading || !assigneeInput.trim()}
-                  style={{ padding: '0.5rem 1rem', background: '#2563eb', color: 'white', border: 'none', borderRadius: '6px', fontWeight: 700, cursor: 'pointer' }}
+                  style={{ padding: '0.5rem 1rem', background: '#0B2348', color: 'white', border: 'none', borderRadius: '6px', fontWeight: 700, cursor: 'pointer' }}
                 >
                   {isActionLoading ? 'Saving...' : 'Save Assignment'}
                 </button>
@@ -664,7 +664,7 @@ const ResolveComplaintPage = () => {
                 <button 
                   type="submit" 
                   disabled={isActionLoading}
-                  style={{ padding: '0.5rem 1rem', background: '#2563eb', color: 'white', border: 'none', borderRadius: '6px', fontWeight: 700, cursor: 'pointer' }}
+                  style={{ padding: '0.5rem 1rem', background: '#0B2348', color: 'white', border: 'none', borderRadius: '6px', fontWeight: 700, cursor: 'pointer' }}
                 >
                   {isActionLoading ? 'Saving...' : 'Update Status'}
                 </button>

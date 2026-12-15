@@ -190,7 +190,7 @@ const AttendanceShiftPage = ({ embedded = false }) => {
       {/* Shift Details Info Cards */}
       <div className="wm-grid-3" style={{ marginBottom: 20 }}>
         <div className="wm-card" style={{ display: 'flex', alignItems: 'center', gap: 14, padding: '16px 18px', background: '#ffffff', borderRadius: 12, border: '1px solid #e2e8f0', boxShadow: '0 1px 3px rgba(0,0,0,0.05)' }}>
-          <div style={{ width: 42, height: 42, borderRadius: 10, background: '#eff6ff', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#2563eb', flexShrink: 0 }}>
+          <div style={{ width: 42, height: 42, borderRadius: 10, background: '#eff6ff', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#0B2348', flexShrink: 0 }}>
             <Clock size={20} />
           </div>
           <div style={{ minWidth: 0, flex: 1 }}>

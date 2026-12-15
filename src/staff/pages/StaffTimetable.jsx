@@ -10,7 +10,7 @@ const SEMESTERS = ['Semester 1', 'Semester 2', 'Semester 3', 'Semester 4', 'Seme
 const SECTIONS = ['A', 'B', 'C', 'D'];
 
 const SUBJECT_COLORS = [
-  { bg: 'rgba(59, 130, 246, 0.08)', border: '#bfdbfe', text: '#1e40af', badge: '#2563eb' },
+  { bg: 'rgba(16, 47, 94, 0.08)', border: '#bfdbfe', text: '#0B2348', badge: '#0B2348' },
   { bg: 'rgba(16, 185, 129, 0.08)', border: '#a7f3d0', text: '#065f46', badge: '#059669' },
   { bg: 'rgba(139, 92, 246, 0.08)', border: '#ddd6fe', text: '#5b21b6', badge: '#7c3aed' },
   { bg: 'rgba(245, 158, 11, 0.08)', border: '#fef08a', text: '#92400e', badge: '#d97706' },
@@ -161,7 +161,7 @@ const StaffTimetable = () => {
             onClick={() => setActiveTab('my')}
             className={`px-4 py-2 rounded-lg text-xs font-bold transition-all ${
               activeTab === 'my'
-                ? 'bg-blue-600 text-white shadow-xs'
+                ? 'bg-slate-900 text-white shadow-xs'
                 : 'text-gray-600 hover:text-gray-900'
             }`}
           >
@@ -171,7 +171,7 @@ const StaffTimetable = () => {
             onClick={() => setActiveTab('department')}
             className={`px-4 py-2 rounded-lg text-xs font-bold transition-all ${
               activeTab === 'department'
-                ? 'bg-blue-600 text-white shadow-xs'
+                ? 'bg-slate-900 text-white shadow-xs'
                 : 'text-gray-600 hover:text-gray-900'
             }`}
           >
@@ -226,7 +226,7 @@ const StaffTimetable = () => {
       <div className="mb-4 text-xs font-semibold text-gray-500 flex items-center gap-1.5">
         {activeTab === 'my' ? (
           <>
-            <span className="w-2 h-2 rounded-full bg-blue-500"></span>
+            <span className="w-2 h-2 rounded-full bg-slate-800"></span>
             <span>Showing all personalized teaching periods assigned to you. Click any slot to start class or mark attendance.</span>
           </>
         ) : (
@@ -257,15 +257,15 @@ const StaffTimetable = () => {
                       className="p-3 border-r border-gray-200 text-center font-bold" 
                       style={{ 
                         background: info.isToday ? '#eff6ff' : info.isTomorrow ? '#faf5ff' : '#f8fafc', 
-                        color: info.isToday ? '#1d4ed8' : info.isTomorrow ? '#6b21a8' : '#1e293b',
-                        borderBottom: info.isToday ? '3px solid #2563eb' : info.isTomorrow ? '3px solid #9333ea' : undefined
+                        color: info.isToday ? '#102F5E' : info.isTomorrow ? '#6b21a8' : '#1e293b',
+                        borderBottom: info.isToday ? '3px solid #0B2348' : info.isTomorrow ? '3px solid #9333ea' : undefined
                       }}
                     >
                       <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '2px' }}>
                         <div style={{ display: 'flex', alignItems: 'center', gap: '4px' }}>
                           <span>{dayName}</span>
                           {info.isToday && (
-                            <span style={{ background: '#2563eb', color: '#ffffff', fontSize: '9px', padding: '1px 5px', borderRadius: '8px', fontWeight: 800 }}>
+                            <span style={{ background: '#0B2348', color: '#ffffff', fontSize: '9px', padding: '1px 5px', borderRadius: '8px', fontWeight: 800 }}>
                               TODAY
                             </span>
                           )}
@@ -370,7 +370,7 @@ const StaffTimetable = () => {
                                       ✅ Completed
                                     </span>
                                   ) : slot.status === 'Live' || slot.session?.status === 'Live' ? (
-                                    <span style={{ fontSize: '9px', fontWeight: 800, background: '#dbeafe', color: '#1d4ed8', border: '1px solid #93c5fd', padding: '1px 5px', borderRadius: '4px' }}>
+                                    <span style={{ fontSize: '9px', fontWeight: 800, background: '#dbeafe', color: '#102F5E', border: '1px solid #93c5fd', padding: '1px 5px', borderRadius: '4px' }}>
                                       🟢 Live
                                     </span>
                                   ) : (

@@ -111,9 +111,9 @@
 }
 
 .pers-cat-card.selected {
-  border-color: #2563eb;
+  border-color: #0B2348;
   background: #f8faff;
-  box-shadow: 0 6px 18px rgba(37, 99, 235, 0.12);
+  box-shadow: 0 6px 18px rgba(11, 35, 72, 0.12);
 }
 
 .pers-cat-header {
@@ -163,7 +163,7 @@
   border-radius: 16px;
   padding: 1.75rem 2rem;
   margin-bottom: 2rem;
-  box-shadow: 0 6px 18px rgba(37, 99, 235, 0.06);
+  box-shadow: 0 6px 18px rgba(11, 35, 72, 0.06);
   animation: persFade 0.2s ease-out;
 }
 

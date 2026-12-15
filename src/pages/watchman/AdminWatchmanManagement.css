@@ -15,7 +15,7 @@
   align-items: center;
   justify-content: space-between;
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
-  border: 1px solid var(--border-color, #e2e8f0);
+  border: 1px solid var(--border-color, var(--border-color));
   flex-wrap: wrap;
   gap: 16px;
 }
@@ -30,7 +30,7 @@
   width: 48px;
   height: 48px;
   background: #eff6ff;
-  color: #2563eb;
+  color: var(--text-main);
   border: 1px solid #dbeafe;
   border-radius: 12px;
   display: flex;
@@ -62,7 +62,7 @@
 
 .wmn-stat-card {
   background: var(--bg-card, #ffffff);
-  border: 1px solid var(--border-color, #e2e8f0);
+  border: 1px solid var(--border-color, var(--border-color));
   border-radius: 12px;
   padding: 18px 20px;
   display: flex;
@@ -106,7 +106,7 @@
 /* Controls Bar */
 .wmn-controls-card {
   background: var(--bg-card, #ffffff);
-  border: 1px solid var(--border-color, #e2e8f0);
+  border: 1px solid var(--border-color, var(--border-color));
   border-radius: 12px;
   padding: 16px 20px;
   margin-bottom: 20px;
@@ -123,7 +123,7 @@
   align-items: center;
   gap: 10px;
   background: var(--bg-main, #f8fafc);
-  border: 1px solid var(--border-color, #cbd5e1);
+  border: 1px solid var(--border-color, var(--border-color));
   border-radius: 8px;
   padding: 8px 14px;
   flex: 1;
@@ -150,7 +150,7 @@
 .wmn-select {
   padding: 8px 12px;
   border-radius: 8px;
-  border: 1px solid var(--border-color, #cbd5e1);
+  border: 1px solid var(--border-color, var(--border-color));
   background: var(--bg-card, #ffffff);
   color: var(--text-main, #0f172a);
   font-size: 0.85rem;
@@ -160,7 +160,7 @@
 }
 
 .wmn-btn-primary {
-  background: #2563eb;
+  background: #0B2348;
   color: #ffffff;
   border: none;
   border-radius: 8px;
@@ -172,18 +172,18 @@
   gap: 8px;
   cursor: pointer;
   transition: background 0.2s ease, transform 0.1s ease;
-  box-shadow: 0 4px 10px rgba(37, 99, 235, 0.25);
+  box-shadow: 0 4px 10px rgba(11, 35, 72, 0.25);
 }
 
 .wmn-btn-primary:hover {
-  background: #1d4ed8;
+  background: #102F5E;
   transform: translateY(-1px);
 }
 
 /* Table Styles */
 .wmn-table-card {
   background: var(--bg-card, #ffffff);
-  border: 1px solid var(--border-color, #e2e8f0);
+  border: 1px solid var(--border-color, var(--border-color));
   border-radius: 12px;
   overflow: hidden;
   box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
@@ -198,7 +198,7 @@
 
 .wmn-table thead {
   background: var(--bg-main, #f8fafc);
-  border-bottom: 1.5px solid var(--border-color, #e2e8f0);
+  border-bottom: 1.5px solid var(--border-color, var(--border-color));
 }
 
 .wmn-table th {
@@ -217,7 +217,7 @@
 }
 
 .wmn-table tbody tr:hover {
-  background: #f8fafc;
+  background: var(--bg-primary);
 }
 
 .wmn-avatar {
@@ -248,8 +248,8 @@
 .wmn-id-badge {
   font-size: 0.72rem;
   font-family: monospace;
-  background: #f1f5f9;
-  color: #475569;
+  background: var(--bg-primary);
+  color: var(--text-muted);
   padding: 2px 6px;
   border-radius: 4px;
   display: inline-block;
@@ -303,9 +303,9 @@
 }
 
 .status-inactive {
-  background: #f1f5f9;
-  color: #64748b;
-  border: 1px solid #e2e8f0;
+  background: var(--bg-primary);
+  color: var(--text-muted);
+  border: 1px solid var(--border-color);
 }
 
 /* Actions Menu / Buttons */
@@ -319,7 +319,7 @@
   width: 32px;
   height: 32px;
   border-radius: 8px;
-  border: 1px solid var(--border-color, #e2e8f0);
+  border: 1px solid var(--border-color, var(--border-color));
   background: var(--bg-card, #ffffff);
   color: var(--text-muted, #475569);
   display: flex;
@@ -330,13 +330,13 @@
 }
 
 .wmn-action-btn:hover {
-  background: #f1f5f9;
-  color: #0f172a;
+  background: var(--bg-primary);
+  color: var(--text-main);
 }
 
 .wmn-action-btn.edit:hover {
   background: #eff6ff;
-  color: #2563eb;
+  color: var(--text-main);
   border-color: #bfdbfe;
 }
 
@@ -373,7 +373,7 @@
 }
 
 .wmn-modal-card {
-  background: #ffffff;
+  background: var(--bg-card);
   border-radius: 16px;
   width: 100%;
   max-width: 580px;
@@ -385,7 +385,7 @@
 
 .wmn-modal-header {
   padding: 20px 24px;
-  border-bottom: 1px solid #e2e8f0;
+  border-bottom: 1px solid var(--border-color);
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -401,7 +401,7 @@
   margin: 0;
   font-size: 1.15rem;
   font-weight: 800;
-  color: #0f172a;
+  color: var(--text-main);
 }
 
 .wmn-modal-close-btn {
@@ -417,8 +417,8 @@
 }
 
 .wmn-modal-close-btn:hover {
-  background: #f1f5f9;
-  color: #334155;
+  background: var(--bg-primary);
+  color: var(--text-muted);
 }
 
 .wmn-modal-body {
@@ -427,8 +427,8 @@
 
 .wmn-modal-footer {
   padding: 16px 24px;
-  border-top: 1px solid #e2e8f0;
-  background: #f8fafc;
+  border-top: 1px solid var(--border-color);
+  background: var(--bg-primary);
   display: flex;
   align-items: center;
   justify-content: flex-end;
@@ -444,7 +444,7 @@
   display: block;
   font-size: 0.82rem;
   font-weight: 700;
-  color: #334155;
+  color: var(--text-muted);
   margin-bottom: 6px;
 }
 
@@ -455,19 +455,19 @@
 .wmn-form-input, .wmn-form-select, .wmn-form-textarea {
   width: 100%;
   padding: 10px 14px;
-  border: 1px solid #cbd5e1;
+  border: 1px solid var(--border-color);
   border-radius: 8px;
   font-size: 0.88rem;
-  color: #0f172a;
-  background: #ffffff;
+  color: var(--text-main);
+  background: var(--bg-card);
   outline: none;
   transition: border-color 0.2s ease, box-shadow 0.2s ease;
   box-sizing: border-box;
 }
 
 .wmn-form-input:focus, .wmn-form-select:focus, .wmn-form-textarea:focus {
-  border-color: #2563eb;
-  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+  border-color: #0B2348;
+  box-shadow: 0 0 0 3px rgba(11, 35, 72, 0.12);
 }
 
 .wmn-form-grid-2 {
@@ -483,9 +483,9 @@
 }
 
 .wmn-btn-sec {
-  background: #ffffff;
-  color: #475569;
-  border: 1px solid #cbd5e1;
+  background: var(--bg-card);
+  color: var(--text-muted);
+  border: 1px solid var(--border-color);
   border-radius: 8px;
   padding: 9px 18px;
   font-size: 0.88rem;
@@ -494,13 +494,13 @@
 }
 
 .wmn-btn-sec:hover {
-  background: #f1f5f9;
+  background: var(--bg-primary);
 }
 
 /* Credentials success callout */
 .wmn-cred-box {
-  background: #f8fafc;
-  border: 1.5px dashed #cbd5e1;
+  background: var(--bg-primary);
+  border: 1.5px dashed var(--border-color);
   border-radius: 12px;
   padding: 18px;
   margin-top: 16px;
@@ -541,7 +541,7 @@
   align-items: center;
   gap: 8px;
   background: var(--bg-card, #ffffff);
-  border: 1px solid var(--border-color, #e2e8f0);
+  border: 1px solid var(--border-color, var(--border-color));
   border-radius: 12px;
   padding: 6px;
   margin-bottom: 20px;
@@ -571,9 +571,9 @@
 }
 
 .wmn-tab-btn.active {
-  background: #2563eb;
+  background: #0B2348;
   color: #ffffff;
-  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25);
+  box-shadow: 0 4px 12px rgba(11, 35, 72, 0.25);
 }
 
 .wmn-tab-badge {
@@ -633,7 +633,7 @@
 
 .wmn-activity-card {
   background: var(--bg-card, #ffffff);
-  border: 1px solid var(--border-color, #e2e8f0);
+  border: 1px solid var(--border-color, var(--border-color));
   border-radius: 12px;
   padding: 16px 20px;
   display: flex;
@@ -646,7 +646,7 @@
 
 .wmn-activity-card:hover {
   transform: translateX(4px);
-  border-color: #cbd5e1;
+  border-color: var(--border-color);
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
 }
 
@@ -683,7 +683,7 @@
 
 .wmn-activity-time {
   font-size: 0.76rem;
-  color: #64748b;
+  color: var(--text-muted);
   display: inline-flex;
   align-items: center;
   gap: 4px;
@@ -709,8 +709,8 @@
   display: inline-flex;
   align-items: center;
   gap: 5px;
-  background: #f1f5f9;
-  color: #334155;
+  background: var(--bg-primary);
+  color: var(--text-muted);
   padding: 3px 9px;
   border-radius: 6px;
   font-weight: 700;
@@ -720,7 +720,7 @@
   display: inline-flex;
   align-items: center;
   gap: 4px;
-  color: #2563eb;
+  color: var(--text-main);
   font-weight: 600;
 }
 
@@ -745,7 +745,7 @@
 
 .wmn-pill-primary {
   background: #eff6ff;
-  color: #2563eb;
+  color: var(--text-main);
   border: 1px solid #bfdbfe;
 }
 
@@ -768,9 +768,9 @@
 }
 
 .wmn-pill-secondary {
-  background: #f1f5f9;
-  color: #475569;
-  border: 1px solid #e2e8f0;
+  background: var(--bg-primary);
+  color: var(--text-muted);
+  border: 1px solid var(--border-color);
 }
 
 /* Subtabs for Gate Movements */
@@ -778,7 +778,7 @@
   display: flex;
   align-items: center;
   gap: 8px;
-  border-bottom: 2px solid #e2e8f0;
+  border-bottom: 2px solid var(--border-color);
   margin-bottom: 18px;
   padding-bottom: 4px;
   overflow-x: auto;
@@ -790,7 +790,7 @@
   padding: 8px 14px;
   font-size: 0.86rem;
   font-weight: 700;
-  color: #64748b;
+  color: var(--text-muted);
   cursor: pointer;
   display: inline-flex;
   align-items: center;
@@ -800,20 +800,20 @@
 }
 
 .wmn-subtab-btn:hover {
-  background: #f8fafc;
-  color: #0f172a;
+  background: var(--bg-primary);
+  color: var(--text-main);
 }
 
 .wmn-subtab-btn.active {
   background: #eff6ff;
-  color: #2563eb;
+  color: var(--text-main);
   font-weight: 800;
 }
 
 /* Daily Report Executive Presentation */
 .wmn-daily-report-box {
   background: var(--bg-card, #ffffff);
-  border: 1px solid var(--border-color, #e2e8f0);
+  border: 1px solid var(--border-color, var(--border-color));
   border-radius: 14px;
   padding: 24px;
   box-shadow: 0 4px 14px rgba(0, 0, 0, 0.05);
@@ -838,8 +838,8 @@
 }
 
 .wmn-report-kpi {
-  background: #f8fafc;
-  border: 1px solid #e2e8f0;
+  background: var(--bg-primary);
+  border: 1px solid var(--border-color);
   border-radius: 10px;
   padding: 14px 16px;
 }
@@ -848,7 +848,7 @@
   margin: 0;
   font-size: 0.74rem;
   font-weight: 700;
-  color: #64748b;
+  color: var(--text-muted);
   text-transform: uppercase;
   letter-spacing: 0.04em;
 }
@@ -856,7 +856,7 @@
 .wmn-report-kpi .kpi-val {
   font-size: 1.5rem;
   font-weight: 800;
-  color: #0f172a;
+  color: var(--text-main);
   margin-top: 4px;
   display: block;
 }

@@ -249,12 +249,12 @@ const ParentTimetable = () => {
       <div className="parent-header-card glass-card">
         <div className="header-title-box">
           <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-            <div style={{ width: '40px', height: '40px', borderRadius: '10px', background: 'rgba(59, 130, 246, 0.1)', color: '#3b82f6', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
+            <div style={{ width: '40px', height: '40px', borderRadius: '10px', background: 'rgba(16, 47, 94, 0.1)', color: '#163B75', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
               <GraduationCap size={22} />
             </div>
             <div>
               <div style={{ display: 'flex', alignItems: 'center', gap: '6px', marginBottom: '2px', flexWrap: 'wrap' }}>
-                <span style={{ background: 'rgba(59, 130, 246, 0.1)', color: '#2563eb', padding: '2px 7px', borderRadius: '5px', fontSize: '0.7rem', fontWeight: 800, letterSpacing: '0.4px', textTransform: 'uppercase' }}>
+                <span style={{ background: 'rgba(16, 47, 94, 0.1)', color: '#0B2348', padding: '2px 7px', borderRadius: '5px', fontSize: '0.7rem', fontWeight: 800, letterSpacing: '0.4px', textTransform: 'uppercase' }}>
                   Academic Portal
                 </span>
                 <span style={{ fontSize: '0.74rem', color: 'var(--text-muted, #64748b)', fontWeight: 600 }}>• Academic Year {academicYear}</span>
@@ -295,7 +295,7 @@ const ParentTimetable = () => {
             <button
               onClick={() => setHallTicketOpen(true)}
               style={{
-                background: 'var(--primary, #2563eb)',
+                background: 'var(--primary, #0B2348)',
                 color: '#ffffff',
                 padding: '7px 14px',
                 borderRadius: '8px',
@@ -307,7 +307,7 @@ const ParentTimetable = () => {
                 alignItems: 'center',
                 justifyContent: 'center',
                 gap: '6px',
-                boxShadow: '0 2px 6px rgba(37, 99, 235, 0.25)',
+                boxShadow: '0 2px 6px rgba(11, 35, 72, 0.25)',
                 flex: '1 1 auto'
               }}
             >
@@ -320,7 +320,7 @@ const ParentTimetable = () => {
       {/* Quick Metrics from Real Data */}
       <div className="parent-kpi-grid">
         <div className="glass-card" style={{ padding: '0.9rem', background: 'var(--bg-secondary)', borderRadius: '12px', border: '1px solid var(--border-color)', display: 'flex', alignItems: 'center', gap: '12px' }}>
-          <div style={{ width: '42px', height: '42px', borderRadius: '10px', background: 'rgba(59, 130, 246, 0.12)', color: '#3b82f6', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
+          <div style={{ width: '42px', height: '42px', borderRadius: '10px', background: 'rgba(16, 47, 94, 0.12)', color: '#163B75', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
             <BookOpen size={20} />
           </div>
           <div style={{ minWidth: 0, flex: 1 }}>
@@ -430,7 +430,7 @@ const ParentTimetable = () => {
               Retrieved from the examination cell database.
             </p>
           </div>
-          <span style={{ background: 'rgba(59, 130, 246, 0.1)', color: '#3b82f6', padding: '3px 8px', borderRadius: '16px', fontSize: '0.74rem', fontWeight: 700 }}>
+          <span style={{ background: 'rgba(16, 47, 94, 0.1)', color: '#163B75', padding: '3px 8px', borderRadius: '16px', fontSize: '0.74rem', fontWeight: 700 }}>
             {filteredExams.length} Scheduled
           </span>
         </div>
@@ -490,9 +490,9 @@ const ParentTimetable = () => {
                         borderRadius: '6px',
                         fontSize: '0.78rem',
                         fontWeight: 700,
-                        background: ex.examType?.toLowerCase().includes('practical') ? 'rgba(236, 72, 153, 0.1)' : 'rgba(59, 130, 246, 0.1)',
-                        color: ex.examType?.toLowerCase().includes('practical') ? '#ec4899' : '#3b82f6',
-                        border: `1px solid ${ex.examType?.toLowerCase().includes('practical') ? 'rgba(236, 72, 153, 0.2)' : 'rgba(59, 130, 246, 0.2)'}`
+                        background: ex.examType?.toLowerCase().includes('practical') ? 'rgba(236, 72, 153, 0.1)' : 'rgba(16, 47, 94, 0.1)',
+                        color: ex.examType?.toLowerCase().includes('practical') ? '#ec4899' : '#163B75',
+                        border: `1px solid ${ex.examType?.toLowerCase().includes('practical') ? 'rgba(236, 72, 153, 0.2)' : 'rgba(16, 47, 94, 0.2)'}`
                       }}>
                         {ex.examType}
                       </span>
@@ -619,8 +619,8 @@ const ParentTimetable = () => {
                     fontWeight: 700,
                     padding: '2px 8px',
                     borderRadius: '6px',
-                    background: sType.toLowerCase().includes('lab') ? 'rgba(236,72,153,0.1)' : 'rgba(59,130,246,0.1)',
-                    color: sType.toLowerCase().includes('lab') ? '#ec4899' : '#3b82f6'
+                    background: sType.toLowerCase().includes('lab') ? 'rgba(236,72,153,0.1)' : 'rgba(16, 47, 94,0.1)',
+                    color: sType.toLowerCase().includes('lab') ? '#ec4899' : '#163B75'
                   }}>
                     {sType}
                   </span>
@@ -653,7 +653,7 @@ const ParentTimetable = () => {
             <span><strong>Prohibited Materials:</strong> Cellular phones, programmable calculators, electronic gadgets, and notes are strictly prohibited.</span>
           </div>
           <div style={{ display: 'flex', gap: '8px' }}>
-            <span style={{ color: '#3b82f6', fontWeight: 800 }}>ℹ</span>
+            <span style={{ color: '#163B75', fontWeight: 800 }}>ℹ</span>
             <span><strong>Exam Cell Support:</strong> For hall allocation or registration issues, contact the Controller of Examinations.</span>
           </div>
         </div>
@@ -697,7 +697,7 @@ const ParentTimetable = () => {
             {/* Modal Header Controls */}
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '8px', marginBottom: '1rem', borderBottom: '1px solid #e2e8f0', paddingBottom: '0.75rem' }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                <ShieldCheck size={20} color="#2563eb" />
+                <ShieldCheck size={20} color="#0B2348" />
                 <h2 style={{ fontSize: '1.1rem', fontWeight: 800, color: '#0f172a', margin: 0 }}>
                   Official Examination Hall Ticket
                 </h2>
@@ -710,14 +710,14 @@ const ParentTimetable = () => {
                     alignItems: 'center', 
                     gap: '6px', 
                     padding: '0.45rem 0.85rem', 
-                    background: '#2563eb', 
+                    background: '#0B2348', 
                     color: '#ffffff', 
                     borderRadius: '8px', 
                     border: 'none', 
                     fontWeight: 700, 
                     fontSize: '0.82rem',
                     cursor: 'pointer',
-                    boxShadow: '0 2px 8px rgba(37, 99, 235, 0.3)'
+                    boxShadow: '0 2px 8px rgba(11, 35, 72, 0.3)'
                   }}
                 >
                   <Printer size={15} /> Print / PDF
@@ -800,7 +800,7 @@ const ParentTimetable = () => {
                           {ex.code && <span style={{ fontSize: '0.75rem', color: '#64748b', display: 'block' }}>Code: {ex.code}</span>}
                         </td>
                         <td style={{ padding: '0.45rem 0.6rem', border: '1px solid #cbd5e1' }}>{ex.time}</td>
-                        <td style={{ padding: '0.45rem 0.6rem', border: '1px solid #cbd5e1', fontWeight: 700, color: '#2563eb' }}>{ex.room}</td>
+                        <td style={{ padding: '0.45rem 0.6rem', border: '1px solid #cbd5e1', fontWeight: 700, color: '#0B2348' }}>{ex.room}</td>
                         <td style={{ padding: '0.45rem 0.6rem', border: '1px solid #cbd5e1', textAlign: 'center', color: '#94a3b8' }}>____________</td>
                       </tr>
                     ))}

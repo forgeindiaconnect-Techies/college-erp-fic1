@@ -62,7 +62,7 @@ export default function FormBuilderEditor({ schema = [], onChange }) {
               fontWeight: 600,
               cursor: 'pointer',
               border: '1px solid #cbd5e1',
-              background: previewMode ? '#2563eb' : '#ffffff',
+              background: previewMode ? '#0B2348' : '#ffffff',
               color: previewMode ? '#ffffff' : '#334155',
             }}
           >
@@ -93,8 +93,8 @@ export default function FormBuilderEditor({ schema = [], onChange }) {
       </div>
 
       {previewMode ? (
-        <div style={{ background: '#ffffff', padding: '16px', borderRadius: '8px', border: '1px dashed #3b82f6' }}>
-          <div style={{ marginBottom: '10px', fontSize: '0.8rem', color: '#3b82f6', fontWeight: 700 }}>
+        <div style={{ background: '#ffffff', padding: '16px', borderRadius: '8px', border: '1px dashed #163B75' }}>
+          <div style={{ marginBottom: '10px', fontSize: '0.8rem', color: '#163B75', fontWeight: 700 }}>
             👀 Live Applicant Form Preview:
           </div>
           <DynamicFormRenderer schema={schema} formData={dummyFormData} onChange={setDummyFormData} />

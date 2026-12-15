@@ -23,10 +23,10 @@ const monthlyCollection = [
 ];
 
 const feeTypePie = [
-  { name: 'Tuition Fees', value: 68, color: '#6366f1' },
+  { name: 'Tuition Fees', value: 68, color: '#163B75' },
   { name: 'Hostel Fees', value: 18, color: '#10b981' },
   { name: 'Transport', value: 8, color: '#f59e0b' },
-  { name: 'Lab / Other', value: 6, color: '#6366F1' },
+  { name: 'Lab / Other', value: 6, color: '#163B75' },
 ];
 
 const studentFees = [
@@ -112,7 +112,7 @@ export default function PrincipalFeesOverview() {
     <div className="main-content" style={{ padding: '2rem', background: 'var(--bg-primary)', minHeight: 'calc(100vh - 70px)' }}>
       <div style={{ marginBottom: '1.5rem' }}>
         <h1 style={{ color: 'var(--text-main)', fontSize: '1.6rem', fontWeight: 800, display: 'flex', alignItems: 'center', gap: 8 }}>
-          <DollarSign style={{ color: '#3730A5' }} size={28} /> Fees Overview
+          <DollarSign style={{ color: '#102F5E' }} size={28} /> Fees Overview
         </h1>
         <p style={{ color: 'var(--text-muted)', fontSize: '0.9rem' }}>Monitor fee collection, pending payments, scholarships, and department-wise revenue.</p>
       </div>
@@ -141,7 +141,7 @@ export default function PrincipalFeesOverview() {
       {/* Tabs */}
       <div className="glass-card" style={{ padding: '0.4rem', borderRadius: 12, display: 'inline-flex', gap: '0.4rem', marginBottom: '1.5rem' }}>
         {[['overview', '📊 Overview'], ['collection', '📈 Collection Trend'], ['students', '👥 Student Fees'], ['scholarships', '🎓 Scholarships']].map(([key, label]) => (
-          <button key={key} onClick={() => setTab(key)} style={{ padding: '0.55rem 1rem', borderRadius: 8, fontSize: '0.8rem', fontWeight: 700, background: tab === key ? '#3730A5' : 'transparent', color: tab === key ? 'white' : 'var(--text-muted)', border: 'none', cursor: 'pointer', transition: 'all 0.2s' }}>{label}</button>
+          <button key={key} onClick={() => setTab(key)} style={{ padding: '0.55rem 1rem', borderRadius: 8, fontSize: '0.8rem', fontWeight: 700, background: tab === key ? '#102F5E' : 'transparent', color: tab === key ? 'white' : 'var(--text-muted)', border: 'none', cursor: 'pointer', transition: 'all 0.2s' }}>{label}</button>
         ))}
       </div>
 
@@ -187,7 +187,7 @@ export default function PrincipalFeesOverview() {
           <div className="glass-card" style={{ padding: '1.5rem', borderRadius: 16 }}>
             <h4 style={{ fontWeight: 700, color: 'var(--text-main)', fontSize: '0.9rem', marginBottom: '1rem' }}>Quick Summary</h4>
             <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
-              {[['Total Expected', fmt(totalRevenue), '#6366f1'], ['Collected', fmt(totalCollected), '#10b981'], ['Pending', fmt(totalPending), '#ef4444'], ['Collection Rate', `${collectionRate}%`, collectionRate >= 90 ? '#10b981' : '#f59e0b']].map(([k, v, c]) => (
+              {[['Total Expected', fmt(totalRevenue), '#163B75'], ['Collected', fmt(totalCollected), '#10b981'], ['Pending', fmt(totalPending), '#ef4444'], ['Collection Rate', `${collectionRate}%`, collectionRate >= 90 ? '#10b981' : '#f59e0b']].map(([k, v, c]) => (
                 <div key={k} style={{ background: 'var(--bg-secondary)', borderRadius: 10, padding: '12px 14px', borderLeft: `3px solid ${c}` }}>
                   <div style={{ fontSize: '0.7rem', color: 'var(--text-muted)', fontWeight: 600 }}>{k}</div>
                   <div style={{ fontSize: '1.1rem', fontWeight: 800, color: c, marginTop: 2 }}>{v}</div>
@@ -199,7 +199,7 @@ export default function PrincipalFeesOverview() {
                 <span>Collection Progress</span><span style={{ fontWeight: 700, color: '#10b981' }}>{collectionRate}%</span>
               </div>
               <div style={{ height: 10, background: 'var(--bg-secondary)', borderRadius: 5 }}>
-                <div style={{ width: `${collectionRate}%`, height: '100%', background: 'linear-gradient(90deg,#10b981,#6366f1)', borderRadius: 5, transition: 'width 0.5s ease' }} />
+                <div style={{ width: `${collectionRate}%`, height: '100%', background: 'linear-gradient(90deg,#10b981,#163B75)', borderRadius: 5, transition: 'width 0.5s ease' }} />
               </div>
             </div>
           </div>
@@ -235,7 +235,7 @@ export default function PrincipalFeesOverview() {
                 {feeList.map((s, i) => (
                   <tr key={i}>
                     <td style={{ fontWeight: 700, color: 'var(--text-main)' }}>{s.name}</td>
-                    <td><span style={{ background: 'rgba(99,102,241,0.1)', color: '#6366f1', padding: '2px 7px', borderRadius: 5, fontSize: '0.72rem', fontWeight: 700 }}>{s.dept}</span></td>
+                    <td><span style={{ background: 'rgba(11, 35, 72,0.1)', color: '#163B75', padding: '2px 7px', borderRadius: 5, fontSize: '0.72rem', fontWeight: 700 }}>{s.dept}</span></td>
                     <td style={{ fontWeight: 700, color: '#10b981', fontSize: '0.88rem' }}>{fmt(s.paid)}</td>
                     <td style={{ fontWeight: 700, color: s.pending > 0 ? '#ef4444' : 'var(--text-muted)', fontSize: '0.88rem' }}>{s.pending > 0 ? fmt(s.pending) : '—'}</td>
                     <td style={{ fontSize: '0.8rem', color: 'var(--text-muted)' }}>{s.mode}</td>
@@ -285,7 +285,7 @@ export default function PrincipalFeesOverview() {
                 {[
                   ['Total Scholarships', scholarships.length, '#f59e0b'],
                   ['Active', scholarships.filter(s => s.status === 'Active').length, '#10b981'],
-                  ['Full Waivers (100%)', scholarships.filter(s => s.amount === '100%').length, '#6366f1']
+                  ['Full Waivers (100%)', scholarships.filter(s => s.amount === '100%').length, '#163B75']
                 ].map(([k, v, c]) => (
                   <div key={k} style={{ background: 'var(--bg-secondary)', borderRadius: 10, padding: '12px 16px', textAlign: 'center', borderTop: `3px solid ${c}` }}>
                     <div style={{ fontSize: '1.3rem', fontWeight: 800, color: c }}>{v}</div>

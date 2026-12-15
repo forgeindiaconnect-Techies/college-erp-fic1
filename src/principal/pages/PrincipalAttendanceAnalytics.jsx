@@ -416,11 +416,11 @@ export default function PrincipalAttendanceAnalytics() {
       : 0;
 
   const chartColours = [
-    '#6366f1',
+    '#163B75',
     '#f59e0b',
     '#10b981',
     '#ef4444',
-    '#3b82f6',
+    '#163B75',
     '#8b5cf6',
     '#14b8a6',
     '#ec4899'
@@ -470,7 +470,7 @@ export default function PrincipalAttendanceAnalytics() {
     <div className="main-content" style={{ padding: '2rem', background: 'var(--bg-primary)', minHeight: 'calc(100vh - 70px)' }}>
       <div style={{ marginBottom: '1.5rem' }}>
         <h1 style={{ color: 'var(--text-main)', fontSize: '1.6rem', fontWeight: 800, display: 'flex', alignItems: 'center', gap: 8 }}>
-          <CalendarCheck style={{ color: '#3730A5' }} size={28} /> Attendance Analytics
+          <CalendarCheck style={{ color: '#102F5E' }} size={28} /> Attendance Analytics
         </h1>
         <p style={{ color: 'var(--text-muted)', fontSize: '0.9rem' }}>Real-time attendance monitoring, low attendance alerts, and trend analysis.</p>
       </div>
@@ -499,7 +499,7 @@ export default function PrincipalAttendanceAnalytics() {
       {/* Tab Selector */}
       <div className="glass-card" style={{ padding: '0.4rem', borderRadius: 12, display: 'inline-flex', gap: '0.4rem', marginBottom: '1.5rem' }}>
         {[['overview', '📊 Overview'], ['monthly', '📈 Monthly Trend'], ['alerts', '🚨 Low Att. Alerts']].map(([key, label]) => (
-          <button key={key} onClick={() => setView(key)} style={{ padding: '0.55rem 1.1rem', borderRadius: 8, fontSize: '0.82rem', fontWeight: 700, background: view === key ? '#3730A5' : 'transparent', color: view === key ? 'white' : 'var(--text-muted)', border: 'none', cursor: 'pointer', transition: 'all 0.2s' }}>{label}</button>
+          <button key={key} onClick={() => setView(key)} style={{ padding: '0.55rem 1.1rem', borderRadius: 8, fontSize: '0.82rem', fontWeight: 700, background: view === key ? '#102F5E' : 'transparent', color: view === key ? 'white' : 'var(--text-muted)', border: 'none', cursor: 'pointer', transition: 'all 0.2s' }}>{label}</button>
         ))}
       </div>
 
@@ -606,15 +606,15 @@ export default function PrincipalAttendanceAnalytics() {
               <AreaChart data={monthlyData}>
                 <defs>
                   <linearGradient id="gradOverall" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="5%" stopColor="#6366f1" stopOpacity={0.4} />
-                    <stop offset="95%" stopColor="#6366f1" stopOpacity={0} />
+                    <stop offset="5%" stopColor="#163B75" stopOpacity={0.4} />
+                    <stop offset="95%" stopColor="#163B75" stopOpacity={0} />
                   </linearGradient>
                 </defs>
                 <CartesianGrid strokeDasharray="3 3" />
                 <XAxis dataKey="month" tick={{ fontSize: 11 }} />
                 <YAxis domain={[80, 95]} tick={{ fontSize: 10 }} />
                 <Tooltip formatter={(v) => `${v}%`} />
-                <Area type="monotone" dataKey="overall" stroke="#6366f1" fill="url(#gradOverall)" name="Overall %" strokeWidth={2.5} />
+                <Area type="monotone" dataKey="overall" stroke="#163B75" fill="url(#gradOverall)" name="Overall %" strokeWidth={2.5} />
               </AreaChart>
             </ResponsiveContainer>
           </div>
@@ -659,12 +659,12 @@ export default function PrincipalAttendanceAnalytics() {
                         </div>
                       </td>
                       <td>
-                        <span style={{ background: s.alert === 'Critical' ? 'rgba(239,68,68,0.12)' : s.alert === 'Warning' ? 'rgba(245,158,11,0.12)' : 'rgba(99,102,241,0.1)', color: s.alert === 'Critical' ? '#ef4444' : s.alert === 'Warning' ? '#f59e0b' : '#6366f1', padding: '3px 10px', borderRadius: 6, fontSize: '0.72rem', fontWeight: 700 }}>{s.alert}</span>
+                        <span style={{ background: s.alert === 'Critical' ? 'rgba(239,68,68,0.12)' : s.alert === 'Warning' ? 'rgba(245,158,11,0.12)' : 'rgba(11, 35, 72,0.1)', color: s.alert === 'Critical' ? '#ef4444' : s.alert === 'Warning' ? '#f59e0b' : '#163B75', padding: '3px 10px', borderRadius: 6, fontSize: '0.72rem', fontWeight: 700 }}>{s.alert}</span>
                       </td>
                       <td>
                         <div style={{ display: 'flex', gap: 6 }}>
                           <button style={{ padding: '4px 8px', background: '#ef4444', color: 'white', border: 'none', borderRadius: 5, fontSize: '0.7rem', fontWeight: 700, cursor: 'pointer' }}>Notify Parent</button>
-                          <button style={{ padding: '4px 8px', background: 'rgba(99,102,241,0.1)', color: '#6366f1', border: 'none', borderRadius: 5, fontSize: '0.7rem', fontWeight: 700, cursor: 'pointer' }}>Counselor</button>
+                          <button style={{ padding: '4px 8px', background: 'rgba(11, 35, 72,0.1)', color: '#163B75', border: 'none', borderRadius: 5, fontSize: '0.7rem', fontWeight: 700, cursor: 'pointer' }}>Counselor</button>
                         </div>
                       </td>
                     </tr>

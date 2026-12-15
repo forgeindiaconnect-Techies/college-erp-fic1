@@ -481,7 +481,7 @@ export default function HodPlacements() {
                     <td style={{ padding: '12px 18px', textAlign: 'center', color: 'var(--text-muted, #64748b)' }}>
                       {st.sem || st.semester || 'N/A'}
                     </td>
-                    <td style={{ padding: '12px 18px', textAlign: 'center', fontWeight: 800, color: '#2563eb' }}>
+                    <td style={{ padding: '12px 18px', textAlign: 'center', fontWeight: 800, color: '#0B2348' }}>
                       {st.cgpa ?? 'N/A'}
                     </td>
                     <td style={{ padding: '12px 18px', textAlign: 'center' }}>
@@ -530,7 +530,7 @@ export default function HodPlacements() {
                       <button 
                         type="button"
                         onClick={() => showToast(`Verified status for ${st.name}`)}
-                        style={{ padding: '5px 12px', fontSize: '0.75rem', fontWeight: 700, borderRadius: '8px', background: '#eff6ff', color: '#2563eb', border: '1px solid #bfdbfe', cursor: 'pointer' }}
+                        style={{ padding: '5px 12px', fontSize: '0.75rem', fontWeight: 700, borderRadius: '8px', background: '#eff6ff', color: '#0B2348', border: '1px solid #bfdbfe', cursor: 'pointer' }}
                       >
                         Verify Record
                       </button>
@@ -571,7 +571,7 @@ export default function HodPlacements() {
         >
           <div>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '8px' }}>
-              <span style={{ fontSize: '0.72rem', fontWeight: 700, padding: '3px 8px', borderRadius: '6px', background: '#eff6ff', color: '#2563eb' }}>
+              <span style={{ fontSize: '0.72rem', fontWeight: 700, padding: '3px 8px', borderRadius: '6px', background: '#eff6ff', color: '#0B2348' }}>
                 {job.ctc || 'Not Disclosed'}
               </span>
               <span style={{ fontSize: '0.72rem', fontWeight: 700, padding: '3px 8px', borderRadius: '6px', background: '#dcfce7', color: '#15803d' }}>
@@ -584,7 +584,7 @@ export default function HodPlacements() {
             </h3>
 
             <div style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: '0.85rem', fontWeight: 600, color: '#475569', marginBottom: '8px' }}>
-              <Briefcase size={14} color="#2563eb" />
+              <Briefcase size={14} color="#0B2348" />
               <span>{job.role}</span>
             </div>
 
@@ -610,7 +610,7 @@ export default function HodPlacements() {
                   style={{ 
                     padding: '6px 14px', 
                     borderRadius: '8px', 
-                    background: isNotified ? '#059669' : '#2563eb', 
+                    background: isNotified ? '#059669' : '#0B2348', 
                     color: '#ffffff', 
                     fontWeight: 700, 
                     fontSize: '0.75rem', 
@@ -677,7 +677,7 @@ export default function HodPlacements() {
                     <td style={{ padding: '12px 18px', fontWeight: 700, color: 'var(--text-main, #0f172a)' }}>{a.student}</td>
                     <td style={{ padding: '12px 18px', fontFamily: 'monospace', color: 'var(--text-muted, #64748b)' }}>{a.regNo}</td>
                     <td style={{ padding: '12px 18px' }}>
-                      <div style={{ fontWeight: 800, color: '#2563eb' }}>{a.company}</div>
+                      <div style={{ fontWeight: 800, color: '#0B2348' }}>{a.company}</div>
                       <div style={{ fontSize: '0.78rem', color: 'var(--text-muted)' }}>{a.role}</div>
                     </td>
                     <td style={{ padding: '12px 18px', textAlign: 'center' }}>
@@ -687,7 +687,7 @@ export default function HodPlacements() {
                         fontSize: '0.75rem', 
                         fontWeight: 700,
                         background: isSelected ? '#dcfce7' : (isRejected ? '#fee2e2' : '#eff6ff'),
-                        color: isSelected ? '#15803d' : (isRejected ? '#dc2626' : '#2563eb')
+                        color: isSelected ? '#15803d' : (isRejected ? '#dc2626' : '#0B2348')
                       }}>
                         {isSelected ? `Completed (${totalRounds} Rounds)` : (isRejected ? `Round ${currRoundNum} (Rejected)` : `Round ${currRoundNum} of ${totalRounds}`)}
                       </span>
@@ -696,10 +696,10 @@ export default function HodPlacements() {
                       <span style={{ 
                         background: isSelected ? 'rgba(16,185,129,0.12)' : 
                                     a.status === 'Shortlisted' ? 'rgba(245,158,11,0.12)' : 
-                                    isRejected ? 'rgba(239,68,68,0.12)' : 'rgba(59,130,246,0.12)', 
+                                    isRejected ? 'rgba(239,68,68,0.12)' : 'rgba(16, 47, 94,0.12)', 
                         color: isSelected ? '#059669' : 
                                a.status === 'Shortlisted' ? '#d97706' : 
-                               isRejected ? '#dc2626' : '#2563eb', 
+                               isRejected ? '#dc2626' : '#0B2348', 
                         padding: '5px 12px', 
                         borderRadius: 6, 
                         fontSize: '0.78rem', 
@@ -747,13 +747,13 @@ export default function HodPlacements() {
           <tbody>
             {interviews.map(i => (
               <tr key={i._id || i.interviewId} style={{ borderBottom: '1px solid var(--border-color, #f1f5f9)' }}>
-                <td style={{ padding: '12px 18px', fontWeight: 700, color: '#2563eb' }}>{i.company}</td>
+                <td style={{ padding: '12px 18px', fontWeight: 700, color: '#0B2348' }}>{i.company}</td>
                 <td style={{ padding: '12px 18px', fontWeight: 600 }}>{i.round}</td>
                 <td style={{ padding: '12px 18px', textAlign: 'center' }}>
                   {i.date ? new Date(i.date).toLocaleDateString() : 'TBA'} {i.time ? `• ${i.time}` : ''}
                 </td>
                 <td style={{ padding: '12px 18px', textAlign: 'center' }}>
-                  <span style={{ padding: '3px 8px', borderRadius: '6px', background: i.mode === 'Online' ? '#eff6ff' : '#f1f5f9', color: i.mode === 'Online' ? '#2563eb' : '#475569', fontWeight: 700, fontSize: '0.75rem' }}>
+                  <span style={{ padding: '3px 8px', borderRadius: '6px', background: i.mode === 'Online' ? '#eff6ff' : '#f1f5f9', color: i.mode === 'Online' ? '#0B2348' : '#475569', fontWeight: 700, fontSize: '0.75rem' }}>
                     {i.mode || i.venue || 'Campus Auditorium'}
                   </span>
                 </td>
@@ -761,7 +761,7 @@ export default function HodPlacements() {
                   <button 
                     type="button"
                     onClick={() => showToast(`Notified candidates for ${i.company} interview`)}
-                    style={{ padding: '5px 12px', fontSize: '0.75rem', fontWeight: 700, borderRadius: '8px', background: '#2563eb', color: '#ffffff', border: 'none', cursor: 'pointer' }}
+                    style={{ padding: '5px 12px', fontSize: '0.75rem', fontWeight: 700, borderRadius: '8px', background: '#0B2348', color: '#ffffff', border: 'none', cursor: 'pointer' }}
                   >
                     Notify Scholars
                   </button>
@@ -831,7 +831,7 @@ export default function HodPlacements() {
         
         {/* Read-Only Notice */}
         <div style={{ background: '#f8fafc', padding: '12px 18px', borderRadius: '10px', border: '1px solid #e2e8f0', display: 'flex', alignItems: 'center', gap: '10px', fontSize: '0.82rem', color: '#475569' }}>
-          <ShieldCheck size={18} color="#2563eb" />
+          <ShieldCheck size={18} color="#0B2348" />
           <span><strong>Read-Only Oversight:</strong> Round evaluation and student progression are centrally managed and verified by the Placement Cell.</span>
         </div>
 
@@ -854,7 +854,7 @@ export default function HodPlacements() {
           </div>
 
           <div style={{ display: 'flex', gap: '8px' }}>
-            <span style={{ fontSize: '0.8rem', fontWeight: 700, padding: '6px 12px', borderRadius: '8px', background: '#eff6ff', color: '#2563eb' }}>
+            <span style={{ fontSize: '0.8rem', fontWeight: 700, padding: '6px 12px', borderRadius: '8px', background: '#eff6ff', color: '#0B2348' }}>
               {jobApps.length} Total Applicants
             </span>
           </div>
@@ -877,17 +877,17 @@ export default function HodPlacements() {
                     gap: '8px',
                     padding: '10px 18px',
                     borderRadius: '10px',
-                    border: isSelected ? '2px solid #2563eb' : '1px solid var(--border-color, #e2e8f0)',
-                    background: isSelected ? 'rgba(37,99,235,0.08)' : 'var(--bg-secondary, #f8fafc)',
-                    color: isSelected ? '#2563eb' : 'var(--text-main, #0f172a)',
+                    border: isSelected ? '2px solid #0B2348' : '1px solid var(--border-color, #e2e8f0)',
+                    background: isSelected ? 'rgba(11, 35, 72,0.08)' : 'var(--bg-secondary, #f8fafc)',
+                    color: isSelected ? '#0B2348' : 'var(--text-main, #0f172a)',
                     fontWeight: 700,
                     fontSize: '0.82rem',
                     cursor: 'pointer',
                     whiteSpace: 'nowrap',
-                    boxShadow: isSelected ? '0 2px 8px rgba(37,99,235,0.15)' : 'none'
+                    boxShadow: isSelected ? '0 2px 8px rgba(11, 35, 72,0.15)' : 'none'
                   }}
                 >
-                  <span style={{ width: '22px', height: '22px', borderRadius: '50%', background: isSelected ? '#2563eb' : '#cbd5e1', color: '#fff', fontSize: '0.72rem', display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: 800 }}>
+                  <span style={{ width: '22px', height: '22px', borderRadius: '50%', background: isSelected ? '#0B2348' : '#cbd5e1', color: '#fff', fontSize: '0.72rem', display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: 800 }}>
                     {idx + 1}
                   </span>
                   <span>{r.name || `Round ${idx + 1}`}</span>
@@ -899,10 +899,10 @@ export default function HodPlacements() {
         )}
 
         {/* Round-Specific Process & Workflow Card */}
-        <div style={{ background: 'linear-gradient(135deg, rgba(37,99,235,0.05), rgba(37,99,235,0.01))', borderRadius: '14px', border: '1px solid #bfdbfe', padding: '18px 22px', display: 'flex', flexDirection: 'column', gap: '12px' }}>
+        <div style={{ background: 'linear-gradient(135deg, rgba(11, 35, 72,0.05), rgba(11, 35, 72,0.01))', borderRadius: '14px', border: '1px solid #bfdbfe', padding: '18px 22px', display: 'flex', flexDirection: 'column', gap: '12px' }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '10px' }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-              <span style={{ fontSize: '0.75rem', fontWeight: 800, padding: '3px 10px', borderRadius: '6px', background: '#2563eb', color: '#ffffff' }}>
+              <span style={{ fontSize: '0.75rem', fontWeight: 800, padding: '3px 10px', borderRadius: '6px', background: '#0B2348', color: '#ffffff' }}>
                 STAGE {rNum} OF {currentJobRounds.length}
               </span>
               <h3 style={{ margin: 0, fontSize: '1.15rem', fontWeight: 800, color: 'var(--text-main, #0f172a)' }}>
@@ -915,7 +915,7 @@ export default function HodPlacements() {
               )}
             </div>
 
-            <span style={{ fontSize: '0.78rem', fontWeight: 700, padding: '3px 10px', borderRadius: '6px', background: '#eff6ff', color: '#2563eb', border: '1px solid #bfdbfe' }}>
+            <span style={{ fontSize: '0.78rem', fontWeight: 700, padding: '3px 10px', borderRadius: '6px', background: '#eff6ff', color: '#0B2348', border: '1px solid #bfdbfe' }}>
               Assessment Type: {roundDetails.type}
             </span>
           </div>
@@ -926,7 +926,7 @@ export default function HodPlacements() {
 
           <div style={{ display: 'flex', gap: '12px', flexWrap: 'wrap', marginTop: '2px' }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: '0.78rem', color: '#475569' }}>
-              <strong style={{ color: '#1e40af' }}>Process Steps:</strong>
+              <strong style={{ color: '#0B2348' }}>Process Steps:</strong>
               {roundDetails.processSteps.map((s, i) => (
                 <span key={i} style={{ background: '#ffffff', border: '1px solid #cbd5e1', padding: '2px 8px', borderRadius: '6px', fontSize: '0.74rem' }}>
                   {i + 1}. {s}
@@ -971,7 +971,7 @@ export default function HodPlacements() {
                   // Determine candidate's exact status in THIS selected round (rNum)
                   let thisRoundStatusText = '';
                   let thisRoundBg = '#eff6ff';
-                  let thisRoundColor = '#2563eb';
+                  let thisRoundColor = '#0B2348';
 
                   if (isOverallRejected && currAppRound < rNum) {
                     thisRoundStatusText = `✕ Ineligible (Eliminated in Round ${currAppRound})`;
@@ -984,7 +984,7 @@ export default function HodPlacements() {
                   } else if (currAppRound === rNum && !isOverallSelected && !isOverallRejected) {
                     thisRoundStatusText = `⏳ Active in Round ${rNum} (In Progress)`;
                     thisRoundBg = '#eff6ff';
-                    thisRoundColor = '#2563eb';
+                    thisRoundColor = '#0B2348';
                   } else if (currAppRound === rNum && isOverallRejected) {
                     thisRoundStatusText = `✕ Not Qualified in Round ${rNum}`;
                     thisRoundBg = '#fee2e2';
@@ -1005,7 +1005,7 @@ export default function HodPlacements() {
                     <tr key={app._id || app.applicationId || idx} style={{ borderBottom: '1px solid var(--border-color, #f1f5f9)' }}>
                       <td style={{ padding: '12px 18px', fontFamily: 'monospace', fontWeight: 600, color: 'var(--text-muted)' }}>{app.regNo}</td>
                       <td style={{ padding: '12px 18px', fontWeight: 800, color: 'var(--text-main)' }}>{app.student}</td>
-                      <td style={{ padding: '12px 18px', textAlign: 'center', fontWeight: 700, color: '#2563eb' }}>{app.cgpa ?? '0.0'}</td>
+                      <td style={{ padding: '12px 18px', textAlign: 'center', fontWeight: 700, color: '#0B2348' }}>{app.cgpa ?? '0.0'}</td>
                       <td style={{ padding: '12px 18px', textAlign: 'center' }}>
                         <span style={{ 
                           fontSize: '0.75rem', 
@@ -1013,7 +1013,7 @@ export default function HodPlacements() {
                           padding: '3px 8px', 
                           borderRadius: '6px', 
                           background: isOverallSelected ? '#dcfce7' : (isOverallRejected ? '#fee2e2' : '#eff6ff'), 
-                          color: isOverallSelected ? '#15803d' : (isOverallRejected ? '#dc2626' : '#2563eb') 
+                          color: isOverallSelected ? '#15803d' : (isOverallRejected ? '#dc2626' : '#0B2348') 
                         }}>
                           {isOverallSelected ? '🏆 Selected' : (isOverallRejected ? `✕ Eliminated (R${currAppRound})` : `Round ${currAppRound}`)}
                         </span>
@@ -1034,7 +1034,7 @@ export default function HodPlacements() {
                         <button
                           type="button"
                           onClick={() => setHistoryModalApp(app)}
-                          style={{ padding: '5px 12px', background: '#eff6ff', border: '1px solid #bfdbfe', borderRadius: '6px', fontSize: '0.75rem', fontWeight: 700, cursor: 'pointer', color: '#2563eb' }}
+                          style={{ padding: '5px 12px', background: '#eff6ff', border: '1px solid #bfdbfe', borderRadius: '6px', fontSize: '0.75rem', fontWeight: 700, cursor: 'pointer', color: '#0B2348' }}
                         >
                           View History
                         </button>
@@ -1097,7 +1097,7 @@ export default function HodPlacements() {
                     } else if (currAppRound === rNum && !isOverallSelected && !isOverallRejected) {
                       roundText = '⏳ In Progress';
                       badgeBg = '#eff6ff';
-                      badgeColor = '#2563eb';
+                      badgeColor = '#0B2348';
                     } else if (currAppRound < rNum && isOverallRejected) {
                       roundText = '✕ Eliminated Earlier';
                       badgeBg = '#fee2e2';
@@ -1120,7 +1120,7 @@ export default function HodPlacements() {
               </div>
 
               <div style={{ marginTop: '20px', display: 'flex', justifyContent: 'flex-end' }}>
-                <button type="button" onClick={() => setHistoryModalApp(null)} style={{ padding: '8px 18px', background: '#2563eb', color: '#fff', border: 'none', borderRadius: '8px', fontWeight: 700, cursor: 'pointer' }}>Close</button>
+                <button type="button" onClick={() => setHistoryModalApp(null)} style={{ padding: '8px 18px', background: '#0B2348', color: '#fff', border: 'none', borderRadius: '8px', fontWeight: 700, cursor: 'pointer' }}>Close</button>
               </div>
             </div>
           </div>
@@ -1136,7 +1136,7 @@ export default function HodPlacements() {
       {/* Top Header */}
       <div className="page-header" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '14px', borderBottom: '1px solid var(--border-color, #e2e8f0)', paddingBottom: '16px' }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
-          <div style={{ width: '44px', height: '44px', borderRadius: '12px', background: 'rgba(37,99,235,0.1)', color: '#2563eb', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+          <div style={{ width: '44px', height: '44px', borderRadius: '12px', background: 'rgba(11, 35, 72,0.1)', color: '#0B2348', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
             <Briefcase size={24} />
           </div>
           <div>
@@ -1166,8 +1166,8 @@ export default function HodPlacements() {
         {/* KPI 1: Enrolled Scholars */}
         <div style={{ background: 'var(--bg-card, #ffffff)', padding: '18px 20px', borderRadius: '14px', border: '1px solid #bfdbfe', boxShadow: '0 2px 6px rgba(0,0,0,0.02)' }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-            <span style={{ fontSize: '0.75rem', fontWeight: 700, color: '#2563eb', textTransform: 'uppercase' }}>Department Scholars</span>
-            <div style={{ width: '36px', height: '36px', borderRadius: '10px', background: 'rgba(37,99,235,0.1)', color: '#2563eb', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+            <span style={{ fontSize: '0.75rem', fontWeight: 700, color: '#0B2348', textTransform: 'uppercase' }}>Department Scholars</span>
+            <div style={{ width: '36px', height: '36px', borderRadius: '10px', background: 'rgba(11, 35, 72,0.1)', color: '#0B2348', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
               <Users size={18} />
             </div>
           </div>
@@ -1245,10 +1245,10 @@ export default function HodPlacements() {
                 padding: '10px 16px',
                 fontSize: '0.88rem',
                 fontWeight: 700,
-                color: tab === t.key ? '#2563eb' : 'var(--text-muted, #64748b)',
+                color: tab === t.key ? '#0B2348' : 'var(--text-muted, #64748b)',
                 background: 'transparent',
                 border: 'none',
-                borderBottom: tab === t.key ? '3px solid #2563eb' : '3px solid transparent',
+                borderBottom: tab === t.key ? '3px solid #0B2348' : '3px solid transparent',
                 cursor: 'pointer',
                 marginBottom: '-2px',
                 whiteSpace: 'nowrap',
@@ -1361,7 +1361,7 @@ export default function HodPlacements() {
             <div style={{ marginTop: '20px', paddingTop: '14px', borderTop: '1px solid #f1f5f9', display: 'flex', justifyContent: 'flex-end' }}>
               <button 
                 onClick={() => setSelectedStudentArrears(null)}
-                style={{ padding: '8px 18px', background: '#2563eb', color: '#ffffff', border: 'none', borderRadius: '8px', fontWeight: 700, fontSize: '0.82rem', cursor: 'pointer' }}
+                style={{ padding: '8px 18px', background: '#0B2348', color: '#ffffff', border: 'none', borderRadius: '8px', fontWeight: 700, fontSize: '0.82rem', cursor: 'pointer' }}
               >
                 Close Dossier
               </button>

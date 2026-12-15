@@ -157,7 +157,7 @@ const AnnouncementsManagement = () => {
             <h1 style={{ fontSize: '1.65rem', fontWeight: 800, margin: 0, color: '#0f172a' }}>
               Campus Notice Board & Circulars
             </h1>
-            <span style={{ fontSize: '0.75rem', fontWeight: 700, color: '#2563eb', background: '#eff6ff', padding: '3px 10px', borderRadius: '20px', border: '1px solid #bfdbfe' }}>
+            <span style={{ fontSize: '0.75rem', fontWeight: 700, color: '#0B2348', background: '#eff6ff', padding: '3px 10px', borderRadius: '20px', border: '1px solid #bfdbfe' }}>
               Central HRMS Admin
             </span>
           </div>
@@ -176,7 +176,7 @@ const AnnouncementsManagement = () => {
               padding: '10px 18px',
               borderRadius: '12px',
               border: 'none',
-              background: '#2563eb',
+              background: '#0B2348',
               color: '#ffffff',
               fontWeight: 800,
               fontSize: '0.86rem',
@@ -184,7 +184,7 @@ const AnnouncementsManagement = () => {
               display: 'flex',
               alignItems: 'center',
               gap: '8px',
-              boxShadow: '0 4px 12px rgba(37,99,235,0.25)'
+              boxShadow: '0 4px 12px rgba(11, 35, 72,0.25)'
             }}
           >
             <Plus size={17} /> Publish Notice
@@ -194,12 +194,12 @@ const AnnouncementsManagement = () => {
 
       {/* 4 Interactive KPI Metric Cards */}
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '14px' }}>
-        <div style={{ padding: '16px 20px', borderRadius: '14px', background: '#ffffff', border: '1px solid #e2e8f0', borderLeft: '4px solid #3b82f6', boxShadow: '0 2px 6px rgba(0,0,0,0.02)' }}>
-          <div style={{ fontSize: '0.72rem', fontWeight: 700, color: '#2563eb', textTransform: 'uppercase' }}>Active Circulars</div>
+        <div style={{ padding: '16px 20px', borderRadius: '14px', background: '#ffffff', border: '1px solid #e2e8f0', borderLeft: '4px solid #163B75', boxShadow: '0 2px 6px rgba(0,0,0,0.02)' }}>
+          <div style={{ fontSize: '0.72rem', fontWeight: 700, color: '#0B2348', textTransform: 'uppercase' }}>Active Circulars</div>
           <div style={{ fontSize: '1.65rem', fontWeight: 800, color: '#0f172a', margin: '4px 0 2px' }}>
             {announcements.length} <span style={{ fontSize: '0.85rem', fontWeight: 600, color: '#64748b' }}>Bulletins</span>
           </div>
-          <div style={{ fontSize: '0.75rem', color: '#2563eb', fontWeight: 600 }}>Total published campus notices</div>
+          <div style={{ fontSize: '0.75rem', color: '#0B2348', fontWeight: 600 }}>Total published campus notices</div>
         </div>
 
         <div style={{ padding: '16px 20px', borderRadius: '14px', background: '#ffffff', border: '1px solid #e2e8f0', borderLeft: '4px solid #10b981', boxShadow: '0 2px 6px rgba(0,0,0,0.02)' }}>
@@ -210,12 +210,12 @@ const AnnouncementsManagement = () => {
           <div style={{ fontSize: '0.75rem', color: '#16a34a', fontWeight: 600 }}>Visible on student board</div>
         </div>
 
-        <div style={{ padding: '16px 20px', borderRadius: '14px', background: '#ffffff', border: '1px solid #e2e8f0', borderLeft: '4px solid #6366f1', boxShadow: '0 2px 6px rgba(0,0,0,0.02)' }}>
-          <div style={{ fontSize: '0.72rem', fontWeight: 700, color: '#4f46e5', textTransform: 'uppercase' }}>Faculty Directives</div>
-          <div style={{ fontSize: '1.65rem', fontWeight: 800, color: '#4338ca', margin: '4px 0 2px' }}>
-            {announcements.filter(a => (a.targetAudience || a.target || 'All') === 'Staff' || (a.targetAudience || a.target || 'All') === 'All').length} <span style={{ fontSize: '0.85rem', fontWeight: 600, color: '#4f46e5' }}>Notices</span>
+        <div style={{ padding: '16px 20px', borderRadius: '14px', background: '#ffffff', border: '1px solid #e2e8f0', borderLeft: '4px solid #163B75', boxShadow: '0 2px 6px rgba(0,0,0,0.02)' }}>
+          <div style={{ fontSize: '0.72rem', fontWeight: 700, color: '#0B2348', textTransform: 'uppercase' }}>Faculty Directives</div>
+          <div style={{ fontSize: '1.65rem', fontWeight: 800, color: '#102F5E', margin: '4px 0 2px' }}>
+            {announcements.filter(a => (a.targetAudience || a.target || 'All') === 'Staff' || (a.targetAudience || a.target || 'All') === 'All').length} <span style={{ fontSize: '0.85rem', fontWeight: 600, color: '#0B2348' }}>Notices</span>
           </div>
-          <div style={{ fontSize: '0.75rem', color: '#4f46e5', fontWeight: 600 }}>Routed to staff members</div>
+          <div style={{ fontSize: '0.75rem', color: '#0B2348', fontWeight: 600 }}>Routed to staff members</div>
         </div>
 
         <div style={{ padding: '16px 20px', borderRadius: '14px', background: '#ffffff', border: '1px solid #e2e8f0', borderLeft: '4px solid #f59e0b', boxShadow: '0 2px 6px rgba(0,0,0,0.02)' }}>
@@ -294,7 +294,7 @@ const AnnouncementsManagement = () => {
                     <tr key={ann.id} style={{ background: '#f8fafc', borderRadius: '10px', boxShadow: '0 1px 2px rgba(0,0,0,0.02)' }}>
                       <td style={{ padding: '12px 14px', borderRadius: '10px 0 0 10px' }}>
                         <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                          <Megaphone size={16} color="#2563eb" />
+                          <Megaphone size={16} color="#0B2348" />
                           <span style={{ fontWeight: 800, color: '#0f172a', fontSize: '0.88rem' }}>{ann.title}</span>
                         </div>
                       </td>
@@ -306,7 +306,7 @@ const AnnouncementsManagement = () => {
                           padding: '3px 10px',
                           borderRadius: '12px',
                           background: target === 'Students' ? '#dbeafe' : (target === 'Staff' ? '#e0e7ff' : (target === 'HODs' ? '#f3e8ff' : '#ecfdf5')),
-                          color: target === 'Students' ? '#1e40af' : (target === 'Staff' ? '#3730a3' : (target === 'HODs' ? '#6b21a8' : '#047857')),
+                          color: target === 'Students' ? '#0B2348' : (target === 'Staff' ? '#3730a3' : (target === 'HODs' ? '#6b21a8' : '#047857')),
                           border: `1px solid ${target === 'Students' ? '#bfdbfe' : (target === 'Staff' ? '#c7d2fe' : (target === 'HODs' ? '#e9d5ff' : '#a7f3d0'))}`
                         }}>
                           {target}
@@ -369,7 +369,7 @@ const AnnouncementsManagement = () => {
             
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '18px' }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                <Megaphone size={20} color="#2563eb" />
+                <Megaphone size={20} color="#0B2348" />
                 <h2 style={{ fontSize: '1.25rem', fontWeight: 800, margin: 0, color: '#0f172a' }}>
                   {editTarget ? 'Edit Campus Notice' : 'Publish New Circular'}
                 </h2>
@@ -445,7 +445,7 @@ const AnnouncementsManagement = () => {
                 <button type="button" onClick={closeModal} style={{ padding: '10px 18px', borderRadius: '10px', border: '1px solid #cbd5e1', background: '#ffffff', color: '#475569', fontWeight: 700, fontSize: '0.86rem', cursor: 'pointer' }}>
                   Cancel
                 </button>
-                <button type="submit" style={{ padding: '10px 20px', borderRadius: '10px', border: 'none', background: '#2563eb', color: '#ffffff', fontWeight: 800, fontSize: '0.86rem', cursor: 'pointer', boxShadow: '0 4px 12px rgba(37,99,235,0.25)' }}>
+                <button type="submit" style={{ padding: '10px 20px', borderRadius: '10px', border: 'none', background: '#0B2348', color: '#ffffff', fontWeight: 800, fontSize: '0.86rem', cursor: 'pointer', boxShadow: '0 4px 12px rgba(11, 35, 72,0.25)' }}>
                   {editTarget ? 'Publish Update' : 'Broadcast Notice'}
                 </button>
               </div>

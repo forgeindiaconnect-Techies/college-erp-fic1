@@ -511,7 +511,7 @@ export default function CreditCardReferralModal({
       <div className="cc-modal-dialog" onClick={(e) => e.stopPropagation()}>
         
         {/* Header */}
-        <div className="cc-modal-header" style={{ background: 'linear-gradient(135deg, #1e3a8a 0%, #2563eb 100%)' }}>
+        <div className="cc-modal-header" style={{ background: 'linear-gradient(135deg, #1e3a8a 0%, #0B2348 100%)' }}>
           <div className="cc-header-left">
             <div className="cc-header-icon" style={{ background: 'rgba(255, 255, 255, 0.2)' }}>
               <CreditCard size={24} />
@@ -530,7 +530,7 @@ export default function CreditCardReferralModal({
         {successReferral ? (
           <div className="cc-modal-body">
             <div className="cc-success-box">
-              <div className="cc-success-badge" style={{ background: '#eff6ff', color: '#2563eb', borderColor: '#bfdbfe' }}>
+              <div className="cc-success-badge" style={{ background: '#eff6ff', color: '#0B2348', borderColor: '#bfdbfe' }}>
                 <CheckCircle2 size={36} />
               </div>
               <h3 style={{ margin: '0 0 6px 0', fontSize: '1.3rem', color: '#0f172a', fontWeight: 800 }}>
@@ -546,7 +546,7 @@ export default function CreditCardReferralModal({
                   <span style={{ fontSize: '0.72rem', textTransform: 'uppercase', color: '#64748b', fontWeight: 700, display: 'block' }}>
                     Unique Referral Reference
                   </span>
-                  <span className="cc-code-text" style={{ color: '#2563eb' }}>{successReferral.referralCode}</span>
+                  <span className="cc-code-text" style={{ color: '#0B2348' }}>{successReferral.referralCode}</span>
                 </div>
                 <button
                   type="button"
@@ -564,7 +564,7 @@ export default function CreditCardReferralModal({
                   <div><span style={{ color: '#64748b' }}>Applicant:</span> <strong>{successReferral.creditCardDetails?.applicantName || successReferral.formData?.applicantName}</strong></div>
                   <div><span style={{ color: '#64748b' }}>Partner Bank:</span> <strong>{successReferral.creditCardDetails?.bankName || successReferral.partnerName}</strong></div>
                   <div><span style={{ color: '#64748b' }}>Card Offering:</span> <strong>{successReferral.creditCardDetails?.cardProduct || successReferral.productName}</strong></div>
-                  <div><span style={{ color: '#64748b' }}>Status:</span> <strong style={{ color: '#2563eb' }}>Submitted</strong></div>
+                  <div><span style={{ color: '#64748b' }}>Status:</span> <strong style={{ color: '#0B2348' }}>Submitted</strong></div>
                   <div style={{ gridColumn: 'span 2' }}><span style={{ color: '#64748b' }}>Referral Channel:</span> <strong>{successReferral.creditCardDetails?.referralSource || 'Direct Recommendation'}</strong></div>
                   <div style={{ gridColumn: 'span 2' }}><span style={{ color: '#64748b' }}>Consent Notice:</span> <strong style={{ fontFamily: 'monospace' }}>{successReferral.creditCardDetails?.consentNoticeVersion || 'v2.4-FIC-CC-CONSENT'}</strong></div>
                 </div>
@@ -584,7 +584,7 @@ export default function CreditCardReferralModal({
                 <button
                   type="button"
                   className="cc-btn-pri"
-                  style={{ background: '#2563eb', borderColor: '#2563eb' }}
+                  style={{ background: '#0B2348', borderColor: '#0B2348' }}
                   onClick={() => {
                     onClose();
                     navigate(`/${rootRole}/referrals`);
@@ -945,7 +945,7 @@ export default function CreditCardReferralModal({
                 <button
                   type="button"
                   className="cc-btn-pri"
-                  style={{ background: '#2563eb', borderColor: '#2563eb' }}
+                  style={{ background: '#0B2348', borderColor: '#0B2348' }}
                   onClick={handleNext}
                 >
                   <span>Continue</span>
@@ -955,7 +955,7 @@ export default function CreditCardReferralModal({
                 <button
                   type="button"
                   className="cc-btn-pri"
-                  style={{ background: '#2563eb', borderColor: '#2563eb' }}
+                  style={{ background: '#0B2348', borderColor: '#0B2348' }}
                   onClick={handleSubmit}
                   disabled={submitting}
                 >

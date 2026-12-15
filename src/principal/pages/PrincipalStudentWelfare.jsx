@@ -482,7 +482,7 @@ export default function PrincipalStudentWelfare() {
       <div className="flex justify-between items-center mb-6 flex-wrap gap-4 welfare-header">
         <div>
           <h1 className="text-2xl font-bold" style={{ color: 'var(--text-main)', display: 'flex', alignItems: 'center', gap: '0.6rem' }}>
-            <ShieldAlert style={{ color: '#3730A5' }} size={28} /> Student Welfare & Discipline Hub
+            <ShieldAlert style={{ color: '#102F5E' }} size={28} /> Student Welfare & Discipline Hub
           </h1>
           <p style={{ color: 'var(--text-muted)', fontSize: '0.9rem', marginTop: '0.2rem' }}>
             Coordinate counseling sessions, resolve anonymous campus feedback, monitor anti-ragging programs, and track student disciplinary cases.
@@ -490,8 +490,8 @@ export default function PrincipalStudentWelfare() {
         </div>
 
         {/* Oversight Bounds Info */}
-        <div className="glass-card" style={{ padding: '0.5rem 1rem', display: 'flex', alignItems: 'center', gap: '0.5rem', borderRadius: '10px', borderLeft: '3px solid #3730A5' }}>
-          <AlertOctagon size={18} style={{ color: '#3730A5' }} />
+        <div className="glass-card" style={{ padding: '0.5rem 1rem', display: 'flex', alignItems: 'center', gap: '0.5rem', borderRadius: '10px', borderLeft: '3px solid #102F5E' }}>
+          <AlertOctagon size={18} style={{ color: '#102F5E' }} />
           <div>
             <span style={{ fontSize: '0.7rem', display: 'block', color: 'var(--text-muted)', fontWeight: 600, textTransform: 'uppercase' }}>Access Level</span>
             <strong style={{ fontSize: '0.8rem', color: 'var(--text-main)' }}>
@@ -507,7 +507,7 @@ export default function PrincipalStudentWelfare() {
           onClick={() => setActiveTab('disciplinary')}
           style={{
             padding: '0.6rem 1.2rem', borderRadius: '8px', fontSize: '0.85rem', fontWeight: 700,
-            backgroundColor: activeTab === 'disciplinary' ? '#3730A5' : 'transparent',
+            backgroundColor: activeTab === 'disciplinary' ? '#102F5E' : 'transparent',
             color: activeTab === 'disciplinary' ? 'white' : 'var(--text-muted)', transition: 'all 0.2s ease'
           }}
         >
@@ -517,7 +517,7 @@ export default function PrincipalStudentWelfare() {
           onClick={() => setActiveTab('wellness-analytics')}
           style={{
             padding: '0.6rem 1.2rem', borderRadius: '8px', fontSize: '0.85rem', fontWeight: 700,
-            backgroundColor: activeTab === 'wellness-analytics' ? '#3730A5' : 'transparent',
+            backgroundColor: activeTab === 'wellness-analytics' ? '#102F5E' : 'transparent',
             color: activeTab === 'wellness-analytics' ? 'white' : 'var(--text-muted)', transition: 'all 0.2s ease'
           }}
         >
@@ -527,7 +527,7 @@ export default function PrincipalStudentWelfare() {
           onClick={() => setActiveTab('anonymous')}
           style={{
             padding: '0.6rem 1.2rem', borderRadius: '8px', fontSize: '0.85rem', fontWeight: 700,
-            backgroundColor: activeTab === 'anonymous' ? '#3730A5' : 'transparent',
+            backgroundColor: activeTab === 'anonymous' ? '#102F5E' : 'transparent',
             color: activeTab === 'anonymous' ? 'white' : 'var(--text-muted)', transition: 'all 0.2s ease',
             display: 'flex', alignItems: 'center', gap: '5px'
           }}
@@ -661,7 +661,7 @@ export default function PrincipalStudentWelfare() {
                         <td>{c.department.replace(' Department', '')}</td>
                         <td>
                           <span style={{
-                            backgroundColor: c.issueType === 'Disciplinary' || c.issueType === 'Anti-Ragging' ? 'rgba(239, 68, 68, 0.08)' : c.issueType === 'Scholarship' ? 'rgba(16, 185, 129, 0.08)' : 'rgba(99, 102, 241, 0.08)',
+                            backgroundColor: c.issueType === 'Disciplinary' || c.issueType === 'Anti-Ragging' ? 'rgba(239, 68, 68, 0.08)' : c.issueType === 'Scholarship' ? 'rgba(16, 185, 129, 0.08)' : 'rgba(11, 35, 72, 0.08)',
                             color: c.issueType === 'Disciplinary' || c.issueType === 'Anti-Ragging' ? 'var(--danger)' : c.issueType === 'Scholarship' ? 'var(--success)' : 'var(--primary)',
                             padding: '3px 7px', borderRadius: '5px', fontSize: '0.75rem', fontWeight: 600
                           }}>
@@ -772,13 +772,13 @@ export default function PrincipalStudentWelfare() {
                           <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '0.5rem' }}>
                             <button
                               onClick={() => handleOpenCounselor(selectedCase)}
-                              style={{ padding: '0.5rem', background: '#6366F1', border: 'none', color: 'white', borderRadius: '6px', fontSize: '0.7rem', fontWeight: 700, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '3px', cursor: 'pointer' }}
+                              style={{ padding: '0.5rem', background: '#163B75', border: 'none', color: 'white', borderRadius: '6px', fontSize: '0.7rem', fontWeight: 700, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '3px', cursor: 'pointer' }}
                             >
                               <Users size={12} /> Assign Counselor
                             </button>
                             <button
                               onClick={() => handleOpenParentMeeting(selectedCase)}
-                              style={{ padding: '0.5rem', background: '#3b82f6', border: 'none', color: 'white', borderRadius: '6px', fontSize: '0.7rem', fontWeight: 700, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '3px', cursor: 'pointer' }}
+                              style={{ padding: '0.5rem', background: '#163B75', border: 'none', color: 'white', borderRadius: '6px', fontSize: '0.7rem', fontWeight: 700, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '3px', cursor: 'pointer' }}
                             >
                               <Calendar size={12} /> Parent Meeting
                             </button>
@@ -937,7 +937,7 @@ export default function PrincipalStudentWelfare() {
                     <Legend />
                     <Bar dataKey="Disciplinary" fill="#ef4444" radius={[4, 4, 0, 0]} />
                     <Bar dataKey="Complaints" fill="#f59e0b" radius={[4, 4, 0, 0]} />
-                    <Bar dataKey="AntiRagging" fill="#6366F1" radius={[4, 4, 0, 0]} />
+                    <Bar dataKey="AntiRagging" fill="#163B75" radius={[4, 4, 0, 0]} />
                   </BarChart>
                 </ResponsiveContainer>
               </div>
@@ -1054,7 +1054,7 @@ export default function PrincipalStudentWelfare() {
           {/* Quick instructions card */}
           <div className="glass-card" style={{ padding: '1.5rem', borderRadius: '16px' }}>
             <h3 style={{ fontSize: '0.95rem', fontWeight: 700, color: 'var(--text-main)', marginBottom: '0.8rem', display: 'flex', alignItems: 'center', gap: '4px' }}>
-              <HelpCircle size={16} className="text-[#6366F1]" /> Anonymous Complaints System
+              <HelpCircle size={16} className="text-[#163B75]" /> Anonymous Complaints System
             </h3>
             <p style={{ fontSize: '0.78rem', color: 'var(--text-muted)', lineHeight: '1.4' }}>
               Students can report campus infrastructure issues, mess hygiene concerns, or lab terminal malfunctions completely anonymously.
@@ -1076,7 +1076,7 @@ export default function PrincipalStudentWelfare() {
           <div className="glass-card animate-fade-in" style={{ padding: '2rem', borderRadius: '16px', width: '100%', maxWidth: '500px', background: 'var(--bg-secondary)', transition: 'none' }}>
             <div className="flex justify-between items-center mb-4">
               <h3 style={{ fontSize: '1.15rem', fontWeight: 700, color: 'var(--text-main)', display: 'flex', alignItems: 'center', gap: '6px' }}>
-                <ClipboardList className="text-[#6366F1]" size={20} /> Incident Timeline: {selectedCase.studentName}
+                <ClipboardList className="text-[#163B75]" size={20} /> Incident Timeline: {selectedCase.studentName}
               </h3>
               <button onClick={() => setShowCaseModal(false)} style={{ background: 'transparent', border: 'none', color: 'var(--text-muted)', cursor: 'pointer' }}><X size={20} /></button>
             </div>
@@ -1132,7 +1132,7 @@ export default function PrincipalStudentWelfare() {
           <div className="glass-card animate-fade-in" style={{ padding: '2rem', borderRadius: '16px', width: '100%', maxWidth: '480px', background: 'var(--bg-secondary)', transition: 'none' }}>
             <div className="flex justify-between items-center mb-4">
               <h3 style={{ fontSize: '1.1rem', fontWeight: 700, color: 'var(--text-main)', display: 'flex', alignItems: 'center', gap: '6px' }}>
-                <UserCheck className="text-[#6366F1]" size={20} /> Assign Welfare Counselor
+                <UserCheck className="text-[#163B75]" size={20} /> Assign Welfare Counselor
               </h3>
               <button onClick={() => setShowCounselorModal(false)} style={{ background: 'transparent', border: 'none', color: 'var(--text-muted)', cursor: 'pointer' }}><X size={20} /></button>
             </div>
@@ -1221,7 +1221,7 @@ export default function PrincipalStudentWelfare() {
           <div className="glass-card animate-fade-in" style={{ padding: '2rem', borderRadius: '16px', width: '100%', maxWidth: '480px', background: 'var(--bg-secondary)', transition: 'none' }}>
             <div className="flex justify-between items-center mb-4">
               <h3 style={{ fontSize: '1.1rem', fontWeight: 700, color: 'var(--text-main)', display: 'flex', alignItems: 'center', gap: '6px' }}>
-                <Calendar className="text-[#3b82f6]" size={20} /> Schedule Parent Disciplinary Review
+                <Calendar className="text-[#163B75]" size={20} /> Schedule Parent Disciplinary Review
               </h3>
               <button onClick={() => setShowMeetingModal(false)} style={{ background: 'transparent', border: 'none', color: 'var(--text-muted)', cursor: 'pointer' }}><X size={20} /></button>
             </div>
@@ -1445,7 +1445,7 @@ export default function PrincipalStudentWelfare() {
           <div style={{ background: 'var(--bg-primary)', border: '1px solid var(--border-color)', width: '100%', maxWidth: '450px', borderRadius: '16px', boxShadow: '0 25px 50px -12px rgba(0,0,0,0.25)', overflow: 'hidden' }}>
             <div style={{ padding: '1rem 1.25rem', borderBottom: '1px solid var(--border-color)', background: 'var(--bg-secondary)', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
               <h3 style={{ fontWeight: 700, color: 'var(--text-main)', display: 'flex', alignItems: 'center', gap: '0.5rem', margin: 0 }}>
-                <MessageSquare size={18} color="#4f46e5"/> Reply to {selectedCase?.studentName}
+                <MessageSquare size={18} color="#0B2348"/> Reply to {selectedCase?.studentName}
               </h3>
               <button onClick={() => setShowReplyModal(false)} style={{ color: 'var(--text-muted)', background: 'transparent', border: 'none', cursor: 'pointer' }}><X size={20}/></button>
             </div>
@@ -1463,7 +1463,7 @@ export default function PrincipalStudentWelfare() {
               </div>
               <div style={{ display: 'flex', justifyContent: 'flex-end', gap: '0.75rem', marginTop: '1rem' }}>
                 <button type="button" onClick={() => setShowReplyModal(false)} style={{ padding: '0.5rem 1rem', borderRadius: '8px', fontWeight: 600, color: 'var(--text-muted)', background: 'transparent', border: '1px solid var(--border-color)', cursor: 'pointer' }}>Cancel</button>
-                <button type="submit" style={{ padding: '0.5rem 1.25rem', borderRadius: '8px', background: '#4f46e5', color: 'white', fontWeight: 600, border: 'none', cursor: 'pointer', boxShadow: '0 4px 14px 0 rgba(79, 70, 229, 0.39)' }}>Send Reply</button>
+                <button type="submit" style={{ padding: '0.5rem 1.25rem', borderRadius: '8px', background: '#0B2348', color: 'white', fontWeight: 600, border: 'none', cursor: 'pointer', boxShadow: '0 4px 14px 0 rgba(11, 35, 72, 0.39)' }}>Send Reply</button>
               </div>
             </form>
           </div>

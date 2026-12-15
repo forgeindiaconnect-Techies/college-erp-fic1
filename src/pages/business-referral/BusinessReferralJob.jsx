@@ -154,7 +154,7 @@ export default function BusinessReferralJob() {
     <div className="management-page animate-fade-in" style={{ padding: '24px 32px' }}>
       {/* ── Real-Time ERP Header Card ── */}
       <div className="mgmt-header-card" style={{ marginBottom: '24px' }}>
-        <div className="mgmt-header-bar" style={{ background: 'linear-gradient(90deg, #6366f1, #4f46e5, #0284c7)' }}></div>
+        <div className="mgmt-header-bar" style={{ background: 'linear-gradient(90deg, #163B75, #0B2348, #0284c7)' }}></div>
         
         <div className="mgmt-header-top">
           <div className="mgmt-header-title-area">
@@ -194,7 +194,6 @@ export default function BusinessReferralJob() {
             <button
               type="button"
               className="mgmt-btn-primary"
-              style={{ background: '#4f46e5', borderColor: '#4f46e5' }}
               onClick={() => handleOpenSubmit('IT & Software', 'Tata Consultancy Services (TCS)')}
             >
               <Plus size={16} />
@@ -217,7 +216,7 @@ export default function BusinessReferralJob() {
       {/* ── Standard ERP KPI Stat Cards ── */}
       <div className="mgmt-kpi-grid" style={{ marginBottom: '24px' }}>
         <div className="mgmt-kpi-card">
-          <div className="mgmt-kpi-icon" style={{ background: 'rgba(99, 102, 241, 0.1)', color: '#6366f1' }}>
+          <div className="mgmt-kpi-icon" style={{ background: 'rgba(11, 35, 72, 0.1)', color: '#163B75' }}>
             <Building2 size={22} />
           </div>
           <div className="mgmt-kpi-info">
@@ -262,7 +261,7 @@ export default function BusinessReferralJob() {
         <div className="mgmt-filters-row" style={{ borderBottom: '1px solid var(--border-color, #e2e8f0)', paddingBottom: '14px' }}>
           <div>
             <h3 style={{ margin: 0, fontSize: '1rem', fontWeight: 800, color: 'var(--text-main, #0f172a)', display: 'flex', alignItems: 'center', gap: '8px' }}>
-              <Briefcase size={18} style={{ color: '#4f46e5' }} />
+              <Briefcase size={18} style={{ color: '#0B2348' }} />
               <span>Employment Sectors & Industry Domains</span>
             </h3>
             <p style={{ margin: '2px 0 0 0', fontSize: '0.8rem', color: 'var(--text-muted, #64748b)' }}>
@@ -281,7 +280,7 @@ export default function BusinessReferralJob() {
                 onClick={() => setSectorFilter(isSelected ? 'ALL' : sec)}
                 style={{
                   background: isSelected ? '#eef2ff' : 'var(--bg-main, #f8fafc)',
-                  border: `1.5px solid ${isSelected ? '#4f46e5' : 'var(--border-color, #e2e8f0)'}`,
+                  border: `1.5px solid ${isSelected ? '#0B2348' : 'var(--border-color, #e2e8f0)'}`,
                   borderRadius: '12px',
                   padding: '16px',
                   cursor: 'pointer',
@@ -292,7 +291,7 @@ export default function BusinessReferralJob() {
                 }}
               >
                 <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-                  <div style={{ width: '36px', height: '36px', borderRadius: '8px', background: isSelected ? '#4f46e5' : '#e2e8f0', color: isSelected ? '#ffffff' : '#475569', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                  <div style={{ width: '36px', height: '36px', borderRadius: '8px', background: isSelected ? '#0B2348' : '#e2e8f0', color: isSelected ? '#ffffff' : '#475569', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
                     <Briefcase size={18} />
                   </div>
                   <div>
@@ -300,7 +299,7 @@ export default function BusinessReferralJob() {
                     <span style={{ fontSize: '0.74rem', color: '#64748b' }}>{count} open roles</span>
                   </div>
                 </div>
-                {isSelected && <CheckCircle2 size={16} style={{ color: '#4f46e5' }} />}
+                {isSelected && <CheckCircle2 size={16} style={{ color: '#0B2348' }} />}
               </div>
             );
           })}
@@ -312,7 +311,7 @@ export default function BusinessReferralJob() {
         <div className="mgmt-filters-row" style={{ borderBottom: '1px solid var(--border-color, #e2e8f0)', paddingBottom: '14px' }}>
           <div>
             <h3 style={{ margin: 0, fontSize: '1rem', fontWeight: 800, color: 'var(--text-main, #0f172a)', display: 'flex', alignItems: 'center', gap: '8px' }}>
-              <Building2 size={18} style={{ color: '#4f46e5' }} />
+              <Building2 size={18} style={{ color: '#0B2348' }} />
               <span>Corporate Hiring Partners</span>
             </h3>
             <p style={{ margin: '2px 0 0 0', fontSize: '0.8rem', color: 'var(--text-muted, #64748b)' }}>
@@ -361,7 +360,7 @@ export default function BusinessReferralJob() {
                 key={partner.id || partner.name}
                 style={{
                   background: isSelected ? '#eef2ff' : 'var(--bg-main, #f8fafc)',
-                  border: `1.5px solid ${isSelected ? '#4f46e5' : 'var(--border-color, #e2e8f0)'}`,
+                  border: `1.5px solid ${isSelected ? '#0B2348' : 'var(--border-color, #e2e8f0)'}`,
                   borderRadius: '12px',
                   padding: '16px',
                   display: 'flex',
@@ -375,7 +374,7 @@ export default function BusinessReferralJob() {
               >
                 <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
                   <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-                    <div style={{ width: '38px', height: '38px', borderRadius: '8px', background: '#4f46e5', color: '#ffffff', display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: 800, fontSize: '0.86rem' }}>
+                    <div style={{ width: '38px', height: '38px', borderRadius: '8px', background: '#0B2348', color: '#ffffff', display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: 800, fontSize: '0.86rem' }}>
                       {partner.code?.slice(0, 3) || partner.name.slice(0, 2).toUpperCase()}
                     </div>
                     <div>
@@ -392,7 +391,7 @@ export default function BusinessReferralJob() {
                   <span>Open Roles: <strong>{productCount}</strong></span>
                   <button
                     type="button"
-                    style={{ background: 'none', border: 'none', color: '#4f46e5', fontWeight: 700, fontSize: '0.78rem', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '4px' }}
+                    style={{ background: 'none', border: 'none', color: '#0B2348', fontWeight: 700, fontSize: '0.78rem', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '4px' }}
                     onClick={(e) => {
                       e.stopPropagation();
                       handleOpenSubmit('IT & Software', partner.name);
@@ -413,7 +412,7 @@ export default function BusinessReferralJob() {
         <div className="mgmt-filters-row">
           <div>
             <h3 style={{ margin: 0, fontSize: '1rem', fontWeight: 800, color: 'var(--text-main, #0f172a)', display: 'flex', alignItems: 'center', gap: '8px' }}>
-              <Briefcase size={18} style={{ color: '#4f46e5' }} />
+              <Briefcase size={18} style={{ color: '#0B2348' }} />
               <span>Available Job Positions & Mandates Matrix</span>
             </h3>
             <p style={{ margin: '2px 0 0 0', fontSize: '0.8rem', color: 'var(--text-muted, #64748b)' }}>
@@ -561,7 +560,7 @@ export default function BusinessReferralJob() {
                       </span>
                     </td>
                     <td>
-                      <div style={{ fontSize: '0.82rem', fontWeight: 700, color: '#4338ca' }}>
+                      <div style={{ fontSize: '0.82rem', fontWeight: 700, color: '#102F5E' }}>
                         {job.compensation}
                       </div>
                     </td>
@@ -586,7 +585,7 @@ export default function BusinessReferralJob() {
                       <button
                         type="button"
                         className="mgmt-btn-secondary"
-                        style={{ padding: '0.4rem 0.75rem', fontSize: '0.78rem', background: '#4f46e5', color: '#ffffff', borderColor: '#4f46e5' }}
+                        style={{ padding: '0.4rem 0.75rem', fontSize: '0.78rem', background: '#0B2348', color: '#ffffff', borderColor: '#0B2348' }}
                         onClick={() => handleOpenSubmit(job.sector, job.companyName)}
                       >
                         <span>Refer Candidate</span>

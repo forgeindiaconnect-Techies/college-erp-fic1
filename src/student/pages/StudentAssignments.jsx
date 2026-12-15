@@ -760,7 +760,7 @@ const StudentAssignments = () => {
                     style={{ display: 'none' }}
                     onChange={handleFileSelect}
                   />
-                  <UploadCloud size={38} color="#2563eb" style={{ margin: '0 auto 6px' }} />
+                  <UploadCloud size={38} color="#0B2348" style={{ margin: '0 auto 6px' }} />
                   <p style={{ margin: 0, fontSize: '0.88rem', fontWeight: 700, color: '#0f172a' }}>
                     {fileName ? fileName : 'Click to Browse Solution Document'}
                   </p>

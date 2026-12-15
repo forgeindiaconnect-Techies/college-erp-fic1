@@ -193,7 +193,7 @@ const HodSubstitution = () => {
       {/* Header */}
       <div className="page-header" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '14px', borderBottom: '1px solid var(--border-color, #e2e8f0)', paddingBottom: '16px' }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
-          <div style={{ width: '44px', height: '44px', borderRadius: '12px', background: 'rgba(37,99,235,0.1)', color: '#2563eb', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+          <div style={{ width: '44px', height: '44px', borderRadius: '12px', background: 'rgba(11, 35, 72,0.1)', color: '#0B2348', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
             <UserCheck size={24} />
           </div>
           <div>
@@ -228,8 +228,8 @@ const HodSubstitution = () => {
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(230px, 1fr))', gap: '14px' }}>
         <div style={{ background: 'var(--bg-card, #ffffff)', padding: '18px 20px', borderRadius: '14px', border: '1px solid #bfdbfe' }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-            <span style={{ fontSize: '0.75rem', fontWeight: 700, color: '#2563eb', textTransform: 'uppercase' }}>Periods Scheduled</span>
-            <div style={{ width: '34px', height: '34px', borderRadius: '8px', background: 'rgba(37,99,235,0.1)', color: '#2563eb', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+            <span style={{ fontSize: '0.75rem', fontWeight: 700, color: '#0B2348', textTransform: 'uppercase' }}>Periods Scheduled</span>
+            <div style={{ width: '34px', height: '34px', borderRadius: '8px', background: 'rgba(11, 35, 72,0.1)', color: '#0B2348', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
               <Clock size={17} />
             </div>
           </div>
@@ -330,7 +330,7 @@ const HodSubstitution = () => {
           </select>
         </div>
 
-        <div style={{ marginLeft: 'auto', fontSize: '0.85rem', fontWeight: 700, color: '#2563eb', background: '#eff6ff', padding: '6px 14px', borderRadius: '8px' }}>
+        <div style={{ marginLeft: 'auto', fontSize: '0.85rem', fontWeight: 700, color: '#0B2348', background: '#eff6ff', padding: '6px 14px', borderRadius: '8px' }}>
           📅 {dayName}, {selectedDate}
         </div>
       </div>
@@ -419,7 +419,7 @@ const HodSubstitution = () => {
                         ) : (
                           <button 
                             onClick={() => handleOpenModal(slot)}
-                            style={{ padding: '5px 12px', borderRadius: '6px', border: '1px solid #bfdbfe', background: '#eff6ff', color: '#2563eb', fontSize: '0.75rem', fontWeight: 700, cursor: 'pointer' }}
+                            style={{ padding: '5px 12px', borderRadius: '6px', border: '1px solid #bfdbfe', background: '#eff6ff', color: '#0B2348', fontSize: '0.75rem', fontWeight: 700, cursor: 'pointer' }}
                           >
                             + Assign Proxy
                           </button>
@@ -487,7 +487,7 @@ const HodSubstitution = () => {
 
               <div style={{ display: 'flex', justifyContent: 'flex-end', gap: '10px', marginTop: '12px', paddingTop: '12px', borderTop: '1px solid var(--border-color, #e2e8f0)' }}>
                 <button type="button" onClick={()=>setModalOpen(false)} style={{ padding: '8px 16px', borderRadius: '8px', border: '1px solid var(--border-color, #cbd5e1)', background: 'transparent', fontWeight: 600, cursor: 'pointer' }}>Cancel</button>
-                <button type="submit" disabled={saving} style={{ padding: '8px 20px', borderRadius: '8px', border: 'none', background: '#2563eb', color: '#ffffff', fontWeight: 700, cursor: 'pointer' }}>{saving ? 'Assigning...' : 'Confirm Substitution'}</button>
+                <button type="submit" disabled={saving} style={{ padding: '8px 20px', borderRadius: '8px', border: 'none', background: '#0B2348', color: '#ffffff', fontWeight: 700, cursor: 'pointer' }}>{saving ? 'Assigning...' : 'Confirm Substitution'}</button>
               </div>
             </form>
           </div>

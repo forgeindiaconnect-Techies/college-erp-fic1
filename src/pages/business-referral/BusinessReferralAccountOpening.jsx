@@ -194,7 +194,6 @@ export default function BusinessReferralAccountOpening() {
             <button
               type="button"
               className="mgmt-btn-primary"
-              style={{ background: '#7e22ce', borderColor: '#7e22ce' }}
               onClick={() => handleOpenSubmit('Savings Account', 'HDFC Bank')}
             >
               <Plus size={16} />
@@ -227,7 +226,7 @@ export default function BusinessReferralAccountOpening() {
         </div>
 
         <div className="mgmt-kpi-card">
-          <div className="mgmt-kpi-icon" style={{ background: 'rgba(37, 99, 235, 0.1)', color: '#2563eb' }}>
+          <div className="mgmt-kpi-icon" style={{ background: 'rgba(11, 35, 72, 0.1)', color: '#0B2348' }}>
             <Landmark size={22} />
           </div>
           <div className="mgmt-kpi-info">
@@ -585,8 +584,8 @@ export default function BusinessReferralAccountOpening() {
                     <td style={{ textAlign: 'right' }}>
                       <button
                         type="button"
-                        className="mgmt-btn-secondary"
-                        style={{ padding: '0.4rem 0.75rem', fontSize: '0.78rem', background: '#7e22ce', color: '#ffffff', borderColor: '#7e22ce' }}
+                        className="mgmt-btn-primary"
+                        style={{ padding: '0.4rem 0.75rem', fontSize: '0.78rem' }}
                         onClick={() => handleOpenSubmit(account.accountCategory, account.bankName)}
                       >
                         <span>Refer Now</span>

@@ -14,12 +14,17 @@
   gap: 18px;
   flex-wrap: nowrap;
   color: #ffffff;
-  background: linear-gradient(90deg, #0b2247 0%, #0f2c5c 70%, #153872 100%) !important;
+  background: linear-gradient(90deg, #09234A 0%, #102F5E 75%, #123568 100%) !important;
   border: 0 !important;
   border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
   border-radius: 0 !important;
   box-shadow: 0 4px 16px rgba(7, 21, 48, 0.22) !important;
   overflow: visible;
+}
+
+.dark .navbar {
+  background: #102544 !important;
+  border-bottom: 1px solid #1E3A5F !important;
 }
 
 .navbar::after {
@@ -29,7 +34,7 @@
   right: 0;
   width: 44px;
   height: 100%;
-  background: linear-gradient(135deg, transparent 55%, rgba(251, 191, 36, 0.9) 56%, rgba(245, 158, 11, 0.95) 100%);
+  background: linear-gradient(135deg, transparent 55%, rgba(255, 200, 61, 0.92) 56%, rgba(245, 184, 0, 0.96) 100%);
   pointer-events: none;
   z-index: 0;
 }
@@ -331,6 +336,16 @@
     gap: 8px;
   }
 
+  .navbar::after {
+    width: 24px;
+  }
+
+  .navbar-left {
+    flex: 1 1 auto;
+    min-width: 0;
+    overflow: hidden;
+  }
+
   .navbar-logo {
     display: none;
   }
@@ -339,9 +354,13 @@
     display: none;
   }
 
+  .navbar-greeting {
+    min-width: 0;
+  }
+
   .navbar-greeting h3,
   .navbar-greeting-title {
-    max-width: 160px;
+    max-width: 100%;
     font-size: 13.5px !important;
     white-space: nowrap;
     overflow: hidden;
@@ -359,7 +378,17 @@
   }
 
   .navbar-actions {
-    gap: 4px;
+    gap: 6px;
+    margin-right: 4px;
+    flex-shrink: 0;
+  }
+
+  .navbar-daily-attendance-btn {
+    padding: 7px 9px !important;
+  }
+
+  .navbar-daily-attendance-btn span {
+    display: none;
   }
 
   .notification-dropdown {

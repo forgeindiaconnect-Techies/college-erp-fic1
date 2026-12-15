@@ -166,7 +166,7 @@ export default function PrincipalReports() {
       <div className="flex justify-between items-center mb-6 flex-wrap gap-4">
         <div>
           <h1 className="text-2xl font-bold" style={{ color: 'var(--text-main)', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-            <FileText style={{ color: '#3730A5' }} size={28} /> Reports & Analytics Center
+            <FileText style={{ color: '#102F5E' }} size={28} /> Reports & Analytics Center
           </h1>
           <p style={{ color: 'var(--text-muted)', fontSize: '0.9rem', marginTop: '0.2rem' }}>
             Compile cross-institutional metrics, compare semester performance, and export signed reports.
@@ -174,8 +174,8 @@ export default function PrincipalReports() {
         </div>
 
         {/* Permissions profile badge */}
-        <div className="glass-card" style={{ padding: '0.5rem 1rem', display: 'flex', alignItems: 'center', gap: '0.5rem', borderRadius: '10px', borderLeft: '3px solid #3730A5' }}>
-          <CheckCircle size={18} style={{ color: '#3730A5' }} />
+        <div className="glass-card" style={{ padding: '0.5rem 1rem', display: 'flex', alignItems: 'center', gap: '0.5rem', borderRadius: '10px', borderLeft: '3px solid #102F5E' }}>
+          <CheckCircle size={18} style={{ color: '#102F5E' }} />
           <div>
             <span style={{ fontSize: '0.72rem', display: 'block', color: 'var(--text-muted)', fontWeight: 600, textTransform: 'uppercase' }}>Oversight Bounds</span>
             <strong style={{ fontSize: '0.82rem', color: 'var(--text-main)' }}>Full Read-Only Report Access</strong>
@@ -277,8 +277,8 @@ export default function PrincipalReports() {
               fontSize: '0.85rem', 
               padding: '0.5rem 1.2rem', 
               borderRadius: '8px', 
-              background: 'linear-gradient(135deg, var(--primary), #3b82f6)',
-              boxShadow: '0 4px 12px rgba(79, 70, 229, 0.2)',
+              background: 'linear-gradient(135deg, var(--primary), #163B75)',
+              boxShadow: '0 4px 12px rgba(11, 35, 72, 0.2)',
               cursor: 'pointer',
               border: 'none',
               color: 'white',
@@ -431,7 +431,7 @@ export default function PrincipalReports() {
             <div className="flex justify-between items-center mb-4 pb-3" style={{ borderBottom: '1px solid var(--border-color)' }}>
               <div>
                 <span style={{ 
-                  backgroundColor: 'rgba(79, 70, 229, 0.08)', color: 'var(--primary)', 
+                  backgroundColor: 'rgba(11, 35, 72, 0.08)', color: 'var(--primary)', 
                   padding: '3px 8px', borderRadius: '6px', fontSize: '0.72rem', fontWeight: 700 
                 }}>
                   {selectedDept === 'All' ? 'ALL DEPARTMENTS' : `${selectedDept} DIVISION`} • {selectedYear.toUpperCase()}
@@ -442,7 +442,7 @@ export default function PrincipalReports() {
               </div>
               
               <span style={{ fontSize: '0.8rem', color: 'var(--text-muted)', display: 'flex', alignItems: 'center', gap: '4px', fontWeight: 600 }}>
-                <Eye size={15} className="text-[#3b82f6]" /> Live Compiled View
+                <Eye size={15} className="text-[#163B75]" /> Live Compiled View
               </span>
             </div>
 
@@ -797,7 +797,7 @@ export default function PrincipalReports() {
                 onClick={handleViewReport}
                 disabled={isCompilingReport}
                 className="btn-primary w-full"
-                style={{ display: 'inline-flex', justifyContent: 'center', alignItems: 'center', gap: '6px', fontSize: '0.85rem', padding: '0.55rem', background: 'linear-gradient(135deg, var(--primary), #3b82f6)', border: 'none', color: 'white', fontWeight: 600, cursor: 'pointer' }}
+                style={{ display: 'inline-flex', justifyContent: 'center', alignItems: 'center', gap: '6px', fontSize: '0.85rem', padding: '0.55rem', background: 'linear-gradient(135deg, var(--primary), #163B75)', border: 'none', color: 'white', fontWeight: 600, cursor: 'pointer' }}
               >
                 <Eye size={15} /> {isCompilingReport ? 'Compiling Live View...' : 'View Report'}
               </button>
@@ -806,7 +806,7 @@ export default function PrincipalReports() {
                 onClick={() => handleTriggerAction('PDF')}
                 disabled={isCompiling}
                 className="btn-primary w-full"
-                style={{ display: 'inline-flex', justifyContent: 'center', alignItems: 'center', gap: '4px', fontSize: '0.85rem', padding: '0.55rem', background: '#3b82f6' }}
+                style={{ display: 'inline-flex', justifyContent: 'center', alignItems: 'center', gap: '4px', fontSize: '0.85rem', padding: '0.55rem', background: '#163B75' }}
               >
                 <Download size={15} /> {isCompiling ? 'Compiling PDF...' : 'Download PDF Report'}
               </button>
@@ -833,7 +833,7 @@ export default function PrincipalReports() {
                 onClick={() => handleTriggerAction('Share')}
                 disabled={isCompiling}
                 className="btn-primary w-full"
-                style={{ display: 'inline-flex', justifyContent: 'center', alignItems: 'center', gap: '4px', fontSize: '0.85rem', padding: '0.55rem', background: '#4F46E5' }}
+                style={{ display: 'inline-flex', justifyContent: 'center', alignItems: 'center', gap: '4px', fontSize: '0.85rem', padding: '0.55rem', background: '#0B2348' }}
               >
                 <Send size={15} /> {isCompiling ? 'Routing channels...' : 'Share Report to Admin'}
               </button>

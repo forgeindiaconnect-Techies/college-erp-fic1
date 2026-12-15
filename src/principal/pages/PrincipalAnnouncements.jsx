@@ -144,9 +144,9 @@ export default function PrincipalAnnouncements() {
   const getAudienceBadgeStyle = (audience) => {
     switch (audience) {
       case 'All': return { bg: 'rgba(6, 182, 212, 0.1)', color: '#06b6d4', label: 'All Roles' };
-      case 'HODs': return { bg: 'rgba(99, 102, 241, 0.1)', color: '#6366f1', label: 'HODs Only' };
+      case 'HODs': return { bg: 'rgba(11, 35, 72, 0.1)', color: '#163B75', label: 'HODs Only' };
       case 'Staff': return { bg: 'rgba(16, 185, 129, 0.1)', color: '#10b981', label: 'Staff Faculty' };
-      case 'Students': return { bg: 'rgba(59, 130, 246, 0.1)', color: '#3b82f6', label: 'Students' };
+      case 'Students': return { bg: 'rgba(16, 47, 94, 0.1)', color: '#163B75', label: 'Students' };
       case 'Parents': return { bg: 'rgba(249, 115, 22, 0.1)', color: '#f97316', label: 'Parents' };
       case 'Accounts': return { bg: 'rgba(236, 72, 153, 0.1)', color: '#ec4899', label: 'Accounts Wing' };
       default: return { bg: 'rgba(107, 114, 128, 0.1)', color: '#6b7280', label: audience };
@@ -160,7 +160,7 @@ export default function PrincipalAnnouncements() {
       <div className="flex justify-between items-center mb-6 flex-wrap gap-4 animate-fade-in">
         <div>
           <h1 className="text-2xl font-bold" style={{ color: 'var(--text-main)', display: 'flex', alignItems: 'center', gap: '0.6rem' }}>
-            <Megaphone style={{ color: '#3730A5' }} className="animate-pulse" size={28} /> Communication & Notice Board
+            <Megaphone style={{ color: '#102F5E' }} className="animate-pulse" size={28} /> Communication & Notice Board
           </h1>
           <p style={{ color: 'var(--text-muted)', fontSize: '0.9rem', marginTop: '0.2rem' }}>
             Broadcast institutional decisions, syllabus directives, and official announcements to target wings.
@@ -177,8 +177,8 @@ export default function PrincipalAnnouncements() {
             padding: '0.65rem 1.25rem', 
             borderRadius: '10px', 
             fontSize: '0.88rem', 
-            background: 'linear-gradient(135deg, var(--primary), #4F46E5)',
-            boxShadow: '0 4px 14px rgba(79, 70, 229, 0.35)',
+            background: 'linear-gradient(135deg, var(--primary), #0B2348)',
+            boxShadow: '0 4px 14px rgba(11, 35, 72, 0.35)',
             border: 'none',
             color: 'white',
             fontWeight: 700,
@@ -197,9 +197,9 @@ export default function PrincipalAnnouncements() {
           right: '20px',
           padding: '1rem 1.5rem',
           borderRadius: '12px',
-          background: notification.type === 'success' ? 'rgba(16, 185, 129, 0.15)' : 'rgba(59, 130, 246, 0.15)',
-          color: notification.type === 'success' ? '#10b981' : '#3b82f6',
-          border: `1.5px solid ${notification.type === 'success' ? '#10b981' : '#3b82f6'}`,
+          background: notification.type === 'success' ? 'rgba(16, 185, 129, 0.15)' : 'rgba(16, 47, 94, 0.15)',
+          color: notification.type === 'success' ? '#10b981' : '#163B75',
+          border: `1.5px solid ${notification.type === 'success' ? '#10b981' : '#163B75'}`,
           backdropFilter: 'blur(10px)',
           boxShadow: '0 10px 25px rgba(0,0,0,0.1)',
           zIndex: 1200,
@@ -217,7 +217,7 @@ export default function PrincipalAnnouncements() {
       <div className="stats-grid mb-6 animate-fade-in" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '1rem' }}>
         
         <div className="stat-card">
-          <div className="stat-icon-wrapper text-white" style={{ background: 'linear-gradient(135deg, var(--primary), #3b82f6)' }}><Megaphone size={18} /></div>
+          <div className="stat-icon-wrapper text-white" style={{ background: 'linear-gradient(135deg, var(--primary), #163B75)' }}><Megaphone size={18} /></div>
           <div className="stat-details">
             <h3>Active Broadcasts</h3>
             <p className="stat-value">{totalNotices}</p>
@@ -226,7 +226,7 @@ export default function PrincipalAnnouncements() {
         </div>
 
         <div className="stat-card">
-          <div className="stat-icon-wrapper text-white" style={{ background: 'linear-gradient(135deg, #6366f1, var(--primary))' }}><Building2 size={18} /></div>
+          <div className="stat-icon-wrapper text-white" style={{ background: 'linear-gradient(135deg, #163B75, var(--primary))' }}><Building2 size={18} /></div>
           <div className="stat-details">
             <h3>HOD Bulletins</h3>
             <p className="stat-value">{targetHODs}</p>
@@ -537,12 +537,12 @@ export default function PrincipalAnnouncements() {
                   style={{ 
                     padding: '0.6rem 1.5rem', 
                     borderRadius: '8px', 
-                    background: 'linear-gradient(135deg, var(--primary), #3b82f6)', 
+                    background: 'linear-gradient(135deg, var(--primary), #163B75)', 
                     border: 'none', 
                     color: 'white', 
                     fontWeight: 700, 
                     cursor: 'pointer',
-                    boxShadow: '0 4px 10px rgba(79, 70, 229, 0.2)' 
+                    boxShadow: '0 4px 10px rgba(11, 35, 72, 0.2)' 
                   }}
                 >
                   {editTarget ? 'Save Changes' : 'Broadcast Notice'}

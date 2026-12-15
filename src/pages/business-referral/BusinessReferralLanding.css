@@ -63,8 +63,8 @@
 }
 
 .bus-ref-breadcrumb-link:hover {
-  color: var(--primary, #2563eb);
-  background: rgba(37, 99, 235, 0.08);
+  color: var(--primary, #0B2348);
+  background: rgba(11, 35, 72, 0.08);
 }
 
 .bus-ref-breadcrumb-sep {
@@ -73,7 +73,7 @@
 }
 
 .bus-ref-breadcrumb-active {
-  color: var(--primary, #3730A5);
+  color: var(--primary, #102F5E);
   font-weight: 700;
 }
 
@@ -271,7 +271,7 @@
 }
 
 .bus-ref-search-input:focus {
-  border-color: var(--primary, #3730A5);
+  border-color: var(--primary, #102F5E);
   background: var(--bg-card, #ffffff);
   box-shadow: 0 0 0 3px rgba(55, 48, 165, 0.1);
 }
@@ -321,8 +321,8 @@
 }
 
 .bus-filter-pill.active {
-  background: var(--primary, #3730A5);
-  border-color: var(--primary, #3730A5);
+  background: var(--primary, #102F5E);
+  border-color: var(--primary, #102F5E);
   color: #ffffff !important;
   box-shadow: 0 2px 6px rgba(55, 48, 165, 0.25);
 }
@@ -425,7 +425,7 @@
 
 .bus-badge-blue {
   background: #dbeafe;
-  color: #1d4ed8;
+  color: #102F5E;
   border: 1px solid #bfdbfe;
 }
 
@@ -437,7 +437,7 @@
 
 .bus-badge-indigo {
   background: #e0e7ff;
-  color: #4338ca;
+  color: #102F5E;
   border: 1px solid #c7d2fe;
 }
 
@@ -640,7 +640,7 @@
   height: 34px;
   border-radius: 8px;
   background: rgba(55, 48, 165, 0.1);
-  color: var(--primary, #3730A5);
+  color: var(--primary, #102F5E);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -695,7 +695,7 @@
   width: 24px;
   height: 24px;
   border-radius: 6px;
-  background: var(--primary, #3730A5);
+  background: var(--primary, #102F5E);
   color: #ffffff;
   font-size: 0.7rem;
   font-weight: 800;
@@ -987,7 +987,7 @@
   padding: 2px 6px;
   border-radius: 4px;
   background: #e0e7ff;
-  color: #4338ca;
+  color: #102F5E;
 }
 
 .bus-rule-details {

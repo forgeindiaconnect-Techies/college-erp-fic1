@@ -138,7 +138,7 @@ const BookCopiesModal = ({
                           copy.status === 'Available'
                             ? 'bg-emerald-500/10 text-emerald-600'
                             : copy.status === 'Issued'
-                            ? 'bg-blue-500/10 text-blue-600'
+                            ? 'bg-slate-800/10 text-blue-600'
                             : copy.status === 'Reserved'
                             ? 'bg-amber-500/10 text-amber-600'
                             : 'bg-rose-500/10 text-rose-600'

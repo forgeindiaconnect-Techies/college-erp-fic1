@@ -2,7 +2,7 @@
 .br-category-nav-container {
   margin-bottom: 24px;
   background: var(--bg-card, #ffffff);
-  border: 1px solid var(--border-color, #e2e8f0);
+  border: 1px solid var(--border-color, var(--border-color));
   border-radius: 12px;
   padding: 6px 10px;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
@@ -34,16 +34,16 @@
 }
 
 .br-cat-tab-btn:hover {
-  background: #f1f5f9;
-  color: #1e293b;
+  background: var(--bg-primary);
+  color: var(--text-main);
 }
 
 .br-cat-tab-btn.active {
-  background: #2563eb;
+  background: #0B2348;
   color: #ffffff;
   font-weight: 700;
-  box-shadow: 0 3px 10px rgba(37, 99, 235, 0.22);
-  border-color: #2563eb;
+  box-shadow: 0 3px 10px rgba(11, 35, 72, 0.22);
+  border-color: #0B2348;
 }
 
 .br-cat-tab-btn.active .br-cat-tab-icon {
@@ -73,7 +73,7 @@
 
 .br-cat-tab-btn:not(.active) .br-cat-tab-tag {
   background: #e2e8f0;
-  color: #475569;
+  color: var(--text-muted);
 }
 
 .br-cat-nav-divider {

@@ -54,8 +54,8 @@ const Settings = () => {
   const [form, setForm] = useState({
     collegeName: '',
     collegeLogo: '',
-    primaryColor: '#4f46e5',
-    secondaryColor: '#3b82f6',
+    primaryColor: '#0B2348',
+    secondaryColor: '#163B75',
     timezone: 'Asia/Kolkata (IST)',
     currency: 'INR (₹)',
     academicYear: '2026-2027',
@@ -353,7 +353,7 @@ const Settings = () => {
           {activeTab === 'security' && (
             <div className="animate-fade-in">
               <div className="settings-panel-header">
-                <div className="settings-panel-icon" style={{ background: 'rgba(99, 102, 241,0.1)', color: '#6366F1' }}>
+                <div className="settings-panel-icon" style={{ background: 'rgba(11, 35, 72,0.1)', color: '#163B75' }}>
                   <Shield size={18} />
                 </div>
                 <div>

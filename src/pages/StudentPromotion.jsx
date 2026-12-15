@@ -342,7 +342,7 @@ export default function StudentPromotion() {
                 filteredStudents.map((st, idx) => {
                   const isSelected = selectedStudentIds.includes(st.id);
                   return (
-                    <tr key={st.id || st._id} style={{ background: isSelected ? 'rgba(79,70,229,0.06)' : undefined }}>
+                    <tr key={st.id || st._id} style={{ background: isSelected ? 'rgba(11, 35, 72,0.06)' : undefined }}>
                       <td style={{ textAlign: 'center' }} className="text-muted">{idx + 1}</td>
                       <td><span className="roll-no">{st.id}</span></td>
                       <td><span className="student-name-cell">{st.name}</span></td>

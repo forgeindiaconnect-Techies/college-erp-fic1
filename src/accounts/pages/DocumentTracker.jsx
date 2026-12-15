@@ -322,7 +322,7 @@ const DocumentTracker = () => {
   const renderCategoryTag = (cat) => {
     switch (cat) {
       case 'Student':
-        return <span style={{ padding: '0.15rem 0.45rem', borderRadius: '4px', fontSize: '0.68rem', fontWeight: 800, background: '#eff6ff', color: '#1d4ed8', border: '1px solid #bfdbfe' }}>STUDENT</span>;
+        return <span style={{ padding: '0.15rem 0.45rem', borderRadius: '4px', fontSize: '0.68rem', fontWeight: 800, background: '#eff6ff', color: '#102F5E', border: '1px solid #bfdbfe' }}>STUDENT</span>;
       case 'HOD':
         return <span style={{ padding: '0.15rem 0.45rem', borderRadius: '4px', fontSize: '0.68rem', fontWeight: 800, background: '#f3e8ff', color: '#6d28d9', border: '1px solid #e9d5ff' }}>HOD</span>;
       default:
@@ -366,7 +366,7 @@ const DocumentTracker = () => {
       {/* ── 1. Page Header (Matching Salary.jsx style) ── */}
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '0.75rem', marginBottom: '1.25rem', paddingBottom: '0.75rem', borderBottom: '1px solid #e2e8f0' }}>
         <div>
-          <div style={{ display: 'inline-flex', alignItems: 'center', gap: '5px', fontSize: '0.72rem', color: '#2563eb', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.04em', background: '#eff6ff', padding: '0.15rem 0.5rem', borderRadius: '4px', marginBottom: '0.3rem' }}>
+          <div style={{ display: 'inline-flex', alignItems: 'center', gap: '5px', fontSize: '0.72rem', color: '#0B2348', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.04em', background: '#eff6ff', padding: '0.15rem 0.5rem', borderRadius: '4px', marginBottom: '0.3rem' }}>
             <ShieldCheck size={13} /> Central Accounts & Document Division
           </div>
           <h1 style={{ fontSize: '1.4rem', fontWeight: 800, margin: 0, color: '#0f172a', letterSpacing: '-0.01em' }}>
@@ -412,7 +412,7 @@ const DocumentTracker = () => {
         <div style={{ background: '#ffffff', border: '1px solid #e2e8f0', borderRadius: '8px', padding: '0.85rem 1rem' }}>
           <div style={{ fontSize: '0.72rem', fontWeight: 700, color: '#64748b', textTransform: 'uppercase' }}>Total Tracked Requirements</div>
           <div style={{ fontSize: '1.3rem', fontWeight: 800, color: '#0f172a', marginTop: '0.2rem' }}>{loading ? '…' : counts.total} Documents</div>
-          <div style={{ fontSize: '0.72rem', color: '#2563eb', fontWeight: 600, marginTop: '0.15rem' }}>All active document records</div>
+          <div style={{ fontSize: '0.72rem', color: '#0B2348', fontWeight: 600, marginTop: '0.15rem' }}>All active document records</div>
         </div>
 
         <div style={{ background: '#ffffff', border: '1px solid #e2e8f0', borderRadius: '8px', padding: '0.85rem 1rem' }}>
@@ -455,9 +455,9 @@ const DocumentTracker = () => {
               fontSize: '0.78rem',
               fontWeight: 700,
               cursor: 'pointer',
-              background: category === cat.key ? '#2563eb' : '#ffffff',
+              background: category === cat.key ? '#0B2348' : '#ffffff',
               color: category === cat.key ? '#ffffff' : '#475569',
-              border: category === cat.key ? '1px solid #2563eb' : '1px solid #cbd5e1',
+              border: category === cat.key ? '1px solid #0B2348' : '1px solid #cbd5e1',
               flexShrink: 0,
               whiteSpace: 'nowrap'
             }}
@@ -572,7 +572,7 @@ const DocumentTracker = () => {
                         {doc.documentType}
                       </div>
                       {doc.originalFileName ? (
-                        <div style={{ fontSize: '0.72rem', color: '#2563eb', fontWeight: 600, display: 'flex', alignItems: 'center', gap: '4px', marginTop: '4px', flexWrap: 'wrap' }}>
+                        <div style={{ fontSize: '0.72rem', color: '#0B2348', fontWeight: 600, display: 'flex', alignItems: 'center', gap: '4px', marginTop: '4px', flexWrap: 'wrap' }}>
                           <FileText size={12} style={{ flexShrink: 0 }} />
                           <span style={{ wordBreak: 'break-all', maxWidth: '100%' }}>{doc.originalFileName}</span>
                           {doc.fileSize > 0 && <span style={{ color: '#64748b', whiteSpace: 'nowrap' }}>({formatFileSize(doc.fileSize)})</span>}
@@ -616,7 +616,7 @@ const DocumentTracker = () => {
                               borderRadius: '4px',
                               border: '1px solid #bfdbfe',
                               background: '#eff6ff',
-                              color: '#1d4ed8',
+                              color: '#102F5E',
                               fontWeight: 700,
                               fontSize: '0.76rem',
                               cursor: isWorking ? 'wait' : 'pointer',
@@ -786,7 +786,7 @@ const DocumentTracker = () => {
                 <tr>
                   <td colSpan={6} style={{ textAlign: 'center', padding: '2.5rem 1rem', color: '#64748b' }}>
                     <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '8px' }}>
-                      <RefreshCw size={18} className="spinning" color="#2563eb" />
+                      <RefreshCw size={18} className="spinning" color="#0B2348" />
                       <span style={{ fontWeight: 700, fontSize: '0.85rem' }}>Loading compliance & document records...</span>
                     </div>
                   </td>
@@ -852,7 +852,7 @@ const DocumentTracker = () => {
                       {doc.documentType}
                     </div>
                     {doc.originalFileName ? (
-                      <div style={{ fontSize: '0.74rem', color: '#2563eb', fontWeight: 600, display: 'flex', alignItems: 'center', gap: '4px', marginTop: '3px', flexWrap: 'wrap' }}>
+                      <div style={{ fontSize: '0.74rem', color: '#0B2348', fontWeight: 600, display: 'flex', alignItems: 'center', gap: '4px', marginTop: '3px', flexWrap: 'wrap' }}>
                         <FileText size={12} style={{ flexShrink: 0 }} />
                         <span style={{ wordBreak: 'break-all' }}>{doc.originalFileName}</span>
                         {doc.fileSize > 0 && <span style={{ color: '#64748b', whiteSpace: 'nowrap' }}>({formatFileSize(doc.fileSize)})</span>}
@@ -895,7 +895,7 @@ const DocumentTracker = () => {
                         borderRadius: '6px',
                         border: '1px solid #bfdbfe',
                         background: '#eff6ff',
-                        color: '#1d4ed8',
+                        color: '#102F5E',
                         fontWeight: 700,
                         fontSize: '0.78rem',
                         cursor: isWorking ? 'wait' : 'pointer',
@@ -1090,9 +1090,9 @@ const DocumentTracker = () => {
                       style={{
                         padding: '8px',
                         borderRadius: '6px',
-                        border: newCategory === cat ? '2px solid #2563eb' : '1px solid #cbd5e1',
+                        border: newCategory === cat ? '2px solid #0B2348' : '1px solid #cbd5e1',
                         background: newCategory === cat ? '#eff6ff' : '#f8fafc',
-                        color: newCategory === cat ? '#1d4ed8' : '#475569',
+                        color: newCategory === cat ? '#102F5E' : '#475569',
                         fontWeight: 800,
                         fontSize: '0.82rem',
                         cursor: 'pointer'
@@ -1315,7 +1315,7 @@ const DocumentTracker = () => {
               <div style={{ marginBottom: '14px', background: '#f8fafc', padding: '10px 14px', borderRadius: '8px', border: '1px solid #e2e8f0' }}>
                 <div style={{ fontSize: '0.78rem', color: '#64748b', fontWeight: 600 }}>Target Document:</div>
                 <div style={{ fontSize: '0.9rem', fontWeight: 800, color: '#0f172a', marginTop: '2px' }}>
-                  {rejectModalDoc.documentType} — <span style={{ color: '#2563eb' }}>{rejectModalDoc.personName}</span> ({rejectModalDoc.personId})
+                  {rejectModalDoc.documentType} — <span style={{ color: '#0B2348' }}>{rejectModalDoc.personName}</span> ({rejectModalDoc.personId})
                 </div>
               </div>
 

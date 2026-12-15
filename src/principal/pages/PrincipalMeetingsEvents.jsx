@@ -635,7 +635,7 @@ export default function PrincipalMeetingsEvents() {
     value: eventTypesCounts[key]
   }));
 
-  const COLORS = ['var(--primary)', '#3b82f6', '#10b981', '#f59e0b', '#ec4899', '#6366F1', '#06b6d4', '#14b8a6'];
+  const COLORS = ['var(--primary)', '#163B75', '#10b981', '#f59e0b', '#ec4899', '#163B75', '#06b6d4', '#14b8a6'];
 
   // Visual workflow stepper helper
   const getStepperActiveStep = (status, notes, documents) => {
@@ -704,7 +704,7 @@ export default function PrincipalMeetingsEvents() {
 
         <div className="flex justify-between items-start mb-3">
           <div>
-            <span style={{ fontSize: '0.7rem', backgroundColor: 'rgba(79, 70, 229, 0.08)', color: 'var(--primary)', padding: '2px 6px', borderRadius: '4px', fontWeight: 700 }}>
+            <span style={{ fontSize: '0.7rem', backgroundColor: 'rgba(11, 35, 72, 0.08)', color: 'var(--primary)', padding: '2px 6px', borderRadius: '4px', fontWeight: 700 }}>
               {selectedEvent.type.toUpperCase()}
             </span>
             <h3 style={{ fontSize: '1.1rem', fontWeight: 700, color: 'var(--text-main)', marginTop: '4px' }}>
@@ -812,7 +812,7 @@ export default function PrincipalMeetingsEvents() {
             {selectedEvent.documents && selectedEvent.documents.map((doc, idx) => (
               <div key={idx} className="flex justify-between items-center" style={{ padding: '4px 8px', borderRadius: '6px', background: 'var(--bg-primary)', fontSize: '0.7rem' }}>
                 <span style={{ color: 'var(--text-main)', display: 'flex', alignItems: 'center', gap: '4px' }}>
-                  <FileText size={11} className="text-[#3b82f6]" /> {doc}
+                  <FileText size={11} className="text-[#163B75]" /> {doc}
                 </span>
                 <a href="#download" onClick={(e) => { e.preventDefault(); triggerToast(`📥 Downloading "${doc}"...`); }}><Download size={11} /></a>
               </div>
@@ -872,7 +872,7 @@ export default function PrincipalMeetingsEvents() {
         <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '0.4rem' }}>
           <button 
             onClick={() => triggerToast('📅 Calendar Synced! Calendar invites sent to Outlook/Google Calendar queues.')}
-            style={{ padding: '0.5rem', background: '#3b82f6', border: 'none', color: 'white', borderRadius: '6px', fontSize: '0.72rem', fontWeight: 600, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '3px', cursor: 'pointer' }}
+            style={{ padding: '0.5rem', background: '#163B75', border: 'none', color: 'white', borderRadius: '6px', fontSize: '0.72rem', fontWeight: 600, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '3px', cursor: 'pointer' }}
           >
             <Calendar size={12} /> Sync Calendar
           </button>
@@ -979,7 +979,7 @@ export default function PrincipalMeetingsEvents() {
           background: var(--bg-secondary);
         }
         .calendar-cell:hover {
-          background: rgba(79, 70, 229, 0.05);
+          background: rgba(11, 35, 72, 0.05);
         }
         .calendar-event-tag {
           font-size: 0.68rem;
@@ -1022,7 +1022,7 @@ export default function PrincipalMeetingsEvents() {
       <div className="flex justify-between items-center mb-6 flex-wrap gap-4">
         <div>
           <h1 className="text-2xl font-bold" style={{ color: 'var(--text-main)', display: 'flex', alignItems: 'center', gap: '0.6rem' }}>
-            <Calendar style={{ color: '#3730A5' }} size={28} /> Meetings & Event Management
+            <Calendar style={{ color: '#102F5E' }} size={28} /> Meetings & Event Management
           </h1>
           <p style={{ color: 'var(--text-muted)', fontSize: '0.9rem', marginTop: '0.2rem' }}>
             Schedule administrative forums, authorize departmental academic initiatives, compile attendee metrics, and sync schedules.
@@ -1030,8 +1030,8 @@ export default function PrincipalMeetingsEvents() {
         </div>
 
         {/* Oversight Access Control Indicator */}
-        <div className="glass-card" style={{ padding: '0.5rem 1rem', display: 'flex', alignItems: 'center', gap: '0.5rem', borderRadius: '10px', borderLeft: '3px solid #3730A5' }}>
-          <UserCheck size={18} style={{ color: '#3730A5' }} />
+        <div className="glass-card" style={{ padding: '0.5rem 1rem', display: 'flex', alignItems: 'center', gap: '0.5rem', borderRadius: '10px', borderLeft: '3px solid #102F5E' }}>
+          <UserCheck size={18} style={{ color: '#102F5E' }} />
           <div>
             <span style={{ fontSize: '0.7rem', display: 'block', color: 'var(--text-muted)', fontWeight: 600, textTransform: 'uppercase' }}>Oversight Bounds</span>
             <strong style={{ fontSize: '0.8rem', color: 'var(--text-main)' }}>Principal Account - Scheduler Role</strong>
@@ -1048,7 +1048,7 @@ export default function PrincipalMeetingsEvents() {
             borderRadius: '8px',
             fontSize: '0.85rem',
             fontWeight: 700,
-            backgroundColor: activeView === 'list' ? '#3730A5' : 'transparent',
+            backgroundColor: activeView === 'list' ? '#102F5E' : 'transparent',
             color: activeView === 'list' ? 'white' : 'var(--text-muted)',
             border: 'none',
             cursor: 'pointer',
@@ -1067,7 +1067,7 @@ export default function PrincipalMeetingsEvents() {
             borderRadius: '8px',
             fontSize: '0.85rem',
             fontWeight: 700,
-            backgroundColor: activeView === 'calendar' ? '#3730A5' : 'transparent',
+            backgroundColor: activeView === 'calendar' ? '#102F5E' : 'transparent',
             color: activeView === 'calendar' ? 'white' : 'var(--text-muted)',
             border: 'none',
             cursor: 'pointer',
@@ -1086,7 +1086,7 @@ export default function PrincipalMeetingsEvents() {
             borderRadius: '8px',
             fontSize: '0.85rem',
             fontWeight: 700,
-            backgroundColor: activeView === 'reports' ? '#3730A5' : 'transparent',
+            backgroundColor: activeView === 'reports' ? '#102F5E' : 'transparent',
             color: activeView === 'reports' ? 'white' : 'var(--text-muted)',
             border: 'none',
             cursor: 'pointer',
@@ -1157,7 +1157,7 @@ export default function PrincipalMeetingsEvents() {
           {/* Analytics Statistics Row */}
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '1.5rem' }}>
             <div className="glass-card" style={{ padding: '1.5rem', borderRadius: '16px', display: 'flex', alignItems: 'center', gap: '1rem', borderLeft: '4px solid var(--primary)' }}>
-              <div style={{ padding: '0.8rem', borderRadius: '12px', background: 'rgba(79, 70, 229, 0.1)', color: 'var(--primary)' }}>
+              <div style={{ padding: '0.8rem', borderRadius: '12px', background: 'rgba(11, 35, 72, 0.1)', color: 'var(--primary)' }}>
                 <Calendar size={28} />
               </div>
               <div>
@@ -1176,8 +1176,8 @@ export default function PrincipalMeetingsEvents() {
               </div>
             </div>
 
-            <div className="glass-card" style={{ padding: '1.5rem', borderRadius: '16px', display: 'flex', alignItems: 'center', gap: '1rem', borderLeft: '4px solid #3b82f6' }}>
-              <div style={{ padding: '0.8rem', borderRadius: '12px', background: 'rgba(59, 130, 246, 0.1)', color: '#3b82f6' }}>
+            <div className="glass-card" style={{ padding: '1.5rem', borderRadius: '16px', display: 'flex', alignItems: 'center', gap: '1rem', borderLeft: '4px solid #163B75' }}>
+              <div style={{ padding: '0.8rem', borderRadius: '12px', background: 'rgba(16, 47, 94, 0.1)', color: '#163B75' }}>
                 <Users size={28} />
               </div>
               <div>
@@ -1215,7 +1215,7 @@ export default function PrincipalMeetingsEvents() {
                       <Tooltip contentStyle={{ backgroundColor: 'var(--bg-secondary)', borderColor: 'var(--border-color)', color: 'var(--text-main)' }} />
                       <Bar dataKey="attendanceRate" fill="var(--primary)" radius={[4, 4, 0, 0]} name="Attendance %">
                         {attendanceChartData.map((entry, index) => (
-                          <Cell key={`cell-${index}`} fill={entry.attendanceRate > 75 ? '#10b981' : entry.attendanceRate > 50 ? '#3b82f6' : '#ef4444'} />
+                          <Cell key={`cell-${index}`} fill={entry.attendanceRate > 75 ? '#10b981' : entry.attendanceRate > 50 ? '#163B75' : '#ef4444'} />
                         ))}
                       </Bar>
                     </BarChart>
@@ -1297,7 +1297,7 @@ export default function PrincipalMeetingsEvents() {
                           <div style={{ fontSize: '0.72rem', color: 'var(--text-muted)' }}>📍 {event.venue}</div>
                         </td>
                         <td>
-                          <span style={{ padding: '2px 6px', background: 'rgba(79, 70, 229, 0.08)', color: 'var(--primary)', borderRadius: '4px', fontSize: '0.75rem', fontWeight: 600 }}>
+                          <span style={{ padding: '2px 6px', background: 'rgba(11, 35, 72, 0.08)', color: 'var(--primary)', borderRadius: '4px', fontSize: '0.75rem', fontWeight: 600 }}>
                             {event.type}
                           </span>
                         </td>
@@ -1391,7 +1391,7 @@ export default function PrincipalMeetingsEvents() {
                         fontSize: '0.8rem',
                         fontWeight: 700,
                         color: isToday ? 'var(--primary)' : 'var(--text-main)',
-                        background: isToday ? 'rgba(79, 70, 229, 0.1)' : 'transparent',
+                        background: isToday ? 'rgba(11, 35, 72, 0.1)' : 'transparent',
                         padding: '2px 6px',
                         borderRadius: '50%'
                       }}>
@@ -1406,9 +1406,9 @@ export default function PrincipalMeetingsEvents() {
 
                     <div style={{ display: 'flex', flexDirection: 'column', gap: '2px', overflowY: 'hidden', maxHeight: '55px', marginTop: '4px' }}>
                       {dayEvents.slice(0, 3).map(ev => {
-                        let bg = '#3b82f6';
+                        let bg = '#163B75';
                         if (ev.type.includes('Meeting')) bg = 'var(--primary)';
-                        if (ev.type.includes('Seminar') || ev.type.includes('Workshop')) bg = '#6366F1';
+                        if (ev.type.includes('Seminar') || ev.type.includes('Workshop')) bg = '#163B75';
                         if (ev.type.includes('Placement')) bg = '#10b981';
                         if (ev.status === 'Cancelled') bg = '#ef4444';
                         if (ev.status === 'Pending Approval') bg = '#f59e0b';
@@ -1437,7 +1437,7 @@ export default function PrincipalMeetingsEvents() {
             
             <div style={{ display: 'flex', gap: '1rem', marginTop: '1.5rem', flexWrap: 'wrap', fontSize: '0.72rem', fontWeight: 700 }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: '4px' }}><span style={{ display: 'inline-block', width: '10px', height: '10px', borderRadius: '2px', backgroundColor: 'var(--primary)' }}></span> HOD/Staff Meetings</div>
-              <div style={{ display: 'flex', alignItems: 'center', gap: '4px' }}><span style={{ display: 'inline-block', width: '10px', height: '10px', borderRadius: '2px', backgroundColor: '#6366F1' }}></span> Seminars & Workshops</div>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '4px' }}><span style={{ display: 'inline-block', width: '10px', height: '10px', borderRadius: '2px', backgroundColor: '#163B75' }}></span> Seminars & Workshops</div>
               <div style={{ display: 'flex', alignItems: 'center', gap: '4px' }}><span style={{ display: 'inline-block', width: '10px', height: '10px', borderRadius: '2px', backgroundColor: '#10b981' }}></span> Placements</div>
               <div style={{ display: 'flex', alignItems: 'center', gap: '4px' }}><span style={{ display: 'inline-block', width: '10px', height: '10px', borderRadius: '2px', backgroundColor: '#f59e0b' }}></span> Pending Approvals</div>
               <div style={{ display: 'flex', alignItems: 'center', gap: '4px' }}><span style={{ display: 'inline-block', width: '10px', height: '10px', borderRadius: '2px', backgroundColor: '#ef4444' }}></span> Cancelled</div>
@@ -1559,7 +1559,7 @@ export default function PrincipalMeetingsEvents() {
                     </tr>
                   ) : (
                     filteredEvents.map(event => (
-                      <tr key={event.id} style={{ cursor: 'pointer', background: selectedEvent && selectedEvent.id === event.id ? 'rgba(79, 70, 229, 0.05)' : '' }} onClick={() => setSelectedEvent(event)}>
+                      <tr key={event.id} style={{ cursor: 'pointer', background: selectedEvent && selectedEvent.id === event.id ? 'rgba(11, 35, 72, 0.05)' : '' }} onClick={() => setSelectedEvent(event)}>
                         <td>
                           <div style={{ fontWeight: 700, color: 'var(--text-main)' }}>{event.name}</div>
                           <span style={{ fontSize: '0.72rem', color: 'var(--text-muted)', display: 'block', marginTop: '2px', fontWeight: 600 }}>
@@ -1568,7 +1568,7 @@ export default function PrincipalMeetingsEvents() {
                         </td>
                         <td>
                           <span style={{ 
-                            backgroundColor: 'rgba(79, 70, 229, 0.08)', 
+                            backgroundColor: 'rgba(11, 35, 72, 0.08)', 
                             color: 'var(--primary)', 
                             padding: '3px 8px', 
                             borderRadius: '6px', 
@@ -1589,7 +1589,7 @@ export default function PrincipalMeetingsEvents() {
                         </td>
                         <td style={{ fontSize: '0.85rem', color: 'var(--text-main)', fontWeight: 600 }}>
                           <div style={{ display: 'flex', alignItems: 'center', gap: '4px' }}>
-                            <MapPin size={13} className="text-[#3b82f6]" /> {event.venue}
+                            <MapPin size={13} className="text-[#163B75]" /> {event.venue}
                           </div>
                           {event.meetingUrl && (
                             <a 
@@ -1606,13 +1606,13 @@ export default function PrincipalMeetingsEvents() {
                         <td>
                           <span style={{ 
                             backgroundColor: 
-                              event.status === 'Scheduled' ? 'rgba(59, 130, 246, 0.1)' :
+                              event.status === 'Scheduled' ? 'rgba(16, 47, 94, 0.1)' :
                               event.status === 'Ongoing' ? 'rgba(16, 185, 129, 0.1)' :
                               event.status === 'Completed' ? 'rgba(16, 185, 129, 0.15)' :
                               event.status === 'Cancelled' ? 'rgba(239, 68, 68, 0.1)' :
                               'rgba(245, 158, 11, 0.1)',
                             color: 
-                              event.status === 'Scheduled' ? '#3b82f6' :
+                              event.status === 'Scheduled' ? '#163B75' :
                               event.status === 'Ongoing' ? '#10b981' :
                               event.status === 'Completed' ? '#10b981' :
                               event.status === 'Cancelled' ? '#ef4444' :
@@ -2133,7 +2133,7 @@ export default function PrincipalMeetingsEvents() {
                   ✓ Check-in Verified!
                 </div>
               ) : (
-                <QrCode size={90} className="text-[#3b82f6]" style={{ opacity: 0.8, zIndex: 3 }} />
+                <QrCode size={90} className="text-[#163B75]" style={{ opacity: 0.8, zIndex: 3 }} />
               )}
             </div>
             
@@ -2227,7 +2227,7 @@ export default function PrincipalMeetingsEvents() {
                   setShowQrModal(false);
                 }}
                 className="btn-primary"
-                style={{ background: '#3b82f6', padding: '0.6rem 1rem', borderRadius: '8px', border: 'none', cursor: 'pointer' }}
+                style={{ background: '#163B75', padding: '0.6rem 1rem', borderRadius: '8px', border: 'none', cursor: 'pointer' }}
               >
                 Scan All
               </button>

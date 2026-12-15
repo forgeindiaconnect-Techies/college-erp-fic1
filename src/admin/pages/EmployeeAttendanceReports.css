@@ -117,7 +117,7 @@
 }
 
 .reports-table tbody tr:hover {
-  background: rgba(99, 102, 241, 0.03);
+  background: rgba(11, 35, 72, 0.03);
 }
 
 .role-tag {
@@ -125,8 +125,8 @@
   align-items: center;
   gap: 0.5rem;
   padding: 0.25rem 0.75rem;
-  background: rgba(99, 102, 241, 0.08);
-  color: #6366f1;
+  background: rgba(11, 35, 72, 0.08);
+  color: #163B75;
   border-radius: 20px;
   font-size: 0.85rem;
   font-weight: 600;
@@ -161,7 +161,7 @@
 }
 
 .staff-rollcall-toolbar span {
-  color: #64748b;
+  color: var(--text-muted);
   font-size: 13px;
 }
 
@@ -178,9 +178,9 @@
 
 .staff-status-btn {
   padding: 6px 10px;
-  background: #fff;
-  color: #475569;
-  border: 1px solid #cbd5e1;
+  background: var(--bg-card);
+  color: var(--text-muted);
+  border: 1px solid var(--border-color);
   border-radius: 5px;
   font-size: 12px;
   font-weight: 600;
@@ -242,14 +242,14 @@
 
 .staff-status-btn.status-leave {
   background: #eff6ff;
-  color: #1d4ed8;
+  color: #102F5E;
   border-color: #93c5fd;
 }
 
 .staff-status-btn.status-leave:hover,
 .staff-status-btn.status-leave.active {
-  background: #2563eb;
-  border-color: #2563eb;
+  background: #0B2348;
+  border-color: #0B2348;
   color: #fff;
 }
 
@@ -290,7 +290,7 @@
   gap: 16px;
   padding: 18px 22px;
   background: var(--bg-card, #ffffff);
-  border: 1px solid var(--border-color, #e2e8f0);
+  border: 1px solid var(--border-color, var(--border-color));
   border-radius: 14px;
   box-shadow: var(--shadow-sm, 0 1px 3px rgba(0, 0, 0, 0.04));
 }
@@ -336,7 +336,7 @@
   gap: 12px;
   padding: 14px 16px;
   background: var(--bg-card, #ffffff);
-  border: 1px solid var(--border-color, #e2e8f0);
+  border: 1px solid var(--border-color, var(--border-color));
   border-radius: 12px;
   box-shadow: var(--shadow-sm, 0 1px 3px rgba(0, 0, 0, 0.04));
 }
@@ -365,7 +365,7 @@
   min-height: 40px;
   padding: 0 12px;
   background: var(--bg-secondary, #f8fafc);
-  border: 1px solid var(--border-color, #cbd5e1);
+  border: 1px solid var(--border-color, var(--border-color));
   border-radius: 8px;
   box-sizing: border-box;
   transition: border-color 0.15s ease;
@@ -373,8 +373,8 @@
 
 .employee-reports-container .search-box:focus-within,
 .employee-reports-container .filter-select-wrapper:focus-within {
-  border-color: var(--primary, #4f46e5);
-  background: #ffffff;
+  border-color: var(--primary, #0B2348);
+  background: var(--bg-card);
 }
 
 .employee-reports-container input,
@@ -391,8 +391,8 @@
 .employee-reports-container .staff-rollcall-toolbar {
   border-radius: 12px;
   background: var(--bg-card, #ffffff);
-  border: 1px solid var(--border-color, #e2e8f0);
-  border-left: 4px solid var(--primary, #4f46e5);
+  border: 1px solid var(--border-color, var(--border-color));
+  border-left: 4px solid var(--primary, #0B2348);
   padding: 14px 18px;
   margin-bottom: 0;
 }
@@ -401,7 +401,7 @@
   padding: 0;
   overflow: hidden;
   background: var(--bg-card, #ffffff);
-  border: 1px solid var(--border-color, #e2e8f0);
+  border: 1px solid var(--border-color, var(--border-color));
   border-radius: 12px;
   box-shadow: var(--shadow-sm, 0 1px 3px rgba(0, 0, 0, 0.04));
 }
@@ -415,7 +415,7 @@
   padding: 12px 14px;
   background: var(--bg-secondary, #f8fafc);
   color: var(--text-muted, #475569);
-  border-bottom: 1px solid var(--border-color, #e2e8f0);
+  border-bottom: 1px solid var(--border-color, var(--border-color));
   border-top: none;
   border-left: none;
   border-right: none;
@@ -440,7 +440,7 @@
 }
 
 .employee-reports-container .reports-table tbody tr:hover td {
-  background: rgba(79, 70, 229, 0.04);
+  background: rgba(11, 35, 72, 0.04);
 }
 
 .employee-reports-container .role-tag,

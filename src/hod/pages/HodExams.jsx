@@ -490,7 +490,7 @@ const HodExams = () => {
                 display: 'inline-flex',
                 alignItems: 'center',
                 gap: '8px',
-                background: activeTab === 'schedules' ? '#4f46e5' : 'var(--bg-primary)',
+                background: activeTab === 'schedules' ? '#0B2348' : 'var(--bg-primary)',
                 color: activeTab === 'schedules' ? '#ffffff' : 'var(--text-main)',
                 transition: 'all 0.2s'
               }}
@@ -572,7 +572,7 @@ const HodExams = () => {
                         {app.studentName}
                       </td>
                       <td style={{ padding: '0.85rem 1rem', fontFamily: 'monospace', fontWeight: 600 }}>
-                        <span style={{ padding: '3px 8px', borderRadius: '6px', background: 'rgba(99, 102, 241, 0.1)', color: '#4f46e5' }}>
+                        <span style={{ padding: '3px 8px', borderRadius: '6px', background: 'rgba(11, 35, 72, 0.1)', color: '#0B2348' }}>
                           {app.registerNo}
                         </span>
                       </td>
@@ -641,7 +641,7 @@ const HodExams = () => {
                     <td><span className="badge-outline">{ex.sem}</span></td>
                     <td><div style={{display:'flex',alignItems:'center',gap:5}}><Calendar size={13} className="text-muted"/><span className="text-sm">{ex.date}</span></div></td>
                     <td><div style={{display:'flex',alignItems:'center',gap:5}}><Clock size={13} className="text-muted"/><span className="text-sm font-semibold">{ex.time}</span></div></td>
-                    <td><div style={{display:'flex',alignItems:'center',gap:5}}><MapPin size={13} className="text-muted"/><span style={{background:'rgba(59,130,246,0.1)',color:'#3b82f6',padding:'0.15rem 0.45rem',borderRadius:4,fontSize:'0.78rem',fontWeight:700}}>{ex.room || ex.hallName}</span></div></td>
+                    <td><div style={{display:'flex',alignItems:'center',gap:5}}><MapPin size={13} className="text-muted"/><span style={{background:'rgba(16, 47, 94,0.1)',color:'#163B75',padding:'0.15rem 0.45rem',borderRadius:4,fontSize:'0.78rem',fontWeight:700}}>{ex.room || ex.hallName}</span></div></td>
                     <td>
                       {ex.invigilatorName || ex.invigilator ? (
                         <span style={{ display: 'inline-flex', alignItems: 'center', gap: '5px', background: '#ecfdf5', color: '#047857', border: '1px solid #a7f3d0', padding: '0.2rem 0.6rem', borderRadius: '6px', fontSize: '0.78rem', fontWeight: 700 }}>
@@ -961,7 +961,7 @@ const HodExams = () => {
               <button 
                 type="button" 
                 onClick={() => setViewSlipModal(null)}
-                style={{ padding: '8px 20px', background: '#2563eb', color: '#ffffff', border: 'none', borderRadius: '8px', fontWeight: 700, fontSize: '0.82rem', cursor: 'pointer' }}
+                style={{ padding: '8px 20px', background: '#0B2348', color: '#ffffff', border: 'none', borderRadius: '8px', fontWeight: 700, fontSize: '0.82rem', cursor: 'pointer' }}
               >
                 Close
               </button>

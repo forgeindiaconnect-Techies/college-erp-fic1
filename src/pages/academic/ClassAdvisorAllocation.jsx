@@ -95,8 +95,8 @@ const ClassAdvisorAllocation = () => {
       <div style={{ display: 'flex', alignItems: 'center', gap: '1rem', marginBottom: '2rem' }}>
         <div style={{ 
           width: '48px', height: '48px', borderRadius: '12px', 
-          background: 'linear-gradient(135deg, rgba(99,102,241,0.1) 0%, rgba(168,85,247,0.1) 100%)',
-          display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#6366f1'
+          background: 'linear-gradient(135deg, rgba(11, 35, 72,0.1) 0%, rgba(168,85,247,0.1) 100%)',
+          display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#163B75'
         }}>
           <ShieldCheck size={24} />
         </div>
@@ -180,13 +180,13 @@ const ClassAdvisorAllocation = () => {
             <button 
               onClick={handleAssign}
               style={{ 
-                marginTop: '1rem', padding: '0.75rem', background: '#6366f1', color: 'white', 
+                marginTop: '1rem', padding: '0.75rem', background: '#163B75', color: 'white', 
                 border: 'none', borderRadius: '8px', fontWeight: '600', cursor: 'pointer',
                 display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '0.5rem',
                 transition: 'all 0.2s'
               }}
-              onMouseOver={(e) => e.currentTarget.style.background = '#4f46e5'}
-              onMouseOut={(e) => e.currentTarget.style.background = '#6366f1'}
+              onMouseOver={(e) => e.currentTarget.style.background = '#0B2348'}
+              onMouseOut={(e) => e.currentTarget.style.background = '#163B75'}
             >
               <Save size={18} /> Assign Advisor
             </button>

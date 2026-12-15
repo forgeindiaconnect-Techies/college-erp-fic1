@@ -293,7 +293,7 @@ const StudentRegisterPage = () => {
       <div className="wm-header">
         <div>
           <h1 className="wm-title">
-            <GraduationCap size={24} style={{ color: '#2563eb' }} />
+            <GraduationCap size={24} style={{ color: '#0B2348' }} />
             Student In / Out Movement Register
           </h1>
           <p className="wm-subtitle">
@@ -337,7 +337,7 @@ const StudentRegisterPage = () => {
         marginBottom: 20
       }}>
         <div className="wm-card" style={{ padding: '16px 20px', display: 'flex', alignItems: 'center', gap: 14 }}>
-          <div style={{ width: 44, height: 44, borderRadius: 10, background: '#eff6ff', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#2563eb' }}>
+          <div style={{ width: 44, height: 44, borderRadius: 10, background: '#eff6ff', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#0B2348' }}>
             <GraduationCap size={22} />
           </div>
           <div>
@@ -503,7 +503,7 @@ const StudentRegisterPage = () => {
                           {item.reason || 'Regular Permission'}
                         </div>
                         {item.gatePassNumber && (
-                          <div style={{ fontSize: '0.75rem', color: '#2563eb', fontWeight: 600 }}>
+                          <div style={{ fontSize: '0.75rem', color: '#0B2348', fontWeight: 600 }}>
                             Pass #: {item.gatePassNumber}
                           </div>
                         )}
@@ -576,7 +576,7 @@ const StudentRegisterPage = () => {
           <div className="wm-modal-content" style={{ maxWidth: 540 }}>
             <div className="wm-modal-header">
               <h2 className="wm-modal-title" style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-                <GraduationCap size={20} color="#2563eb" />
+                <GraduationCap size={20} color="#0B2348" />
                 Log Student Campus Movement
               </h2>
               <button className="wm-close-btn" onClick={() => setShowModal(false)}>×</button>
@@ -605,7 +605,7 @@ const StudentRegisterPage = () => {
               <div className="wm-form-group" style={{ position: 'relative' }} ref={dropdownRef}>
                 <label className="wm-label" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
                   <span>Identify Student by Roll No or Student ID *</span>
-                  {lookingUp && <span style={{ fontSize: '0.75rem', color: '#2563eb' }}>Verifying...</span>}
+                  {lookingUp && <span style={{ fontSize: '0.75rem', color: '#0B2348' }}>Verifying...</span>}
                 </label>
                 <div style={{ position: 'relative' }}>
                   <input

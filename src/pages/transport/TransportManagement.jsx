@@ -911,7 +911,7 @@ const TransportManagement = ({ initialTab = 'Dashboard' }) => {
             type="button"
             onClick={() => window.location.href = '/admin/bus-tracking'}
             style={{
-              background: 'linear-gradient(135deg, #1d4ed8, #2563eb)',
+              background: 'linear-gradient(135deg, #102F5E, #0B2348)',
               color: '#ffffff',
               border: 'none',
               borderRadius: '8px',
@@ -923,7 +923,7 @@ const TransportManagement = ({ initialTab = 'Dashboard' }) => {
               alignItems: 'center',
               gap: '8px',
               whiteSpace: 'nowrap',
-              boxShadow: '0 4px 12px rgba(37,99,235,0.3)'
+              boxShadow: '0 4px 12px rgba(11, 35, 72,0.3)'
             }}
           >
             <Bus size={18} />
@@ -984,15 +984,15 @@ const TransportManagement = ({ initialTab = 'Dashboard' }) => {
                 <AreaChart data={CHART_DATA}>
                   <defs>
                     <linearGradient id="colorRiders" x1="0" y1="0" x2="0" y2="1">
-                      <stop offset="5%" stopColor="#6366F1" stopOpacity={0.8} />
-                      <stop offset="95%" stopColor="#6366F1" stopOpacity={0} />
+                      <stop offset="5%" stopColor="#163B75" stopOpacity={0.8} />
+                      <stop offset="95%" stopColor="#163B75" stopOpacity={0} />
                     </linearGradient>
                   </defs>
                   <CartesianGrid strokeDasharray="3 3" stroke="#333" opacity={0.2} />
                   <XAxis dataKey="month" stroke="var(--text-muted)" />
                   <YAxis stroke="var(--text-muted)" />
                   <Tooltip contentStyle={{ background: 'var(--bg-secondary)', border: 'none', borderRadius: '8px' }} />
-                  <Area type="monotone" dataKey="riders" stroke="#6366F1" fillOpacity={1} fill="url(#colorRiders)" />
+                  <Area type="monotone" dataKey="riders" stroke="#163B75" fillOpacity={1} fill="url(#colorRiders)" />
                 </AreaChart>
               </ResponsiveContainer>
             </div>
@@ -1220,7 +1220,7 @@ const TransportManagement = ({ initialTab = 'Dashboard' }) => {
                         )}
                       </td>
                       <td style={{ whiteSpace: 'normal' }}>
-                        <span style={{ fontWeight: '700', color: '#2563eb' }}>{comp.assignedTo || 'Unassigned'}</span>
+                        <span style={{ fontWeight: '700', color: '#0B2348' }}>{comp.assignedTo || 'Unassigned'}</span>
                         {comp.assignedBy && (
                           <div style={{ fontSize: '0.72rem', color: '#64748b', marginTop: '2px' }}>By: {comp.assignedBy}</div>
                         )}
@@ -1337,7 +1337,7 @@ const TransportManagement = ({ initialTab = 'Dashboard' }) => {
 
                       {/* Avatar & Main Info */}
                       <div style={{ textAlign: 'center', marginBottom: '0.85rem' }}>
-                        <div style={{ width: '60px', height: '60px', borderRadius: '50%', background: '#eff6ff', color: '#2563eb', display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 0.65rem auto', border: '2px solid #bfdbfe', boxShadow: '0 2px 8px rgba(37,99,235,0.12)' }}>
+                        <div style={{ width: '60px', height: '60px', borderRadius: '50%', background: '#eff6ff', color: '#0B2348', display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 0.65rem auto', border: '2px solid #bfdbfe', boxShadow: '0 2px 8px rgba(11, 35, 72,0.12)' }}>
                           <UserCheck size={28} />
                         </div>
                         <h3 className="tm-route-title" style={{ fontSize: '1.15rem', marginBottom: '0.25rem' }}>{driver.name}</h3>
@@ -1364,7 +1364,7 @@ const TransportManagement = ({ initialTab = 'Dashboard' }) => {
                         </div>
                         <div style={{ display: 'flex', justifyContent: 'space-between' }}>
                           <span style={{ fontWeight: '600', color: '#64748b' }}>Phone:</span>
-                          <span style={{ fontWeight: '700', color: '#2563eb', fontFamily: 'monospace' }}>{driver.phone || 'N/A'}</span>
+                          <span style={{ fontWeight: '700', color: '#0B2348', fontFamily: 'monospace' }}>{driver.phone || 'N/A'}</span>
                         </div>
                         {driver.email && (
                           <div style={{ display: 'flex', justifyContent: 'space-between' }}>
@@ -1507,8 +1507,8 @@ const TransportManagement = ({ initialTab = 'Dashboard' }) => {
                       <div style={{ fontSize: '1.5rem', fontWeight: '800', color: '#dc2626', marginTop: '0.25rem' }}>{absent}</div>
                     </div>
                     <div style={{ background: '#eff6ff', padding: '1rem', borderRadius: '10px', border: '1px solid #bfdbfe' }}>
-                      <div style={{ fontSize: '0.75rem', fontWeight: '700', color: '#1d4ed8' }}>BOARDED ON BUS</div>
-                      <div style={{ fontSize: '1.5rem', fontWeight: '800', color: '#2563eb', marginTop: '0.25rem' }}>{boarded}</div>
+                      <div style={{ fontSize: '0.75rem', fontWeight: '700', color: '#102F5E' }}>BOARDED ON BUS</div>
+                      <div style={{ fontSize: '1.5rem', fontWeight: '800', color: '#0B2348', marginTop: '0.25rem' }}>{boarded}</div>
                     </div>
                     <div style={{ background: '#f5f3ff', padding: '1rem', borderRadius: '10px', border: '1px solid #ddd6fe' }}>
                       <div style={{ fontSize: '0.75rem', fontWeight: '700', color: '#6d28d9' }}>ATTENDANCE RATE</div>
@@ -1648,7 +1648,7 @@ const TransportManagement = ({ initialTab = 'Dashboard' }) => {
                           </td>
                           <td>
                             <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
-                              <div style={{ width: '32px', height: '32px', borderRadius: '50%', background: '#eff6ff', color: '#2563eb', fontWeight: '800', fontSize: '0.82rem', display: 'flex', alignItems: 'center', justifyContent: 'center', border: '1px solid #bfdbfe' }}>
+                              <div style={{ width: '32px', height: '32px', borderRadius: '50%', background: '#eff6ff', color: '#0B2348', fontWeight: '800', fontSize: '0.82rem', display: 'flex', alignItems: 'center', justifyContent: 'center', border: '1px solid #bfdbfe' }}>
                                 {(log.driverName || 'D').charAt(0).toUpperCase()}
                               </div>
                               <div>

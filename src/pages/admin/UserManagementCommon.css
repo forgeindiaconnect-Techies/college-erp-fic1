@@ -127,15 +127,15 @@
   align-items: center;
   justify-content: center;
   gap: 0.45rem;
-  background: linear-gradient(135deg, #3730a5, #4f46e5);
-  color: #ffffff;
+  background: linear-gradient(135deg, #FFC83D, #F5B800);
+  color: #09234A;
   padding: 0.55rem 1.1rem;
   border-radius: 8px;
   font-size: 0.84rem;
   font-weight: 700;
-  border: none;
+  border: 1px solid #EAB308;
   cursor: pointer;
-  box-shadow: 0 4px 12px rgba(55, 48, 165, 0.25);
+  box-shadow: 0 4px 12px rgba(255, 200, 61, 0.28);
   transition: all 0.2s;
   white-space: nowrap;
 }
@@ -275,8 +275,8 @@
 }
 
 .mgmt-search-box:focus-within {
-  border-color: var(--primary, #4f46e5);
-  box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.12);
+  border-color: var(--primary, #0B2348);
+  box-shadow: 0 0 0 3px rgba(11, 35, 72, 0.12);
 }
 
 .mgmt-search-input {
@@ -305,20 +305,25 @@
 
 .mgmt-table th {
   padding: 0.85rem 1.25rem;
-  color: var(--text-muted, #64748b);
+  color: #FFFFFF;
   font-weight: 700;
   font-size: 0.72rem;
   text-transform: uppercase;
   letter-spacing: 0.04em;
-  background: var(--bg-secondary, #f8fafc);
-  border-bottom: 1px solid var(--border-color, #e2e8f0);
+  background: #123568;
+  border-bottom: 1px solid #09234A;
   white-space: nowrap;
 }
 
 .mgmt-table td {
   padding: 1rem 1.25rem;
-  border-bottom: 1px solid var(--border-color, #f1f5f9);
+  border-bottom: 1px solid #E2E8F0;
+  background: #FFFFFF;
   vertical-align: middle;
+}
+
+.mgmt-table tbody tr:nth-child(even) td {
+  background: #F4F8FF;
 }
 
 /* ── Modal Common Styles ── */
@@ -416,8 +421,8 @@
 }
 
 .mgmt-form-input:focus {
-  border-color: var(--primary, #4f46e5);
-  box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.12);
+  border-color: var(--primary, #0B2348);
+  box-shadow: 0 0 0 3px rgba(11, 35, 72, 0.12);
 }
 
 .mgmt-modal-ft {
@@ -701,7 +706,7 @@
   }
 }
 
-/* ── Unified Accounts-Style Indigo Primary Buttons Across All User Management Tabs ── */
+/* ── Unified Golden Yellow (#FFC83D) Primary Buttons Across All User Management Tabs ── */
 .management-page .btn-primary,
 .um-btn-primary,
 .hod-management .btn-primary,
@@ -713,10 +718,11 @@
 .librarian-management .btn-primary,
 .placement-management .btn-primary,
 .watchman-management .btn-primary {
-  background: linear-gradient(135deg, #4f46e5, #4338ca) !important;
-  border-color: #4338ca !important;
-  color: #ffffff !important;
-  box-shadow: 0 4px 12px rgba(79, 70, 229, 0.25) !important;
+  background: linear-gradient(135deg, #FFC83D, #F5B800) !important;
+  border-color: #EAB308 !important;
+  color: #09234A !important;
+  font-weight: 700 !important;
+  box-shadow: 0 4px 12px rgba(255, 200, 61, 0.28) !important;
 }
 
 .management-page .btn-primary:hover,
@@ -730,5 +736,96 @@
 .librarian-management .btn-primary:hover,
 .placement-management .btn-primary:hover,
 .watchman-management .btn-primary:hover {
-  background: linear-gradient(135deg, #4338ca, #3730a3) !important;
+  background: linear-gradient(135deg, #F5B800, #EAB308) !important;
+}
+
+/* ── Dark Mode Overrides for User Management Pages ── */
+.dark .management-page {
+  color: #F8FAFC;
+}
+
+.dark .mgmt-header-card,
+.dark .mgmt-kpi-card,
+.dark .mgmt-table-card,
+.dark .mgmt-modal-content {
+  background: #17263D !important;
+  border-color: #334155 !important;
+  color: #F8FAFC !important;
+}
+
+.dark .mgmt-table td {
+  background: #17263D !important;
+  color: #F8FAFC !important;
+  border-color: #334155 !important;
+}
+
+.dark .mgmt-table tbody tr:nth-child(even) td {
+  background: #1B2D48 !important;
+}
+
+.dark .mgmt-table th {
+  background: #203B5F !important;
+  color: #F8FAFC !important;
+  border-color: #334155 !important;
+}
+
+.dark .mgmt-btn-secondary {
+  background: #29466B !important;
+  color: #FFFFFF !important;
+  border-color: #3B5B84 !important;
+}
+
+.dark .mgmt-btn-secondary:hover {
+  background: #355885 !important;
+}
+
+.dark .mgmt-search-box input,
+.dark .mgmt-filter-select {
+  background: #0F1A2E !important;
+  color: #F8FAFC !important;
+  border-color: #334155 !important;
+}
+
+.dark .mgmt-kpi-label {
+  color: #CBD5E1 !important;
+}
+
+.dark .mgmt-kpi-value {
+  color: #F8FAFC !important;
+}
+
+.dark .mgmt-kpi-icon {
+  border: 1px solid rgba(148, 163, 184, 0.22);
+}
+
+.dark .mgmt-kpi-icon svg {
+  filter: brightness(1.4);
+}
+
+.dark .mgmt-table tbody tr:hover td {
+  background: #223858 !important;
+}
+
+.dark .mgmt-table .id-badge,
+.dark .mgmt-table .hod-id-badge,
+.dark .mgmt-table .code-badge,
+.dark .mgmt-table code {
+  background: #203B5F !important;
+  color: #F8FAFC !important;
+  border-color: #334155 !important;
+}
+
+.dark .mgmt-action-btn,
+.dark .mgmt-table .action-btn,
+.dark .mgmt-table button.icon-btn {
+  background: #29466B !important;
+  color: #FFFFFF !important;
+  border-color: #3B5B84 !important;
+}
+
+.dark .mgmt-action-btn.delete,
+.dark .mgmt-table .action-btn.delete {
+  background: rgba(220, 38, 38, 0.22) !important;
+  color: #FCA5A5 !important;
+  border-color: rgba(248, 113, 113, 0.35) !important;
 }

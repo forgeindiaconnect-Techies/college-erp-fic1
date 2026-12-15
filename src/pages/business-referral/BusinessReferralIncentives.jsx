@@ -186,7 +186,6 @@ export default function BusinessReferralIncentives() {
             <button
               type="button"
               className="mgmt-btn-primary"
-              style={{ background: 'linear-gradient(135deg, #f59e0b, #d97706)' }}
               onClick={fetchRules}
             >
               <RefreshCw size={15} className={loadingRules ? 'animate-spin' : ''} />
@@ -573,7 +572,7 @@ export default function BusinessReferralIncentives() {
               {/* Eligibility & Conditions */}
               <div>
                 <h4 style={{ margin: '0 0 10px', fontSize: '0.92rem', fontWeight: 800, color: '#0f172a', display: 'flex', alignItems: 'center', gap: '6px' }}>
-                  <FileCheck2 size={16} style={{ color: '#2563eb' }} />
+                  <FileCheck2 size={16} style={{ color: '#0B2348' }} />
                   <span>Mandatory Eligibility & Compliance Guidelines</span>
                 </h4>
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>

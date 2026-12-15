@@ -35,7 +35,7 @@
   gap: 0.65rem;
   font-size: 1.5rem;
   font-weight: 800;
-  color: #0f172a;
+  color: var(--text-main);
   margin: 0;
   letter-spacing: -0.02em;
 }
@@ -48,12 +48,12 @@
   height: 38px;
   border-radius: 10px;
   background: #eff6ff;
-  color: #2563eb;
+  color: var(--text-main);
   border: 1px solid #bfdbfe;
 }
 
 .tt-subtitle {
-  color: #64748b;
+  color: var(--text-muted);
   font-size: 0.85rem;
   margin: 0.35rem 0 0 0;
   font-weight: 500;
@@ -61,7 +61,7 @@
 
 /* Primary Action Button */
 .tt-primary-btn {
-  background: #2563eb;
+  background: #0B2348;
   color: #ffffff;
   padding: 0.65rem 1.25rem;
   border-radius: 10px;
@@ -72,13 +72,13 @@
   display: inline-flex;
   align-items: center;
   gap: 0.45rem;
-  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.22);
+  box-shadow: 0 4px 12px rgba(11, 35, 72, 0.22);
   transition: all 0.2s ease;
 }
 
 .tt-primary-btn:hover {
-  background: #1d4ed8;
-  box-shadow: 0 6px 16px rgba(37, 99, 235, 0.35);
+  background: #102F5E;
+  box-shadow: 0 6px 16px rgba(11, 35, 72, 0.35);
   transform: translateY(-1px);
 }
 
@@ -88,8 +88,8 @@
 
 /* Control Toolbar Card */
 .tt-toolbar-card {
-  background: #ffffff;
-  border: 1px solid #e2e8f0;
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
   border-radius: 14px;
   padding: 0.75rem 1rem;
   margin-bottom: 0.9rem;
@@ -104,11 +104,11 @@
 /* Segmented View Mode Tabs */
 .tt-tabs-group {
   display: inline-flex;
-  background: #f1f5f9;
+  background: var(--bg-primary);
   padding: 4px;
   border-radius: 10px;
   gap: 4px;
-  border: 1px solid #e2e8f0;
+  border: 1px solid var(--border-color);
 }
 
 .tt-tab-btn {
@@ -121,19 +121,19 @@
   display: inline-flex;
   align-items: center;
   gap: 0.4rem;
-  color: #64748b;
+  color: var(--text-muted);
   background: transparent;
   transition: all 0.15s ease;
   white-space: nowrap;
 }
 
 .tt-tab-btn:hover {
-  color: #0f172a;
+  color: var(--text-main);
 }
 
 .tt-tab-btn.active {
-  background: #ffffff;
-  color: #1d4ed8;
+  background: var(--bg-card);
+  color: #102F5E;
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
 }
 
@@ -149,20 +149,20 @@
   display: inline-flex;
   align-items: center;
   gap: 0.35rem;
-  background: #f8fafc;
-  border: 1px solid #cbd5e1;
+  background: var(--bg-primary);
+  border: 1px solid var(--border-color);
   padding: 0.35rem 0.65rem;
   border-radius: 8px;
   font-size: 0.78rem;
   font-weight: 600;
-  color: #475569;
+  color: var(--text-muted);
 }
 
 .tt-filter-pill select {
   border: none;
   background: transparent;
   font-weight: 700;
-  color: #0f172a;
+  color: var(--text-main);
   outline: none;
   cursor: pointer;
   font-size: 0.78rem;
@@ -192,8 +192,8 @@
 
 /* Compact Live Day Tracker Strip */
 .tt-tracker-strip {
-  background: #f8fafc;
-  border: 1px solid #e2e8f0;
+  background: var(--bg-primary);
+  border: 1px solid var(--border-color);
   border-radius: 10px;
   padding: 0.6rem 1rem;
   margin-bottom: 1rem;
@@ -201,7 +201,7 @@
   justify-content: space-between;
   align-items: center;
   font-size: 0.8rem;
-  color: #334155;
+  color: var(--text-muted);
   font-weight: 600;
   flex-wrap: wrap;
   gap: 0.5rem;
@@ -217,24 +217,24 @@
   width: 8px;
   height: 8px;
   border-radius: 50%;
-  background: #2563eb;
-  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.2);
+  background: #0B2348;
+  box-shadow: 0 0 0 3px rgba(11, 35, 72, 0.2);
 }
 
 .tt-count-pill {
-  background: #ffffff;
-  border: 1px solid #cbd5e1;
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
   padding: 0.2rem 0.65rem;
   border-radius: 6px;
   font-size: 0.74rem;
   font-weight: 700;
-  color: #475569;
+  color: var(--text-muted);
 }
 
 /* Timetable Matrix Container */
 .tt-matrix-card {
-  background: #ffffff;
-  border: 1px solid #e2e8f0;
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
   border-radius: 14px;
   overflow: hidden;
   box-shadow: 0 1px 4px rgba(15, 23, 42, 0.04);
@@ -254,12 +254,12 @@
 }
 
 .tt-table thead tr {
-  background: #f8fafc;
-  color: #1e293b;
+  background: var(--bg-primary);
+  color: var(--text-main);
   position: sticky;
   top: 0;
   z-index: 20;
-  border-bottom: 2px solid #e2e8f0;
+  border-bottom: 2px solid var(--border-color);
 }
 
 .tt-th-period {
@@ -268,21 +268,21 @@
   position: sticky;
   left: 0;
   z-index: 30;
-  background: #f1f5f9;
-  color: #0f172a;
+  background: var(--bg-primary);
+  color: var(--text-main);
   padding: 0.85rem 0.5rem;
   text-align: center;
   font-weight: 800;
   font-size: 0.75rem;
   text-transform: uppercase;
   letter-spacing: 0.05em;
-  border-right: 1px solid #e2e8f0;
+  border-right: 1px solid var(--border-color);
 }
 
 .tt-th-day {
   padding: 0.75rem 0.5rem;
   text-align: center;
-  border-right: 1px solid #e2e8f0;
+  border-right: 1px solid var(--border-color);
 }
 
 .tt-th-day-content {
@@ -301,7 +301,7 @@
 }
 
 .tt-badge-today {
-  background: #2563eb;
+  background: #0B2348;
   color: #ffffff;
   font-size: 9px;
   padding: 1px 5px;
@@ -331,22 +331,22 @@
   position: sticky;
   left: 0;
   z-index: 10;
-  background: #f8fafc;
+  background: var(--bg-primary);
   text-align: center;
   padding: 0.85rem 0.5rem;
-  border-right: 1px solid #e2e8f0;
+  border-right: 1px solid var(--border-color);
 }
 
 .tt-period-name {
   font-weight: 800;
-  color: #1e293b;
+  color: var(--text-main);
   font-size: 0.78rem;
   display: block;
 }
 
 .tt-period-time {
   font-size: 0.7rem;
-  color: #64748b;
+  color: var(--text-muted);
   font-weight: 600;
   display: block;
   margin-top: 2px;
@@ -354,7 +354,7 @@
 
 .tt-td-slot-cell {
   padding: 0.5rem;
-  border-right: 1px solid #e2e8f0;
+  border-right: 1px solid var(--border-color);
   vertical-align: top;
 }
 
@@ -390,7 +390,7 @@
   display: inline-block;
   font-size: 10px;
   font-weight: 700;
-  color: #1e40af;
+  color: var(--text-main);
   background: #eff6ff;
   border: 1px solid #bfdbfe;
   padding: 1px 6px;
@@ -403,7 +403,7 @@
   align-items: center;
   gap: 4px;
   font-size: 10.5px;
-  color: #475569;
+  color: var(--text-muted);
   font-weight: 600;
   margin-top: 4px;
 }
@@ -421,9 +421,9 @@
   gap: 3px;
   font-size: 10px;
   font-weight: 700;
-  color: #334155;
-  background: #ffffff;
-  border: 1px solid #cbd5e1;
+  color: var(--text-muted);
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
   padding: 1px 6px;
   border-radius: 4px;
 }
@@ -447,7 +447,7 @@
 .tt-free-btn {
   width: 100%;
   height: 52px;
-  border: 1.5px dashed #cbd5e1;
+  border: 1.5px dashed var(--border-color);
   border-radius: 8px;
   display: flex;
   align-items: center;
@@ -455,14 +455,14 @@
   font-size: 0.78rem;
   font-weight: 700;
   color: #94a3b8;
-  background: #f8fafc;
+  background: var(--bg-primary);
   cursor: pointer;
   transition: all 0.15s ease;
 }
 
 .tt-free-btn:hover {
-  border-color: #2563eb;
-  color: #2563eb;
+  border-color: #0B2348;
+  color: var(--text-main);
   background: #eff6ff;
 }
 

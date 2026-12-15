@@ -363,7 +363,7 @@ export default function PersonalReferrals() {
 
       {/* ── Real-Time ERP Header Card ── */}
       <div className="mgmt-header-card">
-        <div className="mgmt-header-bar" style={{ background: 'linear-gradient(90deg, #2563eb, #4f46e5, #0284c7)' }}></div>
+        <div className="mgmt-header-bar" style={{ background: 'linear-gradient(90deg, #0B2348, #0B2348, #0284c7)' }}></div>
         
         <div className="mgmt-header-top">
           <div className="mgmt-header-title-area">
@@ -413,8 +413,8 @@ export default function PersonalReferrals() {
       <div style={{ display: 'flex', flexDirection: 'column', gap: '14px', marginBottom: '1.5rem' }}>
         {/* Row 1: Category Referral Counts */}
         <div className="pers-kpi-row-5">
-          <div className="mgmt-kpi-card" style={{ borderLeft: '4px solid #3b82f6' }}>
-            <div className="mgmt-kpi-icon" style={{ background: 'rgba(59, 130, 246, 0.1)', color: '#2563eb' }}>
+          <div className="mgmt-kpi-card" style={{ borderLeft: '4px solid #163B75' }}>
+            <div className="mgmt-kpi-icon" style={{ background: 'rgba(16, 47, 94, 0.1)', color: '#0B2348' }}>
               <FileText size={20} />
             </div>
             <div className="mgmt-kpi-info">
@@ -423,13 +423,13 @@ export default function PersonalReferrals() {
             </div>
           </div>
 
-          <div className="mgmt-kpi-card" style={{ borderLeft: '4px solid #1e40af' }}>
-            <div className="mgmt-kpi-icon" style={{ background: 'rgba(30, 64, 175, 0.1)', color: '#1e40af' }}>
+          <div className="mgmt-kpi-card" style={{ borderLeft: '4px solid #0B2348' }}>
+            <div className="mgmt-kpi-icon" style={{ background: 'rgba(30, 64, 175, 0.1)', color: '#0B2348' }}>
               <CreditCard size={20} />
             </div>
             <div className="mgmt-kpi-info">
               <span className="mgmt-kpi-label">My Credit Card Referrals</span>
-              <h3 className="mgmt-kpi-value" style={{ color: '#1e40af' }}>{myCreditCardReferrals}</h3>
+              <h3 className="mgmt-kpi-value" style={{ color: '#0B2348' }}>{myCreditCardReferrals}</h3>
             </div>
           </div>
 
@@ -490,13 +490,13 @@ export default function PersonalReferrals() {
             </div>
           </div>
 
-          <div className="mgmt-kpi-card" style={{ background: 'linear-gradient(135deg, #eff6ff 0%, #ffffff 100%)', border: '1px solid #bfdbfe', borderLeft: '4px solid #2563eb' }}>
-            <div className="mgmt-kpi-icon" style={{ background: '#dbeafe', color: '#2563eb' }}>
+          <div className="mgmt-kpi-card" style={{ background: 'linear-gradient(135deg, #eff6ff 0%, #ffffff 100%)', border: '1px solid #bfdbfe', borderLeft: '4px solid #0B2348' }}>
+            <div className="mgmt-kpi-icon" style={{ background: '#dbeafe', color: '#0B2348' }}>
               <CheckCircle2 size={22} />
             </div>
             <div className="mgmt-kpi-info">
-              <span className="mgmt-kpi-label" style={{ color: '#1e40af', fontWeight: 700 }}>My Paid Incentives</span>
-              <h3 className="mgmt-kpi-value" style={{ color: '#1d4ed8' }}>
+              <span className="mgmt-kpi-label" style={{ color: '#0B2348', fontWeight: 700 }}>My Paid Incentives</span>
+              <h3 className="mgmt-kpi-value" style={{ color: '#102F5E' }}>
                 ₹{myPaidIncentives.toLocaleString()}
               </h3>
             </div>
@@ -513,11 +513,11 @@ export default function PersonalReferrals() {
             style={{
               padding: '8px 16px',
               borderRadius: '8px',
-              border: (mainView === 'my-referrals' || mainView === 'direct-lead') ? '1px solid #2563eb' : '1px solid transparent',
+              border: (mainView === 'my-referrals' || mainView === 'direct-lead') ? '1px solid #0B2348' : '1px solid transparent',
               background: (mainView === 'my-referrals' || mainView === 'direct-lead') ? '#eff6ff' : 'transparent',
               fontWeight: 800,
               fontSize: '0.85rem',
-              color: (mainView === 'my-referrals' || mainView === 'direct-lead') ? '#1d4ed8' : '#64748b',
+              color: (mainView === 'my-referrals' || mainView === 'direct-lead') ? '#102F5E' : '#64748b',
               cursor: 'pointer',
               display: 'flex',
               alignItems: 'center',
@@ -537,11 +537,11 @@ export default function PersonalReferrals() {
             style={{
               padding: '8px 16px',
               borderRadius: '8px',
-              border: mainView === 'leaderboard' ? '1px solid #2563eb' : '1px solid transparent',
+              border: mainView === 'leaderboard' ? '1px solid #0B2348' : '1px solid transparent',
               background: mainView === 'leaderboard' ? '#eff6ff' : 'transparent',
               fontWeight: 800,
               fontSize: '0.85rem',
-              color: mainView === 'leaderboard' ? '#1d4ed8' : '#64748b',
+              color: mainView === 'leaderboard' ? '#102F5E' : '#64748b',
               cursor: 'pointer',
               display: 'flex',
               alignItems: 'center',
@@ -562,28 +562,28 @@ export default function PersonalReferrals() {
             <button
               className={`opp-module-tab ${oppCategory === 'Insurance' ? 'active' : ''}`}
               onClick={() => setOppCategory('Insurance')}
-              style={{ padding: '8px 16px', borderRadius: '8px', border: oppCategory === 'Insurance' ? '2px solid #2563eb' : '1px solid #cbd5e1' }}
+              style={{ padding: '8px 16px', borderRadius: '8px', border: oppCategory === 'Insurance' ? '2px solid #0B2348' : '1px solid #cbd5e1' }}
             >
               <Shield size={16} /> <span>Insurance</span>
             </button>
             <button
               className={`opp-module-tab ${oppCategory === 'Credit Card' ? 'active' : ''}`}
               onClick={() => setOppCategory('Credit Card')}
-              style={{ padding: '8px 16px', borderRadius: '8px', border: oppCategory === 'Credit Card' ? '2px solid #2563eb' : '1px solid #cbd5e1' }}
+              style={{ padding: '8px 16px', borderRadius: '8px', border: oppCategory === 'Credit Card' ? '2px solid #0B2348' : '1px solid #cbd5e1' }}
             >
               <CreditCard size={16} /> <span>Credit Cards</span>
             </button>
             <button
               className={`opp-module-tab ${oppCategory === 'Bank Account' ? 'active' : ''}`}
               onClick={() => setOppCategory('Bank Account')}
-              style={{ padding: '8px 16px', borderRadius: '8px', border: oppCategory === 'Bank Account' ? '2px solid #2563eb' : '1px solid #cbd5e1' }}
+              style={{ padding: '8px 16px', borderRadius: '8px', border: oppCategory === 'Bank Account' ? '2px solid #0B2348' : '1px solid #cbd5e1' }}
             >
               <Landmark size={16} /> <span>Bank Accounts</span>
             </button>
             <button
               className={`opp-module-tab ${oppCategory === 'Job Referral' ? 'active' : ''}`}
               onClick={() => setOppCategory('Job Referral')}
-              style={{ padding: '8px 16px', borderRadius: '8px', border: oppCategory === 'Job Referral' ? '2px solid #2563eb' : '1px solid #cbd5e1' }}
+              style={{ padding: '8px 16px', borderRadius: '8px', border: oppCategory === 'Job Referral' ? '2px solid #0B2348' : '1px solid #cbd5e1' }}
             >
               <Briefcase size={16} /> <span>Job Openings</span>
             </button>
@@ -867,9 +867,9 @@ export default function PersonalReferrals() {
                     style={{
                       padding: '5px 12px',
                       borderRadius: '6px',
-                      border: categoryFilter === cat ? '1px solid #2563eb' : '1px solid #cbd5e1',
+                      border: categoryFilter === cat ? '1px solid #0B2348' : '1px solid #cbd5e1',
                       background: categoryFilter === cat ? '#eff6ff' : '#ffffff',
-                      color: categoryFilter === cat ? '#1d4ed8' : '#475569',
+                      color: categoryFilter === cat ? '#102F5E' : '#475569',
                       fontWeight: categoryFilter === cat ? 700 : 500,
                       fontSize: '0.8rem',
                       cursor: 'pointer',
@@ -1188,7 +1188,7 @@ export default function PersonalReferrals() {
           <div className="ref-modal-card" style={{ maxWidth: '680px', width: '92%' }}>
             <div className="ref-modal-header">
               <div>
-                <span style={{ fontSize: '0.75rem', fontWeight: 700, color: '#2563eb', textTransform: 'uppercase' }}>
+                <span style={{ fontSize: '0.75rem', fontWeight: 700, color: '#0B2348', textTransform: 'uppercase' }}>
                   {selectedOppForApply.category} Application Form
                 </span>
                 <div className="ref-modal-title" style={{ marginTop: '2px' }}>{selectedOppForApply.title}</div>
@@ -1199,7 +1199,7 @@ export default function PersonalReferrals() {
             <form onSubmit={handleSubmitOpportunityApplication} style={{ display: 'flex', flexDirection: 'column', flex: 1, minHeight: 0, overflow: 'hidden' }}>
               <div className="ref-modal-body" style={{ maxHeight: '72vh', overflowY: 'auto' }}>
                 <div style={{ background: '#eff6ff', padding: '12px 16px', borderRadius: '10px', marginBottom: '18px', border: '1px solid #bfdbfe' }}>
-                  <div style={{ fontSize: '0.85rem', color: '#1e40af', fontWeight: 600 }}>
+                  <div style={{ fontSize: '0.85rem', color: '#0B2348', fontWeight: 600 }}>
                     Please fill out the provider-requested fields below. All information is validated directly and encrypted for your privacy.
                   </div>
                 </div>
@@ -1233,7 +1233,7 @@ export default function PersonalReferrals() {
             <div className="ref-modal-header" style={{ borderBottom: '1px solid #e2e8f0', paddingBottom: '14px' }}>
               <div>
                 <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '4px' }}>
-                  <span style={{ fontSize: '0.75rem', fontWeight: 800, padding: '3px 8px', borderRadius: '4px', background: '#eff6ff', color: '#1d4ed8', textTransform: 'uppercase' }}>
+                  <span style={{ fontSize: '0.75rem', fontWeight: 800, padding: '3px 8px', borderRadius: '4px', background: '#eff6ff', color: '#102F5E', textTransform: 'uppercase' }}>
                     {selectedRef.category}
                   </span>
                   <span style={{ fontSize: '0.8rem', color: '#64748b' }}>

@@ -155,7 +155,7 @@ export default function PrincipalDepartments() {
       <div className="flex justify-between items-center mb-6 flex-wrap gap-4">
         <div>
           <h1 className="text-2xl font-bold" style={{ color: 'var(--text-main)', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-            <Building2 style={{ color: '#3730A5' }} size={28} /> Department Monitoring Center
+            <Building2 style={{ color: '#102F5E' }} size={28} /> Department Monitoring Center
           </h1>
           <p style={{ color: 'var(--text-muted)', fontSize: '0.9rem', marginTop: '0.2rem' }}>
             Review, evaluate, and coordinate operations across all institutional divisions.
@@ -163,8 +163,8 @@ export default function PrincipalDepartments() {
         </div>
         
         {/* Permission Profile Tag */}
-        <div className="glass-card" style={{ padding: '0.5rem 1rem', display: 'flex', alignItems: 'center', gap: '0.5rem', borderRadius: '10px', borderLeft: '3px solid #3730A5' }}>
-          <ShieldAlert size={18} style={{ color: '#3730A5' }} />
+        <div className="glass-card" style={{ padding: '0.5rem 1rem', display: 'flex', alignItems: 'center', gap: '0.5rem', borderRadius: '10px', borderLeft: '3px solid #102F5E' }}>
+          <ShieldAlert size={18} style={{ color: '#102F5E' }} />
           <div>
             <span style={{ fontSize: '0.72rem', display: 'block', color: 'var(--text-muted)', fontWeight: 600, textTransform: 'uppercase' }}>User Permission Profile</span>
             <strong style={{ fontSize: '0.82rem', color: 'var(--text-main)' }}>Principal (Executive Oversight)</strong>
@@ -177,21 +177,21 @@ export default function PrincipalDepartments() {
         <button 
           onClick={() => setActiveTab('overview')} 
           className={`btn-primary ${activeTab === 'overview' || activeTab === 'detail' ? '' : 'btn-ghost'}`}
-          style={{ background: activeTab === 'overview' || activeTab === 'detail' ? '#3730A5' : 'transparent', color: activeTab === 'overview' || activeTab === 'detail' ? '#fff' : 'var(--text-muted)', borderRadius: '8px', padding: '0.6rem 1.2rem', fontSize: '0.88rem', fontWeight: 600 }}
+          style={{ background: activeTab === 'overview' || activeTab === 'detail' ? '#102F5E' : 'transparent', color: activeTab === 'overview' || activeTab === 'detail' ? '#fff' : 'var(--text-muted)', borderRadius: '8px', padding: '0.6rem 1.2rem', fontSize: '0.88rem', fontWeight: 600 }}
         >
           📁 Departments Grid
         </button>
         <button 
           onClick={() => setActiveTab('analytics')} 
           className={`btn-primary ${activeTab === 'analytics' ? '' : 'btn-ghost'}`}
-          style={{ background: activeTab === 'analytics' ? '#3730A5' : 'transparent', color: activeTab === 'analytics' ? '#fff' : 'var(--text-muted)', borderRadius: '8px', padding: '0.6rem 1.2rem', fontSize: '0.88rem', fontWeight: 600 }}
+          style={{ background: activeTab === 'analytics' ? '#102F5E' : 'transparent', color: activeTab === 'analytics' ? '#fff' : 'var(--text-muted)', borderRadius: '8px', padding: '0.6rem 1.2rem', fontSize: '0.88rem', fontWeight: 600 }}
         >
           📊 Academic Analytics
         </button>
         <button 
           onClick={() => { setActiveTab('approvals'); }} 
           className={`btn-primary ${activeTab === 'approvals' ? '' : 'btn-ghost'}`}
-          style={{ background: activeTab === 'approvals' ? '#3730A5' : 'transparent', color: activeTab === 'approvals' ? '#fff' : 'var(--text-muted)', borderRadius: '8px', padding: '0.6rem 1.2rem', fontSize: '0.88rem', fontWeight: 600, position: 'relative' }}
+          style={{ background: activeTab === 'approvals' ? '#102F5E' : 'transparent', color: activeTab === 'approvals' ? '#fff' : 'var(--text-muted)', borderRadius: '8px', padding: '0.6rem 1.2rem', fontSize: '0.88rem', fontWeight: 600, position: 'relative' }}
         >
           🔔 Approvals System
           {approvals.filter(a => a.status === 'Pending').length > 0 && (
@@ -203,14 +203,14 @@ export default function PrincipalDepartments() {
         <button 
           onClick={() => setActiveTab('reports')} 
           className={`btn-primary ${activeTab === 'reports' ? '' : 'btn-ghost'}`}
-          style={{ background: activeTab === 'reports' ? '#3730A5' : 'transparent', color: activeTab === 'reports' ? '#fff' : 'var(--text-muted)', borderRadius: '8px', padding: '0.6rem 1.2rem', fontSize: '0.88rem', fontWeight: 600 }}
+          style={{ background: activeTab === 'reports' ? '#102F5E' : 'transparent', color: activeTab === 'reports' ? '#fff' : 'var(--text-muted)', borderRadius: '8px', padding: '0.6rem 1.2rem', fontSize: '0.88rem', fontWeight: 600 }}
         >
           📥 Reports Exporter
         </button>
         <button 
           onClick={() => setActiveTab('permissions')} 
           className={`btn-primary ${activeTab === 'permissions' ? '' : 'btn-ghost'}`}
-          style={{ background: activeTab === 'permissions' ? '#3730A5' : 'transparent', color: activeTab === 'permissions' ? '#fff' : 'var(--text-muted)', borderRadius: '8px', padding: '0.6rem 1.2rem', fontSize: '0.88rem', fontWeight: 600 }}
+          style={{ background: activeTab === 'permissions' ? '#102F5E' : 'transparent', color: activeTab === 'permissions' ? '#fff' : 'var(--text-muted)', borderRadius: '8px', padding: '0.6rem 1.2rem', fontSize: '0.88rem', fontWeight: 600 }}
         >
           🛡️ Permissions Shield
         </button>
@@ -238,11 +238,11 @@ export default function PrincipalDepartments() {
                     style={{ padding: '1.5rem', display: 'flex', flexDirection: 'column', justifyContent: 'space-between', borderRadius: '16px', position: 'relative', overflow: 'hidden' }}
                   >
                     {/* Visual Accent Corner */}
-                    <div style={{ position: 'absolute', top: 0, right: 0, width: '4px', height: '100%', background: '#3730A5' }}></div>
+                    <div style={{ position: 'absolute', top: 0, right: 0, width: '4px', height: '100%', background: '#102F5E' }}></div>
                     
                     <div>
                       <div className="flex justify-between items-start mb-3">
-                        <span className="dept-code-badge" style={{ backgroundColor: 'rgba(79, 70, 229, 0.1)', color: 'var(--primary)', padding: '4px 10px', borderRadius: '6px', fontWeight: 700, fontSize: '0.75rem', letterSpacing: '0.05em' }}>
+                        <span className="dept-code-badge" style={{ backgroundColor: 'rgba(11, 35, 72, 0.1)', color: 'var(--primary)', padding: '4px 10px', borderRadius: '6px', fontWeight: 700, fontSize: '0.75rem', letterSpacing: '0.05em' }}>
                           {dept.code}
                         </span>
                         <span style={{ fontSize: '0.8rem', color: '#10b981', display: 'flex', alignItems: 'center', gap: '4px', fontWeight: 600 }}>
@@ -293,7 +293,7 @@ export default function PrincipalDepartments() {
                     <button 
                       onClick={() => { setSelectedDept(dept.code); setActiveTab('detail'); }} 
                       className="btn-primary w-full hover-scale"
-                      style={{ background: '#3730A5', color: 'white', display: 'flex', justifyContent: 'center', alignItems: 'center', gap: '0.2rem', padding: '0.65rem 0.5rem', borderRadius: '8px', fontSize: '0.85rem' }}
+                      style={{ background: '#102F5E', color: 'white', display: 'flex', justifyContent: 'center', alignItems: 'center', gap: '0.2rem', padding: '0.65rem 0.5rem', borderRadius: '8px', fontSize: '0.85rem' }}
                     >
                       View {dept.code} Analytics <ChevronRight size={16} />
                     </button>
@@ -314,7 +314,7 @@ export default function PrincipalDepartments() {
           {/* Department Selector Header */}
           <div className="glass-card mb-6" style={{ padding: '1.5rem', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '1rem', borderRadius: '16px' }}>
             <div>
-              <span className="dept-code-badge" style={{ backgroundColor: 'rgba(79, 70, 229, 0.1)', color: 'var(--primary)', padding: '4px 10px', borderRadius: '6px', fontWeight: 700, fontSize: '0.75rem' }}>
+              <span className="dept-code-badge" style={{ backgroundColor: 'rgba(11, 35, 72, 0.1)', color: 'var(--primary)', padding: '4px 10px', borderRadius: '6px', fontWeight: 700, fontSize: '0.75rem' }}>
                 {selectedDept} Division
               </span>
               <h2 style={{ fontSize: '1.5rem', fontWeight: 700, color: 'var(--text-main)', marginTop: '0.3rem' }}>
@@ -513,7 +513,7 @@ export default function PrincipalDepartments() {
                   <YAxis domain={[70, 100]} stroke="var(--text-muted)" />
                   <Tooltip contentStyle={{ background: 'var(--bg-secondary)', borderColor: 'var(--border-color)', color: 'var(--text-main)' }} />
                   <Legend />
-                  <Bar dataKey="Attendance" fill="#3b82f6" radius={[4, 4, 0, 0]}>
+                  <Bar dataKey="Attendance" fill="#163B75" radius={[4, 4, 0, 0]}>
                     {analyticsChartData.map((entry, index) => (
                       <Cell key={`cell-${index}`} fill={index % 2 === 0 ? 'var(--primary)' : '#ec4899'} />
                     ))}
@@ -621,8 +621,8 @@ export default function PrincipalDepartments() {
                 <div>
                   <div className="flex items-center gap-2 mb-2">
                     <span style={{ 
-                      backgroundColor: req.type === 'Leave Request' ? 'rgba(59, 130, 246, 0.1)' : req.type === 'Department Event' ? 'rgba(79, 70, 229, 0.1)' : req.type === 'Special Announcement' ? 'rgba(245, 158, 11, 0.1)' : 'rgba(16, 185, 129, 0.1)',
-                      color: req.type === 'Leave Request' ? '#3b82f6' : req.type === 'Department Event' ? '#4F46E5' : req.type === 'Special Announcement' ? '#f59e0b' : '#10b981',
+                      backgroundColor: req.type === 'Leave Request' ? 'rgba(16, 47, 94, 0.1)' : req.type === 'Department Event' ? 'rgba(11, 35, 72, 0.1)' : req.type === 'Special Announcement' ? 'rgba(245, 158, 11, 0.1)' : 'rgba(16, 185, 129, 0.1)',
+                      color: req.type === 'Leave Request' ? '#163B75' : req.type === 'Department Event' ? '#0B2348' : req.type === 'Special Announcement' ? '#f59e0b' : '#10b981',
                       padding: '3px 8px', borderRadius: '6px', fontSize: '0.72rem', fontWeight: 700
                     }}>
                       {req.type}

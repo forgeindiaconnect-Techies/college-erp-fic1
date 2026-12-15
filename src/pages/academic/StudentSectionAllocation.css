@@ -8,12 +8,12 @@
 }
 
 .allocation-filters {
-  padding: 15px;
+  padding: 16px;
   display: grid;
   grid-template-columns: repeat(5, minmax(160px, 1fr));
   gap: 12px;
-  background: #f4f7f9;
-  border-bottom: 1px solid #cbd5dc;
+  background: #F8FBFF;
+  border-bottom: 1px solid var(--border-color);
 }
 
 .allocation-filters .form-group {
@@ -28,7 +28,7 @@
 
 .allocation-filters select:disabled {
   color: #94a3b8;
-  background: #e8edf1;
+  background: var(--bg-primary);
   cursor: not-allowed;
 }
 
@@ -38,7 +38,7 @@
   align-items: center;
   justify-content: space-between;
   gap: 15px;
-  background: #ffffff;
+  background: var(--bg-card);
 }
 
 .allocation-table-header h2 {
@@ -72,33 +72,36 @@
 }
 
 .allocation-table th {
-  padding: 10px 12px;
-  color: #ffffff;
-  background: #416b89;
-  border-right: 1px solid rgba(255, 255, 255, 0.18);
-  font-size: 12px;
+  padding: 11px 14px;
+  color: #FFFFFF;
+  background: #123568;
+  border-bottom: 1px solid #09234A;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
 }
 
 .allocation-table td {
-  padding: 10px 12px;
-  border-right: 1px solid #d9e0e5;
-  border-bottom: 1px solid #d9e0e5;
-  font-size: 13px;
+  padding: 11px 14px;
+  border-bottom: 1px solid var(--border-color);
+  font-size: 0.85rem;
+  color: var(--text-main);
+  background: var(--bg-card);
 }
 
 .allocation-table tbody tr:nth-child(even) td {
-  background: #f4f7f9;
+  background: #F4F8FF;
 }
 
 .allocation-table tbody tr:hover td {
-  background: #e8f0f5;
+  background: var(--bg-primary);
 }
 
 .allocation-table input[type="checkbox"] {
   width: 16px;
   height: 16px;
   min-height: 0;
-  accent-color: #416b89;
+  accent-color: #102F5E;
 }
 
 .allocation-message {

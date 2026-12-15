@@ -335,9 +335,9 @@ const StudentHostel = () => {
         }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
             <div style={{
-              background: 'rgba(99, 102, 241, 0.08)',
-              color: '#4f46e5',
-              border: '1px solid rgba(99, 102, 241, 0.2)',
+              background: 'rgba(11, 35, 72, 0.08)',
+              color: '#0B2348',
+              border: '1px solid rgba(11, 35, 72, 0.2)',
               padding: '12px',
               borderRadius: '12px',
               display: 'flex',
@@ -357,8 +357,8 @@ const StudentHostel = () => {
                   textTransform: 'uppercase',
                   padding: '2px 8px',
                   borderRadius: '6px',
-                  background: 'rgba(99, 102, 241, 0.1)',
-                  color: '#4f46e5',
+                  background: 'rgba(11, 35, 72, 0.1)',
+                  color: '#0B2348',
                   letterSpacing: '0.04em'
                 }}>
                   Residential ERP
@@ -570,7 +570,7 @@ const StudentHostel = () => {
                 border: '1px solid var(--border-color, #e2e8f0)'
               }}>
                 <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '8px' }}>
-                  <div style={{ width: '32px', height: '32px', borderRadius: '8px', background: 'rgba(59, 130, 246, 0.1)', color: '#3b82f6', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                  <div style={{ width: '32px', height: '32px', borderRadius: '8px', background: 'rgba(16, 47, 94, 0.1)', color: '#163B75', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
                     <MapPin size={16} />
                   </div>
                   <span style={{ color: 'var(--text-muted)', fontSize: '0.75rem', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.5px' }}>Block / Wing</span>
@@ -619,7 +619,7 @@ const StudentHostel = () => {
                 alignItems: 'center',
                 gap: '1rem'
               }}>
-                <div style={{ width: '40px', height: '40px', borderRadius: '50%', background: 'rgba(99, 102, 241, 0.1)', color: '#6366F1', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                <div style={{ width: '40px', height: '40px', borderRadius: '50%', background: 'rgba(11, 35, 72, 0.1)', color: '#163B75', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
                   <User size={20} />
                 </div>
                 <div>
@@ -669,7 +669,7 @@ const StudentHostel = () => {
                     <div>
                       <div style={{ color: 'var(--text-main)', fontSize: '0.95rem', fontWeight: 800 }}>Hostel Fee & Ledger</div>
                       <div style={{ color: 'var(--text-muted)', fontSize: '0.8rem', marginTop: '2px' }}>
-                        Total: <strong style={{ color: '#1e40af' }}>₹{feeInfo.hostelFee.toLocaleString()}</strong> • Paid: <strong style={{ color: '#16a34a' }}>₹{feeInfo.paidAmount.toLocaleString()}</strong> • Due: <strong style={{ color: feeInfo.dueAmount > 0 ? '#dc2626' : '#16a34a' }}>₹{feeInfo.dueAmount.toLocaleString()}</strong>
+                        Total: <strong style={{ color: '#0B2348' }}>₹{feeInfo.hostelFee.toLocaleString()}</strong> • Paid: <strong style={{ color: '#16a34a' }}>₹{feeInfo.paidAmount.toLocaleString()}</strong> • Due: <strong style={{ color: feeInfo.dueAmount > 0 ? '#dc2626' : '#16a34a' }}>₹{feeInfo.dueAmount.toLocaleString()}</strong>
                       </div>
                     </div>
                   </div>
@@ -739,7 +739,7 @@ const StudentHostel = () => {
                   <p style={{ fontSize: '0.9rem', fontWeight: 700, margin: 0, color: 'var(--text-main)' }}>Water Supply Maintenance</p>
                   <p style={{ fontSize: '0.8rem', color: 'var(--text-muted)', margin: '4px 0 0', lineHeight: '1.4' }}>Water supply will be disrupted tomorrow between 10 AM to 2 PM.</p>
                 </div>
-                <div style={{ padding: '0.9rem 1rem', borderLeft: '3px solid #3b82f6', background: 'var(--bg-main, #f8fafc)', borderRadius: '8px', borderTop: '1px solid var(--border-color, #e2e8f0)', borderRight: '1px solid var(--border-color, #e2e8f0)', borderBottom: '1px solid var(--border-color, #e2e8f0)' }}>
+                <div style={{ padding: '0.9rem 1rem', borderLeft: '3px solid #163B75', background: 'var(--bg-main, #f8fafc)', borderRadius: '8px', borderTop: '1px solid var(--border-color, #e2e8f0)', borderRight: '1px solid var(--border-color, #e2e8f0)', borderBottom: '1px solid var(--border-color, #e2e8f0)' }}>
                   <p style={{ fontSize: '0.9rem', fontWeight: 700, margin: 0, color: 'var(--text-main)' }}>Mess Menu Update</p>
                   <p style={{ fontSize: '0.8rem', color: 'var(--text-muted)', margin: '4px 0 0', lineHeight: '1.4' }}>The mess menu for the upcoming week has been updated. Please check the notice board.</p>
                 </div>
@@ -797,7 +797,7 @@ const StudentHostel = () => {
                   </>
                 ) : (
                   <>
-                    <div style={{ width: '48px', height: '48px', borderRadius: '50%', background: 'rgba(59, 130, 246, 0.1)', color: '#3b82f6', display: 'flex', alignItems: 'center', justifyContent: 'center', marginBottom: '0.75rem' }}>
+                    <div style={{ width: '48px', height: '48px', borderRadius: '50%', background: 'rgba(16, 47, 94, 0.1)', color: '#163B75', display: 'flex', alignItems: 'center', justifyContent: 'center', marginBottom: '0.75rem' }}>
                       <MapPin size={22} />
                     </div>
                     <h4 style={{ margin: '0 0 0.75rem', fontSize: '0.95rem', color: 'var(--text-main)', fontWeight: 700 }}>Pending Check-in</h4>
@@ -899,7 +899,7 @@ const StudentHostel = () => {
                         <span style={{ 
                           fontSize: '0.75rem', fontWeight: 700, padding: '4px 10px', borderRadius: '6px',
                           background: comp.status === 'Resolved' ? '#ecfdf5' : (comp.status === 'In Progress' ? '#eff6ff' : '#fffbeb'),
-                          color: comp.status === 'Resolved' ? '#059669' : (comp.status === 'In Progress' ? '#2563eb' : '#d97706'),
+                          color: comp.status === 'Resolved' ? '#059669' : (comp.status === 'In Progress' ? '#0B2348' : '#d97706'),
                           border: `1px solid ${comp.status === 'Resolved' ? '#a7f3d0' : (comp.status === 'In Progress' ? '#bfdbfe' : '#fde68a')}`
                         }}>
                           {comp.status}
@@ -965,7 +965,7 @@ const StudentHostel = () => {
           }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1.25rem' }}>
               <h3 style={{ fontSize: '1.2rem', margin: 0, display: 'flex', alignItems: 'center', gap: '8px', fontWeight: 800 }}>
-                <Users size={20} style={{ color: '#6366F1' }} /> My Visitors
+                <Users size={20} style={{ color: '#163B75' }} /> My Visitors
               </h3>
               <span style={{ fontSize: '0.78rem', color: 'var(--text-muted)', background: 'var(--bg-main, #f8fafc)', padding: '4px 10px', borderRadius: '6px', border: '1px solid var(--border-color, #e2e8f0)' }}>
                 {myVisitors.length} record{myVisitors.length !== 1 ? 's' : ''}
@@ -974,7 +974,7 @@ const StudentHostel = () => {
 
             {myVisitors.length === 0 ? (
               <div style={{ padding: '2rem', textAlign: 'center', background: 'var(--bg-main, #f8fafc)', borderRadius: '10px', border: '1px dashed var(--border-color, #e2e8f0)' }}>
-                <div style={{ width: '44px', height: '44px', borderRadius: '50%', background: 'rgba(99, 102, 241, 0.1)', color: '#6366F1', display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 0.75rem' }}>
+                <div style={{ width: '44px', height: '44px', borderRadius: '50%', background: 'rgba(11, 35, 72, 0.1)', color: '#163B75', display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 0.75rem' }}>
                   <Users size={22} />
                 </div>
                 <p style={{ color: 'var(--text-main)', fontSize: '0.95rem', fontWeight: 600, margin: 0 }}>No visitor records found</p>
@@ -998,7 +998,7 @@ const StudentHostel = () => {
                       <tr key={vis.id || idx} style={{ borderBottom: '1px solid var(--border-color, #e2e8f0)', fontSize: '0.85rem' }}>
                         <td style={{ padding: '0.85rem 1rem', fontWeight: 700, color: 'var(--text-main)' }}>{vis.name}</td>
                         <td style={{ padding: '0.85rem 1rem', color: 'var(--text-muted)' }}>
-                          <span style={{ background: 'rgba(99, 102, 241, 0.1)', color: '#6366F1', padding: '2px 8px', borderRadius: '6px', fontSize: '0.78rem', fontWeight: 600 }}>{vis.relation}</span>
+                          <span style={{ background: 'rgba(11, 35, 72, 0.1)', color: '#163B75', padding: '2px 8px', borderRadius: '6px', fontSize: '0.78rem', fontWeight: 600 }}>{vis.relation}</span>
                         </td>
                         <td style={{ padding: '0.85rem 1rem', color: 'var(--text-muted)', fontWeight: 500 }}>{vis.date}</td>
                         <td style={{ padding: '0.85rem 1rem', fontFamily: 'monospace', color: 'var(--text-main)', fontWeight: 600 }}>{vis.inTime}</td>
@@ -1195,7 +1195,7 @@ const StudentHostel = () => {
               </div>
               <div style={{ display: 'flex', justifyContent: 'flex-end', gap: '1rem' }}>
                 <button type="button" onClick={() => setShowLeaveModal(false)} style={{ padding: '10px 20px', borderRadius: '12px', background: 'var(--bg-secondary)', border: '1px solid var(--border-color)', color: 'var(--text-main)', fontWeight: 600, cursor: 'pointer' }}>Cancel</button>
-                <button type="submit" style={{ padding: '10px 24px', borderRadius: '12px', background: '#4f46e5', border: 'none', color: 'white', fontWeight: 700, cursor: 'pointer' }}>Submit Application</button>
+                <button type="submit" style={{ padding: '10px 24px', borderRadius: '12px', background: '#0B2348', border: 'none', color: 'white', fontWeight: 700, cursor: 'pointer' }}>Submit Application</button>
               </div>
             </form>
           </div>

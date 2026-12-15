@@ -18,6 +18,7 @@ import {
 } from '../../api/index';
 import useRealtimeSync from '../../hooks/useRealtimeSync';
 import MyDocumentChecklist from '../../components/common/MyDocumentChecklist';
+import { RoleHeroSection } from '../../components/common/RoleDashboardUI';
 import './StudentDashboard.css';
 
 const StudentDashboard = () => {
@@ -405,76 +406,21 @@ const StudentDashboard = () => {
   return (
     <div className="student-dashboard animate-fade-in">
       
-      {/* ── Real-Time Original Student Header Card ── */}
-      <div 
-        className="student-hero-banner"
-        style={{
-          background: 'var(--bg-card, #ffffff)',
-          border: '1px solid var(--border-color, #e2e8f0)',
-          borderRadius: '16px',
-          padding: '1.5rem 1.75rem',
-          boxShadow: '0 2px 8px rgba(0, 0, 0, 0.04)',
-          position: 'relative',
-          overflow: 'hidden'
-        }}
-      >
-        <div style={{ position: 'absolute', top: 0, left: 0, right: 0, height: '4px', background: 'linear-gradient(90deg, #4f46e5, #06b6d4, #10b981)' }}></div>
-        
-        <div className="student-hero-inner" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: '1.5rem', flexWrap: 'wrap' }}>
-          <div>
-            <div className="student-sync-tag" style={{ display: 'inline-flex', alignItems: 'center', gap: '0.5rem', background: 'rgba(16, 185, 129, 0.1)', color: '#10b981', fontSize: '0.75rem', fontWeight: 700, padding: '0.25rem 0.65rem', borderRadius: '20px', border: '1px solid rgba(16, 185, 129, 0.2)', marginBottom: '0.5rem' }}>
-              <span style={{ width: '7px', height: '7px', borderRadius: '50%', background: '#10b981', display: 'inline-block' }}></span>
-              <span>Real-Time Academic Sync Active</span>
-            </div>
-            <h1 className="student-portal-title">
-              <GraduationCap size={22} className="text-indigo-600 shrink-0" />
-              <span>{studentDetails.name} — Student Portal</span>
-            </h1>
-            <p className="student-portal-sub" style={{ margin: 0, fontSize: '0.85rem', color: 'var(--text-muted, #64748b)' }}>
-              <strong>{studentDetails.dept}</strong> • {studentDetails.sem} (Section {studentDetails.section || 'A'})
-              {classAdvisor?.name && <span> • Class Advisor: <strong>{classAdvisor.name}</strong></span>}
-            </p>
-          </div>
-
-          <div className="student-hero-actions" style={{ display: 'flex', alignItems: 'center', gap: '10px', flexWrap: 'wrap' }}>
-            <div className="student-reg-tag" style={{ background: '#e0e7ff', color: '#4338ca', border: '1px solid #c7d2fe', padding: '6px 14px', borderRadius: '10px', fontSize: '0.82rem', fontWeight: 700, display: 'flex', alignItems: 'center', gap: '6px' }}>
-              <span>REG NO:</span>
-              <strong style={{ letterSpacing: '0.04em' }}>{studentDetails.id}</strong>
-            </div>
-
-            <button
-              type="button"
-              className="student-qr-btn"
-              onClick={() => setShowQrModal(true)}
-              style={{
-                background: '#2563eb',
-                color: '#ffffff',
-                border: 'none',
-                padding: '7px 14px',
-                fontSize: '0.82rem',
-                fontWeight: 700,
-                display: 'flex',
-                alignItems: 'center',
-                gap: '6px',
-                borderRadius: '8px',
-                cursor: 'pointer'
-              }}
-            >
-              <QrCode size={15} />
-              <span>Campus QR Pass</span>
-            </button>
-
-            <button 
-              type="button" 
-              onClick={() => fetchOriginalStudentData(true)} 
-              className="btn-secondary student-sync-btn" 
-              style={{ padding: '7px 14px', fontSize: '0.82rem', display: 'flex', alignItems: 'center', gap: '6px', borderRadius: '8px' }}
-            >
-              <RefreshCw size={14} className={refreshing ? "animate-spin" : ""} /> Sync
-            </button>
-          </div>
-        </div>
-      </div>
+      <RoleHeroSection
+        title={studentDetails.name || 'Student'}
+        highlight="Student Portal"
+        subtitle={`${studentDetails.dept} • ${studentDetails.sem} (Section ${studentDetails.section || 'A'})${classAdvisor?.name ? ` • Advisor: ${classAdvisor.name}` : ''}`}
+        ctaLabel="Campus QR Pass"
+        onCta={() => setShowQrModal(true)}
+        ctaIcon={<QrCode size={16} />}
+        imageSrc="/student_hero.jpg"
+        fallbackImageSrc="/college_campus_hero.jpg"
+        summaryRows={[
+          { icon: <GraduationCap size={18} />, iconBg: '#dbeafe', iconColor: '#2563eb', label: 'Registration No.', value: studentDetails.id || 'Student', pillText: 'Active' },
+          { icon: <Building size={18} />, iconBg: '#e0e7ff', iconColor: '#4f46e5', label: 'Department', value: `${studentDetails.dept || 'General'} (${studentDetails.sem || 'Sem 1'})` },
+          { icon: <Percent size={18} />, iconBg: '#dcfce7', iconColor: '#16a34a', label: 'Attendance', value: `${studentDetails.attendance ?? 0}%`, pillText: 'Live', pillTone: 'trend' },
+        ]}
+      />
 
 
       {/* Library Fine Warning */}
@@ -584,10 +530,10 @@ const StudentDashboard = () => {
         {/* Metric 2: CGPA */}
         <div className="hostel-kpi-card" onClick={() => navigate('/student/marks')} style={{ cursor: 'pointer' }}>
           <div className="hostel-kpi-top">
-            <div className="hostel-kpi-icon" style={{ background: '#e0e7ff', color: '#4f46e5' }}>
+            <div className="hostel-kpi-icon" style={{ background: '#e0e7ff', color: '#0B2348' }}>
               <Award size={18} />
             </div>
-            <span style={{ fontSize: '0.68rem', fontWeight: 700, padding: '2px 8px', borderRadius: '10px', background: '#e0e7ff', color: '#4338ca' }}>
+            <span style={{ fontSize: '0.68rem', fontWeight: 700, padding: '2px 8px', borderRadius: '10px', background: '#e0e7ff', color: '#102F5E' }}>
               {studentMarks?.cgpa ? 'Graded' : 'Awaiting Exams'}
             </span>
           </div>
@@ -720,7 +666,7 @@ const StudentDashboard = () => {
             }}
           >
             <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-              <Building size={20} color={todayHostelAtt?.status === 'Present' ? '#15803d' : todayHostelAtt?.status === 'Absent' ? '#b91c1c' : '#2563eb'} />
+              <Building size={20} color={todayHostelAtt?.status === 'Present' ? '#15803d' : todayHostelAtt?.status === 'Absent' ? '#b91c1c' : '#0B2348'} />
               <div>
                 <div style={{ fontWeight: 800, fontSize: '0.92rem', color: '#0f172a' }}>
                   Hostel Night Attendance ({today})
@@ -758,10 +704,10 @@ const StudentDashboard = () => {
       </div>
 
       {/* ── Campus Placement & Career Drives Highlight Banner ── */}
-      <div className="glass-card" style={{ padding: '20px', background: 'linear-gradient(135deg, rgba(37,99,235,0.04) 0%, rgba(22,163,74,0.04) 100%)', border: '1px solid var(--border-color, #e2e8f0)', display: 'flex', flexDirection: 'column', gap: '14px' }}>
+      <div className="glass-card" style={{ padding: '20px', background: 'linear-gradient(135deg, rgba(11, 35, 72,0.04) 0%, rgba(22,163,74,0.04) 100%)', border: '1px solid var(--border-color, #e2e8f0)', display: 'flex', flexDirection: 'column', gap: '14px' }}>
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '10px' }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
-            <div style={{ width: 42, height: 42, borderRadius: '12px', background: 'linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%)', color: '#fff', display: 'flex', alignItems: 'center', justifyContent: 'center', boxShadow: '0 4px 10px rgba(37,99,235,0.2)' }}>
+            <div style={{ width: 42, height: 42, borderRadius: '12px', background: 'linear-gradient(135deg, #0B2348 0%, #102F5E 100%)', color: '#fff', display: 'flex', alignItems: 'center', justifyContent: 'center', boxShadow: '0 4px 10px rgba(11, 35, 72,0.2)' }}>
               <Briefcase size={22} />
             </div>
             <div>
@@ -777,7 +723,7 @@ const StudentDashboard = () => {
           <button 
             type="button" 
             onClick={() => navigate('/student/placement')}
-            style={{ display: 'flex', alignItems: 'center', gap: '6px', padding: '8px 16px', background: '#2563eb', color: '#ffffff', border: 'none', borderRadius: '8px', fontSize: '0.82rem', fontWeight: 700, cursor: 'pointer', boxShadow: '0 2px 6px rgba(37,99,235,0.2)' }}
+            style={{ display: 'flex', alignItems: 'center', gap: '6px', padding: '8px 16px', background: '#0B2348', color: '#ffffff', border: 'none', borderRadius: '8px', fontSize: '0.82rem', fontWeight: 700, cursor: 'pointer', boxShadow: '0 2px 6px rgba(11, 35, 72,0.2)' }}
           >
             Explore Placement Cell ({activeDrives.length} Drives) →
           </button>
@@ -807,7 +753,7 @@ const StudentDashboard = () => {
                     {job.ctc || '4.5 LPA'}
                   </div>
                   <h4 style={{ margin: 0, fontSize: '0.92rem', fontWeight: 800, color: '#0f172a' }}>{job.role}</h4>
-                  <p style={{ margin: '2px 0 0', fontSize: '0.78rem', color: '#2563eb', fontWeight: 700, display: 'flex', alignItems: 'center', gap: '4px' }}>
+                  <p style={{ margin: '2px 0 0', fontSize: '0.78rem', color: '#0B2348', fontWeight: 700, display: 'flex', alignItems: 'center', gap: '4px' }}>
                     <Building size={12} /> {job.company}
                   </p>
                 </div>
@@ -867,7 +813,7 @@ const StudentDashboard = () => {
               Daily structured period timetable for {studentDetails.dept} ({studentDetails.sem}).
             </p>
           </div>
-          <span style={{ fontSize: '0.76rem', fontWeight: 700, padding: '4px 12px', borderRadius: '8px', background: '#e0e7ff', color: '#4338ca', border: '1px solid #c7d2fe' }}>
+          <span style={{ fontSize: '0.76rem', fontWeight: 700, padding: '4px 12px', borderRadius: '8px', background: '#e0e7ff', color: '#102F5E', border: '1px solid #c7d2fe' }}>
             {new Date().toLocaleDateString('en-US', { weekday: 'long', month: 'short', day: 'numeric', year: 'numeric' })}
           </span>
         </div>
@@ -892,8 +838,8 @@ const StudentDashboard = () => {
                 key={idx} 
                 style={{ 
                   padding: '14px 16px', 
-                  background: slot.status === 'In Progress' ? 'rgba(79, 70, 229, 0.05)' : 'var(--bg-secondary, #f8fafc)', 
-                  border: slot.status === 'In Progress' ? '1.5px solid #6366f1' : '1px solid var(--border-color, #e2e8f0)', 
+                  background: slot.status === 'In Progress' ? 'rgba(11, 35, 72, 0.05)' : 'var(--bg-secondary, #f8fafc)', 
+                  border: slot.status === 'In Progress' ? '1.5px solid #163B75' : '1px solid var(--border-color, #e2e8f0)', 
                   borderRadius: '12px', 
                   display: 'flex', 
                   justifyContent: 'space-between', 
@@ -907,7 +853,7 @@ const StudentDashboard = () => {
                     width: '44px', 
                     height: '44px', 
                     borderRadius: '10px', 
-                    background: slot.status === 'In Progress' ? '#6366f1' : 'var(--bg-card, #ffffff)', 
+                    background: slot.status === 'In Progress' ? '#163B75' : 'var(--bg-card, #ffffff)', 
                     color: slot.status === 'In Progress' ? '#ffffff' : 'var(--text-main)', 
                     border: '1px solid var(--border-color, #e2e8f0)',
                     display: 'flex', 
@@ -940,7 +886,7 @@ const StudentDashboard = () => {
                     padding: '3px 10px',
                     borderRadius: '20px',
                     background: slot.status === 'In Progress' ? '#dbeafe' : slot.status === 'Completed' ? '#dcfce7' : '#f1f5f9',
-                    color: slot.status === 'In Progress' ? '#1d4ed8' : slot.status === 'Completed' ? '#15803d' : '#64748b'
+                    color: slot.status === 'In Progress' ? '#102F5E' : slot.status === 'Completed' ? '#15803d' : '#64748b'
                   }}>
                     {slot.status}
                   </span>
@@ -962,7 +908,7 @@ const StudentDashboard = () => {
               Lecture notes, unit materials, and reference documents uploaded by your professors.
             </p>
           </div>
-          <span style={{ fontSize: '0.76rem', fontWeight: 700, padding: '4px 12px', borderRadius: '8px', background: '#e0e7ff', color: '#4338ca', border: '1px solid #c7d2fe' }}>
+          <span style={{ fontSize: '0.76rem', fontWeight: 700, padding: '4px 12px', borderRadius: '8px', background: '#e0e7ff', color: '#102F5E', border: '1px solid #c7d2fe' }}>
             {todayMaterials.length} File{todayMaterials.length !== 1 ? 's' : ''} Available
           </span>
         </div>
@@ -996,7 +942,7 @@ const StudentDashboard = () => {
               >
                 <div>
                   <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: '8px' }}>
-                    <span style={{ fontSize: '0.72rem', fontWeight: 700, background: '#e0e7ff', color: '#4338ca', padding: '2px 8px', borderRadius: '4px' }}>
+                    <span style={{ fontSize: '0.72rem', fontWeight: 700, background: '#e0e7ff', color: '#102F5E', padding: '2px 8px', borderRadius: '4px' }}>
                       {mat.subjectName}
                     </span>
                     <span style={{ fontSize: '0.68rem', color: 'var(--text-muted)', fontWeight: 600 }}>
@@ -1027,7 +973,7 @@ const StudentDashboard = () => {
                     justifyContent: 'center',
                     gap: '6px',
                     textAlign: 'center',
-                    background: '#4f46e5',
+                    background: '#0B2348',
                     color: '#ffffff'
                   }}
                 >
@@ -1047,7 +993,7 @@ const StudentDashboard = () => {
           <div>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '4px' }}>
               <h2 style={{ fontSize: '1.05rem', fontWeight: 800, margin: 0, color: 'var(--text-main, #0f172a)' }}>Academic CGPA & Semester Trend</h2>
-              <span style={{ fontSize: '0.72rem', fontWeight: 700, padding: '2px 8px', borderRadius: '10px', background: '#e0e7ff', color: '#4338ca' }}>Official Records</span>
+              <span style={{ fontSize: '0.72rem', fontWeight: 700, padding: '2px 8px', borderRadius: '10px', background: '#e0e7ff', color: '#102F5E' }}>Official Records</span>
             </div>
             <p style={{ fontSize: '0.78rem', color: 'var(--text-muted, #64748b)', margin: '0 0 16px 0' }}>Cumulative grade progression across academic semesters.</p>
           </div>
@@ -1058,15 +1004,15 @@ const StudentDashboard = () => {
                 <AreaChart data={gpaTrend} margin={{ top: 10, right: 20, left: -20, bottom: 0 }}>
                   <defs>
                     <linearGradient id="colorGpa" x1="0" y1="0" x2="0" y2="1">
-                      <stop offset="5%" stopColor="#4f46e5" stopOpacity={0.4}/>
-                      <stop offset="95%" stopColor="#4f46e5" stopOpacity={0.0}/>
+                      <stop offset="5%" stopColor="#0B2348" stopOpacity={0.4}/>
+                      <stop offset="95%" stopColor="#0B2348" stopOpacity={0.0}/>
                     </linearGradient>
                   </defs>
                   <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="rgba(0,0,0,0.06)" />
                   <XAxis dataKey="semester" stroke="#94a3b8" fontSize={11} tickLine={false} />
                   <YAxis domain={[0, 10]} stroke="#94a3b8" fontSize={11} tickLine={false} />
                   <Tooltip contentStyle={{ background: 'var(--bg-card, #ffffff)', border: '1px solid #e2e8f0', borderRadius: '8px', fontSize: '12px' }} />
-                  <Area type="monotone" dataKey="gpa" stroke="#4f46e5" strokeWidth={3} fillOpacity={1} fill="url(#colorGpa)" />
+                  <Area type="monotone" dataKey="gpa" stroke="#0B2348" strokeWidth={3} fillOpacity={1} fill="url(#colorGpa)" />
                 </AreaChart>
               </ResponsiveContainer>
             </div>
@@ -1082,7 +1028,7 @@ const StudentDashboard = () => {
 
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', borderTop: '1px solid var(--border-color, #e2e8f0)', paddingTop: '12px', marginTop: '8px', fontSize: '0.76rem', color: 'var(--text-muted)' }}>
             <span>Registered Department: <strong>{studentDetails.dept}</strong></span>
-            <button style={{ background: 'none', border: 'none', color: '#4f46e5', fontWeight: 700, cursor: 'pointer', fontSize: '0.76rem' }} onClick={() => navigate('/student/marks')}>
+            <button style={{ background: 'none', border: 'none', color: '#0B2348', fontWeight: 700, cursor: 'pointer', fontSize: '0.76rem' }} onClick={() => navigate('/student/marks')}>
               Marksheet & Exams →
             </button>
           </div>
@@ -1093,7 +1039,7 @@ const StudentDashboard = () => {
           <div>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '4px' }}>
               <h2 style={{ fontSize: '1.05rem', fontWeight: 800, margin: 0, color: 'var(--text-main, #0f172a)' }}>Registered Subjects ({registeredSubjects.length})</h2>
-              <button style={{ fontSize: '0.76rem', color: '#4f46e5', fontWeight: 700, background: 'none', border: 'none', cursor: 'pointer' }} onClick={() => navigate('/student/attendance')}>
+              <button style={{ fontSize: '0.76rem', color: '#0B2348', fontWeight: 700, background: 'none', border: 'none', cursor: 'pointer' }} onClick={() => navigate('/student/attendance')}>
                 Attendance Roster →
               </button>
             </div>
@@ -1175,7 +1121,7 @@ const StudentDashboard = () => {
           >
             <div style={{ padding: '1.25rem 1.5rem', borderBottom: '1px solid #e2e8f0', display: 'flex', justifyContent: 'space-between', alignItems: 'center', background: '#f8fafc' }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                <QrCode size={20} style={{ color: '#2563eb' }} />
+                <QrCode size={20} style={{ color: '#0B2348' }} />
                 <h3 style={{ margin: 0, fontSize: '1.1rem', fontWeight: 800, color: '#0f172a' }}>My Campus QR Pass</h3>
               </div>
               <button 
@@ -1189,15 +1135,15 @@ const StudentDashboard = () => {
 
             <div style={{ padding: '1.5rem', textAlign: 'center' }}>
               <div style={{ border: '2px dashed #cbd5e1', borderRadius: '14px', padding: '1.5rem', background: '#ffffff', marginBottom: '1.25rem' }}>
-                <div style={{ fontSize: '0.72rem', fontWeight: 800, textTransform: 'uppercase', color: '#2563eb', letterSpacing: '0.08em', marginBottom: '8px' }}>
+                <div style={{ fontSize: '0.72rem', fontWeight: 800, textTransform: 'uppercase', color: '#0B2348', letterSpacing: '0.08em', marginBottom: '8px' }}>
                   Student Institutional Gate Pass
                 </div>
 
-                <div style={{ margin: '0 auto 10px auto', width: '60px', height: '60px', borderRadius: '50%', overflow: 'hidden', border: '3px solid #2563eb', background: '#eff6ff', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                <div style={{ margin: '0 auto 10px auto', width: '60px', height: '60px', borderRadius: '50%', overflow: 'hidden', border: '3px solid #0B2348', background: '#eff6ff', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
                   {studentDetails.photoUrl ? (
                     <img src={studentDetails.photoUrl} alt={studentDetails.name} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
                   ) : (
-                    <span style={{ fontSize: '1.4rem', fontWeight: 800, color: '#2563eb' }}>
+                    <span style={{ fontSize: '1.4rem', fontWeight: 800, color: '#0B2348' }}>
                       {studentDetails.name?.charAt(0)?.toUpperCase()}
                     </span>
                   )}
@@ -1233,7 +1179,7 @@ const StudentDashboard = () => {
                   type="button"
                   onClick={() => window.print()}
                   style={{
-                    background: '#2563eb',
+                    background: '#0B2348',
                     color: '#ffffff',
                     border: 'none',
                     padding: '8px 16px',

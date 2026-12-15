@@ -3,6 +3,7 @@ import { createPortal } from 'react-dom';
 import { Plus, Search, Edit2, Trash2, X, Heart, Mail, Phone, User, Link2, CheckCircle, Eye, EyeOff } from 'lucide-react';
 import { getUsers, getStudents, createUser, updateUser, deleteUser } from '../../api/index';
 import { cleanPhoneInput, cleanEmailInput, getMobileValidationError, getEmailValidationError } from '../../utils/validationHelper';
+import { MgmtHeaderCard } from '../../components/common/ErpUI';
 import './ParentsManagement.css';
 
 const ParentsManagement = () => {
@@ -149,7 +150,7 @@ const ParentsManagement = () => {
   };
 
   const getInitials = (n) => n.split(' ').map(x => x[0]).join('').slice(0, 2).toUpperCase();
-  const BG_COLORS = ['#3b82f6', '#6366F1', '#10b981', '#f59e0b', '#ec4899', '#14b8a6'];
+  const BG_COLORS = ['#163B75', '#163B75', '#10b981', '#f59e0b', '#ec4899', '#14b8a6'];
 
   const filtered = parents.filter(p => 
     p.name.toLowerCase().includes(search.toLowerCase()) ||
@@ -159,26 +160,23 @@ const ParentsManagement = () => {
 
   return (
     <div className="parent-management animate-fade-in">
-      <div className="page-header">
-        <div>
-          <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', flexWrap: 'wrap', marginBottom: '0.25rem' }}>
-            <h1>Parent Management 👨‍👩‍👧</h1>
-            <div className="erp-live-sync-pill">
-              <span className="erp-live-pulse-dot"></span>
-              <span>Real-Time ERP Synced</span>
-            </div>
-          </div>
-          <p className="text-muted">Register and link parent accounts to student academic profiles for dashboard visibility and progress tracking.</p>
-        </div>
-        <button className="btn-primary shadow-glow" onClick={openAdd}><Plus size={18} /> Add Parent Account</button>
-      </div>
+      <MgmtHeaderCard
+        syncLabel="Real-Time Parent Directory Sync Active"
+        title="Parent Management"
+        subtitle="Register and link parent accounts to student academic profiles for dashboard visibility and progress tracking."
+        onSync={() => window.location.reload()}
+        addLabel="Add Parent Account"
+        onAdd={openAdd}
+        department="Family & Guardian Portal"
+        permissionLevel="Student Progress & Fee Visibility"
+      />
 
       <div className="sm-summary-row" style={{ marginTop: '1.25rem' }}>
         <div className="sm-summary-card glass-card">
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start' }}>
             <span className="sm-summary-label">Total Parents</span>
-            <div style={{ width: 36, height: 36, borderRadius: 8, background: 'rgba(79, 70, 229, 0.08)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-              <User size={18} color="#4f46e5" />
+            <div style={{ width: 36, height: 36, borderRadius: 8, background: 'rgba(11, 35, 72, 0.08)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+              <User size={18} color="#0B2348" />
             </div>
           </div>
           <span className="sm-summary-value">{parents.length}</span>

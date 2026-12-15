@@ -367,7 +367,7 @@ export default function FacultyAllocation() {
                 {deptStaff.map(s => <option key={s._id} value={s._id}>{s.name}</option>)}
               </select>
             </div>
-            <button type="submit" className="w-full bg-blue-600 hover:bg-blue-700 text-white py-2 rounded-lg transition-colors font-medium">Allocate Faculty</button>
+            <button type="submit" className="w-full bg-slate-900 hover:bg-slate-800 text-white py-2 rounded-lg transition-colors font-medium">Allocate Faculty</button>
           </form>
         </div>
         

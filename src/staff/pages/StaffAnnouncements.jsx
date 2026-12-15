@@ -175,7 +175,7 @@ const StaffAnnouncements = () => {
             <h1 style={{ fontSize: '1.65rem', fontWeight: 800, margin: 0, color: '#0f172a' }}>
               Official Notice Board & Circulars
             </h1>
-            <span style={{ fontSize: '0.75rem', fontWeight: 700, color: '#2563eb', background: '#eff6ff', padding: '3px 10px', borderRadius: '20px', border: '1px solid #bfdbfe' }}>
+            <span style={{ fontSize: '0.75rem', fontWeight: 700, color: '#0B2348', background: '#eff6ff', padding: '3px 10px', borderRadius: '20px', border: '1px solid #bfdbfe' }}>
               Broadcast Hub
             </span>
           </div>
@@ -186,7 +186,7 @@ const StaffAnnouncements = () => {
 
         <button 
           onClick={() => setCreateModalOpen(true)}
-          style={{ display: 'flex', alignItems: 'center', gap: '6px', background: '#3730A5', color: '#ffffff', border: 'none', padding: '10px 18px', borderRadius: '10px', fontWeight: 700, fontSize: '0.84rem', cursor: 'pointer', boxShadow: '0 4px 12px rgba(55,48,165,0.25)' }}
+          style={{ display: 'flex', alignItems: 'center', gap: '6px', background: '#102F5E', color: '#ffffff', border: 'none', padding: '10px 18px', borderRadius: '10px', fontWeight: 700, fontSize: '0.84rem', cursor: 'pointer', boxShadow: '0 4px 12px rgba(55,48,165,0.25)' }}
         >
           <Plus size={17} /> Post Department Notice
         </button>
@@ -194,7 +194,7 @@ const StaffAnnouncements = () => {
 
       {/* 4 Interactive KPI Cards */}
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '14px' }}>
-        <div style={{ padding: '16px 20px', borderRadius: '14px', background: '#ffffff', border: '1px solid #e2e8f0', borderLeft: '4px solid #3b82f6', boxShadow: '0 2px 6px rgba(0,0,0,0.02)' }}>
+        <div style={{ padding: '16px 20px', borderRadius: '14px', background: '#ffffff', border: '1px solid #e2e8f0', borderLeft: '4px solid #163B75', boxShadow: '0 2px 6px rgba(0,0,0,0.02)' }}>
           <div style={{ fontSize: '0.72rem', fontWeight: 700, color: '#64748b', textTransform: 'uppercase' }}>Active Circulars</div>
           <div style={{ fontSize: '1.65rem', fontWeight: 800, color: '#0f172a', margin: '4px 0 2px' }}>{metrics.total} Bulletins</div>
           <div style={{ fontSize: '0.75rem', color: '#64748b' }}>Published across all departments</div>
@@ -234,8 +234,8 @@ const StaffAnnouncements = () => {
                 fontSize: '0.78rem',
                 fontWeight: 700,
                 cursor: 'pointer',
-                border: selectedCategory === cat ? '1px solid #2563eb' : '1px solid #e2e8f0',
-                background: selectedCategory === cat ? '#2563eb' : '#f8fafc',
+                border: selectedCategory === cat ? '1px solid #0B2348' : '1px solid #e2e8f0',
+                background: selectedCategory === cat ? '#0B2348' : '#f8fafc',
                 color: selectedCategory === cat ? '#ffffff' : '#475569'
               }}
             >
@@ -298,7 +298,7 @@ const StaffAnnouncements = () => {
                 }}
               >
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                  <span style={{ fontSize: '0.72rem', fontWeight: 800, color: '#4338ca', background: '#e0e7ff', padding: '3px 10px', borderRadius: '6px' }}>
+                  <span style={{ fontSize: '0.72rem', fontWeight: 800, color: '#102F5E', background: '#e0e7ff', padding: '3px 10px', borderRadius: '6px' }}>
                     {ann.category}
                   </span>
                   {isUrgent ? (
@@ -325,7 +325,7 @@ const StaffAnnouncements = () => {
                   <div style={{ fontSize: '0.75rem', fontWeight: 700, color: '#334155' }}>
                     By {ann.author}
                   </div>
-                  <span style={{ fontSize: '0.75rem', color: '#2563eb', fontWeight: 700, display: 'flex', alignItems: 'center', gap: '3px' }}>
+                  <span style={{ fontSize: '0.75rem', color: '#0B2348', fontWeight: 700, display: 'flex', alignItems: 'center', gap: '3px' }}>
                     Read Notice <ArrowRight size={13} />
                   </span>
                 </div>
@@ -354,7 +354,7 @@ const StaffAnnouncements = () => {
                     <div style={{ fontSize: '0.75rem', color: '#64748b' }}>{ann.content.substring(0, 80)}...</div>
                   </td>
                   <td style={{ padding: '14px 20px' }}>
-                    <span style={{ fontSize: '0.74rem', fontWeight: 700, color: '#4338ca', background: '#e0e7ff', padding: '3px 8px', borderRadius: '6px' }}>
+                    <span style={{ fontSize: '0.74rem', fontWeight: 700, color: '#102F5E', background: '#e0e7ff', padding: '3px 8px', borderRadius: '6px' }}>
                       {ann.category}
                     </span>
                   </td>
@@ -381,7 +381,7 @@ const StaffAnnouncements = () => {
           <div style={{ background: '#ffffff', borderRadius: '16px', width: '100%', maxWidth: '580px', padding: '28px', boxShadow: '0 20px 25px -5px rgba(0,0,0,0.1)' }} onClick={e => e.stopPropagation()}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: '16px' }}>
               <div>
-                <span style={{ fontSize: '0.75rem', fontWeight: 800, color: '#4338ca', background: '#e0e7ff', padding: '3px 10px', borderRadius: '6px' }}>
+                <span style={{ fontSize: '0.75rem', fontWeight: 800, color: '#102F5E', background: '#e0e7ff', padding: '3px 10px', borderRadius: '6px' }}>
                   {selectedNotice.category}
                 </span>
                 <h2 style={{ fontSize: '1.35rem', fontWeight: 800, color: '#0f172a', margin: '8px 0 4px' }}>
@@ -401,7 +401,7 @@ const StaffAnnouncements = () => {
             <div style={{ display: 'flex', justifyContent: 'flex-end' }}>
               <button 
                 onClick={() => setSelectedNotice(null)}
-                style={{ padding: '8px 20px', borderRadius: '8px', border: 'none', background: '#2563eb', color: '#fff', fontWeight: 700, cursor: 'pointer', fontSize: '0.85rem' }}
+                style={{ padding: '8px 20px', borderRadius: '8px', border: 'none', background: '#0B2348', color: '#fff', fontWeight: 700, cursor: 'pointer', fontSize: '0.85rem' }}
               >
                 Close Notice
               </button>
@@ -484,7 +484,7 @@ const StaffAnnouncements = () => {
 
                 <div style={{ display: 'flex', justifyContent: 'flex-end', gap: '10px', marginTop: '6px' }}>
                   <button type="button" onClick={() => setCreateModalOpen(false)} style={{ padding: '8px 16px', borderRadius: '8px', border: '1px solid #cbd5e1', background: '#f8fafc', fontWeight: 700, cursor: 'pointer' }}>Cancel</button>
-                  <button type="submit" style={{ padding: '8px 20px', borderRadius: '8px', border: 'none', background: '#3730A5', color: '#fff', fontWeight: 700, cursor: 'pointer' }}>Publish Notice</button>
+                  <button type="submit" style={{ padding: '8px 20px', borderRadius: '8px', border: 'none', background: '#102F5E', color: '#fff', fontWeight: 700, cursor: 'pointer' }}>Publish Notice</button>
                 </div>
               </form>
             )}

@@ -380,14 +380,14 @@ const PendingFees = () => {
           </div>
         </div>
 
-        <div className="glass-card" style={{ padding: '18px 20px', borderLeft: '4px solid #3b82f6' }}>
+        <div className="glass-card" style={{ padding: '18px 20px', borderLeft: '4px solid #163B75' }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
             <span style={{ fontSize: '0.8rem', fontWeight: 700, color: 'var(--text-muted)', textTransform: 'uppercase' }}>Partial Clearance</span>
-            <div style={{ width: '32px', height: '32px', borderRadius: '8px', background: 'rgba(59,130,246,0.12)', color: '#3b82f6', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+            <div style={{ width: '32px', height: '32px', borderRadius: '8px', background: 'rgba(16, 47, 94,0.12)', color: '#163B75', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
               <Clock size={17} />
             </div>
           </div>
-          <div style={{ fontSize: '1.6rem', fontWeight: 900, color: '#3b82f6', marginTop: '6px' }}>
+          <div style={{ fontSize: '1.6rem', fontWeight: 900, color: '#163B75', marginTop: '6px' }}>
             {partialPaidCount}
           </div>
           <div style={{ fontSize: '0.75rem', color: 'var(--text-muted)', marginTop: '4px' }}>
@@ -437,7 +437,7 @@ const PendingFees = () => {
               placeholder="Search by Student Name, Roll No, Register No..."
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              className="w-full bg-[var(--bg-primary)] border border-[var(--border-color)] text-[var(--text-main)] rounded-lg pl-10 pr-4 py-2 text-sm outline-none focus:border-[#3b82f6]"
+              className="w-full bg-[var(--bg-primary)] border border-[var(--border-color)] text-[var(--text-main)] rounded-lg pl-10 pr-4 py-2 text-sm outline-none focus:border-[#163B75]"
             />
             {search && (
               <button onClick={() => setSearch('')} className="absolute right-3 top-1/2 -translate-y-1/2 text-[var(--text-muted)] hover:text-[var(--text-main)]">
@@ -524,7 +524,7 @@ const PendingFees = () => {
                     {/* Student Info */}
                     <td className="p-4">
                       <div className="flex items-center gap-3">
-                        <div style={{ width: '38px', height: '38px', borderRadius: '10px', background: 'rgba(59,130,246,0.12)', color: '#3b82f6', display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: 800, fontSize: '0.9rem', flexShrink: 0 }}>
+                        <div style={{ width: '38px', height: '38px', borderRadius: '10px', background: 'rgba(16, 47, 94,0.12)', color: '#163B75', display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: 800, fontSize: '0.9rem', flexShrink: 0 }}>
                           {(item.studentName || 'S').charAt(0).toUpperCase()}
                         </div>
                         <div>
@@ -533,7 +533,7 @@ const PendingFees = () => {
                             ID: <strong className="text-[var(--text-main)]">{item.studentId}</strong>
                           </div>
                           {item.quota && (
-                            <span style={{ fontSize: '0.68rem', padding: '1px 6px', borderRadius: '4px', background: 'rgba(99,102,241,0.1)', color: '#6366f1', fontWeight: 700, display: 'inline-block', marginTop: '2px' }}>
+                            <span style={{ fontSize: '0.68rem', padding: '1px 6px', borderRadius: '4px', background: 'rgba(11, 35, 72,0.1)', color: '#163B75', fontWeight: 700, display: 'inline-block', marginTop: '2px' }}>
                               🏷️ {item.quota}
                             </span>
                           )}
@@ -599,7 +599,7 @@ const PendingFees = () => {
                         <button 
                           type="button"
                           onClick={() => openReminderModal(item)}
-                          className="px-3 py-1.5 bg-[#3b82f6]/10 text-[#3b82f6] hover:bg-[#3b82f6]/20 border border-[#3b82f6]/30 text-xs font-bold rounded-lg transition-colors flex items-center gap-1.5"
+                          className="px-3 py-1.5 bg-[#163B75]/10 text-[#163B75] hover:bg-[#163B75]/20 border border-[#163B75]/30 text-xs font-bold rounded-lg transition-colors flex items-center gap-1.5"
                           title="Send multi-channel fee reminder"
                         >
                           <Mail size={13} /> Remind
@@ -784,7 +784,7 @@ const PendingFees = () => {
             {/* Modal Header */}
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: '16px', borderBottom: '1px solid var(--border-color)', paddingBottom: '12px' }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-                <div style={{ width: '38px', height: '38px', borderRadius: '10px', background: 'rgba(59,130,246,0.15)', color: '#3b82f6', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                <div style={{ width: '38px', height: '38px', borderRadius: '10px', background: 'rgba(16, 47, 94,0.15)', color: '#163B75', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
                   <Mail size={20} />
                 </div>
                 <div>
@@ -814,7 +814,7 @@ const PendingFees = () => {
                 {/* Contact Targets */}
                 <div style={{ display: 'flex', gap: '10px', marginBottom: '14px', flexWrap: 'wrap' }}>
                   <span style={{ fontSize: '0.78rem', padding: '4px 10px', borderRadius: '6px', background: 'var(--bg-secondary)', border: '1px solid var(--border-color)', display: 'inline-flex', alignItems: 'center', gap: '4px' }}>
-                    <Phone size={12} className="text-[#3b82f6]" /> {reminderModal.phone}
+                    <Phone size={12} className="text-[#163B75]" /> {reminderModal.phone}
                   </span>
                   <span style={{ fontSize: '0.78rem', padding: '4px 10px', borderRadius: '6px', background: 'var(--bg-secondary)', border: '1px solid var(--border-color)', display: 'inline-flex', alignItems: 'center', gap: '4px' }}>
                     <Mail size={12} className="text-[#10b981]" /> {reminderModal.email}
@@ -842,9 +842,9 @@ const PendingFees = () => {
                           borderRadius: '6px',
                           fontSize: '0.75rem',
                           fontWeight: 700,
-                          border: reminderChannel === ch.id ? '1.5px solid #3b82f6' : '1px solid var(--border-color)',
-                          background: reminderChannel === ch.id ? 'rgba(59,130,246,0.15)' : 'var(--bg-secondary)',
-                          color: reminderChannel === ch.id ? '#3b82f6' : 'var(--text-muted)',
+                          border: reminderChannel === ch.id ? '1.5px solid #163B75' : '1px solid var(--border-color)',
+                          background: reminderChannel === ch.id ? 'rgba(16, 47, 94,0.15)' : 'var(--bg-secondary)',
+                          color: reminderChannel === ch.id ? '#163B75' : 'var(--text-muted)',
                           cursor: 'pointer',
                           textAlign: 'center'
                         }}
@@ -880,7 +880,7 @@ const PendingFees = () => {
                   <button 
                     type="button"
                     onClick={() => handleSendReminder(reminderModal)}
-                    style={{ padding: '9px 20px', borderRadius: '8px', border: 'none', background: 'linear-gradient(to right, #3b82f6, #1d4ed8)', color: '#ffffff', fontWeight: 800, cursor: 'pointer', fontSize: '0.9rem', display: 'flex', alignItems: 'center', gap: '6px', boxShadow: '0 4px 14px rgba(59,130,246,0.3)' }}
+                    style={{ padding: '9px 20px', borderRadius: '8px', border: 'none', background: 'linear-gradient(to right, #163B75, #102F5E)', color: '#ffffff', fontWeight: 800, cursor: 'pointer', fontSize: '0.9rem', display: 'flex', alignItems: 'center', gap: '6px', boxShadow: '0 4px 14px rgba(16, 47, 94,0.3)' }}
                   >
                     <Send size={15} /> Send Notice Now
                   </button>

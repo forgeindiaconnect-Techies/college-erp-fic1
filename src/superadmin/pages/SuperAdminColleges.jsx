@@ -287,7 +287,7 @@ const SuperAdminColleges = () => {
             <span>Multi-Tenant Institution Management</span>
           </div>
           <h1 className="sa-header-title">
-            <Building2 size={28} color="#4f46e5" />
+            <Building2 size={28} color="#0B2348" />
             Tenant Colleges Directory
           </h1>
           <p className="sa-header-subtitle">
@@ -331,7 +331,7 @@ const SuperAdminColleges = () => {
               <div className="sa-kpi-title">Total Colleges</div>
               <div className="sa-kpi-value" style={{ fontSize: '1.6rem' }}>{metrics.total}</div>
             </div>
-            <div className="sa-kpi-icon-box" style={{ background: 'linear-gradient(135deg, #4f46e5, #6366f1)', width: '38px', height: '38px' }}>
+            <div className="sa-kpi-icon-box" style={{ background: 'linear-gradient(135deg, #0B2348, #163B75)', width: '38px', height: '38px' }}>
               <Building2 size={18} />
             </div>
           </div>
@@ -501,7 +501,7 @@ const SuperAdminColleges = () => {
               {loading ? (
                 <tr>
                   <td colSpan="5" style={{ textAlign: 'center', padding: '3rem', color: 'var(--text-muted)' }}>
-                    <RefreshCw size={24} className="animate-spin" color="#6366f1" style={{ margin: '0 auto 8px auto' }} />
+                    <RefreshCw size={24} className="animate-spin" color="#163B75" style={{ margin: '0 auto 8px auto' }} />
                     <div>Loading registered institutions...</div>
                   </td>
                 </tr>
@@ -558,8 +558,8 @@ const SuperAdminColleges = () => {
                         <div style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
                           {/* Admin credential chip */}
                           <div style={{ 
-                            background: 'rgba(99, 102, 241, 0.05)', 
-                            border: '1px solid rgba(99, 102, 241, 0.18)', 
+                            background: 'rgba(11, 35, 72, 0.05)', 
+                            border: '1px solid rgba(11, 35, 72, 0.18)', 
                             borderRadius: '8px', 
                             padding: '6px 10px',
                             display: 'flex',
@@ -567,7 +567,7 @@ const SuperAdminColleges = () => {
                             gap: '3px'
                           }}>
                             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                              <span style={{ fontSize: '0.7rem', fontWeight: 800, color: '#4f46e5', textTransform: 'uppercase' }}>
+                              <span style={{ fontSize: '0.7rem', fontWeight: 800, color: '#0B2348', textTransform: 'uppercase' }}>
                                 Admin &bull; {college.adminName || 'Admin'}
                               </span>
                               <button 
@@ -580,7 +580,7 @@ const SuperAdminColleges = () => {
                             </div>
                             <div style={{ fontSize: '0.78rem', color: 'var(--text-main)', display: 'flex', justifyContent: 'space-between' }}>
                               <span style={{ fontFamily: 'monospace' }}>{college.email}</span>
-                              <span style={{ fontFamily: 'monospace', fontWeight: 700, color: '#6366f1' }}>
+                              <span style={{ fontFamily: 'monospace', fontWeight: 700, color: '#163B75' }}>
                                 {showPasswords ? (college.adminPassword || 'Admin@123') : '••••••••'}
                               </span>
                             </div>
@@ -776,7 +776,7 @@ const SuperAdminColleges = () => {
           <div className="sa-modal-card" onClick={(e) => e.stopPropagation()} style={{ maxWidth: '640px' }}>
             <div className="sa-modal-header" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-                <Building2 size={24} color="#6366f1" />
+                <Building2 size={24} color="#163B75" />
                 <div>
                   <h3 style={{ margin: 0, fontSize: '1.2rem', fontWeight: 700, color: 'var(--text-main)' }}>
                     {selectedCollege.name || selectedCollege.collegeName}
@@ -792,9 +792,9 @@ const SuperAdminColleges = () => {
                   style={{
                     padding: '6px 12px',
                     borderRadius: '6px',
-                    border: '1px solid #6366f1',
-                    background: isEditing ? '#6366f1' : 'transparent',
-                    color: isEditing ? '#ffffff' : '#6366f1',
+                    border: '1px solid #163B75',
+                    background: isEditing ? '#163B75' : 'transparent',
+                    color: isEditing ? '#ffffff' : '#163B75',
                     fontSize: '0.8rem',
                     fontWeight: 600,
                     cursor: 'pointer'
@@ -814,7 +814,7 @@ const SuperAdminColleges = () => {
             <div className="sa-modal-body" style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
               {isEditing ? (
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '12px', background: 'var(--bg-primary)', padding: '16px', borderRadius: '10px', border: '1px solid var(--border-color)' }}>
-                  <div style={{ fontSize: '0.9rem', fontWeight: 700, color: '#6366f1', marginBottom: '4px' }}>
+                  <div style={{ fontSize: '0.9rem', fontWeight: 700, color: '#163B75', marginBottom: '4px' }}>
                     Institutional Profile Settings
                   </div>
                   <div>
@@ -886,7 +886,7 @@ const SuperAdminColleges = () => {
                       />
                     </div>
                   </div>
-                  <div className="sa-form-grid-3" style={{ background: 'rgba(99,102,241,0.04)', padding: '10px', borderRadius: '8px', border: '1px dashed rgba(99,102,241,0.2)' }}>
+                  <div className="sa-form-grid-3" style={{ background: 'rgba(11, 35, 72,0.04)', padding: '10px', borderRadius: '8px', border: '1px dashed rgba(11, 35, 72,0.2)' }}>
                     <div>
                       <label style={{ display: 'block', fontSize: '0.8rem', fontWeight: 600, color: 'var(--text-main)', marginBottom: '4px' }}>
                         Subscription Plan
@@ -958,7 +958,7 @@ const SuperAdminColleges = () => {
                       className="sa-btn sa-btn-primary"
                       onClick={handleSaveCollegeEdit}
                       disabled={savingEdit}
-                      style={{ padding: '8px 16px', background: '#6366f1', color: '#fff' }}
+                      style={{ padding: '8px 16px', background: '#163B75', color: '#fff' }}
                     >
                       {savingEdit ? 'Saving...' : '💾 Save College Updates'}
                     </button>
@@ -969,7 +969,7 @@ const SuperAdminColleges = () => {
               <div className="sa-form-grid-3">
                 <div style={{ background: 'var(--bg-primary)', padding: '12px', borderRadius: '10px', border: '1px solid var(--border-color)' }}>
                   <div style={{ fontSize: '0.75rem', color: 'var(--text-muted)', marginBottom: '4px' }}>Subscription Plan</div>
-                  <div style={{ fontWeight: 700, color: '#6366f1', fontSize: '0.95rem', display: 'flex', alignItems: 'center', gap: '6px' }}>
+                  <div style={{ fontWeight: 700, color: '#163B75', fontSize: '0.95rem', display: 'flex', alignItems: 'center', gap: '6px' }}>
                     <Crown size={15} />
                     {selectedCollege.subscriptionPlan || 'Trial'}
                   </div>
@@ -991,8 +991,8 @@ const SuperAdminColleges = () => {
               </div>
 
               {/* Admin Credentials Card */}
-              <div style={{ background: 'rgba(99, 102, 241, 0.05)', border: '1px solid rgba(99, 102, 241, 0.2)', padding: '14px', borderRadius: '12px' }}>
-                <strong style={{ fontSize: '0.85rem', color: '#4f46e5', display: 'flex', alignItems: 'center', gap: '6px', marginBottom: '8px' }}>
+              <div style={{ background: 'rgba(11, 35, 72, 0.05)', border: '1px solid rgba(11, 35, 72, 0.2)', padding: '14px', borderRadius: '12px' }}>
+                <strong style={{ fontSize: '0.85rem', color: '#0B2348', display: 'flex', alignItems: 'center', gap: '6px', marginBottom: '8px' }}>
                   <Lock size={14} /> Administrator Credentials
                 </strong>
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '8px', fontSize: '0.85rem' }}>
@@ -1055,7 +1055,7 @@ const SuperAdminColleges = () => {
               {/* Module Matrix */}
               <div>
                 <div style={{ fontSize: '0.85rem', fontWeight: 700, color: 'var(--text-main)', marginBottom: '8px', display: 'flex', alignItems: 'center', gap: '6px' }}>
-                  <Layers size={16} color="#6366f1" /> Provisioned ERP Modules
+                  <Layers size={16} color="#163B75" /> Provisioned ERP Modules
                 </div>
                 <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '8px', fontSize: '0.78rem' }}>
                   {['Admissions & Fees', 'Live Attendance', 'Exams & Marks', 'Timetable & Classes', 'Hostel & Mess', 'Transport GPS', 'Library System', 'Staff Payroll', 'Parent Portal'].map(module => (

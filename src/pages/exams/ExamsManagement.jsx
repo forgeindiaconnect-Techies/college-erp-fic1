@@ -573,7 +573,7 @@ const ExamsManagement = () => {
                 display: 'inline-flex',
                 alignItems: 'center',
                 gap: '8px',
-                background: activeTab === 'schedules' ? '#4f46e5' : 'var(--bg-primary)',
+                background: activeTab === 'schedules' ? '#0B2348' : 'var(--bg-primary)',
                 color: activeTab === 'schedules' ? '#ffffff' : 'var(--text-main)',
                 transition: 'all 0.2s'
               }}
@@ -670,7 +670,7 @@ const ExamsManagement = () => {
                         <div style={{ fontSize: '0.72rem', color: 'var(--text-muted)' }}>{app.degree}</div>
                       </td>
                       <td style={{ padding: '0.85rem 1rem', fontFamily: 'monospace', fontWeight: 600 }}>
-                        <span style={{ padding: '3px 8px', borderRadius: '6px', background: 'rgba(99, 102, 241, 0.1)', color: '#4f46e5' }}>
+                        <span style={{ padding: '3px 8px', borderRadius: '6px', background: 'rgba(11, 35, 72, 0.1)', color: '#0B2348' }}>
                           {app.registerNo}
                         </span>
                       </td>
@@ -1366,7 +1366,7 @@ const ExamsManagement = () => {
               <button 
                 type="button" 
                 onClick={() => setViewSlipModal(null)}
-                style={{ padding: '8px 20px', background: '#2563eb', color: '#ffffff', border: 'none', borderRadius: '8px', fontWeight: 700, fontSize: '0.82rem', cursor: 'pointer' }}
+                style={{ padding: '8px 20px', background: '#0B2348', color: '#ffffff', border: 'none', borderRadius: '8px', fontWeight: 700, fontSize: '0.82rem', cursor: 'pointer' }}
               >
                 Close
               </button>

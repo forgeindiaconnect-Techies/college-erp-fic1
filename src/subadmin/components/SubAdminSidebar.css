@@ -10,12 +10,12 @@
 
 
 .subadmin-nav-link.active {
-  background: #4F46E5;
+  background: #0B2348;
   color: #FFFFFF;
   border-radius: 8px;
   margin: 0.2rem 1rem;
   border-left: none;
-  box-shadow: 0 4px 12px rgba(79, 70, 229, 0.3);
+  box-shadow: 0 4px 12px rgba(11, 35, 72, 0.3);
   font-weight: 700;
   letter-spacing: 0.03em;
 }
@@ -27,7 +27,7 @@
 .subadmin-nav-link.active,
 .subadmin-nav-link.active:hover,
 .subadmin-nav-link.active:focus {
-  background: #4F46E5;
+  background: #0B2348;
   color: #FFFFFF;
 }
 .subadmin-nav-link.active span, .subadmin-nav-link.active svg,
@@ -36,6 +36,6 @@
 }
 .dark .subadmin-nav-link.active,
 .dark .subadmin-nav-link.active:hover {
-  background: #4F46E5;
+  background: #0B2348;
   color: #FFFFFF;
 }

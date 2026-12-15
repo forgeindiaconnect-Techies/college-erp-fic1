@@ -28,6 +28,7 @@ import useRealtimeSync, { emitERPDataUpdate } from '../../hooks/useRealtimeSync'
 import LiveClassModal from '../components/LiveClassModal';
 import EmployeeAttendanceCard from '../../components/common/EmployeeAttendanceCard';
 import MyDocumentChecklist from '../../components/common/MyDocumentChecklist';
+import { RoleHeroSection } from '../../components/common/RoleDashboardUI';
 import './StaffDashboard.css';
 
 const DEFAULT_SESSION = {
@@ -451,39 +452,21 @@ const StaffDashboard = () => {
   return (
     <div className={`staff-dashboard ${animate ? 'animate-fade-in' : ''}`} style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>
       
-      {/* Real-time Enterprise Header Bar */}
-      <div className="page-header" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '14px', background: '#ffffff', padding: '18px 24px', borderRadius: '16px', border: '1px solid #e2e8f0', boxShadow: '0 2px 10px rgba(0,0,0,0.02)' }}>
-        <div>
-          <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '4px' }}>
-            <h1 style={{ fontSize: '1.65rem', fontWeight: 800, margin: 0, color: '#0f172a', letterSpacing: '-0.02em' }}>
-              Faculty Operations Console
-            </h1>
-            <span style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', fontSize: '0.72rem', fontWeight: 700, color: '#047857', background: '#ecfdf5', padding: '4px 10px', borderRadius: '20px', border: '1px solid #a7f3d0' }}>
-              <span style={{ width: '7px', height: '7px', borderRadius: '50%', background: '#10b981', animation: 'pulse 2s infinite' }}></span>
-              LIVE SYNC
-            </span>
-          </div>
-          <p style={{ margin: 0, color: '#64748b', fontSize: '0.88rem', fontWeight: 500 }}>
-            Department of <strong>{staffDept}</strong> • Instructor <strong>{staffName}</strong>
-          </p>
-        </div>
-
-        <div style={{ display: 'flex', alignItems: 'center', gap: '12px', flexWrap: 'wrap' }}>
-          <div style={{ textAlign: 'right', background: '#f8fafc', padding: '6px 14px', borderRadius: '10px', border: '1px solid #e2e8f0' }}>
-            <div style={{ fontSize: '0.7rem', fontWeight: 700, color: '#64748b', textTransform: 'uppercase' }}>Academic Session 2026-27</div>
-            <div style={{ fontSize: '0.85rem', fontWeight: 800, color: '#1e293b' }}>
-              {liveTime.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit', second: '2-digit' })} • {DAYS[liveTime.getDay()]}, {liveTime.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })}
-            </div>
-          </div>
-          <button 
-            onClick={loadDashboardData}
-            title="Refresh Live Data"
-            style={{ display: 'flex', alignItems: 'center', gap: '6px', background: '#f1f5f9', border: '1px solid #cbd5e1', padding: '9px 14px', borderRadius: '10px', cursor: 'pointer', fontWeight: 700, fontSize: '0.82rem', color: '#334155' }}
-          >
-            <RefreshCw size={15} /> Refresh
-          </button>
-        </div>
-      </div>
+      <RoleHeroSection
+        title="Faculty Operations"
+        highlight="Console"
+        subtitle={`Department of ${staffDept} • Instructor ${staffName}`}
+        ctaLabel="Refresh Live Data"
+        onCta={loadDashboardData}
+        ctaIcon={<RefreshCw size={15} />}
+        imageSrc="/staff_hero.jpg"
+        fallbackImageSrc="/college_campus_hero.jpg"
+        summaryRows={[
+          { icon: <Calendar size={18} />, iconBg: '#dbeafe', iconColor: '#2563eb', label: 'Academic Session', value: '2026 – 2027', pillText: 'Active' },
+          { icon: <GraduationCap size={18} />, iconBg: '#e0e7ff', iconColor: '#4f46e5', label: 'Department', value: staffDept || 'Faculty' },
+          { icon: <BookOpen size={18} />, iconBg: '#dcfce7', iconColor: '#16a34a', label: "Today's Periods", value: `${todaySchedule?.length ?? 0} Classes`, pillText: 'Live', pillTone: 'trend' },
+        ]}
+      />
 
       {/* Exam Duty Invigilation Alert Banner */}
       {myInvigilationDuties.length > 0 && (
@@ -513,8 +496,8 @@ const StaffDashboard = () => {
 
       {/* Class Advisor Alert Banner if designated */}
       {advisingClass && (
-        <div style={{ background: '#ffffff', color: '#0f172a', padding: '1.1rem 1.5rem', borderRadius: '12px', border: '1px solid #cbd5e1', borderLeft: '4px solid #2563eb', display: 'flex', alignItems: 'center', flexWrap: 'wrap', gap: '1.25rem', boxShadow: '0 2px 8px rgba(0,0,0,0.03)' }}>
-          <div style={{ background: '#eff6ff', padding: '0.65rem', borderRadius: '12px', color: '#2563eb' }}>
+        <div style={{ background: '#ffffff', color: '#0f172a', padding: '1.1rem 1.5rem', borderRadius: '12px', border: '1px solid #cbd5e1', borderLeft: '4px solid #0B2348', display: 'flex', alignItems: 'center', flexWrap: 'wrap', gap: '1.25rem', boxShadow: '0 2px 8px rgba(0,0,0,0.03)' }}>
+          <div style={{ background: '#eff6ff', padding: '0.65rem', borderRadius: '12px', color: '#0B2348' }}>
             <GraduationCap size={26} />
           </div>
           <div style={{ flex: '1 1 200px' }}>
@@ -524,7 +507,7 @@ const StaffDashboard = () => {
           <div style={{ marginLeft: 'auto', display: 'flex', gap: '0.6rem' }}>
             <button 
               onClick={() => navigate('/staff/attendance')}
-              style={{ background: '#2563eb', color: '#ffffff', border: 'none', padding: '8px 18px', borderRadius: '8px', fontWeight: 800, fontSize: '0.82rem', cursor: 'pointer', boxShadow: '0 2px 4px rgba(37,99,235,0.2)' }}
+              style={{ background: '#0B2348', color: '#ffffff', border: 'none', padding: '8px 18px', borderRadius: '8px', fontWeight: 800, fontSize: '0.82rem', cursor: 'pointer', boxShadow: '0 2px 4px rgba(11, 35, 72,0.2)' }}
             >
               Class Attendance →
             </button>
@@ -542,20 +525,20 @@ const StaffDashboard = () => {
       <div className="staff-stats-grid staff-kpi-grid">
         <div 
           onClick={() => navigate('/staff/students')}
-          style={{ background: '#ffffff', border: '1px solid #e2e8f0', borderLeft: '4px solid #6366F1', padding: '18px 20px', borderRadius: '14px', cursor: 'pointer', transition: 'transform 0.2s, box-shadow 0.2s', boxShadow: '0 2px 8px rgba(0,0,0,0.02)' }}
+          style={{ background: '#ffffff', border: '1px solid #e2e8f0', borderLeft: '4px solid #163B75', padding: '18px 20px', borderRadius: '14px', cursor: 'pointer', transition: 'transform 0.2s, box-shadow 0.2s', boxShadow: '0 2px 8px rgba(0,0,0,0.02)' }}
         >
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start' }}>
             <div>
               <span style={{ fontSize: '0.72rem', fontWeight: 700, color: '#64748b', textTransform: 'uppercase', letterSpacing: '0.04em' }}>Scholars In Department</span>
               <div style={{ fontSize: '1.75rem', fontWeight: 800, color: '#0f172a', margin: '4px 0 2px' }}>{totalAssignedStudentsCount}</div>
             </div>
-            <div style={{ width: 44, height: 44, borderRadius: 12, background: 'rgba(99, 102, 241, 0.1)', color: '#6366F1', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+            <div style={{ width: 44, height: 44, borderRadius: 12, background: 'rgba(11, 35, 72, 0.1)', color: '#163B75', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
               <Users size={22} />
             </div>
           </div>
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginTop: '10px', paddingTop: '10px', borderTop: '1px solid #f1f5f9', fontSize: '0.75rem' }}>
             <span style={{ color: '#16a34a', fontWeight: 700 }}>{studentAttendanceStats.high} Regular (≥85%)</span>
-            <span style={{ color: '#6366F1', fontWeight: 700 }}>Roster →</span>
+            <span style={{ color: '#163B75', fontWeight: 700 }}>Roster →</span>
           </div>
         </div>
 
@@ -582,7 +565,7 @@ const StaffDashboard = () => {
 
         <div 
           onClick={() => navigate('/staff/timetable')}
-          style={{ background: '#ffffff', border: '1px solid #e2e8f0', borderLeft: '4px solid #3B82F6', padding: '18px 20px', borderRadius: '14px', cursor: 'pointer', transition: 'transform 0.2s, box-shadow 0.2s', boxShadow: '0 2px 8px rgba(0,0,0,0.02)' }}
+          style={{ background: '#ffffff', border: '1px solid #e2e8f0', borderLeft: '4px solid #163B75', padding: '18px 20px', borderRadius: '14px', cursor: 'pointer', transition: 'transform 0.2s, box-shadow 0.2s', boxShadow: '0 2px 8px rgba(0,0,0,0.02)' }}
         >
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start' }}>
             <div>
@@ -591,13 +574,13 @@ const StaffDashboard = () => {
                 {mySubjects.length || 1} <span style={{ fontSize: '0.85rem', fontWeight: 600, color: '#64748b' }}>Courses</span>
               </div>
             </div>
-            <div style={{ width: 44, height: 44, borderRadius: 12, background: 'rgba(59, 130, 246, 0.1)', color: '#3B82F6', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+            <div style={{ width: 44, height: 44, borderRadius: 12, background: 'rgba(16, 47, 94, 0.1)', color: '#163B75', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
               <BookOpen size={22} />
             </div>
           </div>
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginTop: '10px', paddingTop: '10px', borderTop: '1px solid #f1f5f9', fontSize: '0.75rem' }}>
-            <span style={{ color: '#3b82f6', fontWeight: 600 }}>Active Syllabus Tracking</span>
-            <span style={{ color: '#3B82F6', fontWeight: 700 }}>Timetable →</span>
+            <span style={{ color: '#163B75', fontWeight: 600 }}>Active Syllabus Tracking</span>
+            <span style={{ color: '#163B75', fontWeight: 700 }}>Timetable →</span>
           </div>
         </div>
 
@@ -817,7 +800,7 @@ const StaffDashboard = () => {
             onClick={() => navigate('/staff/marks')}
             style={{ display: 'flex', alignItems: 'center', gap: '8px', padding: '10px 14px', borderRadius: '10px', background: '#f8fafc', border: '1px solid #e2e8f0', cursor: 'pointer', fontWeight: 700, fontSize: '0.82rem', color: '#1e293b' }}
           >
-            <Award size={16} color="#2563eb" /> Upload Marks
+            <Award size={16} color="#0B2348" /> Upload Marks
           </button>
           <button 
             onClick={() => navigate('/staff/assignments')}
@@ -859,7 +842,7 @@ const StaffDashboard = () => {
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '12px', marginBottom: '16px', paddingBottom: '14px', borderBottom: '1px solid #f1f5f9' }}>
           <div>
             <h2 style={{ fontSize: '1.15rem', fontWeight: 800, color: '#0f172a', margin: '0 0 2px 0', display: 'flex', alignItems: 'center', gap: '8px' }}>
-              <Calendar size={18} color="#2563eb" /> Faculty Teaching Schedule
+              <Calendar size={18} color="#0B2348" /> Faculty Teaching Schedule
             </h2>
             <p style={{ margin: 0, fontSize: '0.82rem', color: '#64748b' }}>
               Inspect weekly lecture periods, initiate live smart sessions, and conduct roll calls.
@@ -883,16 +866,16 @@ const StaffDashboard = () => {
                     fontSize: '0.78rem',
                     fontWeight: 700,
                     cursor: 'pointer',
-                    border: isSelected ? '1px solid #2563eb' : '1px solid #e2e8f0',
-                    background: isSelected ? '#2563eb' : (isToday ? '#eff6ff' : '#f8fafc'),
-                    color: isSelected ? '#ffffff' : (isToday ? '#1d4ed8' : '#475569'),
+                    border: isSelected ? '1px solid #0B2348' : '1px solid #e2e8f0',
+                    background: isSelected ? '#0B2348' : (isToday ? '#eff6ff' : '#f8fafc'),
+                    color: isSelected ? '#ffffff' : (isToday ? '#102F5E' : '#475569'),
                     display: 'flex',
                     alignItems: 'center',
                     gap: '4px'
                   }}
                 >
                   {day.substring(0, 3)}
-                  {isToday && <span style={{ width: '6px', height: '6px', borderRadius: '50%', background: isSelected ? '#fff' : '#2563eb' }}></span>}
+                  {isToday && <span style={{ width: '6px', height: '6px', borderRadius: '50%', background: isSelected ? '#fff' : '#0B2348' }}></span>}
                 </button>
               );
             })}
@@ -914,7 +897,7 @@ const StaffDashboard = () => {
               </p>
               <button 
                 onClick={() => navigate('/staff/timetable')}
-                style={{ background: '#3b82f6', color: '#fff', border: 'none', padding: '8px 18px', borderRadius: '8px', fontWeight: 700, fontSize: '0.82rem', cursor: 'pointer' }}
+                style={{ background: '#163B75', color: '#fff', border: 'none', padding: '8px 18px', borderRadius: '8px', fontWeight: 700, fontSize: '0.82rem', cursor: 'pointer' }}
               >
                 View Full Master Timetable →
               </button>
@@ -952,7 +935,7 @@ const StaffDashboard = () => {
                         <span style={{ width: '6px', height: '6px', borderRadius: '50%', background: '#059669', animation: 'pulse 1.5s infinite' }}></span> LIVE NOW
                       </span>
                     ) : (
-                      <span style={{ fontSize: '0.7rem', fontWeight: 700, color: '#2563eb', background: '#eff6ff', padding: '3px 8px', borderRadius: '20px' }}>
+                      <span style={{ fontSize: '0.7rem', fontWeight: 700, color: '#0B2348', background: '#eff6ff', padding: '3px 8px', borderRadius: '20px' }}>
                         {selectedDay}
                       </span>
                     )}
@@ -981,7 +964,7 @@ const StaffDashboard = () => {
                       </button>
                       <button
                         onClick={() => handleStartClass(cls)}
-                        style={{ padding: '6px 14px', background: isLive ? '#059669' : '#2563eb', color: '#ffffff', fontWeight: 800, fontSize: '0.75rem', borderRadius: '8px', border: 'none', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '4px' }}
+                        style={{ padding: '6px 14px', background: isLive ? '#059669' : '#0B2348', color: '#ffffff', fontWeight: 800, fontSize: '0.75rem', borderRadius: '8px', border: 'none', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '4px' }}
                       >
                         <Play size={13} fill="#fff" /> {isLive ? 'Resume' : 'Launch'}
                       </button>
@@ -1044,7 +1027,7 @@ const StaffDashboard = () => {
             <span style={{ fontSize: '0.78rem', color: '#64748b' }}>Defaulter threshold set at 75% per university norm.</span>
             <button 
               onClick={() => navigate('/staff/students')}
-              style={{ background: 'none', border: 'none', color: '#2563eb', fontWeight: 700, fontSize: '0.8rem', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '4px' }}
+              style={{ background: 'none', border: 'none', color: '#0B2348', fontWeight: 700, fontSize: '0.8rem', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '4px' }}
             >
               Full Roster <ChevronRight size={14} />
             </button>
@@ -1109,7 +1092,7 @@ const StaffDashboard = () => {
             </span>
             <button
               onClick={() => navigate('/staff/marks')}
-              style={{ padding: '5px 12px', background: '#f8fafc', color: '#2563eb', border: '1px solid #cbd5e1', borderRadius: '6px', fontSize: '0.75rem', fontWeight: 700, cursor: 'pointer' }}
+              style={{ padding: '5px 12px', background: '#f8fafc', color: '#0B2348', border: '1px solid #cbd5e1', borderRadius: '6px', fontSize: '0.75rem', fontWeight: 700, cursor: 'pointer' }}
             >
               Upload / Edit Marks →
             </button>
@@ -1251,7 +1234,7 @@ const StaffDashboard = () => {
                   </button>
                   <button 
                     type="submit" 
-                    style={{ padding: '8px 18px', borderRadius: '8px', border: 'none', background: '#2563eb', color: '#fff', fontWeight: 700, cursor: 'pointer', fontSize: '0.82rem' }}
+                    style={{ padding: '8px 18px', borderRadius: '8px', border: 'none', background: '#0B2348', color: '#fff', fontWeight: 700, cursor: 'pointer', fontSize: '0.82rem' }}
                   >
                     Submit Application
                   </button>
@@ -1338,7 +1321,7 @@ const StaffDashboard = () => {
               </button>
               <button 
                 onClick={() => setArrearModalStudent(null)}
-                style={{ padding: '8px 18px', background: '#2563eb', color: '#ffffff', border: 'none', borderRadius: '8px', fontWeight: 700, fontSize: '0.82rem', cursor: 'pointer' }}
+                style={{ padding: '8px 18px', background: '#0B2348', color: '#ffffff', border: 'none', borderRadius: '8px', fontWeight: 700, fontSize: '0.82rem', cursor: 'pointer' }}
               >
                 Close Dossier
               </button>

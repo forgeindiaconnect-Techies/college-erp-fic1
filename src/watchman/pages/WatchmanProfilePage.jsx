@@ -46,14 +46,14 @@ const WatchmanProfilePage = () => {
               height: 72,
               borderRadius: '50%',
               background: '#eff6ff',
-              color: '#2563eb',
+              color: '#0B2348',
               border: '2px solid #bfdbfe',
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'center',
               fontSize: '1.8rem',
               fontWeight: 700,
-              boxShadow: '0 2px 8px rgba(37, 99, 235, 0.15)'
+              boxShadow: '0 2px 8px rgba(11, 35, 72, 0.15)'
             }}>
               {watchman.name ? watchman.name.charAt(0).toUpperCase() : 'W'}
             </div>
@@ -119,7 +119,7 @@ const WatchmanProfilePage = () => {
         {/* Security Duty & Assignment Details */}
         <div className="wm-card">
           <h3 style={{ margin: '0 0 16px', fontSize: '1.05rem', fontWeight: 600, color: '#0f172a', display: 'flex', alignItems: 'center', gap: 8 }}>
-            <Shield size={18} color="#2563eb" />
+            <Shield size={18} color="#0B2348" />
             Duty & Security Assignment
           </h3>
 

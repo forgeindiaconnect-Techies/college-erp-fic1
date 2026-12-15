@@ -718,7 +718,7 @@ const HostelManagement = () => {
       {activeTab === 'Mess Menu' && (
         <div className="animate-fade-in">
           <div className="flex justify-between items-center mb-6">
-            <h2 className="text-xl font-bold flex items-center gap-2 text-[#3730A5]">
+            <h2 className="text-xl font-bold flex items-center gap-2 text-[#102F5E]">
               Weekly Mess Menu
             </h2>
             <button className="btn-primary flex items-center gap-2" onClick={() => { setEditMenuForm([...messMenu]); setShowEditMenuModal(true); }}>Edit Menu</button>
@@ -727,11 +727,11 @@ const HostelManagement = () => {
             {messMenu.map((menu, idx) => {
               const isToday = menu.day === new Date().toLocaleDateString('en-US', { weekday: 'long' });
               return (
-                <div key={idx} className={`bg-white dark:bg-gray-900 rounded-xl p-5 border ${isToday ? 'border-[#3730A5] shadow-md shadow-[#3730A5]/10' : 'border-gray-200 dark:border-gray-800'} transition-transform hover:-translate-y-1`}>
+                <div key={idx} className={`bg-white dark:bg-gray-900 rounded-xl p-5 border ${isToday ? 'border-[#102F5E] shadow-md shadow-[#102F5E]/10' : 'border-gray-200 dark:border-gray-800'} transition-transform hover:-translate-y-1`}>
                   <div className="flex justify-between items-center mb-4 border-b border-gray-100 dark:border-gray-800 pb-3">
-                    <h3 className="font-bold text-lg text-[#3730A5]">{menu.day}</h3>
+                    <h3 className="font-bold text-lg text-[#102F5E]">{menu.day}</h3>
                     {isToday && (
-                      <span className="text-xs font-bold px-2.5 py-1 rounded-full" style={{ backgroundColor: '#EEEDFE', color: '#3730A5' }}>Today</span>
+                      <span className="text-xs font-bold px-2.5 py-1 rounded-full" style={{ backgroundColor: '#EEEDFE', color: '#102F5E' }}>Today</span>
                     )}
                     {menu.day === 'Sunday' && (
                       <span className="text-xs font-bold px-2.5 py-1 rounded-full" style={{ backgroundColor: '#E1F5EE', color: '#0F6E56' }}>Sunday Special</span>
@@ -747,7 +747,7 @@ const HostelManagement = () => {
                       <span className="text-sm font-medium text-gray-800 dark:text-gray-200 pl-1">{menu.lunch}</span>
                     </div>
                     <div className="flex flex-col gap-1.5">
-                      <span className="w-fit px-2.5 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider" style={{ backgroundColor: '#EEEDFE', color: '#3730A5' }}>Dinner</span>
+                      <span className="w-fit px-2.5 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider" style={{ backgroundColor: '#EEEDFE', color: '#102F5E' }}>Dinner</span>
                       <span className="text-sm font-medium text-gray-800 dark:text-gray-200 pl-1">{menu.dinner}</span>
                     </div>
                   </div>

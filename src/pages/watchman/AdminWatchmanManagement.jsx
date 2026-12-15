@@ -347,7 +347,7 @@ const AdminWatchmanManagement = () => {
             <span className="stat-number">{totalGuardsCount}</span>
             <span style={{ fontSize: '0.74rem', color: '#64748b', fontWeight: 600 }}>Security Personnel</span>
           </div>
-          <div className="wmn-stat-icon-wrap" style={{ background: '#eff6ff', color: '#2563eb' }}>
+          <div className="wmn-stat-icon-wrap" style={{ background: '#eff6ff', color: '#0B2348' }}>
             <Users size={22} />
           </div>
         </div>
@@ -469,7 +469,7 @@ const AdminWatchmanManagement = () => {
               {loadingWatchmen ? (
                 <tr>
                   <td colSpan={7} style={{ textAlign: 'center', padding: '40px' }}>
-                    <RefreshCw size={24} className="animate-spin" style={{ margin: '0 auto 10px auto', color: '#2563eb' }} />
+                    <RefreshCw size={24} className="animate-spin" style={{ margin: '0 auto 10px auto', color: '#0B2348' }} />
                     <p style={{ margin: 0, color: '#64748b' }}>Loading security personnel directory...</p>
                   </td>
                 </tr>
@@ -524,7 +524,7 @@ const AdminWatchmanManagement = () => {
 
                       <td>
                         <div style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: '0.84rem', color: '#1e293b' }}>
-                          <MapPin size={14} style={{ color: '#2563eb' }} />
+                          <MapPin size={14} style={{ color: '#0B2348' }} />
                           <span>{w.assignedGate}</span>
                         </div>
                       </td>
@@ -622,7 +622,7 @@ const AdminWatchmanManagement = () => {
           >
             <div className="wmn-modal-header">
               <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-                <div style={{ width: '36px', height: '36px', borderRadius: '8px', background: '#eff6ff', color: '#2563eb', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                <div style={{ width: '36px', height: '36px', borderRadius: '8px', background: '#eff6ff', color: '#0B2348', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
                   <Shield size={20} />
                 </div>
                 <div>
@@ -816,7 +816,7 @@ const AdminWatchmanManagement = () => {
           <div className="wmn-modal-dialog erp-ref-modal" onClick={(e) => e.stopPropagation()}>
             <div className="wmn-modal-header">
               <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-                <Edit2 size={20} style={{ color: '#2563eb' }} />
+                <Edit2 size={20} style={{ color: '#0B2348' }} />
                 <div>
                   <h3 style={{ margin: 0, fontSize: '1.15rem', color: '#0f172a' }}>Edit Guard Profile</h3>
                   <span style={{ fontSize: '0.78rem', color: '#64748b' }}>Update guard contact details, shift, and assigned gate post</span>
@@ -941,7 +941,7 @@ const AdminWatchmanManagement = () => {
           <div className="wmn-modal-dialog erp-ref-modal" style={{ maxWidth: '440px' }} onClick={(e) => e.stopPropagation()}>
             <div className="wmn-modal-header">
               <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-                <Key size={20} style={{ color: '#2563eb' }} />
+                <Key size={20} style={{ color: '#0B2348' }} />
                 <div>
                   <h3 style={{ margin: 0, fontSize: '1.15rem', color: '#0f172a' }}>Reset Guard Password</h3>
                   <span style={{ fontSize: '0.78rem', color: '#64748b' }}>Set a new temporary portal password for this guard</span>
@@ -994,7 +994,7 @@ const AdminWatchmanManagement = () => {
           <div className="wmn-modal-dialog erp-ref-modal" onClick={(e) => e.stopPropagation()}>
             <div className="wmn-modal-header">
               <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-                <Shield size={20} style={{ color: '#2563eb' }} />
+                <Shield size={20} style={{ color: '#0B2348' }} />
                 <h3 style={{ margin: 0, fontSize: '1.15rem', color: '#0f172a' }}>Watchman Profile</h3>
               </div>
               <button type="button" className="wmn-close-btn" onClick={() => setViewModalOpen(false)}>
@@ -1004,7 +1004,7 @@ const AdminWatchmanManagement = () => {
 
             <div className="wmn-modal-body">
               <div style={{ display: 'flex', alignItems: 'center', gap: '16px', marginBottom: '20px' }}>
-                <div style={{ width: '56px', height: '56px', borderRadius: '50%', background: '#2563eb', color: '#ffffff', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '1.3rem', fontWeight: 800 }}>
+                <div style={{ width: '56px', height: '56px', borderRadius: '50%', background: '#0B2348', color: '#ffffff', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '1.3rem', fontWeight: 800 }}>
                   {selectedWatchman.name?.charAt(0)?.toUpperCase()}
                 </div>
                 <div>
@@ -1028,7 +1028,7 @@ const AdminWatchmanManagement = () => {
                 </div>
                 <div>
                   <span style={{ color: '#64748b', fontSize: '0.74rem', textTransform: 'uppercase' }}>Gate Post</span>
-                  <strong style={{ display: 'block', color: '#2563eb' }}>{selectedWatchman.assignedGate}</strong>
+                  <strong style={{ display: 'block', color: '#0B2348' }}>{selectedWatchman.assignedGate}</strong>
                 </div>
                 <div>
                   <span style={{ color: '#64748b', fontSize: '0.74rem', textTransform: 'uppercase' }}>Status</span>

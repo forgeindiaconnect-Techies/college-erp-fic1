@@ -71,7 +71,7 @@ const StudentAnnouncements = () => {
             <h1 style={{ fontSize: '1.65rem', fontWeight: 800, margin: 0, color: '#0f172a' }}>
               Student Notice Board & Circulars
             </h1>
-            <span style={{ fontSize: '0.75rem', fontWeight: 700, color: '#2563eb', background: '#eff6ff', padding: '3px 10px', borderRadius: '20px', border: '1px solid #bfdbfe' }}>
+            <span style={{ fontSize: '0.75rem', fontWeight: 700, color: '#0B2348', background: '#eff6ff', padding: '3px 10px', borderRadius: '20px', border: '1px solid #bfdbfe' }}>
               Student Self-Service
             </span>
           </div>
@@ -89,12 +89,12 @@ const StudentAnnouncements = () => {
 
       {/* 4 Interactive KPI Metric Cards */}
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '14px' }}>
-        <div style={{ padding: '16px 20px', borderRadius: '14px', background: '#ffffff', border: '1px solid #e2e8f0', borderLeft: '4px solid #3b82f6', boxShadow: '0 2px 6px rgba(0,0,0,0.02)' }}>
-          <div style={{ fontSize: '0.72rem', fontWeight: 700, color: '#2563eb', textTransform: 'uppercase' }}>Active Circulars</div>
+        <div style={{ padding: '16px 20px', borderRadius: '14px', background: '#ffffff', border: '1px solid #e2e8f0', borderLeft: '4px solid #163B75', boxShadow: '0 2px 6px rgba(0,0,0,0.02)' }}>
+          <div style={{ fontSize: '0.72rem', fontWeight: 700, color: '#0B2348', textTransform: 'uppercase' }}>Active Circulars</div>
           <div style={{ fontSize: '1.65rem', fontWeight: 800, color: '#0f172a', margin: '4px 0 2px' }}>
             {announcements.length} <span style={{ fontSize: '0.85rem', fontWeight: 600, color: '#64748b' }}>Notices</span>
           </div>
-          <div style={{ fontSize: '0.75rem', color: '#2563eb', fontWeight: 600 }}>Campus-wide broadcasts</div>
+          <div style={{ fontSize: '0.75rem', color: '#0B2348', fontWeight: 600 }}>Campus-wide broadcasts</div>
         </div>
 
         <div style={{ padding: '16px 20px', borderRadius: '14px', background: '#ffffff', border: '1px solid #e2e8f0', borderLeft: '4px solid #10b981', boxShadow: '0 2px 6px rgba(0,0,0,0.02)' }}>
@@ -105,12 +105,12 @@ const StudentAnnouncements = () => {
           <div style={{ fontSize: '0.75rem', color: '#16a34a', fontWeight: 600 }}>Syllabus & hall tickets</div>
         </div>
 
-        <div style={{ padding: '16px 20px', borderRadius: '14px', background: '#ffffff', border: '1px solid #e2e8f0', borderLeft: '4px solid #6366f1', boxShadow: '0 2px 6px rgba(0,0,0,0.02)' }}>
-          <div style={{ fontSize: '0.72rem', fontWeight: 700, color: '#4f46e5', textTransform: 'uppercase' }}>Placement Drives</div>
-          <div style={{ fontSize: '1.65rem', fontWeight: 800, color: '#4338ca', margin: '4px 0 2px' }}>
-            {announcements.filter(a => (a.category || '').includes('Placement') || (a.title || '').includes('Placement')).length} <span style={{ fontSize: '0.85rem', fontWeight: 600, color: '#4f46e5' }}>Drives</span>
+        <div style={{ padding: '16px 20px', borderRadius: '14px', background: '#ffffff', border: '1px solid #e2e8f0', borderLeft: '4px solid #163B75', boxShadow: '0 2px 6px rgba(0,0,0,0.02)' }}>
+          <div style={{ fontSize: '0.72rem', fontWeight: 700, color: '#0B2348', textTransform: 'uppercase' }}>Placement Drives</div>
+          <div style={{ fontSize: '1.65rem', fontWeight: 800, color: '#102F5E', margin: '4px 0 2px' }}>
+            {announcements.filter(a => (a.category || '').includes('Placement') || (a.title || '').includes('Placement')).length} <span style={{ fontSize: '0.85rem', fontWeight: 600, color: '#0B2348' }}>Drives</span>
           </div>
-          <div style={{ fontSize: '0.75rem', color: '#4f46e5', fontWeight: 600 }}>Campus recruitment feeds</div>
+          <div style={{ fontSize: '0.75rem', color: '#0B2348', fontWeight: 600 }}>Campus recruitment feeds</div>
         </div>
 
         <div style={{ padding: '16px 20px', borderRadius: '14px', background: '#ffffff', border: '1px solid #e2e8f0', borderLeft: '4px solid #f59e0b', boxShadow: '0 2px 6px rgba(0,0,0,0.02)' }}>
@@ -135,8 +135,8 @@ const StudentAnnouncements = () => {
                 fontSize: '0.78rem',
                 fontWeight: 700,
                 cursor: 'pointer',
-                border: selectedCategory === cat ? '1px solid #2563eb' : '1px solid #e2e8f0',
-                background: selectedCategory === cat ? '#2563eb' : '#f8fafc',
+                border: selectedCategory === cat ? '1px solid #0B2348' : '1px solid #e2e8f0',
+                background: selectedCategory === cat ? '#0B2348' : '#f8fafc',
                 color: selectedCategory === cat ? '#ffffff' : '#475569'
               }}
             >
@@ -191,7 +191,7 @@ const StudentAnnouncements = () => {
                 }}
               >
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                  <span style={{ fontSize: '0.72rem', fontWeight: 800, color: '#2563eb', background: '#eff6ff', padding: '3px 10px', borderRadius: '6px', border: '1px solid #bfdbfe' }}>
+                  <span style={{ fontSize: '0.72rem', fontWeight: 800, color: '#0B2348', background: '#eff6ff', padding: '3px 10px', borderRadius: '6px', border: '1px solid #bfdbfe' }}>
                     {cat}
                   </span>
                   <span style={{ fontSize: '0.72rem', color: '#64748b', fontWeight: 600 }}>
@@ -213,7 +213,7 @@ const StudentAnnouncements = () => {
                   <div style={{ fontSize: '0.75rem', fontWeight: 700, color: '#334155' }}>
                     By {ann.author || 'College Office'}
                   </div>
-                  <span style={{ fontSize: '0.75rem', color: '#2563eb', fontWeight: 700, display: 'flex', alignItems: 'center', gap: '3px' }}>
+                  <span style={{ fontSize: '0.75rem', color: '#0B2348', fontWeight: 700, display: 'flex', alignItems: 'center', gap: '3px' }}>
                     Read Full Circular <ArrowRight size={13} />
                   </span>
                 </div>
@@ -229,7 +229,7 @@ const StudentAnnouncements = () => {
           <div style={{ background: '#ffffff', borderRadius: '18px', width: '100%', maxWidth: '560px', padding: '28px', boxShadow: '0 20px 25px -5px rgba(0,0,0,0.1)', border: '1px solid #e2e8f0' }} onClick={e => e.stopPropagation()}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: '16px' }}>
               <div>
-                <span style={{ fontSize: '0.75rem', fontWeight: 800, color: '#2563eb', background: '#eff6ff', padding: '3px 10px', borderRadius: '6px', border: '1px solid #bfdbfe' }}>
+                <span style={{ fontSize: '0.75rem', fontWeight: 800, color: '#0B2348', background: '#eff6ff', padding: '3px 10px', borderRadius: '6px', border: '1px solid #bfdbfe' }}>
                   {selectedNotice.category || 'Academic'}
                 </span>
                 <h2 style={{ fontSize: '1.35rem', fontWeight: 800, color: '#0f172a', margin: '8px 0 4px' }}>
@@ -251,7 +251,7 @@ const StudentAnnouncements = () => {
             <div style={{ display: 'flex', justifyContent: 'flex-end' }}>
               <button 
                 onClick={() => setSelectedNotice(null)}
-                style={{ padding: '10px 22px', borderRadius: '10px', border: 'none', background: '#2563eb', color: '#ffffff', fontWeight: 800, cursor: 'pointer', fontSize: '0.86rem', boxShadow: '0 4px 12px rgba(37,99,235,0.25)' }}
+                style={{ padding: '10px 22px', borderRadius: '10px', border: 'none', background: '#0B2348', color: '#ffffff', fontWeight: 800, cursor: 'pointer', fontSize: '0.86rem', boxShadow: '0 4px 12px rgba(11, 35, 72,0.25)' }}
               >
                 Close Circular
               </button>

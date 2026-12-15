@@ -972,8 +972,8 @@ const HodLibrary = () => {
               <AreaChart data={monthlyTrend}>
                 <defs>
                   <linearGradient id="colorBorrows" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="5%" stopColor="#6366f1" stopOpacity={0.35} />
-                    <stop offset="95%" stopColor="#6366f1" stopOpacity={0.0} />
+                    <stop offset="5%" stopColor="#163B75" stopOpacity={0.35} />
+                    <stop offset="95%" stopColor="#163B75" stopOpacity={0.0} />
                   </linearGradient>
                 </defs>
                 <CartesianGrid
@@ -1005,7 +1005,7 @@ const HodLibrary = () => {
                 <Area
                   type="monotone"
                   dataKey="borrows"
-                  stroke="#6366f1"
+                  stroke="#163B75"
                   strokeWidth={2.5}
                   fillOpacity={1}
                   fill="url(#colorBorrows)"
@@ -1099,7 +1099,7 @@ const HodLibrary = () => {
                   <button
                     type="button"
                     onClick={() => setCatalogScope('department')}
-                    style={catalogScope === 'department' ? { backgroundColor: '#4f46e5', color: '#ffffff' } : undefined}
+                    style={catalogScope === 'department' ? { backgroundColor: '#0B2348', color: '#ffffff' } : undefined}
                     className={`px-3 py-1.5 rounded-md transition-all ${catalogScope === 'department' ? 'bg-indigo-600 text-white shadow-sm font-bold' : 'text-slate-600 dark:text-slate-300 hover:text-indigo-600'}`}
                   >
                     Department Books ({departmentBooks.length})
@@ -1107,7 +1107,7 @@ const HodLibrary = () => {
                   <button
                     type="button"
                     onClick={() => setCatalogScope('all')}
-                    style={catalogScope === 'all' ? { backgroundColor: '#4f46e5', color: '#ffffff' } : undefined}
+                    style={catalogScope === 'all' ? { backgroundColor: '#0B2348', color: '#ffffff' } : undefined}
                     className={`px-3 py-1.5 rounded-md transition-all ${catalogScope === 'all' ? 'bg-indigo-600 text-white shadow-sm font-bold' : 'text-slate-600 dark:text-slate-300 hover:text-indigo-600'}`}
                   >
                     All College Catalog ({books.length})
@@ -1249,12 +1249,12 @@ const HodLibrary = () => {
                                     padding: '7px 14px',
                                     borderRadius: '8px',
                                     border: 'none',
-                                    background: isAvail ? '#4f46e5' : '#cbd5e1',
+                                    background: isAvail ? '#0B2348' : '#cbd5e1',
                                     color: '#ffffff',
                                     fontWeight: 700,
                                     fontSize: '0.78rem',
                                     cursor: isAvail ? 'pointer' : 'not-allowed',
-                                    boxShadow: isAvail ? '0 2px 6px rgba(79,70,229,0.25)' : 'none'
+                                    boxShadow: isAvail ? '0 2px 6px rgba(11, 35, 72,0.25)' : 'none'
                                   }}
                                 >
                                   <BookOpen size={13} />
@@ -1278,7 +1278,7 @@ const HodLibrary = () => {
           <div className="animate-fade-in flex flex-col gap-4">
             {/* KPI STAT CARDS */}
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(210px, 1fr))', gap: '14px' }}>
-              <div style={{ padding: '16px 20px', borderRadius: '14px', background: '#ffffff', border: '1px solid #e2e8f0', borderLeft: '4px solid #4f46e5', boxShadow: '0 2px 6px rgba(0,0,0,0.02)' }}>
+              <div style={{ padding: '16px 20px', borderRadius: '14px', background: '#ffffff', border: '1px solid #e2e8f0', borderLeft: '4px solid #0B2348', boxShadow: '0 2px 6px rgba(0,0,0,0.02)' }}>
                 <div style={{ fontSize: '0.72rem', fontWeight: 700, color: '#64748b', textTransform: 'uppercase' }}>Total Transactions</div>
                 <div style={{ fontSize: '1.65rem', fontWeight: 800, color: '#0f172a', margin: '4px 0 2px' }}>{myTransactions.length} Volumes</div>
                 <div style={{ fontSize: '0.75rem', color: '#64748b' }}>All personal loan records</div>
@@ -1323,8 +1323,8 @@ const HodLibrary = () => {
                       fontSize: '0.78rem',
                       fontWeight: 700,
                       cursor: 'pointer',
-                      border: myBorrowStatus === f ? '1px solid #4f46e5' : '1px solid #e2e8f0',
-                      background: myBorrowStatus === f ? '#4f46e5' : '#ffffff',
+                      border: myBorrowStatus === f ? '1px solid #0B2348' : '1px solid #e2e8f0',
+                      background: myBorrowStatus === f ? '#0B2348' : '#ffffff',
                       color: myBorrowStatus === f ? '#ffffff' : '#475569'
                     }}
                   >
@@ -1665,7 +1665,7 @@ const HodLibrary = () => {
                                   Not Returned (Overdue)
                                 </span>
                               ) : isIssued ? (
-                                <span className="px-2.5 py-1 rounded-full text-xs font-bold inline-flex items-center gap-1 bg-blue-500/10 text-blue-700 border border-blue-500/20">
+                                <span className="px-2.5 py-1 rounded-full text-xs font-bold inline-flex items-center gap-1 bg-slate-800/10 text-blue-700 border border-blue-500/20">
                                   <Clock size={12} className="text-blue-600" />
                                   Not Returned (Active Loan)
                                 </span>
@@ -1857,7 +1857,7 @@ const HodLibrary = () => {
                                   Not Returned (Overdue)
                                 </span>
                               ) : isIssued ? (
-                                <span className="px-2.5 py-1 rounded-full text-xs font-bold inline-flex items-center gap-1 bg-blue-500/10 text-blue-700 border border-blue-500/20">
+                                <span className="px-2.5 py-1 rounded-full text-xs font-bold inline-flex items-center gap-1 bg-slate-800/10 text-blue-700 border border-blue-500/20">
                                   <Clock size={12} className="text-blue-600" />
                                   Not Returned (Active Loan)
                                 </span>

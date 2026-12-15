@@ -140,7 +140,7 @@ const Receipts = () => {
       <div className="mb-6 flex justify-between items-center flex-wrap gap-4">
         <div>
           <h1 className="text-2xl font-bold text-[var(--text-main)] flex items-center gap-2">
-            <FileText size={24} className="text-[#3b82f6]" /> Transaction Receipts
+            <FileText size={24} className="text-[#163B75]" /> Transaction Receipts
           </h1>
           <p className="text-[var(--text-muted)] mt-1">View, print, and download live fee payment receipts from database.</p>
         </div>
@@ -148,7 +148,7 @@ const Receipts = () => {
           <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-[var(--text-muted)]" size={18} />
           <input type="text" value={search} onChange={e => setSearch(e.target.value)}
             placeholder="Search Receipt ID or Student..."
-            className="w-full bg-[var(--bg-secondary)] border border-[var(--border-color)] text-[var(--text-main)] rounded-lg pl-10 pr-4 py-2 outline-none focus:border-[#3b82f6]" />
+            className="w-full bg-[var(--bg-secondary)] border border-[var(--border-color)] text-[var(--text-main)] rounded-lg pl-10 pr-4 py-2 outline-none focus:border-[#163B75]" />
         </div>
       </div>
 
@@ -205,12 +205,12 @@ const Receipts = () => {
                       </button>
                       <button
                         onClick={() => printReceipt(rec)}
-                        className="flex items-center gap-1 px-3 py-1 text-xs font-medium bg-[#3b82f6]/10 text-[#3b82f6] rounded-lg hover:bg-[#3b82f6]/20 transition-colors">
+                        className="flex items-center gap-1 px-3 py-1 text-xs font-medium bg-[#163B75]/10 text-[#163B75] rounded-lg hover:bg-[#163B75]/20 transition-colors">
                         <Printer size={13} /> Print
                       </button>
                       <button
                         onClick={() => printReceipt(rec)}
-                        className="flex items-center gap-1 px-3 py-1 text-xs font-medium bg-[#6366F1]/10 text-[#6366F1] rounded-lg hover:bg-[#6366F1]/20 transition-colors">
+                        className="flex items-center gap-1 px-3 py-1 text-xs font-medium bg-[#163B75]/10 text-[#163B75] rounded-lg hover:bg-[#163B75]/20 transition-colors">
                         <Download size={13} /> PDF
                       </button>
                     </div>

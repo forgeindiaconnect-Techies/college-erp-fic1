@@ -35,7 +35,7 @@
   border-radius: 20px;
   font-size: 0.76rem;
   font-weight: 700;
-  color: #3730a5;
+  color: #102F5E;
   width: fit-content;
   letter-spacing: 0.3px;
   text-transform: uppercase;
@@ -92,7 +92,7 @@
 /* Sidebar navigation & faculty summary */
 .staff-settings-nav-card {
   background: var(--bg-card, #ffffff);
-  border: 1px solid var(--border-color, #e2e8f0);
+  border: 1px solid var(--border-color, var(--border-color));
   border-radius: 16px;
   padding: 1.25rem;
   display: flex;
@@ -106,14 +106,14 @@
   align-items: center;
   gap: 1rem;
   padding-bottom: 1.25rem;
-  border-bottom: 1px solid var(--border-color, #e2e8f0);
+  border-bottom: 1px solid var(--border-color, var(--border-color));
 }
 
 .staff-avatar-hex {
   width: 52px;
   height: 52px;
   border-radius: 14px;
-  background: linear-gradient(135deg, #3730a5 0%, #4338ca 100%);
+  background: linear-gradient(135deg, #102F5E 0%, #102F5E 100%);
   color: #ffffff;
   display: flex;
   align-items: center;
@@ -148,7 +148,7 @@
 .staff-mini-id {
   font-size: 0.75rem;
   font-family: ui-monospace, monospace;
-  color: #3730a5;
+  color: #102F5E;
   font-weight: 700;
   background: rgba(55, 48, 165, 0.08);
   padding: 2px 6px;
@@ -187,21 +187,21 @@
 .staff-tab-btn.active {
   background: rgba(55, 48, 165, 0.08);
   border-color: rgba(55, 48, 165, 0.25);
-  color: #3730a5;
+  color: #102F5E;
   font-weight: 700;
 }
 
 /* Main Content Panel */
 .staff-settings-panel {
   background: var(--bg-card, #ffffff);
-  border: 1px solid var(--border-color, #e2e8f0);
+  border: 1px solid var(--border-color, var(--border-color));
   border-radius: 16px;
   padding: 2rem;
   box-shadow: var(--shadow-sm, 0 1px 3px rgba(0, 0, 0, 0.05));
 }
 
 .staff-panel-header {
-  border-bottom: 1px solid var(--border-color, #e2e8f0);
+  border-bottom: 1px solid var(--border-color, var(--border-color));
   padding-bottom: 1rem;
   margin-bottom: 1.75rem;
 }
@@ -256,7 +256,7 @@
 .staff-field textarea {
   padding: 0.75rem 0.95rem;
   border-radius: 10px;
-  border: 1px solid var(--border-color, #cbd5e1);
+  border: 1px solid var(--border-color, var(--border-color));
   background: var(--bg-input, #ffffff);
   color: var(--text-main, #0f172a);
   font-size: 0.9rem;
@@ -268,13 +268,13 @@
 .staff-field input:focus,
 .staff-field select:focus,
 .staff-field textarea:focus {
-  border-color: #3730a5;
+  border-color: #102F5E;
   box-shadow: 0 0 0 3px rgba(55, 48, 165, 0.15);
 }
 
 .staff-field input:disabled,
 .staff-field select:disabled {
-  background: #f8fafc;
+  background: var(--bg-primary);
   cursor: not-allowed;
   opacity: 0.75;
 }
@@ -297,18 +297,18 @@
   align-items: center;
   gap: 0.4rem;
   padding: 0.4rem 0.8rem;
-  background: #f1f5f9;
-  border: 1px solid #e2e8f0;
+  background: var(--bg-primary);
+  border: 1px solid var(--border-color);
   border-radius: 8px;
   font-size: 0.82rem;
   font-weight: 600;
-  color: #334155;
+  color: var(--text-muted);
 }
 
 .subject-tag-chip.active-sub {
   background: #eff6ff;
   border-color: #bfdbfe;
-  color: #1d4ed8;
+  color: #102F5E;
 }
 
 /* Notification Toggles */
@@ -324,14 +324,14 @@
   gap: 1rem;
   padding: 1.15rem 1.25rem;
   border-radius: 12px;
-  border: 1px solid var(--border-color, #e2e8f0);
+  border: 1px solid var(--border-color, var(--border-color));
   background: var(--bg-hover, #f8fafc);
   transition: all 0.2s ease;
 }
 
 .staff-notif-item:hover {
-  border-color: #cbd5e1;
-  background: #ffffff;
+  border-color: var(--border-color);
+  background: var(--bg-card);
 }
 
 .staff-toggle-switch {
@@ -360,7 +360,7 @@
 }
 
 .staff-toggle-switch input:checked + .staff-toggle-slider {
-  background: #3730a5;
+  background: #102F5E;
 }
 
 .staff-toggle-slider::before {
@@ -371,7 +371,7 @@
   width: 18px;
   height: 18px;
   border-radius: 50%;
-  background: #ffffff;
+  background: var(--bg-card);
   box-shadow: 0 1px 4px rgba(0, 0, 0, 0.25);
   transition: transform 0.25s cubic-bezier(0.4, 0, 0.2, 1);
 }
@@ -443,7 +443,7 @@
   align-items: center;
   gap: 0.55rem;
   padding: 0.75rem 1.5rem;
-  background: #3730a5;
+  background: #102F5E;
   color: #ffffff;
   border-radius: 10px;
   border: none;
@@ -456,7 +456,7 @@
 }
 
 .btn-save-staff-settings:hover {
-  background: #312e81;
+  background: #102F5E;
   transform: translateY(-1px);
   box-shadow: 0 6px 18px rgba(55, 48, 165, 0.4);
 }

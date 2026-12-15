@@ -30,6 +30,7 @@ import EmployeeAttendanceCard from '../../components/common/EmployeeAttendanceCa
 import useRealtimeSync from '../../hooks/useRealtimeSync';
 import { getGatePassUrl, getQrCodeImageUrl } from '../../utils/qrPassHelper';
 import { SettingsContext } from '../../App';
+import { RoleHeroSection } from '../../components/common/RoleDashboardUI';
 import '../watchman.css';
 
 const WatchmanDashboard = () => {
@@ -382,136 +383,21 @@ const WatchmanDashboard = () => {
 
   return (
     <div className="wmn-page-container">
-      {/* ── Executive ERP Header ── */}
-      <div style={{
-        background: 'var(--bg-card, #ffffff)',
-        border: '1px solid var(--border-color, #e2e8f0)',
-        borderRadius: '14px',
-        padding: '1.25rem 1.5rem',
-        display: 'flex',
-        alignItems: 'center',
-        justifyContent: 'space-between',
-        flexWrap: 'wrap',
-        gap: '16px',
-        boxShadow: '0 1px 3px rgba(0,0,0,0.05)',
-        marginBottom: '1.25rem'
-      }}>
-        <div style={{ display: 'flex', alignItems: 'center', gap: '14px' }}>
-          <div style={{
-            width: '48px',
-            height: '48px',
-            borderRadius: '12px',
-            background: '#eff6ff',
-            color: '#2563eb',
-            border: '1px solid #dbeafe',
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'center',
-            flexShrink: 0
-          }}>
-            <ShieldCheck size={28} />
-          </div>
-          <div>
-            <h2 style={{
-              margin: 0,
-              fontSize: '1.35rem',
-              fontWeight: 800,
-              color: 'var(--text-main, #0f172a)',
-              letterSpacing: '-0.02em'
-            }}>
-              {displayCollegeName} – Security Command Center
-            </h2>
-            <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginTop: '4px', flexWrap: 'wrap' }}>
-              <span style={{ color: 'var(--text-muted, #64748b)', fontSize: '0.85rem' }}>
-                Officer on Duty: <strong style={{ color: '#0f172a' }}>{watchmanName}</strong>
-              </span>
-              <span style={{ color: '#cbd5e1' }}>•</span>
-              <span style={{ color: 'var(--text-muted, #64748b)', fontSize: '0.85rem' }}>
-                Assigned Post: <strong style={{ color: '#1d4ed8' }}>{assignedGate}</strong>
-              </span>
-              <span style={{ color: '#cbd5e1' }}>•</span>
-              <span style={{
-                background: '#ecfdf5',
-                color: '#059669',
-                padding: '2px 8px',
-                borderRadius: '12px',
-                fontSize: '0.74rem',
-                fontWeight: 700,
-                border: '1px solid #a7f3d0',
-                display: 'inline-flex',
-                alignItems: 'center',
-                gap: '5px'
-              }}>
-                <span style={{ width: '6px', height: '6px', borderRadius: '50%', background: '#10b981' }} />
-                Real-Time Live Sync
-              </span>
-            </div>
-          </div>
-        </div>
-
-        {/* Live Clock & Action Bar */}
-        <div style={{ display: 'flex', alignItems: 'center', gap: '10px', flexWrap: 'wrap' }}>
-          <button
-            type="button"
-            onClick={() => { setScanModalOpen(true); setScanResult(null); setScanError(''); setScanSuccessMsg(''); }}
-            style={{
-              background: 'linear-gradient(135deg, #4f46e5, #4338ca)',
-              color: '#ffffff',
-              border: 'none',
-              borderRadius: '9px',
-              padding: '8px 15px',
-              fontWeight: 700,
-              fontSize: '0.85rem',
-              display: 'inline-flex',
-              alignItems: 'center',
-              gap: '7px',
-              cursor: 'pointer',
-              boxShadow: '0 2px 6px rgba(79, 70, 229, 0.3)'
-            }}
-          >
-            <ScanLine size={16} />
-            <span>Scan / Verify Gate QR</span>
-          </button>
-
-          <div style={{
-            background: '#0f172a',
-            color: '#38bdf8',
-            fontFamily: 'monospace',
-            fontWeight: 800,
-            fontSize: '0.98rem',
-            padding: '8px 14px',
-            borderRadius: '9px',
-            boxShadow: 'inset 0 1px 3px rgba(0,0,0,0.3)',
-            display: 'flex',
-            alignItems: 'center',
-            gap: '8px'
-          }}>
-            <Clock size={16} style={{ color: '#38bdf8' }} />
-            <span>{currentTime.toLocaleTimeString('en-US', { hour12: false })}</span>
-          </div>
-
-          <button
-            type="button"
-            onClick={fetchDashboardData}
-            style={{
-              background: 'var(--bg-muted, #f1f5f9)',
-              border: '1px solid var(--border-color, #cbd5e1)',
-              borderRadius: '8px',
-              color: 'var(--text-main, #334155)',
-              padding: '8px 12px',
-              cursor: 'pointer',
-              display: 'flex',
-              alignItems: 'center',
-              gap: '6px',
-              fontSize: '0.85rem',
-              fontWeight: 600
-            }}
-          >
-            <RefreshCw size={15} className={loading ? 'animate-spin' : ''} />
-            <span>Refresh</span>
-          </button>
-        </div>
-      </div>
+      <RoleHeroSection
+        title={displayCollegeName || 'Campus Gate'}
+        highlight="Security Command"
+        subtitle={`Officer on Duty: ${watchmanName} • Assigned Post: ${assignedGate}`}
+        ctaLabel="Scan / Verify Gate QR"
+        onCta={() => { setScanModalOpen(true); setScanResult(null); setScanError(''); setScanSuccessMsg(''); }}
+        ctaIcon={<ScanLine size={16} />}
+        imageSrc="/watchman_hero.jpg"
+        fallbackImageSrc="/college_campus_hero.jpg"
+        summaryRows={[
+          { icon: <ShieldCheck size={18} />, iconBg: '#dbeafe', iconColor: '#2563eb', label: 'Assigned Post', value: assignedGate || 'Main Gate', pillText: 'Live' },
+          { icon: <Users size={18} />, iconBg: '#e0e7ff', iconColor: '#4f46e5', label: 'Active Visitors', value: String(activeVisitors?.length ?? 0) },
+          { icon: <Package size={18} />, iconBg: '#dcfce7', iconColor: '#16a34a', label: 'Gate Parcels', value: String(pendingParcels?.length ?? 0), pillText: currentTime.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' }), pillTone: 'trend' },
+        ]}
+      />
 
 
       {/* ── Daily Duty Attendance (Single Source of Truth Check-In / Check-Out) ── */}
@@ -569,7 +455,7 @@ const WatchmanDashboard = () => {
           className="wmn-action-card"
         >
           <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
-            <div className="icon-box" style={{ background: '#eff6ff', color: '#2563eb' }}>
+            <div className="icon-box" style={{ background: '#eff6ff', color: '#0B2348' }}>
               <QrCode size={22} />
             </div>
             <div>
@@ -658,13 +544,13 @@ const WatchmanDashboard = () => {
       {/* ── 6 Real-Time Stat KPI Cards (Role Separated) ── */}
       <div className="wmn-ov-grid" style={{ marginBottom: '1.5rem', display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: '14px' }}>
         {/* 1. Students Inside Campus */}
-        <div className="wmn-ov-card" style={{ '--accent-bar': '#2563eb' }}>
+        <div className="wmn-ov-card" style={{ '--accent-bar': '#0B2348' }}>
           <div className="wmn-ov-info">
             <h5>Students on Campus</h5>
-            <span className="count" style={{ color: '#2563eb' }}>{stats.studentsInside || insideStudents.length || 0}</span>
+            <span className="count" style={{ color: '#0B2348' }}>{stats.studentsInside || insideStudents.length || 0}</span>
             <span style={{ fontSize: '0.74rem', color: '#64748b' }}>{studentDirectory.length} total registered students</span>
           </div>
-          <div className="wmn-ov-icon" style={{ background: '#eff6ff', color: '#2563eb' }}>
+          <div className="wmn-ov-icon" style={{ background: '#eff6ff', color: '#0B2348' }}>
             <GraduationCap size={26} />
           </div>
         </div>
@@ -763,7 +649,7 @@ const WatchmanDashboard = () => {
                 style={{
                   border: 'none',
                   background: activeViewTab === 'students' ? '#ffffff' : 'transparent',
-                  color: activeViewTab === 'students' ? '#1d4ed8' : '#64748b',
+                  color: activeViewTab === 'students' ? '#102F5E' : '#64748b',
                   fontWeight: activeViewTab === 'students' ? 700 : 500,
                   fontSize: '0.84rem',
                   padding: '6px 14px',
@@ -920,10 +806,10 @@ const WatchmanDashboard = () => {
                   type="button"
                   onClick={() => setStudentSubTab('inside')}
                   style={{
-                    background: studentSubTab === 'inside' ? '#2563eb' : '#ffffff',
+                    background: studentSubTab === 'inside' ? '#0B2348' : '#ffffff',
                     color: studentSubTab === 'inside' ? '#ffffff' : '#475569',
                     border: '1px solid',
-                    borderColor: studentSubTab === 'inside' ? '#2563eb' : '#cbd5e1',
+                    borderColor: studentSubTab === 'inside' ? '#0B2348' : '#cbd5e1',
                     borderRadius: '6px',
                     padding: '3px 10px',
                     fontSize: '0.76rem',
@@ -937,10 +823,10 @@ const WatchmanDashboard = () => {
                   type="button"
                   onClick={() => setStudentSubTab('all')}
                   style={{
-                    background: studentSubTab === 'all' ? '#2563eb' : '#ffffff',
+                    background: studentSubTab === 'all' ? '#0B2348' : '#ffffff',
                     color: studentSubTab === 'all' ? '#ffffff' : '#475569',
                     border: '1px solid',
-                    borderColor: studentSubTab === 'all' ? '#2563eb' : '#cbd5e1',
+                    borderColor: studentSubTab === 'all' ? '#0B2348' : '#cbd5e1',
                     borderRadius: '6px',
                     padding: '3px 10px',
                     fontSize: '0.76rem',
@@ -957,7 +843,7 @@ const WatchmanDashboard = () => {
                 onClick={() => { setScanModalOpen(true); setScanResult(null); setScanError(''); setScanSuccessMsg(''); }}
                 style={{
                   background: '#eff6ff',
-                  color: '#1d4ed8',
+                  color: '#102F5E',
                   border: '1px solid #bfdbfe',
                   borderRadius: '6px',
                   padding: '4px 10px',
@@ -1065,7 +951,7 @@ const WatchmanDashboard = () => {
                   {filteredStudents.length === 0 ? (
                     <tr>
                       <td colSpan={5} style={{ textAlign: 'center', padding: '36px 16px', color: '#64748b' }}>
-                        <GraduationCap size={36} style={{ color: '#3b82f6', margin: '0 auto 8px auto' }} />
+                        <GraduationCap size={36} style={{ color: '#163B75', margin: '0 auto 8px auto' }} />
                         <p style={{ margin: 0, fontWeight: 700, fontSize: '0.95rem' }}>
                           {studentSubTab === 'inside' ? 'No students currently on campus' : 'No registered students found'}
                         </p>
@@ -1116,7 +1002,7 @@ const WatchmanDashboard = () => {
                                 height: '34px',
                                 borderRadius: '50%',
                                 background: '#eff6ff',
-                                color: '#2563eb',
+                                color: '#0B2348',
                                 fontWeight: 800,
                                 fontSize: '0.82rem',
                                 display: 'flex',
@@ -1141,7 +1027,7 @@ const WatchmanDashboard = () => {
                             <span style={{
                               fontFamily: 'monospace',
                               fontWeight: 700,
-                              color: '#1d4ed8',
+                              color: '#102F5E',
                               background: '#eff6ff',
                               padding: '3px 8px',
                               borderRadius: '6px',
@@ -1186,7 +1072,7 @@ const WatchmanDashboard = () => {
                               title="Click to view full scannable QR Pass"
                             >
                               <img src={qrUrl} alt="QR Thumbnail" style={{ width: '18px', height: '18px', borderRadius: '3px' }} />
-                              <QrCode size={13} style={{ color: '#2563eb' }} />
+                              <QrCode size={13} style={{ color: '#0B2348' }} />
                               <span>View QR Pass</span>
                             </button>
                           </td>
@@ -1814,7 +1700,7 @@ const WatchmanDashboard = () => {
           }}>
             {/* Modal Header */}
             <div style={{
-              background: qrPassModal.type === 'student' ? 'linear-gradient(135deg, #1e40af, #3b82f6)' : 'linear-gradient(135deg, #6d28d9, #9333ea)',
+              background: qrPassModal.type === 'student' ? 'linear-gradient(135deg, #0B2348, #163B75)' : 'linear-gradient(135deg, #6d28d9, #9333ea)',
               color: '#ffffff',
               padding: '18px 20px',
               display: 'flex',
@@ -1870,7 +1756,7 @@ const WatchmanDashboard = () => {
                       fontFamily: 'monospace',
                       fontWeight: 800,
                       fontSize: '0.98rem',
-                      color: qrPassModal.type === 'student' ? '#1d4ed8' : '#7c3aed'
+                      color: qrPassModal.type === 'student' ? '#102F5E' : '#7c3aed'
                     }}>
                       {rawCode}
                     </span>
@@ -1897,7 +1783,7 @@ const WatchmanDashboard = () => {
                     padding: '2px 8px',
                     borderRadius: '10px',
                     background: qrPassModal.data.isInside || qrPassModal.data.status === 'Inside' ? '#ecfdf5' : '#eff6ff',
-                    color: qrPassModal.data.isInside || qrPassModal.data.status === 'Inside' ? '#059669' : '#2563eb',
+                    color: qrPassModal.data.isInside || qrPassModal.data.status === 'Inside' ? '#059669' : '#0B2348',
                     border: '1px solid',
                     borderColor: qrPassModal.data.isInside || qrPassModal.data.status === 'Inside' ? '#a7f3d0' : '#bfdbfe'
                   }}>
@@ -2027,7 +1913,7 @@ const WatchmanDashboard = () => {
           }}>
             {/* Header */}
             <div style={{
-              background: 'linear-gradient(135deg, #312e81, #4338ca)',
+              background: 'linear-gradient(135deg, #312e81, #102F5E)',
               color: '#ffffff',
               padding: '18px 20px',
               display: 'flex',
@@ -2130,23 +2016,23 @@ const WatchmanDashboard = () => {
                       width: '100%',
                       padding: '10px 14px 10px 36px',
                       borderRadius: '8px',
-                      border: '1.5px solid #6366f1',
+                      border: '1.5px solid #163B75',
                       fontSize: '0.9rem',
                       outline: 'none',
                       boxSizing: 'border-box'
                     }}
                   />
                   {scanSearchMode === 'mobile' ? (
-                    <Phone size={16} style={{ position: 'absolute', left: '12px', top: '50%', transform: 'translateY(-50%)', color: '#6366f1' }} />
+                    <Phone size={16} style={{ position: 'absolute', left: '12px', top: '50%', transform: 'translateY(-50%)', color: '#163B75' }} />
                   ) : (
-                    <Camera size={16} style={{ position: 'absolute', left: '12px', top: '50%', transform: 'translateY(-50%)', color: '#6366f1' }} />
+                    <Camera size={16} style={{ position: 'absolute', left: '12px', top: '50%', transform: 'translateY(-50%)', color: '#163B75' }} />
                   )}
                 </div>
                 <button
                   type="submit"
                   disabled={scanSearching || !scanQuery.trim()}
                   style={{
-                    background: '#4f46e5',
+                    background: '#0B2348',
                     color: '#ffffff',
                     border: 'none',
                     borderRadius: '8px',
@@ -2205,7 +2091,7 @@ const WatchmanDashboard = () => {
                       <img
                         src={scanResult.data.student.photoUrl}
                         alt={scanResult.data.student.name}
-                        style={{ width: '48px', height: '48px', borderRadius: '50%', objectFit: 'cover', border: '2px solid #3b82f6' }}
+                        style={{ width: '48px', height: '48px', borderRadius: '50%', objectFit: 'cover', border: '2px solid #163B75' }}
                       />
                     ) : (
                       <div style={{
@@ -2213,7 +2099,7 @@ const WatchmanDashboard = () => {
                         height: '46px',
                         borderRadius: '50%',
                         background: scanResult.type === 'student' ? '#eff6ff' : '#f5f3ff',
-                        color: scanResult.type === 'student' ? '#2563eb' : '#7c3aed',
+                        color: scanResult.type === 'student' ? '#0B2348' : '#7c3aed',
                         display: 'flex',
                         alignItems: 'center',
                         justifyContent: 'center',
@@ -2265,7 +2151,7 @@ const WatchmanDashboard = () => {
                       </div>
                       {scanResult.type === 'student' ? (
                         <>
-                          <div><strong>Registered Mobile:</strong> <span style={{ color: '#1d4ed8', fontWeight: 700 }}>{scanResult.data.student?.phone || 'Not Registered'}</span></div>
+                          <div><strong>Registered Mobile:</strong> <span style={{ color: '#102F5E', fontWeight: 700 }}>{scanResult.data.student?.phone || 'Not Registered'}</span></div>
                           <div><strong>Course:</strong> {scanResult.data.student?.course} (Sem {scanResult.data.student?.semester})</div>
                           <div><strong>QR Token:</strong> <code style={{ fontSize: '0.72rem', background: '#f1f5f9', padding: '1px 4px', borderRadius: '4px' }}>{scanResult.data.student?.qrCode || 'STU-QR-' + scanResult.data.student?.id}</code></div>
                           {scanResult.data.activeEntry && (

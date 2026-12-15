@@ -383,7 +383,7 @@ const TransportComplaintRedirect = () => {
 };
 
 function App() {
-  const [theme, setTheme] = useState('light');
+  const [theme, setTheme] = useState(() => localStorage.getItem('erp-theme') === 'dark' ? 'dark' : 'light');
   const [collegeSettings, setCollegeSettings] = useState({
     collegeName: '',
     primaryColor: '#0d9488',
@@ -413,10 +413,10 @@ function App() {
   }, [activeToken]);
 
   useEffect(() => {
-    // Force reset to light theme since user dislikes dark mode
-    setTheme('light');
-    document.body.classList.remove('dark');
-    localStorage.setItem('erp-theme', 'light');
+    const savedTheme = localStorage.getItem('erp-theme') === 'dark' ? 'dark' : 'light';
+    setTheme(savedTheme);
+    document.body.classList.toggle('dark', savedTheme === 'dark');
+    document.documentElement.classList.toggle('dark', savedTheme === 'dark');
 
     // Fetch college settings
     const fetchCollegeSettings = async () => {
@@ -452,6 +452,7 @@ function App() {
     setTheme(newTheme);
     localStorage.setItem('erp-theme', newTheme);
     document.body.classList.toggle('dark', newTheme === 'dark');
+    document.documentElement.classList.toggle('dark', newTheme === 'dark');
   };
 
   return (

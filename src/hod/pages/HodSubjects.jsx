@@ -155,7 +155,7 @@ const HodSubjects = () => {
       {/* Top Header */}
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '14px', borderBottom: '1px solid var(--border-color, #e2e8f0)', paddingBottom: '16px' }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
-          <div style={{ width: '44px', height: '44px', borderRadius: '12px', background: 'rgba(37,99,235,0.1)', color: '#2563eb', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+          <div style={{ width: '44px', height: '44px', borderRadius: '12px', background: 'rgba(11, 35, 72,0.1)', color: '#0B2348', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
             <BookOpen size={24} />
           </div>
           <div>
@@ -179,7 +179,7 @@ const HodSubjects = () => {
           <button 
             type="button" 
             onClick={openAdd}
-            style={{ display: 'flex', alignItems: 'center', gap: '6px', padding: '8px 16px', fontSize: '0.85rem', fontWeight: 700, color: '#ffffff', background: 'linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%)', border: 'none', borderRadius: '10px', cursor: 'pointer', boxShadow: '0 2px 6px rgba(37,99,235,0.3)' }}
+            style={{ display: 'flex', alignItems: 'center', gap: '6px', padding: '8px 16px', fontSize: '0.85rem', fontWeight: 700, color: '#ffffff', background: 'linear-gradient(135deg, #0B2348 0%, #102F5E 100%)', border: 'none', borderRadius: '10px', cursor: 'pointer', boxShadow: '0 2px 6px rgba(11, 35, 72,0.3)' }}
           >
             <Plus size={16} /> Add New Subject
           </button>
@@ -192,8 +192,8 @@ const HodSubjects = () => {
         {/* KPI 1 */}
         <div style={{ background: 'var(--bg-card, #ffffff)', padding: '18px 20px', borderRadius: '14px', border: '1px solid #bfdbfe', boxShadow: '0 1px 4px rgba(0,0,0,0.03)' }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-            <span style={{ fontSize: '0.75rem', fontWeight: 700, color: '#2563eb', textTransform: 'uppercase' }}>Active Subjects</span>
-            <div style={{ width: '34px', height: '34px', borderRadius: '8px', background: 'rgba(37,99,235,0.1)', color: '#2563eb', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+            <span style={{ fontSize: '0.75rem', fontWeight: 700, color: '#0B2348', textTransform: 'uppercase' }}>Active Subjects</span>
+            <div style={{ width: '34px', height: '34px', borderRadius: '8px', background: 'rgba(11, 35, 72,0.1)', color: '#0B2348', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
               <BookOpen size={17} />
             </div>
           </div>
@@ -341,7 +341,7 @@ const HodSubjects = () => {
                 filtered.map(s => (
                   <tr key={s.id} style={{ borderBottom: '1px solid var(--border-color, #f1f5f9)', transition: 'background 0.15s' }}>
                     <td style={{ padding: '12px 16px' }}>
-                      <span style={{ display: 'inline-block', padding: '3px 8px', borderRadius: '6px', background: '#eff6ff', color: '#2563eb', fontWeight: 700, fontSize: '0.75rem', fontFamily: 'monospace' }}>
+                      <span style={{ display: 'inline-block', padding: '3px 8px', borderRadius: '6px', background: '#eff6ff', color: '#0B2348', fontWeight: 700, fontSize: '0.75rem', fontFamily: 'monospace' }}>
                         {s.code}
                       </span>
                     </td>
@@ -375,7 +375,7 @@ const HodSubjects = () => {
                       <div style={{ display: 'flex', gap: '6px', justifyContent: 'flex-end' }}>
                         <button 
                           onClick={() => openEdit(s)}
-                          style={{ padding: '5px', borderRadius: '6px', border: '1px solid var(--border-color, #e2e8f0)', background: 'transparent', cursor: 'pointer', color: '#2563eb' }}
+                          style={{ padding: '5px', borderRadius: '6px', border: '1px solid var(--border-color, #e2e8f0)', background: 'transparent', cursor: 'pointer', color: '#0B2348' }}
                           title="Edit Subject"
                         >
                           <Edit2 size={13} />
@@ -455,7 +455,7 @@ const HodSubjects = () => {
 
               <div style={{ display: 'flex', justifyContent: 'flex-end', gap: '10px', marginTop: '12px', paddingTop: '12px', borderTop: '1px solid var(--border-color, #e2e8f0)' }}>
                 <button type="button" onClick={()=>setModalOpen(false)} style={{ padding: '8px 16px', borderRadius: '8px', border: '1px solid var(--border-color, #cbd5e1)', background: 'transparent', fontWeight: 600, cursor: 'pointer' }}>Cancel</button>
-                <button type="submit" style={{ padding: '8px 20px', borderRadius: '8px', border: 'none', background: '#2563eb', color: '#ffffff', fontWeight: 700, cursor: 'pointer' }}>{editId ? 'Save Changes' : 'Create Subject'}</button>
+                <button type="submit" style={{ padding: '8px 20px', borderRadius: '8px', border: 'none', background: '#0B2348', color: '#ffffff', fontWeight: 700, cursor: 'pointer' }}>{editId ? 'Save Changes' : 'Create Subject'}</button>
               </div>
             </form>
           </div>

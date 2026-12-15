@@ -180,7 +180,7 @@ export default function PrincipalPlacements() {
   });
 
   const recruiterData = Object.keys(recruiterStats).map((comp, index) => {
-    const colors = ['#ea4335', '#00a4ef', '#ff9900', '#1f2937', '#007cc3', '#0033a0', '#3b82f6', '#10b981'];
+    const colors = ['#ea4335', '#00a4ef', '#ff9900', '#1f2937', '#007cc3', '#0033a0', '#163B75', '#10b981'];
     return {
       company: comp,
       placed: recruiterStats[comp].placed,
@@ -236,7 +236,7 @@ export default function PrincipalPlacements() {
     <div className="principal-page-container principal-placements-page" style={{ padding: '1.5rem', minHeight: '100%', background: 'transparent' }}>
       <div style={{ marginBottom: '1.5rem' }}>
         <h1 style={{ color: 'var(--text-main)', fontSize: '1.6rem', fontWeight: 800, display: 'flex', alignItems: 'center', gap: 8 }}>
-          <Briefcase style={{ color: '#3730A5' }} size={28} /> Placement Cell Control Center
+          <Briefcase style={{ color: '#102F5E' }} size={28} /> Placement Cell Control Center
         </h1>
         <p style={{ color: 'var(--text-muted)', fontSize: '0.9rem' }}>Real-time monitoring of campus recruitment campaigns, salary distributions, and drives.</p>
       </div>
@@ -265,7 +265,7 @@ export default function PrincipalPlacements() {
       {/* Navigation tabs */}
       <div className="glass-card principal-tabs-bar" style={{ padding: '0.4rem', borderRadius: 12, display: 'flex', gap: '0.4rem', marginBottom: '1.5rem', overflowX: 'auto', WebkitOverflowScrolling: 'touch' }}>
         {[['overview', '📊 Placements Overview'], ['companies', '🏢 Top Recruiters'], ['students', '🎓 Placed Students Registry'], ['drives', '📅 Recruitment Drives']].map(([key, label]) => (
-          <button key={key} onClick={() => setTab(key)} style={{ padding: '0.55rem 1rem', borderRadius: 8, fontSize: '0.8rem', fontWeight: 700, background: tab === key ? '#3730A5' : 'transparent', color: tab === key ? 'white' : 'var(--text-muted)', border: 'none', cursor: 'pointer', transition: 'all 0.2s', whiteSpace: 'nowrap', flexShrink: 0 }}>{label}</button>
+          <button key={key} onClick={() => setTab(key)} style={{ padding: '0.55rem 1rem', borderRadius: 8, fontSize: '0.8rem', fontWeight: 700, background: tab === key ? '#102F5E' : 'transparent', color: tab === key ? 'white' : 'var(--text-muted)', border: 'none', cursor: 'pointer', transition: 'all 0.2s', whiteSpace: 'nowrap', flexShrink: 0 }}>{label}</button>
         ))}
       </div>
 
@@ -279,8 +279,8 @@ export default function PrincipalPlacements() {
                 <AreaChart data={placementStats}>
                   <defs>
                     <linearGradient id="colorOffers" x1="0" y1="0" x2="0" y2="1">
-                      <stop offset="5%" stopColor="#3b82f6" stopOpacity={0.3}/>
-                      <stop offset="95%" stopColor="#3b82f6" stopOpacity={0}/>
+                      <stop offset="5%" stopColor="#163B75" stopOpacity={0.3}/>
+                      <stop offset="95%" stopColor="#163B75" stopOpacity={0}/>
                     </linearGradient>
                     <linearGradient id="colorPlaced" x1="0" y1="0" x2="0" y2="1">
                       <stop offset="5%" stopColor="#10b981" stopOpacity={0.3}/>
@@ -292,7 +292,7 @@ export default function PrincipalPlacements() {
                   <YAxis tick={{ fontSize: 10 }} />
                   <Tooltip />
                   <Legend iconSize={10} wrapperStyle={{ fontSize: 11 }} />
-                  <Area type="monotone" dataKey="offers" name="Total Offers" stroke="#3b82f6" fillOpacity={1} fill="url(#colorOffers)" strokeWidth={2.5} />
+                  <Area type="monotone" dataKey="offers" name="Total Offers" stroke="#163B75" fillOpacity={1} fill="url(#colorOffers)" strokeWidth={2.5} />
                   <Area type="monotone" dataKey="placed" name="Placed Count" stroke="#10b981" fillOpacity={1} fill="url(#colorPlaced)" strokeWidth={2.5} />
                 </AreaChart>
               </ResponsiveContainer>
@@ -310,7 +310,7 @@ export default function PrincipalPlacements() {
                   <YAxis yAxisId="right" orientation="right" tick={{ fontSize: 9 }} name="LPA" />
                   <Tooltip />
                   <Legend iconSize={10} wrapperStyle={{ fontSize: 11 }} />
-                  <Bar yAxisId="left" dataKey="rate" fill="#6366f1" name="Placement Rate %" radius={[4, 4, 0, 0]} />
+                  <Bar yAxisId="left" dataKey="rate" fill="#163B75" name="Placement Rate %" radius={[4, 4, 0, 0]} />
                   <Bar yAxisId="right" dataKey="avgPkg" fill="#f59e0b" name="Avg Package (LPA)" radius={[4, 4, 0, 0]} />
                 </BarChart>
               </ResponsiveContainer>
@@ -320,7 +320,7 @@ export default function PrincipalPlacements() {
           <div className="glass-card" style={{ padding: '1.5rem', borderRadius: 16 }}>
             <h4 style={{ fontWeight: 700, color: 'var(--text-main)', fontSize: '0.9rem', marginBottom: '1rem' }}>Quick Metrics Audit</h4>
             <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
-              {[['Placement Target', '95%', '#3b82f6'], ['Current Rate', '92%', '#10b981'], ['Salary Average', '6.8 LPA', '#6366F1'], ['Max Offer package', '45.0 LPA', '#f59e0b']].map(([k, v, c]) => (
+              {[['Placement Target', '95%', '#163B75'], ['Current Rate', '92%', '#10b981'], ['Salary Average', '6.8 LPA', '#163B75'], ['Max Offer package', '45.0 LPA', '#f59e0b']].map(([k, v, c]) => (
                 <div key={k} style={{ background: 'var(--bg-secondary)', borderRadius: 10, padding: '12px 14px', borderLeft: `3px solid ${c}` }}>
                   <div style={{ fontSize: '0.7rem', color: 'var(--text-muted)', fontWeight: 600 }}>{k}</div>
                   <div style={{ fontSize: '1.1rem', fontWeight: 800, color: c, marginTop: 2 }}>{v}</div>
@@ -343,7 +343,7 @@ export default function PrincipalPlacements() {
                   <XAxis type="number" tick={{ fontSize: 10 }} />
                   <YAxis dataKey="company" type="category" tick={{ fontSize: 10 }} tickLine={false} />
                   <Tooltip />
-                  <Bar dataKey="placed" fill="#3b82f6" radius={[0, 4, 4, 0]} name="Students Placed" />
+                  <Bar dataKey="placed" fill="#163B75" radius={[0, 4, 4, 0]} name="Students Placed" />
                 </BarChart>
               </ResponsiveContainer>
             </div>
@@ -401,7 +401,7 @@ export default function PrincipalPlacements() {
                   return (
                     <tr key={i}>
                       <td style={{ fontWeight: 700, color: 'var(--text-main)' }}>{s.student} <br/><span style={{fontSize: '0.7rem', color: 'var(--text-muted)'}}>{s.regNo}</span></td>
-                      <td style={{ fontSize: '0.82rem', fontWeight: 600, color: '#3b82f6' }}>{dept}</td>
+                      <td style={{ fontSize: '0.82rem', fontWeight: 600, color: '#163B75' }}>{dept}</td>
                       <td style={{ fontWeight: 700, color: 'var(--text-main)' }}>{s.company}</td>
                       <td style={{ fontWeight: 800, color: '#10b981', fontSize: '0.88rem' }}>{s.ctc}</td>
                       <td style={{ fontSize: '0.8rem', color: 'var(--text-muted)' }}>{s.role}</td>
@@ -409,7 +409,7 @@ export default function PrincipalPlacements() {
                         <span style={{ background: 'rgba(16,185,129,0.12)', color: '#10b981', padding: '3px 8px', borderRadius: 6, fontSize: '0.72rem', fontWeight: 700 }}>Verified</span>
                       </td>
                       <td>
-                        <button style={{ padding: '4px 8px', background: 'rgba(59,130,246,0.1)', color: '#3b82f6', border: 'none', borderRadius: 5, fontSize: '0.7rem', fontWeight: 700, cursor: 'pointer' }}>View Certificate</button>
+                        <button style={{ padding: '4px 8px', background: 'rgba(16, 47, 94,0.1)', color: '#163B75', border: 'none', borderRadius: 5, fontSize: '0.7rem', fontWeight: 700, cursor: 'pointer' }}>View Certificate</button>
                       </td>
                     </tr>
                   );
@@ -432,18 +432,18 @@ export default function PrincipalPlacements() {
               <tbody>
                 {upcomingDrives.map((d, i) => (
                   <tr key={i}>
-                    <td style={{ fontWeight: 700, color: '#3b82f6', fontSize: '0.82rem' }}>{d.id}</td>
+                    <td style={{ fontWeight: 700, color: '#163B75', fontSize: '0.82rem' }}>{d.id}</td>
                     <td style={{ fontWeight: 700, color: 'var(--text-main)' }}>{d.company}</td>
                     <td style={{ fontSize: '0.82rem', fontWeight: 600 }}>{d.date}</td>
                     <td style={{ fontSize: '0.78rem', color: 'var(--text-muted)' }}>{d.eligibility}</td>
                     <td>
-                      <span style={{ background: d.type === 'On-Campus' ? 'rgba(59,130,246,0.1)' : 'rgba(99, 102, 241,0.1)', color: d.type === 'On-Campus' ? '#3b82f6' : '#6366F1', padding: '3px 8px', borderRadius: 5, fontSize: '0.72rem', fontWeight: 700 }}>{d.type}</span>
+                      <span style={{ background: d.type === 'On-Campus' ? 'rgba(16, 47, 94,0.1)' : 'rgba(11, 35, 72,0.1)', color: d.type === 'On-Campus' ? '#163B75' : '#163B75', padding: '3px 8px', borderRadius: 5, fontSize: '0.72rem', fontWeight: 700 }}>{d.type}</span>
                     </td>
                     <td>
                       <span style={{ background: d.status === 'Active' ? 'rgba(16,185,129,0.12)' : 'rgba(239,68,68,0.12)', color: d.status === 'Active' ? '#10b981' : '#ef4444', padding: '3px 8px', borderRadius: 6, fontSize: '0.72rem', fontWeight: 700 }}>{d.status}</span>
                     </td>
                     <td>
-                      <button style={{ padding: '4px 8px', background: '#3b82f6', color: 'white', border: 'none', borderRadius: 5, fontSize: '0.7rem', fontWeight: 700, cursor: 'pointer' }}>Register Students</button>
+                      <button style={{ padding: '4px 8px', background: '#163B75', color: 'white', border: 'none', borderRadius: 5, fontSize: '0.7rem', fontWeight: 700, cursor: 'pointer' }}>Register Students</button>
                     </td>
                   </tr>
                 ))}

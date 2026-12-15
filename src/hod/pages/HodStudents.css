@@ -33,7 +33,7 @@
   background: var(--bg-primary); border: 1px solid var(--border-color);
   padding: 0.55rem 0.9rem; border-radius: 8px; width: 310px; transition: var(--transition);
 }
-.search-box:focus-within { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(79,70,229,0.1); }
+.search-box:focus-within { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(11, 35, 72,0.1); }
 .search-box input { border: none; background: transparent; outline: none; flex: 1; font-size: 0.88rem; color: var(--text-main); font-family: inherit; }
 .clear-btn { background: transparent; border: none; color: var(--text-muted); cursor: pointer; display: flex; padding: 0; }
 .clear-btn:hover { color: var(--danger); }
@@ -64,7 +64,7 @@ td {
   border-bottom: 1px solid var(--border-color); transition: background 0.15s;
 }
 tr:last-child td { border-bottom: none; }
-tr:hover td { background: rgba(79,70,229,0.035); }
+tr:hover td { background: rgba(11, 35, 72,0.035); }
 
 /* ── Cell helpers ── */
 .cell-num  { color: var(--text-muted); font-size: 0.8rem; text-align: center; }
@@ -72,7 +72,7 @@ tr:hover td { background: rgba(79,70,229,0.035); }
 .name-cell { display: flex; align-items: center; gap: 0.65rem; }
 .name-primary { font-weight: 600; font-size: 0.88rem; color: var(--text-main); }
 .name-sub { font-size: 0.73rem; color: var(--text-muted); margin-top: 1px; }
-.reg-no { font-weight: 600; font-family: monospace; font-size: 0.8rem; color: var(--primary); background: rgba(79,70,229,0.08); padding: 0.18rem 0.45rem; border-radius: 4px; white-space: nowrap; }
+.reg-no { font-weight: 600; font-family: monospace; font-size: 0.8rem; color: var(--primary); background: rgba(11, 35, 72,0.08); padding: 0.18rem 0.45rem; border-radius: 4px; white-space: nowrap; }
 .badge-outline { padding: 0.18rem 0.6rem; border-radius: 6px; border: 1px solid var(--border-color); font-size: 0.76rem; font-weight: 500; background: var(--bg-primary); color: var(--text-muted); }
 .bar-bg { width: 52px; height: 5px; background: var(--border-color); border-radius: 3px; overflow: hidden; flex-shrink: 0; }
 .bar-fill { height: 100%; border-radius: 3px; transition: width 0.5s ease; }
@@ -83,7 +83,7 @@ tr:hover td { background: rgba(79,70,229,0.035); }
 .fee-paid    { background: rgba(16,185,129,0.1);  color: #059669; border: 1px solid rgba(16,185,129,0.25); }
 .fee-pending { background: rgba(239,68,68,0.1);   color: #dc2626; border: 1px solid rgba(239,68,68,0.25); }
 .fee-partial { background: rgba(245,158,11,0.1);  color: #d97706; border: 1px solid rgba(245,158,11,0.25); }
-.fee-waived  { background: rgba(99,102,241,0.1);  color: var(--primary); border: 1px solid rgba(99,102,241,0.25); }
+.fee-waived  { background: rgba(11, 35, 72,0.1);  color: var(--primary); border: 1px solid rgba(11, 35, 72,0.25); }
 
 /* ── Status Badges ── */
 .status-badge   { padding: 0.2rem 0.65rem; border-radius: 20px; font-size: 0.73rem; font-weight: 600; }
@@ -92,7 +92,7 @@ tr:hover td { background: rgba(79,70,229,0.035); }
 
 /* ── Avatar ── */
 .av { width: 34px; height: 34px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 0.75rem; color: white; flex-shrink: 0; }
-.bg-av-blue   { background: linear-gradient(135deg,#3b82f6,#2563eb); }
+.bg-av-blue   { background: linear-gradient(135deg,#163B75,#0B2348); }
 .bg-av-purple { background: linear-gradient(135deg,#a855f7,#7e22ce); }
 .bg-av-green  { background: linear-gradient(135deg,#10b981,#059669); }
 .bg-av-orange { background: linear-gradient(135deg,#f97316,#ea580c); }
@@ -106,7 +106,7 @@ tr:hover td { background: rgba(79,70,229,0.035); }
   display: flex; align-items: center; justify-content: center;
   color: var(--text-muted); border: none; cursor: pointer; transition: var(--transition);
 }
-.act-btn:hover { background: rgba(79,70,229,0.08); color: var(--primary); }
+.act-btn:hover { background: rgba(11, 35, 72,0.08); color: var(--primary); }
 .act-delete:hover { background: rgba(239,68,68,0.1); color: var(--danger); }
 
 /* ── Table footer ── */
@@ -195,7 +195,7 @@ tr:hover td { background: rgba(79,70,229,0.035); }
 }
 .fld input:focus, .fld select:focus {
   border-color: var(--primary);
-  box-shadow: 0 0 0 3px rgba(79,70,229,0.12);
+  box-shadow: 0 0 0 3px rgba(11, 35, 72,0.12);
 }
 .fld-error input, .fld-error select {
   border-color: var(--danger);
@@ -212,7 +212,7 @@ tr:hover td { background: rgba(79,70,229,0.035); }
 }
 .status-toggle-opt:hover { border-color: var(--primary); color: var(--primary); }
 .status-toggle-opt.selected {
-  background: rgba(79,70,229,0.1); border-color: var(--primary);
+  background: rgba(11, 35, 72,0.1); border-color: var(--primary);
   color: var(--primary); font-weight: 600;
 }
 

@@ -13,10 +13,10 @@
   align-items: flex-end;
   gap: 1rem;
   flex-wrap: wrap;
-  background: #ffffff;
+  background: var(--bg-card);
   padding: 1.25rem 1.5rem;
   border-radius: 14px;
-  border: 1px solid #e2e8f0;
+  border: 1px solid var(--border-color);
   box-shadow: 0 1px 3px rgba(0,0,0,0.04);
 }
 
@@ -24,7 +24,7 @@
   font-size: 1.5rem;
   font-weight: 800;
   margin: 0 0 0.25rem 0;
-  color: #0f172a;
+  color: var(--text-main);
 }
 
 .announcements-management .sm-summary-row {
@@ -35,8 +35,8 @@
 }
 
 .announcements-management .sm-summary-card {
-  background: #ffffff;
-  border: 1px solid #e2e8f0;
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
   border-radius: 12px;
   padding: 1.1rem 1.25rem;
   display: flex;
@@ -54,7 +54,7 @@
 .announcements-management .sm-summary-label {
   font-size: 0.72rem;
   font-weight: 800;
-  color: #64748b;
+  color: var(--text-muted);
   text-transform: uppercase;
   letter-spacing: 0.04em;
 }
@@ -62,14 +62,14 @@
 .announcements-management .sm-summary-value {
   font-size: 1.5rem;
   font-weight: 800;
-  color: #0f172a;
+  color: var(--text-main);
   line-height: 1.1;
 }
 
 /* ── Table Container & Wrapper ── */
 .announcements-management .table-wrapper {
-  background: #ffffff;
-  border: 1px solid #e2e8f0;
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
   border-radius: 12px;
   box-shadow: 0 1px 3px rgba(0,0,0,0.04);
   overflow: hidden;
@@ -81,18 +81,18 @@
   justify-content: space-between;
   align-items: center;
   padding: 1rem 1.25rem;
-  border-bottom: 1px solid #e2e8f0;
+  border-bottom: 1px solid var(--border-color);
   gap: 1rem;
   flex-wrap: wrap;
-  background: #ffffff;
+  background: var(--bg-card);
 }
 
 .announcements-management .search-box {
   display: flex;
   align-items: center;
   gap: 8px;
-  background: #f8fafc;
-  border: 1px solid #cbd5e1;
+  background: var(--bg-primary);
+  border: 1px solid var(--border-color);
   border-radius: 8px;
   padding: 0.5rem 0.85rem;
   flex: 1;
@@ -101,9 +101,9 @@
 }
 
 .announcements-management .search-box:focus-within {
-  border-color: #2563eb;
-  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
-  background: #ffffff;
+  border-color: #0B2348;
+  box-shadow: 0 0 0 3px rgba(11, 35, 72, 0.12);
+  background: var(--bg-card);
 }
 
 .announcements-management .search-box input {
@@ -112,15 +112,15 @@
   outline: none;
   font-size: 0.86rem;
   width: 100%;
-  color: #0f172a;
+  color: var(--text-main);
 }
 
 .announcements-management .filter-select {
   padding: 0.5rem 0.85rem;
   border-radius: 8px;
-  border: 1px solid #cbd5e1;
-  background: #ffffff;
-  color: #0f172a;
+  border: 1px solid var(--border-color);
+  background: var(--bg-card);
+  color: var(--text-main);
   font-size: 0.84rem;
   font-weight: 600;
   outline: none;
@@ -143,12 +143,12 @@
   padding: 0.75rem 1rem !important;
   font-size: 0.74rem !important;
   font-weight: 800 !important;
-  color: #64748b !important;
+  color: var(--text-muted) !important;
   text-transform: uppercase !important;
   letter-spacing: 0.04em !important;
-  background: #f8fafc !important;
+  background: var(--bg-primary) !important;
   border: none !important;
-  border-bottom: 1px solid #e2e8f0 !important;
+  border-bottom: 1px solid var(--border-color) !important;
   white-space: nowrap;
 }
 
@@ -157,13 +157,13 @@
   font-size: 0.85rem !important;
   border: none !important;
   border-bottom: 1px solid #f1f5f9 !important;
-  color: #0f172a !important;
+  color: var(--text-main) !important;
   vertical-align: middle !important;
   background: transparent !important;
 }
 
 .announcements-management tr:hover td {
-  background: #f8fafc !important;
+  background: var(--bg-primary) !important;
 }
 
 .announcements-management tr:last-child td {
@@ -187,7 +187,7 @@
 
 .notice-badge.students {
   background: #eff6ff;
-  color: #1d4ed8;
+  color: #102F5E;
   border: 1px solid #bfdbfe;
 }
 
@@ -213,9 +213,9 @@
   width: 30px;
   height: 30px;
   border-radius: 6px;
-  border: 1px solid #cbd5e1;
-  background: #ffffff;
-  color: #475569;
+  border: 1px solid var(--border-color);
+  background: var(--bg-card);
+  color: var(--text-muted);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -224,9 +224,9 @@
 }
 
 .btn-icon:hover {
-  background: #f8fafc;
-  color: #2563eb;
-  border-color: #2563eb;
+  background: var(--bg-primary);
+  color: var(--text-main);
+  border-color: #0B2348;
 }
 
 .btn-icon-danger:hover {

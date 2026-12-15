@@ -246,7 +246,7 @@ const SuperAdminPayments = () => {
               <div className="sa-kpi-title">Verified Transactions</div>
               <div className="sa-kpi-value">{metrics.verified || payments.length}</div>
             </div>
-            <div className="sa-kpi-icon-box" style={{ background: 'linear-gradient(135deg, #6366f1, #4f46e5)' }}>
+            <div className="sa-kpi-icon-box" style={{ background: 'linear-gradient(135deg, #163B75, #0B2348)' }}>
               <ShieldCheck size={22} />
             </div>
           </div>
@@ -394,7 +394,7 @@ const SuperAdminPayments = () => {
                         <div style={{ fontWeight: 800, color: 'var(--text-main)', fontSize: '1rem' }}>
                           ₹{Number(payment.amount || 35000).toLocaleString('en-IN')}
                         </div>
-                        <div style={{ fontSize: '0.78rem', color: '#6366f1', fontWeight: 600 }}>
+                        <div style={{ fontSize: '0.78rem', color: '#163B75', fontWeight: 600 }}>
                           {payment.planName || 'Elite'} Plan
                         </div>
                       </td>
@@ -447,9 +447,9 @@ const SuperAdminPayments = () => {
                             onClick={() => handleActionClick('Download Invoice', payment._id, payment.collegeName)}
                             title="Download PDF Invoice" 
                             style={{ 
-                              background: 'rgba(99,102,241,0.1)', 
-                              color: '#6366f1', 
-                              border: '1px solid rgba(99,102,241,0.2)', 
+                              background: 'rgba(11, 35, 72,0.1)', 
+                              color: '#163B75', 
+                              border: '1px solid rgba(11, 35, 72,0.2)', 
                               padding: '6px 8px', 
                               borderRadius: '8px', 
                               cursor: 'pointer' 

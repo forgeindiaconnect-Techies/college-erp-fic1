@@ -1,52 +1,52 @@
 /* Professional ERP Class Timetable */
 .timetable-page {
   width: 100%;
-  color: #243447;
+  color: var(--text-main);
 }
 
 .timetable-page h1 {
   margin: 0 0 4px;
-  color: #243447;
+  color: var(--text-main);
   font-size: 24px;
+  font-weight: 800;
 }
 
 .timetable-page h2,
 .timetable-page h3 {
-  color: #243447;
+  color: var(--text-main);
 }
 
-/* Remove oversized rounded dashboard appearance */
 .timetable-page .rounded-xl {
-  border-radius: 4px !important;
+  border-radius: 16px !important;
 }
 
 .timetable-page .rounded-lg {
-  border-radius: 3px !important;
+  border-radius: 12px !important;
 }
 
 .timetable-page .shadow-sm {
-  box-shadow: 0 1px 4px rgba(15, 23, 42, 0.08) !important;
+  box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04) !important;
 }
 
 /* Class selection toolbar */
 .timetable-page select {
-  min-height: 36px;
-  padding: 7px 9px !important;
-  color: #243447;
-  background: #ffffff !important;
-  border: 1px solid #bfcbd4 !important;
-  border-radius: 3px !important;
-  font-size: 12px !important;
+  min-height: 38px;
+  padding: 7px 10px !important;
+  color: var(--text-main);
+  background: var(--bg-card) !important;
+  border: 1px solid var(--border-color) !important;
+  border-radius: 10px !important;
+  font-size: 13px !important;
 }
 
 .timetable-page select:disabled {
   color: #94a3b8;
-  background: #e8edf1 !important;
+  background: var(--bg-primary) !important;
   cursor: not-allowed;
 }
 
 .timetable-page label {
-  color: #526779 !important;
+  color: var(--text-muted) !important;
   font-size: 10px !important;
   font-weight: 700;
 }
@@ -56,16 +56,16 @@
   width: 100%;
   min-width: 1050px;
   border-collapse: collapse !important;
-  background: #ffffff;
-  border: 1px solid #bfcbd4;
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
 }
 
 .timetable-page thead th {
-  padding: 10px 8px !important;
+  padding: 11px 10px !important;
   color: #ffffff !important;
-  background: #416b89 !important;
-  border: 1px solid #365d79 !important;
-  font-size: 11px !important;
+  background: #123568 !important;
+  border: 1px solid #09234A !important;
+  font-size: 11.5px !important;
   font-weight: 700;
   text-align: center;
   text-transform: uppercase;
@@ -76,7 +76,7 @@
   height: 76px;
   padding: 6px !important;
   color: #34495e;
-  background: #ffffff;
+  background: var(--bg-card);
   border: 1px solid #cfd8df !important;
   font-size: 12px;
   vertical-align: middle;
@@ -89,7 +89,7 @@
 /* Period column */
 .timetable-page tbody td:first-child {
   min-width: 115px;
-  color: #315873;
+  color: var(--text-main);
   background: #e5edf2 !important;
   font-weight: 700;
   text-align: center;
@@ -109,7 +109,7 @@
 .timetable-page button[class*="border-dashed"]:hover {
   color: #ffffff !important;
   background: #567d98 !important;
-  border-color: #416b89 !important;
+  border-color: #102F5E !important;
 }
 
 /* Scheduled subject cell */
@@ -132,13 +132,13 @@
   width: 100%;
   min-height: 36px;
   padding: 7px 9px;
-  border: 1px solid #bfcbd4;
+  border: 1px solid var(--border-color);
   border-radius: 3px;
 }
 
 /* Horizontal scroll on smaller screens */
 .timetable-page .overflow-x-auto {
-  border: 1px solid #bfcbd4;
+  border: 1px solid var(--border-color);
   border-radius: 3px;
   width: 100%;
   max-width: 100%;

@@ -148,7 +148,7 @@ const StudentTransport = () => {
     <>
       <div className="student-dashboard animate-fade-in" style={{ padding: '2rem', maxWidth: '1200px', margin: '0 auto' }}>
         {/* Premium Header Banner */}
-        <div style={{ background: 'linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%)', borderRadius: '24px', padding: '3rem', color: 'white', marginBottom: '2.5rem', boxShadow: '0 20px 40px -15px rgba(79, 70, 229, 0.5)', position: 'relative', overflow: 'hidden' }}>
+        <div style={{ background: 'linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%)', borderRadius: '24px', padding: '3rem', color: 'white', marginBottom: '2.5rem', boxShadow: '0 20px 40px -15px rgba(11, 35, 72, 0.5)', position: 'relative', overflow: 'hidden' }}>
           <div style={{ position: 'absolute', right: '-10%', top: '-50%', width: '300px', height: '300px', background: 'radial-gradient(circle, rgba(255,255,255,0.2) 0%, rgba(255,255,255,0) 70%)', borderRadius: '50%' }}></div>
           <div style={{ position: 'relative', zIndex: 1 }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: '1rem', marginBottom: '0.5rem' }}>
@@ -173,7 +173,7 @@ const StudentTransport = () => {
         ) : (
           <div style={{ display: 'grid', gridTemplateColumns: '1fr', gap: '2rem' }}>
             {/* Main Details Card */}
-            <div className="glass-card" style={{ borderRadius: '24px', padding: '2.5rem', border: '1px solid rgba(79, 70, 229, 0.1)', boxShadow: '0 10px 40px -10px rgba(0,0,0,0.05)' }}>
+            <div className="glass-card" style={{ borderRadius: '24px', padding: '2.5rem', border: '1px solid rgba(11, 35, 72, 0.1)', boxShadow: '0 10px 40px -10px rgba(0,0,0,0.05)' }}>
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '2.5rem' }}>
                 <div>
                   <h2 style={{ fontSize: '1.6rem', color: 'var(--text-main)', margin: 0, fontWeight: 800, display: 'flex', alignItems: 'center', gap: '10px' }}>
@@ -188,7 +188,7 @@ const StudentTransport = () => {
 
               <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '1.5rem' }}>
                 <div style={{ background: 'var(--bg-secondary)', padding: '1.5rem', borderRadius: '16px', border: '1px solid var(--border-color)' }}>
-                  <div style={{ width: '40px', height: '40px', borderRadius: '12px', background: 'rgba(79, 70, 229, 0.1)', color: 'var(--primary)', display: 'flex', alignItems: 'center', justifyContent: 'center', marginBottom: '1rem' }}>
+                  <div style={{ width: '40px', height: '40px', borderRadius: '12px', background: 'rgba(11, 35, 72, 0.1)', color: 'var(--primary)', display: 'flex', alignItems: 'center', justifyContent: 'center', marginBottom: '1rem' }}>
                     <Bus size={20} />
                   </div>
                   <div style={{ color: 'var(--text-muted)', fontSize: '0.85rem', fontWeight: 700, textTransform: 'uppercase', marginBottom: '8px', letterSpacing: '0.5px' }}>Route</div>
@@ -212,7 +212,7 @@ const StudentTransport = () => {
                 </div>
 
                 <div style={{ background: 'var(--bg-secondary)', padding: '1.5rem', borderRadius: '16px', border: '1px solid var(--border-color)' }}>
-                  <div style={{ width: '40px', height: '40px', borderRadius: '12px', background: 'rgba(59, 130, 246, 0.1)', color: '#3b82f6', display: 'flex', alignItems: 'center', justifyContent: 'center', marginBottom: '1rem' }}>
+                  <div style={{ width: '40px', height: '40px', borderRadius: '12px', background: 'rgba(16, 47, 94, 0.1)', color: '#163B75', display: 'flex', alignItems: 'center', justifyContent: 'center', marginBottom: '1rem' }}>
                     <Clock size={20} />
                   </div>
                   <div style={{ color: 'var(--text-muted)', fontSize: '0.85rem', fontWeight: 700, textTransform: 'uppercase', marginBottom: '8px', letterSpacing: '0.5px' }}>Timings</div>
@@ -224,7 +224,7 @@ const StudentTransport = () => {
 
               <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1.5rem', marginTop: '1.5rem' }}>
                 <div style={{ background: 'var(--bg-secondary)', padding: '1.5rem', borderRadius: '16px', border: '1px solid var(--border-color)', display: 'flex', alignItems: 'center', gap: '1.5rem' }}>
-                  <div style={{ width: '50px', height: '50px', borderRadius: '50%', background: 'rgba(99, 102, 241, 0.1)', color: '#6366F1', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                  <div style={{ width: '50px', height: '50px', borderRadius: '50%', background: 'rgba(11, 35, 72, 0.1)', color: '#163B75', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
                     <User size={24} />
                   </div>
                   <div>
@@ -244,7 +244,7 @@ const StudentTransport = () => {
                 </div>
               </div>
 
-              <div style={{ marginTop: '1.5rem', background: 'linear-gradient(to right, rgba(79,70,229,0.05), rgba(59,130,246,0.05))', padding: '1.5rem 2rem', borderRadius: '16px', border: '1px solid rgba(79, 70, 229, 0.1)', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+              <div style={{ marginTop: '1.5rem', background: 'linear-gradient(to right, rgba(11, 35, 72,0.05), rgba(16, 47, 94,0.05))', padding: '1.5rem 2rem', borderRadius: '16px', border: '1px solid rgba(11, 35, 72, 0.1)', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
                 <div style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
                   <div style={{ background: 'white', padding: '10px', borderRadius: '12px', boxShadow: '0 4px 6px -1px rgba(0,0,0,0.1)' }}>
                     <AlertCircle size={24} className="text-primary" />
@@ -282,7 +282,7 @@ const StudentTransport = () => {
                       <div style={{ 
                         width: '14px', height: '14px', borderRadius: '50%', background: s.current ? 'var(--primary)' : 'var(--bg-secondary)', 
                         border: `2px solid ${s.current ? 'var(--primary)' : 'var(--border-color)'}`, marginTop: '4px',
-                        boxShadow: s.current ? '0 0 0 4px rgba(79, 70, 229, 0.2)' : 'none'
+                        boxShadow: s.current ? '0 0 0 4px rgba(11, 35, 72, 0.2)' : 'none'
                       }}></div>
                       <div>
                         <div style={{ fontWeight: 700, color: s.current ? 'var(--primary)' : 'var(--text-main)' }}>{s.stop}</div>
@@ -300,7 +300,7 @@ const StudentTransport = () => {
                 </div>
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
                   {notificationsList.map(n => (
-                    <div key={n._id} style={{ padding: '1.25rem', borderLeft: `4px solid ${n.type === 'Emergency' ? '#ef4444' : n.type === 'Warning' ? '#f59e0b' : '#3b82f6'}`, background: 'var(--bg-secondary)', borderRadius: '12px', borderTop: '1px solid var(--border-color)', borderRight: '1px solid var(--border-color)', borderBottom: '1px solid var(--border-color)' }}>
+                    <div key={n._id} style={{ padding: '1.25rem', borderLeft: `4px solid ${n.type === 'Emergency' ? '#ef4444' : n.type === 'Warning' ? '#f59e0b' : '#163B75'}`, background: 'var(--bg-secondary)', borderRadius: '12px', borderTop: '1px solid var(--border-color)', borderRight: '1px solid var(--border-color)', borderBottom: '1px solid var(--border-color)' }}>
                       <p style={{ fontSize: '1.05rem', fontWeight: 700, margin: 0, color: 'var(--text-main)' }}>{n.title}</p>
                       <p style={{ fontSize: '0.9rem', color: 'var(--text-muted)', margin: '6px 0 0', lineHeight: '1.5' }}>{n.message}</p>
                       <span style={{ fontSize: '0.75rem', color: 'var(--text-muted)', display: 'block', marginTop: '8px' }}>{new Date(n.createdAt).toLocaleDateString()}</span>
@@ -347,8 +347,8 @@ const StudentTransport = () => {
                         <div style={{ textAlign: 'right' }}>
                           <span style={{ 
                             fontSize: '0.85rem', fontWeight: 700, padding: '6px 12px', borderRadius: '8px',
-                            background: comp.status === 'Resolved' ? 'rgba(16, 185, 129, 0.1)' : comp.status === 'In Progress' ? 'rgba(59, 130, 246, 0.1)' : 'rgba(245, 158, 11, 0.1)',
-                            color: comp.status === 'Resolved' ? '#10b981' : comp.status === 'In Progress' ? '#3b82f6' : '#f59e0b'
+                            background: comp.status === 'Resolved' ? 'rgba(16, 185, 129, 0.1)' : comp.status === 'In Progress' ? 'rgba(16, 47, 94, 0.1)' : 'rgba(245, 158, 11, 0.1)',
+                            color: comp.status === 'Resolved' ? '#10b981' : comp.status === 'In Progress' ? '#163B75' : '#f59e0b'
                           }}>
                             {comp.status}
                           </span>

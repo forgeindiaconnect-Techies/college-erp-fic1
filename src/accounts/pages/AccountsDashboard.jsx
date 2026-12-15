@@ -16,6 +16,7 @@ import { getAllFees, getSalaries, getExpenses, getStudents, getDepartments, getF
 import useRealtimeSync from '../../hooks/useRealtimeSync';
 import EmployeeAttendanceCard from '../../components/common/EmployeeAttendanceCard';
 import DailyAttendance from './DailyAttendance';
+import { RoleHeroSection } from '../../components/common/RoleDashboardUI';
 import './AccountsDashboard.css';
 
 const AccountsDashboard = () => {
@@ -233,7 +234,7 @@ const AccountsDashboard = () => {
   }));
 
   // Department-wise collected for PieChart
-  const DEPT_COLORS = ['#3b82f6','#10b981','#f59e0b','#6366F1','#ef4444','#06b6d4','#8b5cf6','#ec4899'];
+  const DEPT_COLORS = ['#163B75','#10b981','#f59e0b','#163B75','#ef4444','#06b6d4','#8b5cf6','#ec4899'];
   const deptFeesData = deptStats
     .filter(d => d.collected > 0)
     .map((d, i) => ({
@@ -249,7 +250,7 @@ const AccountsDashboard = () => {
     const cat = e.category || 'Other';
     expenseDeptMap[cat] = (expenseDeptMap[cat] || 0) + (e.amount || 0);
   });
-  const EXP_COLORS = ['#ef4444','#f97316','#eab308','#6366F1','#06b6d4'];
+  const EXP_COLORS = ['#ef4444','#f97316','#eab308','#163B75','#06b6d4'];
   const expenseData = Object.entries(expenseDeptMap).map(([name, value], i) => ({
     name, value, color: EXP_COLORS[i % EXP_COLORS.length]
   })).filter(x => x.value > 0);
@@ -267,30 +268,21 @@ const AccountsDashboard = () => {
 
   return (
     <div className="accounts-dashboard animate-fade-in">
-      {/* Welcome Banner */}
-      <div className="accounts-welcome-banner glass-card" style={{ background: 'var(--bg-card, #ffffff)', border: '1px solid var(--border-color, #e2e8f0)', padding: '1rem 1.25rem', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '12px', color: 'var(--text-main, #1e293b)', borderRadius: '12px', boxShadow: '0 1px 3px rgba(0,0,0,0.05)' }}>
-        <div className="banner-left" style={{ display: 'flex', flexDirection: 'column', gap: '0.25rem' }}>
-          <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-            <Building2 size={22} color="#3b82f6" />
-            <h1 style={{ fontSize: '1.35rem', fontWeight: '700', margin: 0, lineHeight: 1.2, color: 'var(--text-main, #0f172a)' }}>
-              {accountsSession?.collegeName && accountsSession.collegeName !== 'Institution Portal'
-                ? `${accountsSession.collegeName} – Accounts Dashboard`
-                : 'Finance & Accounts Dashboard'}
-            </h1>
-          </div>
-          <p style={{ fontSize: '0.85rem', color: 'var(--text-muted, #64748b)', margin: 0, lineHeight: 1.4, fontWeight: 500 }}>
-            Welcome back, {accountsSession?.name || 'Accounts Admin'}. Real-time financial management, fee collection & payroll.
-          </p>
-        </div>
-        <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
-          <button onClick={() => fetchAll()} style={{ background: 'var(--bg-muted, #f1f5f9)', border: '1px solid var(--border-color, #cbd5e1)', borderRadius: '8px', color: 'var(--text-main, #334155)', padding: '8px 14px', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '6px', fontSize: '0.85rem', fontWeight: 600 }}>
-            <RefreshCw size={15} /> Refresh Live
-          </button>
-          <div className="accounts-badge-number" style={{ background: 'var(--bg-subtle, #f8fafc)', border: '1px solid var(--border-color, #e2e8f0)', color: 'var(--text-muted, #475569)', padding: '6px 14px', borderRadius: '8px', fontSize: '0.85rem' }}>
-            <span>FISCAL YEAR: <strong style={{ color: 'var(--text-main, #0f172a)' }}>2026–2027</strong></span>
-          </div>
-        </div>
-      </div>
+      <RoleHeroSection
+        title={accountsSession?.collegeName && accountsSession.collegeName !== 'Institution Portal'
+          ? accountsSession.collegeName
+          : 'Finance & Accounts'}
+        highlight="Command Center"
+        subtitle={`Welcome back, ${accountsSession?.name || 'Accounts Admin'}. Real-time financial management, fee collection & payroll.`}
+        ctaLabel="Refresh Live Data"
+        onCta={() => fetchAll()}
+        ctaIcon={<RefreshCw size={15} />}
+        summaryRows={[
+          { icon: <CreditCard size={18} />, iconBg: '#dbeafe', iconColor: '#2563eb', label: 'Fiscal Year', value: '2026 – 2027', pillText: 'Active' },
+          { icon: <Building2 size={18} />, iconBg: '#dcfce7', iconColor: '#16a34a', label: 'Fees Collected', value: `₹${(feesCollected || 0).toLocaleString('en-IN')}` },
+          { icon: <CalendarCheck size={18} />, iconBg: '#fef3c7', iconColor: '#d97706', label: 'Pending Dues', value: `₹${(feesPending || 0).toLocaleString('en-IN')}`, pillText: 'Live', pillTone: 'trend' },
+        ]}
+      />
 
       {/* Duty Attendance Strip (Top Bar - Uniform across Library, Admin, and Accounts portals) */}
       <div style={{ marginTop: '1rem', marginBottom: '0.25rem' }}>
@@ -312,7 +304,7 @@ const AccountsDashboard = () => {
             gap: '8px',
             padding: '10px 18px',
             border: 'none',
-            background: activeTab === 'finance' ? 'var(--primary, #3b82f6)' : 'transparent',
+            background: activeTab === 'finance' ? 'var(--primary, #163B75)' : 'transparent',
             color: activeTab === 'finance' ? '#ffffff' : 'var(--text-muted, #64748b)',
             fontWeight: 700,
             fontSize: '0.88rem',
@@ -321,7 +313,7 @@ const AccountsDashboard = () => {
             transition: 'all 0.2s ease',
             flexShrink: 0,
             whiteSpace: 'nowrap',
-            boxShadow: activeTab === 'finance' ? '0 4px 12px rgba(59, 130, 246, 0.25)' : 'none'
+            boxShadow: activeTab === 'finance' ? '0 4px 12px rgba(16, 47, 94, 0.25)' : 'none'
           }}
         >
           <CreditCard size={18} />
@@ -341,7 +333,7 @@ const AccountsDashboard = () => {
             gap: '8px',
             padding: '10px 18px',
             border: 'none',
-            background: activeTab === 'attendance' ? 'var(--primary, #3b82f6)' : 'transparent',
+            background: activeTab === 'attendance' ? 'var(--primary, #163B75)' : 'transparent',
             color: activeTab === 'attendance' ? '#ffffff' : 'var(--text-muted, #64748b)',
             fontWeight: 700,
             fontSize: '0.88rem',
@@ -350,7 +342,7 @@ const AccountsDashboard = () => {
             transition: 'all 0.2s ease',
             flexShrink: 0,
             whiteSpace: 'nowrap',
-            boxShadow: activeTab === 'attendance' ? '0 4px 12px rgba(59, 130, 246, 0.25)' : 'none'
+            boxShadow: activeTab === 'attendance' ? '0 4px 12px rgba(16, 47, 94, 0.25)' : 'none'
           }}
         >
           <CalendarCheck size={18} />
@@ -380,8 +372,8 @@ const AccountsDashboard = () => {
         <>
           {/* Centralized Daily Attendance Duty Roster Hub Callout */}
           <div className="glass-card" style={{
-            background: 'linear-gradient(135deg, rgba(79, 70, 229, 0.04) 0%, rgba(99, 102, 241, 0.08) 100%)',
-            border: '1px solid rgba(99, 102, 241, 0.2)',
+            background: 'linear-gradient(135deg, rgba(11, 35, 72, 0.04) 0%, rgba(11, 35, 72, 0.08) 100%)',
+            border: '1px solid rgba(11, 35, 72, 0.2)',
             borderRadius: '16px',
             padding: '1.25rem 1.5rem',
             display: 'flex',
@@ -392,10 +384,10 @@ const AccountsDashboard = () => {
             marginBottom: '1.5rem'
           }}>
             <div>
-              <div style={{ display: 'flex', alignItems: 'center', gap: '8px', color: '#4f46e5', fontWeight: '700', fontSize: '15px', marginBottom: '6px' }}>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '8px', color: '#0B2348', fontWeight: '700', fontSize: '15px', marginBottom: '6px' }}>
                 <CalendarCheck size={20} />
                 <span>Centralized Campus Attendance Duty Roster</span>
-                <span style={{ fontSize: '11px', background: '#e0e7ff', color: '#4338ca', padding: '3px 8px', borderRadius: '12px', fontWeight: '600' }}>Live Sync</span>
+                <span style={{ fontSize: '11px', background: '#e0e7ff', color: '#102F5E', padding: '3px 8px', borderRadius: '12px', fontWeight: '600' }}>Live Sync</span>
               </div>
               <p style={{ margin: 0, fontSize: '13px', color: 'var(--text-muted, #64748b)', lineHeight: '1.4' }}>
                 Monitor and record daily Present / Absent / Leave status for <strong>Teaching Staff</strong>, <strong>Non-Teaching Staff</strong>, and <strong>Drivers</strong> across campus.
@@ -413,14 +405,14 @@ const AccountsDashboard = () => {
                 justifyContent: 'center',
                 gap: '8px',
                 padding: '10px 18px',
-                background: '#4f46e5',
+                background: '#0B2348',
                 color: '#ffffff',
                 border: 'none',
                 borderRadius: '10px',
                 fontWeight: '600',
                 fontSize: '13px',
                 cursor: 'pointer',
-                boxShadow: '0 2px 6px rgba(79, 70, 229, 0.25)',
+                boxShadow: '0 2px 6px rgba(11, 35, 72, 0.25)',
                 transition: 'all 0.2s ease',
                 whiteSpace: 'nowrap'
               }}
@@ -440,7 +432,7 @@ const AccountsDashboard = () => {
       }}>
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '1rem', flexWrap: 'wrap', gap: '8px' }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-            <div style={{ width: 28, height: 28, borderRadius: '8px', background: 'rgba(55, 48, 165, 0.1)', color: '#3730A5', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+            <div style={{ width: 28, height: 28, borderRadius: '8px', background: 'rgba(55, 48, 165, 0.1)', color: '#102F5E', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
               <Zap size={16} />
             </div>
             <div>
@@ -452,7 +444,7 @@ const AccountsDashboard = () => {
               </p>
             </div>
           </div>
-          <span style={{ fontSize: '0.72rem', fontWeight: 700, padding: '3px 10px', borderRadius: '12px', background: 'rgba(55, 48, 165, 0.1)', color: '#3730A5' }}>
+          <span style={{ fontSize: '0.72rem', fontWeight: 700, padding: '3px 10px', borderRadius: '12px', background: 'rgba(55, 48, 165, 0.1)', color: '#102F5E' }}>
             Finance Shortcuts
           </span>
         </div>
@@ -491,7 +483,7 @@ const AccountsDashboard = () => {
             onClick={() => navigate('/accounts/fee-structure')}
             style={{ display: 'flex', alignItems: 'center', gap: '10px', padding: '10px 14px', borderRadius: '10px', background: 'var(--bg-secondary, #f8fafc)', border: '1px solid var(--border-color, #e2e8f0)', cursor: 'pointer', textAlign: 'left', transition: 'all 0.15s ease' }}
           >
-            <div style={{ width: 34, height: 34, borderRadius: '8px', background: 'rgba(59, 130, 246, 0.12)', color: '#2563eb', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
+            <div style={{ width: 34, height: 34, borderRadius: '8px', background: 'rgba(16, 47, 94, 0.12)', color: '#0B2348', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
               <Layers size={18} />
             </div>
             <div>
@@ -533,7 +525,7 @@ const AccountsDashboard = () => {
             onClick={() => navigate('/accounts/document-tracker')}
             style={{ display: 'flex', alignItems: 'center', gap: '10px', padding: '10px 14px', borderRadius: '10px', background: 'var(--bg-secondary, #f8fafc)', border: '1px solid var(--border-color, #e2e8f0)', cursor: 'pointer', textAlign: 'left', transition: 'all 0.15s ease' }}
           >
-            <div style={{ width: 34, height: 34, borderRadius: '8px', background: 'rgba(99, 102, 241, 0.12)', color: '#4f46e5', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
+            <div style={{ width: 34, height: 34, borderRadius: '8px', background: 'rgba(11, 35, 72, 0.12)', color: '#0B2348', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
               <FileCheck size={18} />
             </div>
             <div>
@@ -547,7 +539,7 @@ const AccountsDashboard = () => {
       {/* Metrics Row (6 Live Cards) */}
       <div className="accounts-metrics-grid">
         <div className="glass-card a-metric-card">
-          <div className="metric-icon-a" style={{ background: 'var(--color-primary-tint, #EEEDFE)', color: 'var(--color-primary-text-on-tint, #3730A5)' }}><CreditCard size={22} /></div>
+          <div className="metric-icon-a" style={{ background: 'var(--color-primary-tint, #EEEDFE)', color: 'var(--color-primary-text-on-tint, #102F5E)' }}><CreditCard size={22} /></div>
           <div className="a-metric-details">
             <span className="card-title-a">Total Fees Collected</span>
             <h2 className="metric-value-a">₹{(feesCollected/100000).toFixed(2)} L</h2>
@@ -565,7 +557,7 @@ const AccountsDashboard = () => {
         </div>
 
         <div className="glass-card a-metric-card">
-          <div className="metric-icon-a" style={{ background: 'var(--color-primary-tint, #EEEDFE)', color: 'var(--color-primary-text-on-tint, #3730A5)' }}><Activity size={22} /></div>
+          <div className="metric-icon-a" style={{ background: 'var(--color-primary-tint, #EEEDFE)', color: 'var(--color-primary-text-on-tint, #102F5E)' }}><Activity size={22} /></div>
           <div className="a-metric-details">
             <span className="card-title-a">Today's Collection</span>
             <h2 className="metric-value-a">₹{todayFees > 0 ? todayFees.toLocaleString() : '0'}</h2>
@@ -574,7 +566,7 @@ const AccountsDashboard = () => {
         </div>
 
         <div className="glass-card a-metric-card">
-          <div className="metric-icon-a" style={{ background: 'var(--color-primary-tint, #EEEDFE)', color: 'var(--color-primary-text-on-tint, #3730A5)' }}><PieChartIcon size={22} /></div>
+          <div className="metric-icon-a" style={{ background: 'var(--color-primary-tint, #EEEDFE)', color: 'var(--color-primary-text-on-tint, #102F5E)' }}><PieChartIcon size={22} /></div>
           <div className="a-metric-details">
             <span className="card-title-a">Total Expenses</span>
             <h2 className="metric-value-a">₹{(totalExpenses/100000).toFixed(2)} L</h2>
@@ -583,7 +575,7 @@ const AccountsDashboard = () => {
         </div>
 
         <div className="glass-card a-metric-card">
-          <div className="metric-icon-a" style={{ background: 'var(--color-primary-tint, #EEEDFE)', color: 'var(--color-primary-text-on-tint, #3730A5)' }}><Banknote size={22} /></div>
+          <div className="metric-icon-a" style={{ background: 'var(--color-primary-tint, #EEEDFE)', color: 'var(--color-primary-text-on-tint, #102F5E)' }}><Banknote size={22} /></div>
           <div className="a-metric-details">
             <span className="card-title-a">Salary Disbursed</span>
             <h2 className="metric-value-a">₹{(salaryPaid/100000).toFixed(2)} L</h2>
@@ -606,7 +598,7 @@ const AccountsDashboard = () => {
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '16px', flexWrap: 'wrap', gap: '10px' }}>
           <div>
             <h3 style={{ fontSize: '17px', fontWeight: '700', color: 'var(--text-main, #0f172a)', margin: 0, display: 'flex', alignItems: 'center', gap: '8px' }}>
-              <Building2 size={20} color="#3b82f6" />
+              <Building2 size={20} color="#163B75" />
               Department-Wise Real-Time Fee Breakdown
             </h3>
             <p style={{ fontSize: '13px', color: 'var(--text-muted, #64748b)', margin: '4px 0 0 0' }}>

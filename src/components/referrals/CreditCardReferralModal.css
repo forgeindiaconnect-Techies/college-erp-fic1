@@ -20,7 +20,7 @@
 }
 
 .cc-modal-dialog {
-  background: #ffffff;
+  background: var(--bg-card);
   border-radius: 20px;
   max-width: 740px;
   width: 96%;
@@ -49,7 +49,7 @@
 .cc-modal-header {
   padding: 16px 24px;
   flex-shrink: 0;
-  background: linear-gradient(135deg, #1e3a8a 0%, #1e40af 100%);
+  background: linear-gradient(135deg, #1e3a8a 0%, #0B2348 100%);
   color: #ffffff;
   display: flex;
   align-items: center;
@@ -110,8 +110,8 @@
 
 /* 4-Step Stepper Header */
 .cc-stepper-wrap {
-  background: #f8fafc;
-  border-bottom: 1px solid #e2e8f0;
+  background: var(--bg-primary);
+  border-bottom: 1px solid var(--border-color);
   padding: 12px 24px;
   flex-shrink: 0;
 }
@@ -145,17 +145,17 @@
   justify-content: center;
   font-size: 0.82rem;
   font-weight: 800;
-  border: 2px solid #cbd5e1;
-  background: #ffffff;
-  color: #64748b;
+  border: 2px solid var(--border-color);
+  background: var(--bg-card);
+  color: var(--text-muted);
   transition: all 0.2s ease;
 }
 
 .cc-step-item.active .cc-step-bubble {
-  border-color: #2563eb;
-  background: #2563eb;
+  border-color: #0B2348;
+  background: #0B2348;
   color: #ffffff;
-  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.2);
+  box-shadow: 0 0 0 3px rgba(11, 35, 72, 0.2);
 }
 
 .cc-step-item.completed .cc-step-bubble {
@@ -180,7 +180,7 @@
 .cc-step-title {
   font-size: 0.82rem;
   font-weight: 700;
-  color: #475569;
+  color: var(--text-muted);
 }
 
 .cc-step-item.active .cc-step-title {
@@ -189,7 +189,7 @@
 }
 
 .cc-step-item.completed .cc-step-title {
-  color: #0f172a;
+  color: var(--text-main);
 }
 
 .cc-step-divider {
@@ -220,7 +220,7 @@
   display: block;
   font-size: 0.84rem;
   font-weight: 700;
-  color: #334155;
+  color: var(--text-muted);
   margin-bottom: 6px;
 }
 
@@ -232,11 +232,11 @@
 .cc-input {
   width: 100%;
   padding: 10px 14px;
-  border: 1px solid #cbd5e1;
+  border: 1px solid var(--border-color);
   border-radius: 10px;
   font-size: 0.9rem;
-  color: #0f172a;
-  background: #ffffff;
+  color: var(--text-main);
+  background: var(--bg-card);
   transition: all 0.15s ease;
   outline: none;
   font-family: inherit;
@@ -244,8 +244,8 @@
 }
 
 .cc-input:focus {
-  border-color: #2563eb;
-  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+  border-color: #0B2348;
+  box-shadow: 0 0 0 3px rgba(11, 35, 72, 0.15);
 }
 
 .cc-input.error {
@@ -266,25 +266,25 @@
 .cc-phone-input-wrap {
   display: flex;
   align-items: center;
-  border: 1px solid #cbd5e1;
+  border: 1px solid var(--border-color);
   border-radius: 10px;
   overflow: hidden;
-  background: #ffffff;
+  background: var(--bg-card);
   transition: all 0.15s ease;
 }
 
 .cc-phone-input-wrap:focus-within {
-  border-color: #2563eb;
-  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+  border-color: #0B2348;
+  box-shadow: 0 0 0 3px rgba(11, 35, 72, 0.15);
 }
 
 .cc-phone-prefix {
   padding: 10px 12px;
-  background: #f1f5f9;
-  border-right: 1px solid #cbd5e1;
+  background: var(--bg-primary);
+  border-right: 1px solid var(--border-color);
   font-size: 0.88rem;
   font-weight: 700;
-  color: #475569;
+  color: var(--text-muted);
   user-select: none;
 }
 
@@ -293,7 +293,7 @@
   border: none;
   padding: 10px 14px;
   font-size: 0.9rem;
-  color: #0f172a;
+  color: var(--text-main);
   outline: none;
   font-family: inherit;
 }
@@ -313,10 +313,10 @@
 
 .cc-pill-btn {
   padding: 10px 12px;
-  border: 1px solid #cbd5e1;
+  border: 1px solid var(--border-color);
   border-radius: 10px;
-  background: #ffffff;
-  color: #334155;
+  background: var(--bg-card);
+  color: var(--text-muted);
   font-size: 0.85rem;
   font-weight: 600;
   cursor: pointer;
@@ -334,11 +334,11 @@
 }
 
 .cc-pill-btn.active {
-  border-color: #2563eb;
+  border-color: #0B2348;
   background: #eff6ff;
-  color: #1d4ed8;
+  color: #102F5E;
   font-weight: 700;
-  box-shadow: 0 0 0 1px #2563eb;
+  box-shadow: 0 0 0 1px #0B2348;
 }
 
 /* Step 3 Consent Styles */
@@ -374,8 +374,8 @@
 }
 
 .cc-consent-box {
-  background: #f8fafc;
-  border: 1px solid #e2e8f0;
+  background: var(--bg-primary);
+  border: 1px solid var(--border-color);
   border-radius: 12px;
   padding: 16px;
   margin-bottom: 18px;
@@ -384,7 +384,7 @@
 .cc-consent-notice-title {
   font-size: 0.84rem;
   font-weight: 800;
-  color: #1e293b;
+  color: var(--text-main);
   margin-bottom: 8px;
   display: flex;
   justify-content: space-between;
@@ -396,14 +396,14 @@
   background: #e2e8f0;
   padding: 2px 6px;
   border-radius: 4px;
-  color: #475569;
+  color: var(--text-muted);
 }
 
 .cc-consent-points {
   margin: 0;
   padding-left: 18px;
   font-size: 0.82rem;
-  color: #475569;
+  color: var(--text-muted);
   line-height: 1.5;
 }
 
@@ -427,21 +427,21 @@
   width: 18px;
   height: 18px;
   margin-top: 2px;
-  accent-color: #2563eb;
+  accent-color: #0B2348;
   cursor: pointer;
 }
 
 .cc-checkbox-text {
   font-size: 0.84rem;
   font-weight: 600;
-  color: #1e40af;
+  color: var(--text-main);
   line-height: 1.4;
 }
 
 /* Step 4 Review Cards */
 .cc-review-card {
-  background: #ffffff;
-  border: 1px solid #e2e8f0;
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
   border-radius: 12px;
   padding: 16px;
   margin-bottom: 14px;
@@ -459,7 +459,7 @@
 .cc-review-title {
   font-size: 0.85rem;
   font-weight: 800;
-  color: #0f172a;
+  color: var(--text-main);
   display: flex;
   align-items: center;
   gap: 6px;
@@ -468,7 +468,7 @@
 .cc-edit-btn {
   background: none;
   border: none;
-  color: #2563eb;
+  color: var(--text-main);
   font-size: 0.8rem;
   font-weight: 700;
   cursor: pointer;
@@ -490,22 +490,22 @@
 }
 
 .cc-review-item span {
-  color: #64748b;
+  color: var(--text-muted);
   display: block;
   font-size: 0.75rem;
   margin-bottom: 2px;
 }
 
 .cc-review-item strong {
-  color: #1e293b;
+  color: var(--text-main);
   font-size: 0.86rem;
 }
 
 /* Modal Footer */
 .cc-modal-footer {
   padding: 14px 24px;
-  background: #f8fafc;
-  border-top: 1px solid #e2e8f0;
+  background: var(--bg-primary);
+  border-top: 1px solid var(--border-color);
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -517,26 +517,26 @@
 
 .cc-btn-sec {
   padding: 9px 18px;
-  background: #ffffff;
-  border: 1px solid #cbd5e1;
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
   border-radius: 10px;
   font-size: 0.88rem;
   font-weight: 600;
-  color: #475569;
+  color: var(--text-muted);
   cursor: pointer;
   transition: all 0.15s ease;
   font-family: inherit;
 }
 
 .cc-btn-sec:hover {
-  background: #f1f5f9;
-  color: #1e293b;
+  background: var(--bg-primary);
+  color: var(--text-main);
 }
 
 .cc-btn-pri {
   padding: 9px 20px;
-  background: #2563eb;
-  border: 1px solid #2563eb;
+  background: #0B2348;
+  border: 1px solid #0B2348;
   border-radius: 10px;
   font-size: 0.88rem;
   font-weight: 700;
@@ -550,8 +550,8 @@
 }
 
 .cc-btn-pri:hover:not(:disabled) {
-  background: #1d4ed8;
-  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25);
+  background: #102F5E;
+  box-shadow: 0 4px 12px rgba(11, 35, 72, 0.25);
 }
 
 .cc-btn-pri:disabled {
@@ -579,7 +579,7 @@
 }
 
 .cc-code-card {
-  background: #f8fafc;
+  background: var(--bg-primary);
   border: 2px dashed #93c5fd;
   border-radius: 12px;
   padding: 16px;
@@ -594,7 +594,7 @@
   font-family: monospace;
   font-size: 1.25rem;
   font-weight: 800;
-  color: #1e40af;
+  color: var(--text-main);
   letter-spacing: 0.5px;
 }
 

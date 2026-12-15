@@ -20,7 +20,7 @@ const ADVANCED_METRICS = [
   { label: 'Total Subjects', value: (dept) => dept.subjectCount || 0, color: 'var(--primary)' },
   { label: 'Today Attendance', value: () => '—', color: 'var(--success)' },
   { label: 'Pending Leaves', value: () => '—', color: '#f59e0b' },
-  { label: 'Upcoming Exams', value: () => '—', color: '#6366F1' },
+  { label: 'Upcoming Exams', value: () => '—', color: '#163B75' },
   { label: 'Pass Percentage', value: () => '—', color: 'var(--success)' },
 ];
 
@@ -411,7 +411,7 @@ const DepartmentDashboard = () => {
             }}>
               <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '1rem', flexWrap: 'wrap', gap: '8px' }}>
                 <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                  <div style={{ width: 28, height: 28, borderRadius: '8px', background: 'rgba(99, 102, 241, 0.1)', color: '#6366f1', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                  <div style={{ width: 28, height: 28, borderRadius: '8px', background: 'rgba(11, 35, 72, 0.1)', color: '#163B75', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
                     <Zap size={16} />
                   </div>
                   <div>
@@ -423,7 +423,7 @@ const DepartmentDashboard = () => {
                     </p>
                   </div>
                 </div>
-                <span style={{ fontSize: '0.72rem', fontWeight: 700, padding: '3px 10px', borderRadius: '12px', background: 'rgba(99, 102, 241, 0.1)', color: '#6366f1' }}>
+                <span style={{ fontSize: '0.72rem', fontWeight: 700, padding: '3px 10px', borderRadius: '12px', background: 'rgba(11, 35, 72, 0.1)', color: '#163B75' }}>
                   Module Shortcuts
                 </span>
               </div>
@@ -434,7 +434,7 @@ const DepartmentDashboard = () => {
                   onClick={() => setActiveTab('students')}
                   style={{ display: 'flex', alignItems: 'center', gap: '10px', padding: '10px 14px', borderRadius: '10px', background: 'var(--bg-secondary, #f8fafc)', border: '1px solid var(--border-color, #e2e8f0)', cursor: 'pointer', textAlign: 'left', transition: 'all 0.15s ease' }}
                 >
-                  <div style={{ width: 34, height: 34, borderRadius: '8px', background: 'rgba(59, 130, 246, 0.12)', color: '#2563eb', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
+                  <div style={{ width: 34, height: 34, borderRadius: '8px', background: 'rgba(16, 47, 94, 0.12)', color: '#0B2348', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
                     <Users size={18} />
                   </div>
                   <div>
@@ -490,7 +490,7 @@ const DepartmentDashboard = () => {
                   onClick={() => setActiveTab('timetable')}
                   style={{ display: 'flex', alignItems: 'center', gap: '10px', padding: '10px 14px', borderRadius: '10px', background: 'var(--bg-secondary, #f8fafc)', border: '1px solid var(--border-color, #e2e8f0)', cursor: 'pointer', textAlign: 'left', transition: 'all 0.15s ease' }}
                 >
-                  <div style={{ width: 34, height: 34, borderRadius: '8px', background: 'rgba(99, 102, 241, 0.12)', color: '#4f46e5', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
+                  <div style={{ width: 34, height: 34, borderRadius: '8px', background: 'rgba(11, 35, 72, 0.12)', color: '#0B2348', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
                     <Calendar size={18} />
                   </div>
                   <div>

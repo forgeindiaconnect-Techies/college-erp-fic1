@@ -169,7 +169,7 @@ const LibraryNoDueCertificateModal = ({ isOpen, onClose, clearance, student }) =
           <button
             type="button"
             onClick={handleDownload}
-            style={{ padding: '8px 18px', borderRadius: '8px', border: 'none', background: '#3b82f6', color: '#ffffff', fontWeight: 700, fontSize: '0.85rem', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '6px' }}
+            style={{ padding: '8px 18px', borderRadius: '8px', border: 'none', background: '#163B75', color: '#ffffff', fontWeight: 700, fontSize: '0.85rem', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '6px' }}
           >
             <Download size={15} /> Download Certificate
           </button>

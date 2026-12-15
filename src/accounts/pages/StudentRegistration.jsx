@@ -917,9 +917,9 @@ const StudentRegistration = () => {
         <title>Fee Receipt - ${data.id || 'N/A'}</title>
         <style>
           body { font-family: 'Segoe UI', Arial, sans-serif; padding: 30px; color: #0f172a; }
-          .receipt { border: 2px solid #1e40af; border-radius: 8px; padding: 24px; max-width: 700px; margin: 0 auto; }
-          .header { text-align: center; border-bottom: 2px solid #1e40af; padding-bottom: 12px; margin-bottom: 16px; }
-          .header h2 { margin: 0; color: #1e40af; }
+          .receipt { border: 2px solid #0B2348; border-radius: 8px; padding: 24px; max-width: 700px; margin: 0 auto; }
+          .header { text-align: center; border-bottom: 2px solid #0B2348; padding-bottom: 12px; margin-bottom: 16px; }
+          .header h2 { margin: 0; color: #0B2348; }
           .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 20px; font-size: 13px; margin: 16px 0; }
           .grid div { display: flex; justify-content: space-between; border-bottom: 1px dashed #cbd5e1; padding-bottom: 4px; }
           .label { color: #64748b; font-weight: 600; }
@@ -954,7 +954,7 @@ const StudentRegistration = () => {
               <tr><td>Quota Concession (${data.admissionQuota || 'General Quota'})</td><td style="color: #16a34a;">-₹${quotaDisc.toLocaleString('en-IN')}</td></tr>
               <tr><td>Scholarship Waiver (${data.scholarshipName || 'None'})</td><td style="color: #16a34a;">-₹${scholarDisc.toLocaleString('en-IN')}</td></tr>
               <tr style="background: #f1f5f9; font-weight: 700;"><td><strong>Net Assessed Payable Fee</strong></td><td><strong>₹${netFee.toLocaleString('en-IN')}</strong></td></tr>
-              <tr><td><strong>Amount Paid Realized</strong></td><td style="color: #1e40af;"><strong>₹${paid.toLocaleString('en-IN')}</strong></td></tr>
+              <tr><td><strong>Amount Paid Realized</strong></td><td style="color: #0B2348;"><strong>₹${paid.toLocaleString('en-IN')}</strong></td></tr>
               <tr><td><strong>Outstanding Balance Due</strong></td><td style="color: ${balance > 0 ? '#dc2626' : '#16a34a'};"><strong>₹${balance.toLocaleString('en-IN')}</strong></td></tr>
             </tbody>
           </table>
@@ -1047,7 +1047,7 @@ const StudentRegistration = () => {
       {/* ── 2. KPI Metrics Strip (5 Cards) ── */}
       <div className="erp-kpi-grid">
         <div className="erp-kpi-card">
-          <div className="erp-kpi-icon-wrap" style={{ background: '#eff6ff', color: '#2563eb' }}>
+          <div className="erp-kpi-icon-wrap" style={{ background: '#eff6ff', color: '#0B2348' }}>
             <Users size={18} />
           </div>
           <span className="erp-kpi-label">TOTAL ENROLLED</span>
@@ -2029,7 +2029,7 @@ const StudentRegistration = () => {
 
                   <div style={{ display: 'flex', justifyContent: 'space-between', borderBottom: '2px solid #e2e8f0', paddingBottom: '8px', fontSize: '14px', background: '#f8fafc', padding: '8px', borderRadius: '6px' }}>
                     <span style={{ fontWeight: 800 }}>Net Assessed Fee Payable:</span>
-                    <span style={{ fontWeight: 800, color: '#1e40af', fontSize: '16px' }}>
+                    <span style={{ fontWeight: 800, color: '#0B2348', fontSize: '16px' }}>
                       ₹{Math.max(0, Number(form.totalFee || 50000) - Number(form.discountAmount || 0) - Number(form.scholarshipAmount || 0)).toLocaleString('en-IN')}
                     </span>
                   </div>
@@ -2144,7 +2144,7 @@ const StudentRegistration = () => {
                     <div><span style={{ color: '#64748b' }}>Baseline Course Fee:</span> <strong>₹{Number(form.totalFee || 50000).toLocaleString('en-IN')}</strong></div>
                     <div><span style={{ color: '#64748b' }}>Admission Quota:</span> <strong>{form.admissionQuota} (-₹{Number(form.discountAmount || 0).toLocaleString('en-IN')})</strong></div>
                     <div><span style={{ color: '#64748b' }}>Scholarship:</span> <strong>{form.scholarshipName || 'None'} (-₹{Number(form.scholarshipAmount || 0).toLocaleString('en-IN')})</strong></div>
-                    <div><span style={{ color: '#64748b' }}>Net Fee Assessed:</span> <strong style={{ color: '#1e40af' }}>₹{Math.max(0, Number(form.totalFee || 50000) - Number(form.discountAmount || 0) - Number(form.scholarshipAmount || 0)).toLocaleString('en-IN')}</strong></div>
+                    <div><span style={{ color: '#64748b' }}>Net Fee Assessed:</span> <strong style={{ color: '#0B2348' }}>₹{Math.max(0, Number(form.totalFee || 50000) - Number(form.discountAmount || 0) - Number(form.scholarshipAmount || 0)).toLocaleString('en-IN')}</strong></div>
                     <div><span style={{ color: '#64748b' }}>Amount Paid:</span> <strong style={{ color: '#16a34a' }}>₹{Number(form.amountPaid || 0).toLocaleString('en-IN')}</strong></div>
                     <div><span style={{ color: '#64748b' }}>Balance Due:</span> <strong style={{ color: form.balanceFee > 0 ? '#dc2626' : '#16a34a' }}>₹{Number(form.balanceFee || 0).toLocaleString('en-IN')}</strong></div>
                     <div><span style={{ color: '#64748b' }}>Hostel / Transport:</span> <strong>Hostel: {form.hostel}, Bus: {form.transport}</strong></div>

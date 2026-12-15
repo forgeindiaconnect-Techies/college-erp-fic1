@@ -4,8 +4,8 @@
   border: 1px solid var(--border-color);
   box-shadow: var(--shadow-sm);
   border-radius: 12px;
-  background: #FFFFFF;
-  background-color: #FFFFFF;
+  background: var(--bg-card);
+  background-color: var(--bg-card);
   transition: all 0.3s ease;
 }
 .stat-card:hover, .hod-stat-card:hover, .staff-stat-card:hover, .s-metric-card:hover {
@@ -16,12 +16,12 @@
 .hod-stat-card h3, .hod-stat-card p, .hod-stat-card span, .hod-stat-card h2,
 .staff-stat-card h3, .staff-stat-card p, .staff-stat-card span, .staff-stat-card h2,
 .s-metric-card h3, .s-metric-card p, .s-metric-card span, .s-metric-card h2 {
-  color: #0F172A;
+  color: var(--text-main);
   text-transform: none;
 }
 .stat-card p.stat-change, .stat-card span.stat-change, .stat-change.text-muted,
 .hod-stat-card p.stat-change, .staff-stat-card p.stat-change, .s-metric-card p.stat-change {
-  color: #64748B;
+  color: var(--text-muted);
 }
 .stat-card .stat-change.positive, .hod-stat-card .text-success, .staff-stat-card .text-success, .s-metric-card .text-success {
   color: #0F6E56;

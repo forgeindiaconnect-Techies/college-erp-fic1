@@ -267,7 +267,7 @@ export const NotificationProvider = ({ children }) => {
 
           const bgColor = isError ? '#fef2f2' : (isSuccess ? '#f0fdf4' : (isWarning ? '#fffbe6' : '#eff6ff'));
           const borderColor = isError ? '#f87171' : (isSuccess ? '#4ade80' : (isWarning ? '#facc15' : '#60a5fa'));
-          const textColor = isError ? '#991b1b' : (isSuccess ? '#166534' : (isWarning ? '#854d0e' : '#1e40af'));
+          const textColor = isError ? '#991b1b' : (isSuccess ? '#166534' : (isWarning ? '#854d0e' : '#0B2348'));
 
           return (
             <div
@@ -291,7 +291,7 @@ export const NotificationProvider = ({ children }) => {
                 {isError ? <AlertTriangle size={20} color="#dc2626" /> : 
                  isSuccess ? <CheckCircle size={20} color="#16a34a" /> : 
                  isWarning ? <AlertTriangle size={20} color="#d97706" /> : 
-                 <Info size={20} color="#2563eb" />}
+                 <Info size={20} color="#0B2348" />}
               </div>
 
               <div style={{ flex: 1 }}>

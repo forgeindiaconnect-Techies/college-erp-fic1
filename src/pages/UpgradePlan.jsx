@@ -109,7 +109,7 @@ const UpgradePlan = () => {
           email: 'admin@college.com',
         },
         theme: {
-          color: '#3b82f6',
+          color: '#163B75',
         },
         modal: {
           ondismiss: function() {
@@ -207,7 +207,7 @@ const UpgradePlan = () => {
       <div className="upgrade-header">
         {isPaidActive ? (
           <div style={{
-            background: 'linear-gradient(135deg, rgba(16,185,129,0.12), rgba(99,102,241,0.12))',
+            background: 'linear-gradient(135deg, rgba(16,185,129,0.12), rgba(11, 35, 72,0.12))',
             border: '1px solid rgba(16,185,129,0.3)',
             borderRadius: '16px',
             padding: '16px 24px',
@@ -305,11 +305,11 @@ const UpgradePlan = () => {
           style={{ cursor: 'pointer' }}
         >
           {activePlanNormalized.includes('premium') ? (
-            <div className="popular-badge" style={{ background: '#3b82f6' }}>Current Active Plan</div>
+            <div className="popular-badge" style={{ background: '#163B75' }}>Current Active Plan</div>
           ) : (
             <div className="popular-badge">Most Popular</div>
           )}
-          <div className="plan-icon" style={{ background: 'rgba(59,130,246,0.1)', color: '#3b82f6' }}>
+          <div className="plan-icon" style={{ background: 'rgba(16, 47, 94,0.1)', color: '#163B75' }}>
             <Zap size={28} />
           </div>
           <h2>Premium Standard</h2>
@@ -340,9 +340,9 @@ const UpgradePlan = () => {
           style={{ cursor: 'pointer' }}
         >
           {(activePlanNormalized.includes('elite') || activePlanNormalized.includes('enterprise')) && (
-            <div className="popular-badge" style={{ background: '#6366f1' }}>Current Active Plan</div>
+            <div className="popular-badge" style={{ background: '#163B75' }}>Current Active Plan</div>
           )}
-          <div className="plan-icon" style={{ background: 'rgba(99,102,241,0.1)', color: '#6366f1' }}>
+          <div className="plan-icon" style={{ background: 'rgba(11, 35, 72,0.1)', color: '#163B75' }}>
             <Crown size={28} />
           </div>
           <h2>Enterprise Elite</h2>
@@ -358,7 +358,7 @@ const UpgradePlan = () => {
             className="btn-subscribe btn-elite"
             onClick={(e) => { e.stopPropagation(); handleSubscribe('Elite', 35000); }}
             disabled={loadingPlan !== null}
-            style={activePlanNormalized.includes('elite') || activePlanNormalized.includes('enterprise') ? { background: '#6366f1', color: '#fff' } : {}}
+            style={activePlanNormalized.includes('elite') || activePlanNormalized.includes('enterprise') ? { background: '#163B75', color: '#fff' } : {}}
           >
             {(activePlanNormalized.includes('elite') || activePlanNormalized.includes('enterprise'))
               ? <><Check size={16} /> Current Plan</>

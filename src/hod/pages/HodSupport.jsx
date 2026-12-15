@@ -10,9 +10,9 @@ import { getHodSupportRequests, createHodSupportRequest } from '../../api/index'
 import useRealtimeSync from '../../hooks/useRealtimeSync';
 
 const HOD_CATEGORIES = [
-  { id: 'Faculty Support', title: 'Faculty Support', icon: Users, color: '#6366f1', bg: 'rgba(99, 102, 241, 0.1)' },
+  { id: 'Faculty Support', title: 'Faculty Support', icon: Users, color: '#163B75', bg: 'rgba(11, 35, 72, 0.1)' },
   { id: 'Student Escalations', title: 'Student Escalations', icon: AlertTriangle, color: '#ef4444', bg: 'rgba(239, 68, 68, 0.1)' },
-  { id: 'Resource Requests', title: 'Resource Requests', icon: Monitor, color: '#3b82f6', bg: 'rgba(59, 130, 246, 0.1)' },
+  { id: 'Resource Requests', title: 'Resource Requests', icon: Monitor, color: '#163B75', bg: 'rgba(16, 47, 94, 0.1)' },
   { id: 'Exam Support', title: 'Exam Support', icon: BookOpen, color: '#10b981', bg: 'rgba(16, 185, 129, 0.1)' },
   { id: 'Budget & Finance', title: 'Budget & Finance', icon: DollarSign, color: '#f59e0b', bg: 'rgba(245, 158, 11, 0.1)' },
   { id: 'Placement Coordination', title: 'Placement Coordination', icon: Briefcase, color: '#8b5cf6', bg: 'rgba(139, 92, 246, 0.1)' },
@@ -102,7 +102,7 @@ const HodSupport = () => {
 
   if (loading) return (
     <div style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', height: '60vh', gap: '10px' }}>
-      <RotateCcw size={20} className="animate-spin text-[#3b82f6]" />
+      <RotateCcw size={20} className="animate-spin text-[#163B75]" />
       <span style={{ color: 'var(--text-muted)', fontWeight: 600, fontSize: '0.9rem' }}>Loading HOD Support Desk...</span>
     </div>
   );
@@ -127,8 +127,8 @@ const HodSupport = () => {
             width: '44px', 
             height: '44px', 
             borderRadius: '12px', 
-            background: 'rgba(59,130,246,0.12)', 
-            color: '#3b82f6', 
+            background: 'rgba(16, 47, 94,0.12)', 
+            color: '#163B75', 
             display: 'flex', 
             alignItems: 'center', 
             justifyContent: 'center' 
@@ -153,7 +153,7 @@ const HodSupport = () => {
         <button 
           onClick={() => setShowNewModal(true)}
           style={{ 
-            background: '#3b82f6', 
+            background: '#163B75', 
             color: '#ffffff', 
             border: 'none', 
             padding: '10px 18px', 
@@ -164,7 +164,7 @@ const HodSupport = () => {
             alignItems: 'center', 
             gap: '6px', 
             cursor: 'pointer', 
-            boxShadow: '0 4px 12px rgba(59,130,246,0.25)',
+            boxShadow: '0 4px 12px rgba(16, 47, 94,0.25)',
             transition: 'all 0.15s' 
           }}
           onMouseEnter={e => e.currentTarget.style.transform = 'translateY(-1px)'}
@@ -181,8 +181,8 @@ const HodSupport = () => {
           style={{ 
             padding: '0.9rem 1rem', 
             borderRadius: '10px',
-            background: activeTab === 'All' ? 'rgba(59,130,246,0.08)' : 'var(--bg-secondary)', 
-            border: activeTab === 'All' ? '2px solid #3b82f6' : '1px solid var(--border-color)',
+            background: activeTab === 'All' ? 'rgba(16, 47, 94,0.08)' : 'var(--bg-secondary)', 
+            border: activeTab === 'All' ? '2px solid #163B75' : '1px solid var(--border-color)',
             display: 'flex', 
             alignItems: 'center', 
             gap: '10px', 
@@ -191,7 +191,7 @@ const HodSupport = () => {
             minWidth: 0
           }}
         >
-          <div style={{ padding: '8px', borderRadius: '8px', background: 'rgba(59,130,246,0.12)', color: '#3b82f6', display: 'flex', flexShrink: 0 }}>
+          <div style={{ padding: '8px', borderRadius: '8px', background: 'rgba(16, 47, 94,0.12)', color: '#163B75', display: 'flex', flexShrink: 0 }}>
             <Clock size={18} />
           </div>
           <div style={{ minWidth: 0, flex: 1 }}>
@@ -211,8 +211,8 @@ const HodSupport = () => {
               style={{ 
                 padding: '0.9rem 1rem', 
                 borderRadius: '10px',
-                background: isActive ? 'rgba(59,130,246,0.08)' : 'var(--bg-secondary)', 
-                border: isActive ? '2px solid #3b82f6' : '1px solid var(--border-color)',
+                background: isActive ? 'rgba(16, 47, 94,0.08)' : 'var(--bg-secondary)', 
+                border: isActive ? '2px solid #163B75' : '1px solid var(--border-color)',
                 display: 'flex', 
                 alignItems: 'center', 
                 gap: '10px', 
@@ -292,9 +292,9 @@ const HodSupport = () => {
                 padding: '6px 12px',
                 borderRadius: '6px',
                 border: '1px solid',
-                borderColor: statusFilter === st ? '#3b82f6' : 'var(--border-color)',
-                background: statusFilter === st ? 'rgba(59,130,246,0.12)' : 'var(--bg-primary)',
-                color: statusFilter === st ? '#3b82f6' : 'var(--text-muted)',
+                borderColor: statusFilter === st ? '#163B75' : 'var(--border-color)',
+                background: statusFilter === st ? 'rgba(16, 47, 94,0.12)' : 'var(--bg-primary)',
+                color: statusFilter === st ? '#163B75' : 'var(--text-muted)',
                 fontWeight: 700,
                 fontSize: '0.78rem',
                 cursor: 'pointer',
@@ -312,7 +312,7 @@ const HodSupport = () => {
       <div className="glass-card" style={{ padding: '0', overflow: 'hidden', border: '1px solid var(--border-color)', borderRadius: '12px' }}>
         {filteredRequests.length === 0 ? (
           <div style={{ textAlign: 'center', padding: '3.5rem 1.5rem', color: 'var(--text-muted)' }}>
-            <Layers size={42} style={{ margin: '0 auto 10px', opacity: 0.4, color: '#3b82f6' }} />
+            <Layers size={42} style={{ margin: '0 auto 10px', opacity: 0.4, color: '#163B75' }} />
             <h3 style={{ margin: 0, fontSize: '1rem', fontWeight: 700, color: 'var(--text-main)' }}>No requests found</h3>
             <p style={{ fontSize: '0.84rem', margin: '4px 0 0' }}>There are no department requests matching your active filter criteria.</p>
           </div>
@@ -329,7 +329,7 @@ const HodSupport = () => {
               </thead>
               <tbody>
                 {filteredRequests.map(r => (
-                  <tr key={r._id} style={{ borderBottom: '1px solid var(--border-color)', transition: 'background 0.15s' }} onMouseOver={(e) => e.currentTarget.style.background = 'rgba(59,130,246,0.04)'} onMouseOut={(e) => e.currentTarget.style.background = 'transparent'}>
+                  <tr key={r._id} style={{ borderBottom: '1px solid var(--border-color)', transition: 'background 0.15s' }} onMouseOver={(e) => e.currentTarget.style.background = 'rgba(16, 47, 94,0.04)'} onMouseOut={(e) => e.currentTarget.style.background = 'transparent'}>
                     <td style={{ padding: '10px 14px', verticalAlign: 'top' }}>
                       <span style={{ fontWeight: 800, color: 'var(--text-main)', display: 'block' }}>{r.requestType}</span>
                       <span style={{ fontSize: '0.76rem', color: 'var(--text-muted)', display: 'inline-flex', alignItems: 'center', gap: '4px', marginTop: '2px' }}>
@@ -338,7 +338,7 @@ const HodSupport = () => {
                     </td>
                     <td style={{ padding: '10px 14px', color: 'var(--text-main)', maxWidth: '400px', verticalAlign: 'top' }}>
                       {r.subType && (
-                        <span style={{ display: 'inline-block', fontSize: '0.72rem', fontWeight: 700, background: 'rgba(59,130,246,0.1)', color: '#3b82f6', padding: '2px 8px', borderRadius: '4px', marginBottom: '4px' }}>
+                        <span style={{ display: 'inline-block', fontSize: '0.72rem', fontWeight: 700, background: 'rgba(16, 47, 94,0.1)', color: '#163B75', padding: '2px 8px', borderRadius: '4px', marginBottom: '4px' }}>
                           {r.subType}
                         </span>
                       )}
@@ -355,8 +355,8 @@ const HodSupport = () => {
                         fontWeight: 800, 
                         padding: '3px 8px',
                         borderRadius: '6px',
-                        background: r.priority === 'High' || r.priority === 'Critical' ? 'rgba(239,68,68,0.1)' : r.priority === 'Medium' ? 'rgba(245,158,11,0.1)' : 'rgba(59,130,246,0.1)',
-                        color: r.priority === 'High' || r.priority === 'Critical' ? '#ef4444' : r.priority === 'Medium' ? '#f59e0b' : '#3b82f6' 
+                        background: r.priority === 'High' || r.priority === 'Critical' ? 'rgba(239,68,68,0.1)' : r.priority === 'Medium' ? 'rgba(245,158,11,0.1)' : 'rgba(16, 47, 94,0.1)',
+                        color: r.priority === 'High' || r.priority === 'Critical' ? '#ef4444' : r.priority === 'Medium' ? '#f59e0b' : '#163B75' 
                       }}>
                         {r.priority}
                       </span>
@@ -367,8 +367,8 @@ const HodSupport = () => {
                         borderRadius: '12px', 
                         fontSize: '0.75rem', 
                         fontWeight: 800, 
-                        background: r.status === 'Resolved' || r.status === 'Completed' || r.status === 'Approved' ? 'rgba(16,185,129,0.12)' : r.status === 'Rejected' ? 'rgba(239,68,68,0.12)' : r.status === 'Pending' || r.status === 'Under Review' ? 'rgba(245,158,11,0.12)' : 'rgba(59,130,246,0.12)', 
-                        color: r.status === 'Resolved' || r.status === 'Completed' || r.status === 'Approved' ? '#10b981' : r.status === 'Rejected' ? '#ef4444' : r.status === 'Pending' || r.status === 'Under Review' ? '#f59e0b' : '#3b82f6' 
+                        background: r.status === 'Resolved' || r.status === 'Completed' || r.status === 'Approved' ? 'rgba(16,185,129,0.12)' : r.status === 'Rejected' ? 'rgba(239,68,68,0.12)' : r.status === 'Pending' || r.status === 'Under Review' ? 'rgba(245,158,11,0.12)' : 'rgba(16, 47, 94,0.12)', 
+                        color: r.status === 'Resolved' || r.status === 'Completed' || r.status === 'Approved' ? '#10b981' : r.status === 'Rejected' ? '#ef4444' : r.status === 'Pending' || r.status === 'Under Review' ? '#f59e0b' : '#163B75' 
                       }}>
                         {r.status || 'Pending'}
                       </span>
@@ -387,7 +387,7 @@ const HodSupport = () => {
           <div style={{ background: 'var(--bg-primary)', border: '1px solid var(--border-color)', width: '100%', maxWidth: '520px', borderRadius: '14px', boxShadow: '0 20px 40px rgba(0,0,0,0.3)', overflow: 'hidden' }}>
             <div style={{ padding: '1rem 1.25rem', borderBottom: '1px solid var(--border-color)', background: 'var(--bg-secondary)', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
               <h3 style={{ fontWeight: 800, color: 'var(--text-main)', display: 'flex', alignItems: 'center', gap: '8px', margin: 0, fontSize: '1rem' }}>
-                <Plus size={18} color="#3b82f6"/> New Department Escalation Request
+                <Plus size={18} color="#163B75"/> New Department Escalation Request
               </h3>
               <button onClick={() => setShowNewModal(false)} style={{ color: 'var(--text-muted)', background: 'transparent', border: 'none', cursor: 'pointer', padding: 0 }}><X size={18}/></button>
             </div>
@@ -445,7 +445,7 @@ const HodSupport = () => {
 
               <div style={{ display: 'flex', justifyContent: 'flex-end', gap: '10px', marginTop: '1.25rem' }}>
                 <button type="button" onClick={() => setShowNewModal(false)} style={{ padding: '8px 16px', borderRadius: '8px', fontWeight: 600, color: 'var(--text-muted)', background: 'none', border: '1px solid var(--border-color)', cursor: 'pointer', fontSize: '0.85rem' }}>Cancel</button>
-                <button type="submit" disabled={submitting} style={{ padding: '8px 20px', borderRadius: '8px', background: '#3b82f6', color: '#ffffff', fontWeight: 700, border: 'none', cursor: submitting ? 'not-allowed' : 'pointer', fontSize: '0.85rem', boxShadow: '0 4px 12px rgba(59,130,246,0.3)' }}>
+                <button type="submit" disabled={submitting} style={{ padding: '8px 20px', borderRadius: '8px', background: '#163B75', color: '#ffffff', fontWeight: 700, border: 'none', cursor: submitting ? 'not-allowed' : 'pointer', fontSize: '0.85rem', boxShadow: '0 4px 12px rgba(16, 47, 94,0.3)' }}>
                   {submitting ? "Submitting..." : "Submit Request"}
                 </button>
               </div>

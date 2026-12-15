@@ -9,6 +9,7 @@ import {
 import { getPlacementOfficers, createPlacementOfficer, updatePlacementOfficer, deletePlacementOfficer } from '../../api/index';
 import useRealtimeSync from '../../hooks/useRealtimeSync';
 import { cleanPhoneInput, cleanEmailInput, getMobileValidationError, getEmailValidationError } from '../../utils/validationHelper';
+import { MgmtHeaderCard } from '../../components/common/ErpUI';
 import './PlacementOfficerManagement.css';
 
 const EMPTY_FORM = {
@@ -24,7 +25,7 @@ const EMPTY_FORM = {
 const getInitials = (name) => (name || 'P').split(' ').map(n => n[0]).join('').slice(0, 2).toUpperCase();
 const AVATAR_COLORS = [
   'linear-gradient(135deg, #0284c7, #0369a1)',
-  'linear-gradient(135deg, #4f46e5, #3730a3)',
+  'linear-gradient(135deg, #0B2348, #3730a3)',
   'linear-gradient(135deg, #059669, #047857)',
   'linear-gradient(135deg, #d97706, #b45309)',
   'linear-gradient(135deg, #7c3aed, #6d28d9)'
@@ -224,53 +225,24 @@ const PlacementOfficerManagement = () => {
 
   return (
     <div className="placement-officer-management animate-fade-in">
-      
-      {/* ── Page Header ── */}
-      <div className="page-header">
-        <div>
-          <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', flexWrap: 'wrap', marginBottom: '0.25rem' }}>
-            <h1>Placement Management 💼</h1>
-            <div className="erp-live-sync-pill">
-              <span className="erp-live-pulse-dot"></span>
-              <span>Real-Time ERP Synced</span>
-            </div>
-          </div>
-          <p style={{ margin: '4px 0 0 0', color: 'var(--text-muted, #64748b)', fontSize: '0.9rem' }}>
-            Manage placement officer accounts, generate login credentials, and control portal permissions.
-          </p>
-        </div>
-
-        <div className="header-actions">
-          <button 
-            type="button" 
-            style={{ 
-              display: 'flex', alignItems: 'center', gap: '0.5rem',
-              padding: '0.55rem 1.1rem', borderRadius: '8px',
-              border: '1px solid var(--border-color, #cbd5e1)',
-              background: 'var(--bg-primary, #ffffff)',
-              color: 'var(--text-main, #0f172a)',
-              fontWeight: 600, fontSize: '0.88rem', cursor: 'pointer'
-            }}
+      <MgmtHeaderCard
+        syncLabel="Real-Time Placement Directory Sync Active"
+        title="Placement Management"
+        subtitle="Manage placement officer accounts, generate login credentials, and control portal permissions."
+        addLabel="Add Placement Officer"
+        onAdd={openAdd}
+        extraActions={
+          <button
+            type="button"
+            className="mgmt-btn-secondary"
             onClick={() => navigate('/placement/dashboard')}
           >
-            <ExternalLink size={16} color="#0284c7" /> Open Placement Dashboard
+            <ExternalLink size={15} /> Open Placement Dashboard
           </button>
-          
-          <button 
-            type="button" 
-            style={{ 
-              display: 'flex', alignItems: 'center', gap: '0.5rem',
-              padding: '0.55rem 1.25rem', borderRadius: '8px',
-              background: '#0284c7', color: '#ffffff',
-              border: 'none', fontWeight: 700, fontSize: '0.88rem',
-              cursor: 'pointer', boxShadow: '0 4px 12px rgba(2, 132, 199, 0.25)'
-            }}
-            onClick={openAdd}
-          >
-            <Plus size={18} /> Add Placement Officer
-          </button>
-        </div>
-      </div>
+        }
+        department="Training & Placement Cell"
+        permissionLevel="Campus Drives & Recruitment Authority"
+      />
 
       {/* ── KPI Summary Cards Row ── */}
       <div className="sm-summary-row">

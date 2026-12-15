@@ -12,7 +12,7 @@ import useRealtimeSync from '../../hooks/useRealtimeSync';
 import '../../pages/admin/AdminFinanceWelfareResponsive.css';
 
 const CATEGORY_COLORS = {
-  'Tuition': '#2563eb',
+  'Tuition': '#0B2348',
   'Examination': '#10b981',
   'Hostel': '#f59e0b',
   'Transport': '#8b5cf6',
@@ -24,7 +24,7 @@ const CATEGORY_COLORS = {
 
 const MODE_COLORS = {
   'Cash': '#10b981',
-  'UPI': '#2563eb',
+  'UPI': '#0B2348',
   'Net Banking': '#8b5cf6',
   'Card': '#f59e0b',
   'Cheque / DD': '#ec4899',
@@ -578,7 +578,7 @@ const AccountsReports = () => {
         <div class="kpi-grid">
           <div class="kpi-card">
             <div class="kpi-label">Realized Revenue</div>
-            <div class="kpi-val" style="color: #2563eb;">₹${metrics.totalCollectedFee.toLocaleString('en-IN')}</div>
+            <div class="kpi-val" style="color: #0B2348;">₹${metrics.totalCollectedFee.toLocaleString('en-IN')}</div>
           </div>
           <div class="kpi-card">
             <div class="kpi-label">Settled Expenses</div>
@@ -717,8 +717,8 @@ const AccountsReports = () => {
             width: '44px',
             height: '44px',
             borderRadius: '12px',
-            background: 'rgba(37, 99, 235, 0.1)',
-            color: '#2563eb',
+            background: 'rgba(11, 35, 72, 0.1)',
+            color: '#0B2348',
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'center',
@@ -788,7 +788,7 @@ const AccountsReports = () => {
               cursor: 'pointer'
             }}
           >
-            <RefreshCw size={14} className={refreshing ? 'animate-spin' : ''} color="#2563eb" />
+            <RefreshCw size={14} className={refreshing ? 'animate-spin' : ''} color="#0B2348" />
             <span>{refreshing ? 'Syncing...' : 'Sync Live'}</span>
           </button>
 
@@ -824,11 +824,11 @@ const AccountsReports = () => {
               fontSize: '0.85rem',
               fontWeight: 700,
               color: '#ffffff',
-              background: 'linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%)',
+              background: 'linear-gradient(135deg, #0B2348 0%, #102F5E 100%)',
               border: 'none',
               borderRadius: '10px',
               cursor: 'pointer',
-              boxShadow: '0 2px 6px rgba(37, 99, 235, 0.3)'
+              boxShadow: '0 2px 6px rgba(11, 35, 72, 0.3)'
             }}
           >
             <Download size={14} />
@@ -849,16 +849,16 @@ const AccountsReports = () => {
           borderRadius: '14px',
           border: '1px solid #bfdbfe',
           padding: '18px 20px',
-          boxShadow: '0 2px 8px rgba(37, 99, 235, 0.06)',
+          boxShadow: '0 2px 8px rgba(11, 35, 72, 0.06)',
           display: 'flex',
           flexDirection: 'column',
           justifyContent: 'space-between'
         }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-            <span style={{ fontSize: '0.75rem', fontWeight: 700, color: '#2563eb', textTransform: 'uppercase', letterSpacing: '0.5px' }}>
+            <span style={{ fontSize: '0.75rem', fontWeight: 700, color: '#0B2348', textTransform: 'uppercase', letterSpacing: '0.5px' }}>
               Realized Fee Revenue
             </span>
-            <div style={{ width: '36px', height: '36px', borderRadius: '10px', background: 'rgba(37, 99, 235, 0.1)', color: '#2563eb', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+            <div style={{ width: '36px', height: '36px', borderRadius: '10px', background: 'rgba(11, 35, 72, 0.1)', color: '#0B2348', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
               <IndianRupee size={18} />
             </div>
           </div>
@@ -971,10 +971,10 @@ const AccountsReports = () => {
               padding: '10px 18px',
               fontSize: '0.9rem',
               fontWeight: 700,
-              color: activeTab === tab.key ? '#2563eb' : 'var(--text-muted, #64748b)',
+              color: activeTab === tab.key ? '#0B2348' : 'var(--text-muted, #64748b)',
               background: 'transparent',
               border: 'none',
-              borderBottom: activeTab === tab.key ? '3px solid #2563eb' : '3px solid transparent',
+              borderBottom: activeTab === tab.key ? '3px solid #0B2348' : '3px solid transparent',
               cursor: 'pointer',
               marginBottom: '-2px',
               transition: 'all 0.2s ease',
@@ -1010,7 +1010,7 @@ const AccountsReports = () => {
               </div>
               <div style={{ display: 'flex', gap: '14px', fontSize: '0.8rem' }}>
                 <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
-                  <div style={{ width: '10px', height: '10px', borderRadius: '3px', background: '#2563eb' }}></div>
+                  <div style={{ width: '10px', height: '10px', borderRadius: '3px', background: '#0B2348' }}></div>
                   <span style={{ color: 'var(--text-muted, #64748b)', fontWeight: 600 }}>Fee Revenue</span>
                 </div>
                 <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
@@ -1030,7 +1030,7 @@ const AccountsReports = () => {
                     formatter={(value, name) => [`₹${value} Lakhs (₹${(value * 100000).toLocaleString('en-IN')})`, name === 'revenue' ? 'Revenue' : 'Expenses']}
                     contentStyle={{ background: '#ffffff', borderColor: '#e2e8f0', borderRadius: '8px', boxShadow: '0 4px 12px rgba(0,0,0,0.1)' }}
                   />
-                  <Bar dataKey="revenue" fill="#2563eb" radius={[4, 4, 0, 0]} maxBarSize={28} />
+                  <Bar dataKey="revenue" fill="#0B2348" radius={[4, 4, 0, 0]} maxBarSize={28} />
                   <Bar dataKey="expenses" fill="#f43f5e" radius={[4, 4, 0, 0]} maxBarSize={28} />
                 </BarChart>
               </ResponsiveContainer>
@@ -1058,7 +1058,7 @@ const AccountsReports = () => {
 
               <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
                 <div style={{ padding: '14px', borderRadius: '10px', background: '#eff6ff', border: '1px solid #dbeafe' }}>
-                  <div style={{ fontSize: '0.72rem', fontWeight: 700, color: '#2563eb', textTransform: 'uppercase' }}>Total Inflows Recorded</div>
+                  <div style={{ fontSize: '0.72rem', fontWeight: 700, color: '#0B2348', textTransform: 'uppercase' }}>Total Inflows Recorded</div>
                   <div style={{ fontSize: '1.25rem', fontWeight: 800, color: '#1e3a8a', marginTop: '2px' }}>
                     ₹{metrics.totalCollectedFee.toLocaleString('en-IN')}
                   </div>
@@ -1168,7 +1168,7 @@ const AccountsReports = () => {
                       <td style={{ padding: '12px', textAlign: 'right', fontWeight: 700, color: 'var(--text-main, #0f172a)' }}>
                         ₹{cat.value.toLocaleString('en-IN')}
                       </td>
-                      <td style={{ padding: '12px', textAlign: 'right', fontWeight: 700, color: '#2563eb' }}>
+                      <td style={{ padding: '12px', textAlign: 'right', fontWeight: 700, color: '#0B2348' }}>
                         {cat.percentage}%
                       </td>
                       <td style={{ padding: '12px', width: '120px' }}>
@@ -1343,7 +1343,7 @@ const AccountsReports = () => {
                       <td style={{ padding: '12px', textAlign: 'right', fontWeight: 700, color: 'var(--text-main, #0f172a)' }}>
                         ₹{mode.value.toLocaleString('en-IN')}
                       </td>
-                      <td style={{ padding: '12px', textAlign: 'right', fontWeight: 700, color: '#2563eb' }}>
+                      <td style={{ padding: '12px', textAlign: 'right', fontWeight: 700, color: '#0B2348' }}>
                         {mode.percentage}%
                       </td>
                       <td style={{ padding: '12px', width: '120px' }}>

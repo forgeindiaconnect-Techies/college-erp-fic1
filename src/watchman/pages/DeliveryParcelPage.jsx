@@ -396,7 +396,7 @@ const DeliveryParcelPage = () => {
                             borderRadius: '4px',
                             width: 'fit-content',
                             background: isDelivery ? '#eff6ff' : '#fef3c7',
-                            color: isDelivery ? '#1d4ed8' : '#b45309'
+                            color: isDelivery ? '#102F5E' : '#b45309'
                           }}>
                             {p.type || 'Parcel'}
                           </span>
@@ -534,9 +534,9 @@ const DeliveryParcelPage = () => {
                         gap: '6px',
                         padding: '8px',
                         borderRadius: '8px',
-                        border: form.type === 'Delivery' ? '2px solid #2563eb' : '1px solid #cbd5e1',
+                        border: form.type === 'Delivery' ? '2px solid #0B2348' : '1px solid #cbd5e1',
                         background: form.type === 'Delivery' ? '#eff6ff' : '#ffffff',
-                        color: form.type === 'Delivery' ? '#1d4ed8' : '#475569',
+                        color: form.type === 'Delivery' ? '#102F5E' : '#475569',
                         fontWeight: 700,
                         cursor: 'pointer'
                       }}

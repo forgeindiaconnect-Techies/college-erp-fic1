@@ -87,7 +87,7 @@ const ForgotPassword = () => {
                   display: 'inline-flex', 
                   alignItems: 'center', 
                   gap: '6px', 
-                  color: '#2563eb', 
+                  color: '#0B2348', 
                   textDecoration: 'none', 
                   fontSize: '13px', 
                   fontWeight: '600'

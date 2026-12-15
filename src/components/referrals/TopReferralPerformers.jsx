@@ -183,7 +183,7 @@ export default function TopReferralPerformers({ collegeId = null, title = "Top R
       {/* ── Summary Metrics Strip ── */}
       <div className="trp-metrics-strip">
         <div className="trp-metric-card">
-          <div className="trp-metric-icon" style={{ background: 'rgba(59, 130, 246, 0.1)', color: '#2563eb' }}>
+          <div className="trp-metric-icon" style={{ background: 'rgba(16, 47, 94, 0.1)', color: '#0B2348' }}>
             <Users size={18} />
           </div>
           <div className="trp-metric-data">
@@ -216,7 +216,7 @@ export default function TopReferralPerformers({ collegeId = null, title = "Top R
       {/* ── Loading / Error / Empty States ── */}
       {loading ? (
         <div className="trp-empty-state">
-          <RefreshCw size={28} className="animate-spin" style={{ color: '#3b82f6', margin: '0 auto 12px' }} />
+          <RefreshCw size={28} className="animate-spin" style={{ color: '#163B75', margin: '0 auto 12px' }} />
           <h4>Loading Leaderboard...</h4>
           <p>Compiling verified referral milestones and incentive earnings.</p>
         </div>

@@ -303,12 +303,12 @@ export default function CollegeMultiTalentEvent() {
             width: '52px',
             height: '52px',
             borderRadius: '14px',
-            background: 'linear-gradient(135deg, #4f46e5, #7c3aed)',
+            background: 'linear-gradient(135deg, #0B2348, #7c3aed)',
             color: '#ffffff',
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'center',
-            boxShadow: '0 4px 12px rgba(79, 70, 229, 0.3)'
+            boxShadow: '0 4px 12px rgba(11, 35, 72, 0.3)'
           }}>
             <Trophy size={28} />
           </div>
@@ -360,8 +360,8 @@ export default function CollegeMultiTalentEvent() {
             type="button"
             onClick={handleOpenCreate}
             style={{
-              background: '#2563eb',
-              border: '1px solid #2563eb',
+              background: '#0B2348',
+              border: '1px solid #0B2348',
               borderRadius: '10px',
               color: '#ffffff',
               padding: '9px 18px',
@@ -371,7 +371,7 @@ export default function CollegeMultiTalentEvent() {
               display: 'inline-flex',
               alignItems: 'center',
               gap: '6px',
-              boxShadow: '0 2px 8px rgba(37, 99, 235, 0.3)'
+              boxShadow: '0 2px 8px rgba(11, 35, 72, 0.3)'
             }}
           >
             <Plus size={16} /> Host New Multi-Talent Event
@@ -389,7 +389,7 @@ export default function CollegeMultiTalentEvent() {
         <div style={{ background: '#ffffff', border: '1px solid #e2e8f0', borderRadius: '14px', padding: '18px 20px', boxShadow: '0 1px 3px rgba(0,0,0,0.03)' }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '8px' }}>
             <span style={{ fontSize: '0.82rem', color: '#64748b', fontWeight: 600, textTransform: 'uppercase' }}>Total Events</span>
-            <Trophy size={20} style={{ color: '#4f46e5' }} />
+            <Trophy size={20} style={{ color: '#0B2348' }} />
           </div>
           <div style={{ fontSize: '1.8rem', fontWeight: 800, color: '#0f172a' }}>{events.length}</div>
           <span style={{ fontSize: '0.78rem', color: '#10b981', fontWeight: 600 }}>Across technical, cultural & sports</span>
@@ -442,7 +442,7 @@ export default function CollegeMultiTalentEvent() {
               gap: '6px',
               padding: '10px 18px',
               border: 'none',
-              background: activeCategory === cat ? '#2563eb' : 'transparent',
+              background: activeCategory === cat ? '#0B2348' : 'transparent',
               color: activeCategory === cat ? '#ffffff' : '#64748b',
               fontWeight: 700,
               fontSize: '0.88rem',
@@ -545,7 +545,7 @@ export default function CollegeMultiTalentEvent() {
                   textTransform: 'uppercase',
                   letterSpacing: '0.04em',
                   background: '#eff6ff',
-                  color: '#2563eb',
+                  color: '#0B2348',
                   border: '1px solid #bfdbfe',
                   padding: '3px 8px',
                   borderRadius: '6px'
@@ -571,7 +571,7 @@ export default function CollegeMultiTalentEvent() {
               </h3>
 
               <div style={{ display: 'flex', alignItems: 'center', gap: '6px', color: '#475569', fontSize: '0.84rem', marginBottom: '8px' }}>
-                <Building2 size={15} style={{ color: '#6366f1', flexShrink: 0 }} />
+                <Building2 size={15} style={{ color: '#163B75', flexShrink: 0 }} />
                 <span style={{ fontWeight: 600 }}>{ev.hostCollege}</span>
               </div>
 
@@ -623,7 +623,7 @@ export default function CollegeMultiTalentEvent() {
                   background: '#eff6ff',
                   border: '1px solid #bfdbfe',
                   borderRadius: '8px',
-                  color: '#1d4ed8',
+                  color: '#102F5E',
                   padding: '7px 12px',
                   fontSize: '0.8rem',
                   fontWeight: 700,
@@ -681,7 +681,7 @@ export default function CollegeMultiTalentEvent() {
           <div className="ref-modal-card" style={{ maxWidth: '640px', width: '92%' }} onClick={(e) => e.stopPropagation()}>
             <div className="ref-modal-header">
               <div className="ref-modal-title">
-                <Trophy size={20} style={{ color: '#2563eb' }} />
+                <Trophy size={20} style={{ color: '#0B2348' }} />
                 <span>Participating Colleges: {selectedEvent.title}</span>
               </div>
               <button type="button" className="ref-modal-close" onClick={() => setSelectedEvent(null)}>
@@ -693,7 +693,7 @@ export default function CollegeMultiTalentEvent() {
               <div style={{ background: '#f8fafc', border: '1px solid #e2e8f0', borderRadius: '10px', padding: '12px 16px', marginBottom: '16px' }}>
                 <div style={{ fontSize: '0.8rem', color: '#64748b' }}>Host Institution</div>
                 <div style={{ fontSize: '1rem', fontWeight: 800, color: '#0f172a' }}>{selectedEvent.hostCollege}</div>
-                <div style={{ fontSize: '0.78rem', color: '#2563eb', marginTop: '2px' }}>{selectedEvent.venue}</div>
+                <div style={{ fontSize: '0.78rem', color: '#0B2348', marginTop: '2px' }}>{selectedEvent.venue}</div>
               </div>
 
               <h4 style={{ margin: '0 0 10px 0', fontSize: '0.92rem', fontWeight: 700, color: '#1e293b' }}>
@@ -715,7 +715,7 @@ export default function CollegeMultiTalentEvent() {
                     }}
                   >
                     <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-                      <Building2 size={18} style={{ color: '#6366f1' }} />
+                      <Building2 size={18} style={{ color: '#163B75' }} />
                       <div>
                         <div style={{ fontWeight: 700, fontSize: '0.88rem', color: '#0f172a' }}>{col.name}</div>
                         <div style={{ fontSize: '0.76rem', color: '#64748b' }}>
@@ -728,7 +728,7 @@ export default function CollegeMultiTalentEvent() {
                       fontSize: '0.74rem',
                       fontWeight: 700,
                       background: col.status === 'Host Institution' ? '#eff6ff' : '#ecfdf5',
-                      color: col.status === 'Host Institution' ? '#2563eb' : '#059669',
+                      color: col.status === 'Host Institution' ? '#0B2348' : '#059669',
                       border: '1px solid',
                       borderColor: col.status === 'Host Institution' ? '#bfdbfe' : '#a7f3d0',
                       padding: '3px 10px',
@@ -765,7 +765,7 @@ export default function CollegeMultiTalentEvent() {
           <div className="ref-modal-card" style={{ maxWidth: '720px', width: '92%' }}>
             <div className="ref-modal-header">
               <div className="ref-modal-title">
-                <Trophy size={20} style={{ color: '#2563eb' }} />
+                <Trophy size={20} style={{ color: '#0B2348' }} />
                 <span>{editingEventId ? 'Edit Multi-Talent Event' : 'Host New College Multi-Talent Event'}</span>
               </div>
               <button type="button" className="ref-modal-close" onClick={() => setShowCreateModal(false)}>

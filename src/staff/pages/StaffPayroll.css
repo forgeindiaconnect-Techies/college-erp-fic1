@@ -7,7 +7,7 @@
   max-width: 1440px;
   margin: 0 auto;
   font-family: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  color: #0f172a;
+  color: var(--text-main);
   box-sizing: border-box;
 }
 
@@ -24,7 +24,7 @@
   gap: 0.75rem;
   margin-bottom: 1.25rem;
   padding-bottom: 0.75rem;
-  border-bottom: 1px solid #e2e8f0;
+  border-bottom: 1px solid var(--border-color);
 }
 
 .erp-header-breadcrumb {
@@ -32,20 +32,20 @@
   align-items: center;
   gap: 4px;
   font-size: 0.75rem;
-  color: #64748b;
+  color: var(--text-muted);
   font-weight: 600;
   margin-bottom: 0.2rem;
 }
 
 .erp-header-breadcrumb .current {
-  color: #0f172a;
+  color: var(--text-main);
 }
 
 .erp-header-title h1 {
   font-size: 1.4rem;
   font-weight: 800;
   margin: 0;
-  color: #0f172a;
+  color: var(--text-main);
   letter-spacing: -0.01em;
 }
 
@@ -61,9 +61,9 @@
   gap: 0.4rem;
   padding: 0.5rem 0.95rem;
   border-radius: 6px;
-  border: 1px solid #cbd5e1;
-  background: #ffffff;
-  color: #334155;
+  border: 1px solid var(--border-color);
+  background: var(--bg-card);
+  color: var(--text-muted);
   font-size: 0.82rem;
   font-weight: 600;
   cursor: pointer;
@@ -71,7 +71,7 @@
 }
 
 .erp-btn-secondary:hover {
-  background: #f8fafc;
+  background: var(--bg-primary);
   border-color: #94a3b8;
 }
 
@@ -81,18 +81,18 @@
   gap: 0.4rem;
   padding: 0.5rem 1rem;
   border-radius: 6px;
-  border: 1px solid #1d4ed8;
-  background: #2563eb;
+  border: 1px solid #102F5E;
+  background: #0B2348;
   color: #ffffff !important;
   font-size: 0.82rem;
   font-weight: 700;
   cursor: pointer;
   transition: all 0.15s ease;
-  box-shadow: 0 1px 2px rgba(37, 99, 235, 0.2);
+  box-shadow: 0 1px 2px rgba(11, 35, 72, 0.2);
 }
 
 .erp-btn-primary:hover {
-  background: #1d4ed8;
+  background: #102F5E;
 }
 
 /* ── 2. KPI Stat Row ── */
@@ -104,8 +104,8 @@
 }
 
 .erp-kpi-card {
-  background: #ffffff;
-  border: 1px solid #e2e8f0;
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
   border-radius: 8px;
   padding: 0.85rem 1rem;
   display: flex;
@@ -117,7 +117,7 @@
 .erp-kpi-label {
   font-size: 0.72rem;
   font-weight: 700;
-  color: #64748b;
+  color: var(--text-muted);
   text-transform: uppercase;
   letter-spacing: 0.04em;
   margin-bottom: 0.15rem;
@@ -126,7 +126,7 @@
 .erp-kpi-value {
   font-size: 1.3rem;
   font-weight: 800;
-  color: #0f172a;
+  color: var(--text-main);
   margin-top: 0.15rem;
   line-height: 1.2;
   font-variant-numeric: tabular-nums;
@@ -142,8 +142,8 @@
 }
 
 .erp-kpi-sub.green { color: #16a34a; }
-.erp-kpi-sub.blue { color: #2563eb; }
-.erp-kpi-sub.muted { color: #64748b; }
+.erp-kpi-sub.blue { color: var(--text-main); }
+.erp-kpi-sub.muted { color: var(--text-muted); }
 
 /* ── 3. Dual-Pane Layout ── */
 .erp-payroll-layout {
@@ -161,16 +161,16 @@
 
 /* ── 4. Left Sidebar (Payroll Cycles) ── */
 .erp-history-panel {
-  background: #ffffff;
-  border: 1px solid #e2e8f0;
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
   border-radius: 8px;
   overflow: hidden;
 }
 
 .erp-history-header {
   padding: 0.75rem 1rem;
-  background: #f8fafc;
-  border-bottom: 1px solid #e2e8f0;
+  background: var(--bg-primary);
+  border-bottom: 1px solid var(--border-color);
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -181,13 +181,13 @@
   font-weight: 800;
   text-transform: uppercase;
   letter-spacing: 0.05em;
-  color: #475569;
+  color: var(--text-muted);
   margin: 0;
 }
 
 .erp-badge-count {
   background: #e2e8f0;
-  color: #334155;
+  color: var(--text-muted);
   font-size: 0.7rem;
   font-weight: 700;
   padding: 0.12rem 0.45rem;
@@ -204,7 +204,7 @@
   border-bottom: 1px solid #f1f5f9;
   cursor: pointer;
   transition: all 0.15s ease;
-  background: #ffffff;
+  background: var(--bg-card);
 }
 
 .erp-history-item:last-child {
@@ -212,7 +212,7 @@
 }
 
 .erp-history-item:hover {
-  background: #f8fafc;
+  background: var(--bg-primary);
 }
 
 .erp-history-item.active {
@@ -230,7 +230,7 @@
 .erp-history-month {
   font-size: 0.85rem;
   font-weight: 700;
-  color: #0f172a;
+  color: var(--text-main);
   display: flex;
   align-items: center;
   gap: 0.35rem;
@@ -264,20 +264,20 @@
 
 .erp-history-meta {
   font-size: 0.72rem;
-  color: #64748b;
+  color: var(--text-muted);
 }
 
 .erp-history-amt {
   font-size: 0.92rem;
   font-weight: 800;
-  color: #0f172a;
+  color: var(--text-main);
   font-variant-numeric: tabular-nums;
 }
 
 /* ── 5. Right Panel: Payslip Document ── */
 .erp-payslip-statement {
-  background: #ffffff;
-  border: 1px solid #e2e8f0;
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
   border-radius: 8px;
   padding: 1.5rem 1.75rem;
   width: 100%;
@@ -326,7 +326,7 @@
 .erp-institution-text h2 {
   font-size: 1rem;
   font-weight: 800;
-  color: #0f172a;
+  color: var(--text-main);
   margin: 0 0 0.15rem 0;
   text-transform: uppercase;
   line-height: 1.2;
@@ -334,7 +334,7 @@
 
 .erp-institution-text p {
   font-size: 0.72rem;
-  color: #64748b;
+  color: var(--text-muted);
   margin: 0;
   line-height: 1.3;
 }
@@ -353,7 +353,7 @@
 .erp-voucher-badge {
   font-size: 0.65rem;
   font-weight: 800;
-  color: #1d4ed8;
+  color: #102F5E;
   background: #eff6ff;
   border: 1px solid #bfdbfe;
   padding: 0.15rem 0.45rem;
@@ -365,7 +365,7 @@
 .erp-voucher-title {
   font-size: 0.8rem;
   font-weight: 800;
-  color: #0f172a;
+  color: var(--text-main);
   text-transform: uppercase;
   margin: 0 0 0.1rem 0;
 }
@@ -373,7 +373,7 @@
 .erp-voucher-period {
   font-size: 0.74rem;
   font-weight: 600;
-  color: #475569;
+  color: var(--text-muted);
   margin: 0;
 }
 
@@ -389,14 +389,14 @@ table.erp-param-matrix {
   table-layout: fixed;
   border-collapse: collapse;
   font-size: 0.78rem;
-  border: 1px solid #cbd5e1;
-  background: #ffffff;
+  border: 1px solid var(--border-color);
+  background: var(--bg-card);
 }
 
 table.erp-param-matrix th,
 table.erp-param-matrix td {
   padding: 0.5rem 0.75rem;
-  border: 1px solid #e2e8f0;
+  border: 1px solid var(--border-color);
   vertical-align: middle;
   line-height: 1.3;
   white-space: normal !important;
@@ -404,8 +404,8 @@ table.erp-param-matrix td {
 }
 
 table.erp-param-matrix th {
-  background: #f8fafc;
-  color: #475569;
+  background: var(--bg-primary);
+  color: var(--text-muted);
   font-weight: 700;
   width: 20%;
   text-align: left;
@@ -415,7 +415,7 @@ table.erp-param-matrix th {
 }
 
 table.erp-param-matrix td {
-  color: #0f172a;
+  color: var(--text-main);
   font-weight: 700;
   width: 30%;
   text-align: left;
@@ -425,7 +425,7 @@ table.erp-param-matrix td {
 .erp-financial-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  border: 1px solid #cbd5e1;
+  border: 1px solid var(--border-color);
   border-radius: 4px;
   overflow: hidden;
   margin-bottom: 1.15rem;
@@ -443,13 +443,13 @@ table.erp-param-matrix td {
 }
 
 .erp-ledger-col.border-right {
-  border-right: 1px solid #cbd5e1;
+  border-right: 1px solid var(--border-color);
 }
 
 @media (max-width: 768px) {
   .erp-ledger-col.border-right {
     border-right: none;
-    border-bottom: 1px solid #cbd5e1;
+    border-bottom: 1px solid var(--border-color);
   }
 }
 
@@ -478,7 +478,7 @@ table.erp-ledger-table td {
 }
 
 table.erp-ledger-table tr:nth-child(even) {
-  background: #f8fafc;
+  background: var(--bg-primary);
 }
 
 table.erp-ledger-table tr:last-child td {
@@ -486,7 +486,7 @@ table.erp-ledger-table tr:last-child td {
 }
 
 .erp-ledger-item {
-  color: #334155;
+  color: var(--text-muted);
   font-weight: 500;
   text-align: left;
 }
@@ -494,17 +494,17 @@ table.erp-ledger-table tr:last-child td {
 .erp-ledger-amt {
   text-align: right;
   font-weight: 700;
-  color: #0f172a;
+  color: var(--text-main);
   font-variant-numeric: tabular-nums;
 }
 
 .erp-ledger-subtotal {
-  background: #f1f5f9;
-  border-top: 1px solid #cbd5e1;
+  background: var(--bg-primary);
+  border-top: 1px solid var(--border-color);
   padding: 0.55rem 0.85rem;
   font-size: 0.78rem;
   font-weight: 800;
-  color: #0f172a;
+  color: var(--text-main);
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -520,8 +520,8 @@ table.erp-ledger-table tr:last-child td {
 
 /* ── 8. Net Salary Bar ── */
 .erp-net-statement-bar {
-  background: #f8fafc;
-  border: 1px solid #cbd5e1;
+  background: var(--bg-primary);
+  border: 1px solid var(--border-color);
   border-left: 4px solid #16a34a;
   border-radius: 6px;
   padding: 0.85rem 1.15rem;
@@ -551,7 +551,7 @@ table.erp-ledger-table tr:last-child td {
   font-size: 0.68rem;
   font-weight: 800;
   text-transform: uppercase;
-  color: #64748b;
+  color: var(--text-muted);
   margin-bottom: 0.2rem;
   letter-spacing: 0.04em;
 }
@@ -559,7 +559,7 @@ table.erp-ledger-table tr:last-child td {
 .erp-net-words-box .words {
   font-size: 0.84rem;
   font-weight: 700;
-  color: #1e293b;
+  color: var(--text-main);
   font-style: italic;
   margin: 0;
   line-height: 1.4;
@@ -581,8 +581,8 @@ table.erp-ledger-table tr:last-child td {
 
 .erp-net-figure-box {
   text-align: right;
-  background: #ffffff;
-  border: 1px solid #cbd5e1;
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
   border-radius: 6px;
   padding: 0.5rem 1.15rem;
   flex-shrink: 0;
@@ -593,7 +593,7 @@ table.erp-ledger-table tr:last-child td {
   font-size: 0.68rem;
   font-weight: 800;
   text-transform: uppercase;
-  color: #475569;
+  color: var(--text-muted);
   margin-bottom: 0.1rem;
 }
 
@@ -613,7 +613,7 @@ table.erp-ledger-table tr:last-child td {
   gap: 1rem;
   margin-top: 1.15rem;
   padding-top: 1rem;
-  border-top: 1px dashed #cbd5e1;
+  border-top: 1px dashed var(--border-color);
   text-align: center;
 }
 
@@ -653,13 +653,13 @@ table.erp-ledger-table tr:last-child td {
 .erp-sign-role {
   font-size: 0.72rem;
   font-weight: 700;
-  color: #334155;
+  color: var(--text-muted);
   margin: 0;
 }
 
 .erp-sign-dept {
   font-size: 0.65rem;
-  color: #64748b;
+  color: var(--text-muted);
   margin: 0;
 }
 
@@ -672,7 +672,7 @@ table.erp-ledger-table tr:last-child td {
 
 /* ── 10. Print Styles ── */
 @media print {
-  body { background: #ffffff !important; }
+  body { background: var(--bg-card) !important; }
   .erp-payroll-header, .erp-kpi-strip, .erp-history-panel, .sidebar, .top-nav, .no-print, button, .sidebar-container { display: none !important; }
   .erp-payroll-page { padding: 0 !important; max-width: 100% !important; }
   .erp-payroll-layout { display: block !important; }
@@ -714,10 +714,10 @@ table.erp-ledger-table tr:last-child td {
 
   .erp-history-item {
     flex: 0 0 160px !important;
-    border: 1px solid #e2e8f0 !important;
+    border: 1px solid var(--border-color) !important;
     border-radius: 8px !important;
     padding: 0.55rem 0.75rem !important;
-    background: #ffffff !important;
+    background: var(--bg-card) !important;
   }
 
   .erp-history-item.active {
@@ -754,7 +754,7 @@ table.erp-ledger-table tr:last-child td {
     margin-bottom: 0.85rem !important;
     display: block !important;
     border-radius: 6px !important;
-    border: 1px solid #cbd5e1 !important;
+    border: 1px solid var(--border-color) !important;
   }
 
   table.erp-param-matrix {
@@ -779,7 +779,7 @@ table.erp-ledger-table tr:last-child td {
 
   .erp-ledger-col.border-right {
     border-right: none !important;
-    border-bottom: 1px solid #cbd5e1 !important;
+    border-bottom: 1px solid var(--border-color) !important;
   }
 
   table.erp-ledger-table {

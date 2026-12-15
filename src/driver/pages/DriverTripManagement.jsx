@@ -288,8 +288,8 @@ const DriverTripManagement = () => {
 
   if (loading) {
     return (
-      <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', minHeight: '60vh', color: '#2563eb', fontFamily: 'Inter, sans-serif' }}>
-        <div style={{ width: '32px', height: '32px', border: '3px solid #e0e7ff', borderTopColor: '#2563eb', borderRadius: '50%', animation: 'spin 0.8s linear infinite', marginBottom: '0.75rem' }}></div>
+      <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', minHeight: '60vh', color: '#0B2348', fontFamily: 'Inter, sans-serif' }}>
+        <div style={{ width: '32px', height: '32px', border: '3px solid #e0e7ff', borderTopColor: '#0B2348', borderRadius: '50%', animation: 'spin 0.8s linear infinite', marginBottom: '0.75rem' }}></div>
         <p style={{ fontWeight: 600, fontSize: '0.88rem', color: '#475569' }}>Connecting live trip dispatch console...</p>
       </div>
     );
@@ -335,7 +335,7 @@ const DriverTripManagement = () => {
       {/* ── 4 ERP Key Metric Cards ── */}
       <div className="driver-stats-grid driver-kpi-grid">
         
-        <div style={{ background: '#ffffff', border: '1px solid #e2e8f0', borderLeft: '4px solid #6366F1', padding: '16px 18px', borderRadius: '14px', boxShadow: '0 2px 8px rgba(0,0,0,0.02)' }}>
+        <div style={{ background: '#ffffff', border: '1px solid #e2e8f0', borderLeft: '4px solid #163B75', padding: '16px 18px', borderRadius: '14px', boxShadow: '0 2px 8px rgba(0,0,0,0.02)' }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start' }}>
             <div>
               <span style={{ fontSize: '0.72rem', fontWeight: 700, color: '#64748b', textTransform: 'uppercase', letterSpacing: '0.04em' }}>Assigned Vehicle</span>
@@ -343,13 +343,13 @@ const DriverTripManagement = () => {
                 {assignedVehicleName}
               </div>
             </div>
-            <div style={{ width: 44, height: 44, borderRadius: 12, background: 'rgba(99, 102, 241, 0.1)', color: '#6366F1', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+            <div style={{ width: 44, height: 44, borderRadius: 12, background: 'rgba(11, 35, 72, 0.1)', color: '#163B75', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
               <Bus size={22} />
             </div>
           </div>
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginTop: '10px', paddingTop: '10px', borderTop: '1px solid #f1f5f9', fontSize: '0.75rem' }}>
             <span style={{ color: '#16a34a', fontWeight: 700 }}>● Ready (Capacity: {route?.capacity || 50})</span>
-            <span style={{ color: '#6366F1', fontWeight: 700 }}>Vehicle Specs →</span>
+            <span style={{ color: '#163B75', fontWeight: 700 }}>Vehicle Specs →</span>
           </div>
         </div>
 
@@ -389,21 +389,21 @@ const DriverTripManagement = () => {
           </div>
         </div>
 
-        <div style={{ background: '#ffffff', border: '1px solid #e2e8f0', borderLeft: `4px solid ${currentTrip?.status === 'Started' ? '#2563eb' : currentTrip?.status === 'Arrived' ? '#16a34a' : completedToday ? '#166534' : '#b45309'}`, padding: '16px 18px', borderRadius: '14px', boxShadow: '0 2px 8px rgba(0,0,0,0.02)' }}>
+        <div style={{ background: '#ffffff', border: '1px solid #e2e8f0', borderLeft: `4px solid ${currentTrip?.status === 'Started' ? '#0B2348' : currentTrip?.status === 'Arrived' ? '#16a34a' : completedToday ? '#166534' : '#b45309'}`, padding: '16px 18px', borderRadius: '14px', boxShadow: '0 2px 8px rgba(0,0,0,0.02)' }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start' }}>
             <div>
               <span style={{ fontSize: '0.72rem', fontWeight: 700, color: '#64748b', textTransform: 'uppercase', letterSpacing: '0.04em' }}>Shift Duty Status</span>
-              <div style={{ fontSize: '1.35rem', fontWeight: 800, color: currentTrip?.status === 'Started' ? '#2563eb' : currentTrip?.status === 'Arrived' ? '#16a34a' : completedToday ? '#166534' : '#b45309', margin: '4px 0 2px' }}>
+              <div style={{ fontSize: '1.35rem', fontWeight: 800, color: currentTrip?.status === 'Started' ? '#0B2348' : currentTrip?.status === 'Arrived' ? '#16a34a' : completedToday ? '#166534' : '#b45309', margin: '4px 0 2px' }}>
                 {completedToday ? 'Completed' : currentTrip?.status === 'Started' ? 'In Transit' : currentTrip?.status === 'Arrived' ? 'At Destination' : 'Ready / Standby'}
               </div>
             </div>
-            <div style={{ width: 44, height: 44, borderRadius: 12, background: 'rgba(37, 99, 235, 0.1)', color: '#2563eb', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+            <div style={{ width: 44, height: 44, borderRadius: 12, background: 'rgba(11, 35, 72, 0.1)', color: '#0B2348', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
               <Activity size={22} />
             </div>
           </div>
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginTop: '10px', paddingTop: '10px', borderTop: '1px solid #f1f5f9', fontSize: '0.75rem' }}>
             <span style={{ color: '#64748b', fontWeight: 600 }}>Active Dispatch Routine</span>
-            <span style={{ color: '#2563eb', fontWeight: 700 }}>Shift Controls →</span>
+            <span style={{ color: '#0B2348', fontWeight: 700 }}>Shift Controls →</span>
           </div>
         </div>
 
@@ -416,9 +416,9 @@ const DriverTripManagement = () => {
         <div style={{ background: '#ffffff', border: '1px solid #e2e8f0', borderRadius: '8px', overflow: 'hidden' }}>
           <div style={{ padding: '0.75rem 1rem', background: '#f8fafc', borderBottom: '1px solid #e2e8f0', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
             <h3 style={{ margin: 0, fontSize: '0.88rem', fontWeight: 800, color: '#0f172a', textTransform: 'uppercase', letterSpacing: '0.03em', display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
-              <Navigation size={15} style={{ color: '#2563eb' }} /> Shift Dispatch Controller
+              <Navigation size={15} style={{ color: '#0B2348' }} /> Shift Dispatch Controller
             </h3>
-            <span style={{ fontSize: '0.72rem', fontWeight: 700, padding: '0.15rem 0.5rem', borderRadius: '4px', background: currentTrip ? '#dbeafe' : '#f1f5f9', color: currentTrip ? '#1d4ed8' : '#475569' }}>
+            <span style={{ fontSize: '0.72rem', fontWeight: 700, padding: '0.15rem 0.5rem', borderRadius: '4px', background: currentTrip ? '#dbeafe' : '#f1f5f9', color: currentTrip ? '#102F5E' : '#475569' }}>
               {currentTrip ? currentTrip.status : 'STANDBY'}
             </span>
           </div>
@@ -459,9 +459,9 @@ const DriverTripManagement = () => {
                 <div style={{ background: '#eff6ff', border: '1px solid #bfdbfe', borderRadius: '6px', padding: '0.65rem 0.85rem', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
                   <div>
                     <span style={{ fontSize: '0.72rem', color: '#64748b', textTransform: 'uppercase', fontWeight: 700 }}>Departed At</span>
-                    <div style={{ fontSize: '0.95rem', fontWeight: 800, color: '#1d4ed8', fontFamily: 'monospace' }}>{currentTrip.startTime}</div>
+                    <div style={{ fontSize: '0.95rem', fontWeight: 800, color: '#102F5E', fontFamily: 'monospace' }}>{currentTrip.startTime}</div>
                   </div>
-                  <span style={{ fontSize: '0.75rem', fontWeight: 700, padding: '0.2rem 0.6rem', background: '#2563eb', color: '#ffffff', borderRadius: '4px' }}>
+                  <span style={{ fontSize: '0.75rem', fontWeight: 700, padding: '0.2rem 0.6rem', background: '#0B2348', color: '#ffffff', borderRadius: '4px' }}>
                     ● EN ROUTE
                   </span>
                 </div>
@@ -485,7 +485,7 @@ const DriverTripManagement = () => {
             ) : (
               <button
                 onClick={handleStartTrip}
-                style={{ width: '100%', padding: '0.75rem', background: '#2563eb', color: '#ffffff', border: 'none', borderRadius: '6px', fontWeight: 800, fontSize: '0.9rem', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '6px' }}
+                style={{ width: '100%', padding: '0.75rem', background: '#0B2348', color: '#ffffff', border: 'none', borderRadius: '6px', fontWeight: 800, fontSize: '0.9rem', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '6px' }}
               >
                 <Play size={16} /> Start Transit Shift & Enable GPS Dispatch
               </button>
@@ -498,7 +498,7 @@ const DriverTripManagement = () => {
         <div style={{ background: '#ffffff', border: '1px solid #e2e8f0', borderRadius: '8px', overflow: 'hidden' }}>
           <div style={{ padding: '0.75rem 1rem', background: '#f8fafc', borderBottom: '1px solid #e2e8f0', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
             <h3 style={{ margin: 0, fontSize: '0.88rem', fontWeight: 800, color: '#0f172a', textTransform: 'uppercase', letterSpacing: '0.03em', display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
-              <Compass size={15} style={{ color: '#2563eb' }} /> Scheduled Waypoint Stops
+              <Compass size={15} style={{ color: '#0B2348' }} /> Scheduled Waypoint Stops
             </h3>
             <span style={{ fontSize: '0.72rem', color: '#64748b' }}>{pointsList.length} Waypoints</span>
           </div>
@@ -527,7 +527,7 @@ const DriverTripManagement = () => {
                       width: '24px',
                       height: '24px',
                       borderRadius: '50%',
-                      background: isPassed ? '#dcfce7' : isCurrent ? '#2563eb' : '#e2e8f0',
+                      background: isPassed ? '#dcfce7' : isCurrent ? '#0B2348' : '#e2e8f0',
                       color: isPassed ? '#166534' : isCurrent ? '#ffffff' : '#64748b',
                       fontSize: '0.72rem',
                       fontWeight: 800,
@@ -549,7 +549,7 @@ const DriverTripManagement = () => {
                     {isCurrent && (
                       <button
                         onClick={() => setActiveStopIndex(prev => Math.min(pointsList.length - 1, prev + 1))}
-                        style={{ padding: '0.2rem 0.55rem', background: '#2563eb', color: '#ffffff', border: 'none', borderRadius: '4px', fontSize: '0.72rem', fontWeight: 700, cursor: 'pointer' }}
+                        style={{ padding: '0.2rem 0.55rem', background: '#0B2348', color: '#ffffff', border: 'none', borderRadius: '4px', fontSize: '0.72rem', fontWeight: 700, cursor: 'pointer' }}
                       >
                         Mark Reached ➔
                       </button>
@@ -573,7 +573,7 @@ const DriverTripManagement = () => {
         <div style={{ padding: '0.75rem 1rem', background: '#f8fafc', borderBottom: '1px solid #e2e8f0', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '0.5rem' }}>
           <div>
             <h3 style={{ margin: 0, fontSize: '0.88rem', fontWeight: 800, color: '#0f172a', textTransform: 'uppercase', letterSpacing: '0.03em', display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
-              <Users size={15} style={{ color: '#2563eb' }} /> Passenger Transit Manifest
+              <Users size={15} style={{ color: '#0B2348' }} /> Passenger Transit Manifest
             </h3>
           </div>
 
@@ -628,7 +628,7 @@ const DriverTripManagement = () => {
                       </td>
                       <td style={{ padding: '0.65rem 1rem' }}>
                         <div style={{ display: 'flex', alignItems: 'center', gap: '0.35rem', color: '#334155', fontWeight: 600 }}>
-                          <MapPin size={13} style={{ color: '#2563eb' }} />
+                          <MapPin size={13} style={{ color: '#0B2348' }} />
                           {student.pickupPoint || 'Campus Gate'}
                         </div>
                       </td>
@@ -753,11 +753,11 @@ const DriverTripManagement = () => {
                 trips.slice(0, 10).map((trip, idx) => (
                   <tr key={idx} style={{ borderBottom: '1px solid #f1f5f9' }}>
                     <td style={{ padding: '0.65rem 1rem', fontWeight: 600 }}>{trip.date}</td>
-                    <td style={{ padding: '0.65rem 1rem', fontWeight: 700, color: '#2563eb', fontFamily: 'monospace' }}>{trip.vehicleId || assignedVehicleName}</td>
+                    <td style={{ padding: '0.65rem 1rem', fontWeight: 700, color: '#0B2348', fontFamily: 'monospace' }}>{trip.vehicleId || assignedVehicleName}</td>
                     <td style={{ padding: '0.65rem 1rem', fontFamily: 'monospace', color: '#475569' }}>{trip.startTime || '—'}</td>
                     <td style={{ padding: '0.65rem 1rem', fontFamily: 'monospace', color: '#475569' }}>{trip.endTime || '—'}</td>
                     <td style={{ padding: '0.65rem 1rem', textAlign: 'center' }}>
-                      <span style={{ padding: '0.15rem 0.55rem', borderRadius: '4px', fontSize: '0.72rem', fontWeight: 700, background: trip.status === 'Completed' ? '#dcfce7' : '#dbeafe', color: trip.status === 'Completed' ? '#166534' : '#1e40af', border: trip.status === 'Completed' ? '1px solid #bbf7d0' : '1px solid #bfdbfe' }}>
+                      <span style={{ padding: '0.15rem 0.55rem', borderRadius: '4px', fontSize: '0.72rem', fontWeight: 700, background: trip.status === 'Completed' ? '#dcfce7' : '#dbeafe', color: trip.status === 'Completed' ? '#166534' : '#0B2348', border: trip.status === 'Completed' ? '1px solid #bbf7d0' : '1px solid #bfdbfe' }}>
                         {trip.status}
                       </span>
                     </td>

@@ -9,6 +9,7 @@ import {
 import { getLibrarians, createLibrarian, updateLibrarian, deleteLibrarian } from '../../api/index';
 import useRealtimeSync from '../../hooks/useRealtimeSync';
 import { cleanPhoneInput, cleanEmailInput, getMobileValidationError, getEmailValidationError } from '../../utils/validationHelper';
+import { MgmtHeaderCard } from '../../components/common/ErpUI';
 import './LibrarianManagement.css';
 
 const EMPTY_FORM = {
@@ -22,7 +23,7 @@ const EMPTY_FORM = {
 
 const getInitials = (name) => (name || 'L').split(' ').map(n => n[0]).join('').slice(0, 2).toUpperCase();
 const AVATAR_COLORS = [
-  'linear-gradient(135deg, #4f46e5, #3730a3)',
+  'linear-gradient(135deg, #0B2348, #3730a3)',
   'linear-gradient(135deg, #8b5cf6, #6d28d9)',
   'linear-gradient(135deg, #06b6d4, #0891b2)',
   'linear-gradient(135deg, #10b981, #059669)',
@@ -221,34 +222,25 @@ const LibrarianManagement = () => {
 
   return (
     <div className="librarian-management animate-fade-in">
-      
-      {/* ── Page Header ── */}
-      <div className="page-header">
-        <div>
-          <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', flexWrap: 'wrap', marginBottom: '0.25rem' }}>
-            <h1>Librarian Management 📚</h1>
-            <div className="erp-live-sync-pill">
-              <span className="erp-live-pulse-dot"></span>
-              <span>Real-Time ERP Synced</span>
-            </div>
-          </div>
-          <p className="text-muted">Manage library staff accounts, generate login credentials, and control portal permissions.</p>
-        </div>
-        
-        <div className="header-actions">
-          <button 
-            className="btn-ghost" 
-            style={{ display: 'flex', alignItems: 'center', gap: '0.4rem', border: '1px solid var(--border-color, #cbd5e1)', background: 'var(--bg-primary, #ffffff)' }}
+      <MgmtHeaderCard
+        syncLabel="Real-Time Library Directory Sync Active"
+        title="Librarian Management"
+        subtitle="Manage library staff accounts, generate login credentials, and control portal permissions."
+        addLabel="Add Librarian"
+        addId="add-librarian-btn"
+        onAdd={openAdd}
+        extraActions={
+          <button
+            type="button"
+            className="mgmt-btn-secondary"
             onClick={() => navigate('/admin/library')}
           >
-            <ExternalLink size={16} color="#4f46e5" /> Open Library Dashboard
+            <ExternalLink size={15} /> Open Library Dashboard
           </button>
-          
-          <button id="add-librarian-btn" className="btn-primary shadow-glow" onClick={openAdd}>
-            <Plus size={18} /> Add Librarian
-          </button>
-        </div>
-      </div>
+        }
+        department="Central Library Division"
+        permissionLevel="Catalog & Circulation Authority"
+      />
 
       {/* ── KPI Summary Cards ── */}
       <div className="sm-summary-row">
@@ -257,8 +249,8 @@ const LibrarianManagement = () => {
             label: 'Total Library Staff', 
             value: librarians.length, 
             cls: '', 
-            icon: <Library size={20} color="#4f46e5" />, 
-            bg: 'rgba(79, 70, 229, 0.08)' 
+            icon: <Library size={20} color="#0B2348" />, 
+            bg: 'rgba(11, 35, 72, 0.08)' 
           },
           { 
             label: 'Active Credentials', 
@@ -372,7 +364,7 @@ const LibrarianManagement = () => {
                     <td>
                       <div style={{ display: 'flex', flexDirection: 'column', gap: '0.25rem', fontSize: '0.82rem' }}>
                         <span style={{ display: 'flex', alignItems: 'center', gap: '0.35rem', color: 'var(--text-muted)' }}>
-                          <Mail size={13} color="#4f46e5" /> {item.email}
+                          <Mail size={13} color="#0B2348" /> {item.email}
                         </span>
                         {item.phone && (
                           <span style={{ display: 'flex', alignItems: 'center', gap: '0.35rem', color: 'var(--text-main)', fontWeight: 600 }}>
@@ -422,7 +414,7 @@ const LibrarianManagement = () => {
             </div>
             {(statusFilter !== 'All' || search) && (
               <button 
-                style={{ background: 'none', border: 'none', color: 'var(--primary, #4f46e5)', fontWeight: 600, cursor: 'pointer' }}
+                style={{ background: 'none', border: 'none', color: 'var(--primary, #0B2348)', fontWeight: 600, cursor: 'pointer' }}
                 onClick={() => { setSearch(''); setStatusFilter('All'); }}
               >
                 Clear all filters ×

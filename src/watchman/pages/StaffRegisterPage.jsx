@@ -293,7 +293,7 @@ const StaffRegisterPage = () => {
       <div className="wm-header">
         <div>
           <h1 className="wm-title">
-            <Briefcase size={24} style={{ color: '#2563eb' }} />
+            <Briefcase size={24} style={{ color: '#0B2348' }} />
             Staff & Faculty Movement Register
           </h1>
           <p className="wm-subtitle">
@@ -337,7 +337,7 @@ const StaffRegisterPage = () => {
         marginBottom: 20
       }}>
         <div className="wm-card" style={{ padding: '16px 20px', display: 'flex', alignItems: 'center', gap: 14 }}>
-          <div style={{ width: 44, height: 44, borderRadius: 10, background: '#eff6ff', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#2563eb' }}>
+          <div style={{ width: 44, height: 44, borderRadius: 10, background: '#eff6ff', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#0B2348' }}>
             <Briefcase size={22} />
           </div>
           <div>
@@ -508,7 +508,7 @@ const StaffRegisterPage = () => {
                           {item.reason || 'Official College Duty'}
                         </div>
                         {item.vehicleNumber && (
-                          <div style={{ fontSize: '0.75rem', color: '#2563eb', fontWeight: 600, display: 'flex', alignItems: 'center', gap: 4 }}>
+                          <div style={{ fontSize: '0.75rem', color: '#0B2348', fontWeight: 600, display: 'flex', alignItems: 'center', gap: 4 }}>
                             <Car size={12} /> {item.vehicleNumber}
                           </div>
                         )}
@@ -581,7 +581,7 @@ const StaffRegisterPage = () => {
           <div className="wm-modal-content" style={{ maxWidth: 540 }}>
             <div className="wm-modal-header">
               <h2 className="wm-modal-title" style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-                <Briefcase size={20} color="#2563eb" />
+                <Briefcase size={20} color="#0B2348" />
                 Log Staff Campus Movement
               </h2>
               <button className="wm-close-btn" onClick={() => setShowModal(false)}>×</button>
@@ -610,7 +610,7 @@ const StaffRegisterPage = () => {
               <div className="wm-form-group" style={{ position: 'relative' }} ref={dropdownRef}>
                 <label className="wm-label" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
                   <span>Identify Staff by Employee ID / Name *</span>
-                  {lookingUp && <span style={{ fontSize: '0.75rem', color: '#2563eb' }}>Verifying...</span>}
+                  {lookingUp && <span style={{ fontSize: '0.75rem', color: '#0B2348' }}>Verifying...</span>}
                 </label>
                 <div style={{ position: 'relative' }}>
                   <input

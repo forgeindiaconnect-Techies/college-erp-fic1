@@ -241,8 +241,8 @@ const DriverTasks = () => {
 
   if (loading) {
     return (
-      <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', minHeight: '60vh', color: '#2563eb', fontFamily: 'Inter, sans-serif' }}>
-        <div style={{ width: '32px', height: '32px', border: '3px solid #e0e7ff', borderTopColor: '#2563eb', borderRadius: '50%', animation: 'spin 0.8s linear infinite', marginBottom: '0.75rem' }}></div>
+      <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', minHeight: '60vh', color: '#0B2348', fontFamily: 'Inter, sans-serif' }}>
+        <div style={{ width: '32px', height: '32px', border: '3px solid #e0e7ff', borderTopColor: '#0B2348', borderRadius: '50%', animation: 'spin 0.8s linear infinite', marginBottom: '0.75rem' }}></div>
         <p style={{ fontWeight: 600, fontSize: '0.88rem', color: '#475569' }}>Loading assigned operational tasks...</p>
       </div>
     );
@@ -290,15 +290,15 @@ const DriverTasks = () => {
 
       {/* ── 3 Mini KPI Summary Cards ── */}
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '1rem', marginBottom: '1.25rem' }}>
-        <div style={{ background: '#ffffff', border: '1px solid #e2e8f0', borderLeft: '4px solid #2563eb', padding: '14px 18px', borderRadius: '12px', boxShadow: '0 2px 6px rgba(0,0,0,0.02)' }}>
+        <div style={{ background: '#ffffff', border: '1px solid #e2e8f0', borderLeft: '4px solid #0B2348', padding: '14px 18px', borderRadius: '12px', boxShadow: '0 2px 6px rgba(0,0,0,0.02)' }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
             <span style={{ fontSize: '0.72rem', fontWeight: 700, color: '#64748b', textTransform: 'uppercase' }}>Vehicle Maintenance</span>
-            <Wrench size={18} style={{ color: '#2563eb' }} />
+            <Wrench size={18} style={{ color: '#0B2348' }} />
           </div>
           <div style={{ fontSize: '1.4rem', fontWeight: 800, color: '#0f172a', margin: '4px 0 2px' }}>
             {pendingMaintenanceCount} <span style={{ fontSize: '0.8rem', fontWeight: 600, color: '#64748b' }}>Pending</span>
           </div>
-          <div style={{ fontSize: '0.72rem', color: pendingMaintenanceCount === 0 ? '#16a34a' : '#2563eb', fontWeight: 600 }}>
+          <div style={{ fontSize: '0.72rem', color: pendingMaintenanceCount === 0 ? '#16a34a' : '#0B2348', fontWeight: 600 }}>
             {pendingMaintenanceCount === 0 ? '● All Services Up-to-Date' : 'Action Required for Vehicle Inspection'}
           </div>
         </div>
@@ -337,9 +337,9 @@ const DriverTasks = () => {
         <div style={{ background: '#ffffff', border: '1px solid #e2e8f0', borderRadius: '8px', overflow: 'hidden' }}>
           <div style={{ padding: '0.75rem 1rem', background: '#f8fafc', borderBottom: '1px solid #e2e8f0', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
             <h3 style={{ margin: 0, fontSize: '0.88rem', fontWeight: 800, color: '#0f172a', textTransform: 'uppercase', letterSpacing: '0.03em', display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
-              <Wrench size={15} style={{ color: '#2563eb' }} /> Scheduled Vehicle Services
+              <Wrench size={15} style={{ color: '#0B2348' }} /> Scheduled Vehicle Services
             </h3>
-            <span style={{ fontSize: '0.72rem', fontWeight: 700, padding: '0.15rem 0.5rem', borderRadius: '4px', background: pendingMaintenanceCount > 0 ? '#eff6ff' : '#f1f5f9', color: pendingMaintenanceCount > 0 ? '#1d4ed8' : '#64748b' }}>
+            <span style={{ fontSize: '0.72rem', fontWeight: 700, padding: '0.15rem 0.5rem', borderRadius: '4px', background: pendingMaintenanceCount > 0 ? '#eff6ff' : '#f1f5f9', color: pendingMaintenanceCount > 0 ? '#102F5E' : '#64748b' }}>
               {pendingMaintenanceCount} Pending
             </span>
           </div>
@@ -459,7 +459,7 @@ const DriverTasks = () => {
                           alignItems: 'center',
                           gap: '5px',
                           background: isIncharge ? '#eff6ff' : '#f5f3ff',
-                          color: isIncharge ? '#1d4ed8' : '#6d28d9',
+                          color: isIncharge ? '#102F5E' : '#6d28d9',
                           border: `1px solid ${isIncharge ? '#bfdbfe' : '#ddd6fe'}`
                         }}>
                           {label}
@@ -499,11 +499,11 @@ const DriverTasks = () => {
                             const isDone = stepIdx > idx + 1 || stepIdx === 3;
                             return (
                               <React.Fragment key={label}>
-                                <div style={{ display: 'flex', alignItems: 'center', gap: '4px', fontSize: '0.7rem', fontWeight: active ? 800 : 600, color: isDone ? '#15803d' : active ? '#1d4ed8' : '#94a3b8' }}>
+                                <div style={{ display: 'flex', alignItems: 'center', gap: '4px', fontSize: '0.7rem', fontWeight: active ? 800 : 600, color: isDone ? '#15803d' : active ? '#102F5E' : '#94a3b8' }}>
                                   <span style={{
                                     width: '16px', height: '16px', borderRadius: '50%', display: 'inline-flex', alignItems: 'center', justifyContent: 'center', fontSize: '0.65rem',
                                     background: isDone ? '#dcfce7' : active ? '#dbeafe' : '#e2e8f0',
-                                    color: isDone ? '#15803d' : active ? '#1d4ed8' : '#64748b'
+                                    color: isDone ? '#15803d' : active ? '#102F5E' : '#64748b'
                                   }}>
                                     {isDone ? '✓' : idx + 1}
                                   </span>
@@ -537,7 +537,7 @@ const DriverTasks = () => {
                           type="button"
                           disabled={updatingTaskId === (task._id || task.complaintId)}
                           onClick={() => handleTaskStageUpdate(task, 'In Progress')}
-                          style={{ flex: 1, padding: '0.4rem 0.65rem', background: '#2563eb', color: '#ffffff', border: 'none', borderRadius: '4px', fontWeight: 700, fontSize: '0.75rem', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '4px' }}
+                          style={{ flex: 1, padding: '0.4rem 0.65rem', background: '#0B2348', color: '#ffffff', border: 'none', borderRadius: '4px', fontWeight: 700, fontSize: '0.75rem', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '4px' }}
                         >
                           <Play size={12} /> {updatingTaskId === (task._id || task.complaintId) ? 'Updating...' : 'Step 1: Start Work (In Progress)'}
                         </button>

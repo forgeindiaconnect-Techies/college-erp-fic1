@@ -44,14 +44,14 @@
   width: 52px;
   height: 52px;
   border-radius: 14px;
-  background: linear-gradient(135deg, #3b82f6, #2563eb);
+  background: linear-gradient(135deg, #163B75, #0B2348);
   display: flex;
   align-items: center;
   justify-content: center;
   font-size: 1.35rem;
   font-weight: 800;
   color: #ffffff;
-  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25);
+  box-shadow: 0 4px 12px rgba(11, 35, 72, 0.25);
   flex-shrink: 0;
 }
 
@@ -180,7 +180,7 @@
   flex-shrink: 0;
 }
 
-.driver-kpi-icon-wrap.indigo { background: rgba(99, 102, 241, 0.1); color: #4f46e5; }
+.driver-kpi-icon-wrap.indigo { background: rgba(11, 35, 72, 0.1); color: #0B2348; }
 .driver-kpi-icon-wrap.blue   { background: rgba(14, 165, 233, 0.1); color: #0284c7; }
 .driver-kpi-icon-wrap.emerald{ background: rgba(16, 185, 129, 0.1); color: #059669; }
 .driver-kpi-icon-wrap.amber  { background: rgba(245, 158, 11, 0.1); color: #d97706; }
@@ -296,7 +296,7 @@
 
 .duty-status-badge.intransit {
   background: #dbeafe;
-  color: #1e40af;
+  color: #0B2348;
   border: 1px solid #bfdbfe;
 }
 
@@ -384,11 +384,11 @@
 }
 
 .btn-trip-action.start {
-  background: linear-gradient(135deg, #2563eb, #1d4ed8);
+  background: linear-gradient(135deg, #0B2348, #102F5E);
   color: #ffffff;
-  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25);
+  box-shadow: 0 4px 12px rgba(11, 35, 72, 0.25);
 }
-.btn-trip-action.start:hover { background: #1d4ed8; transform: translateY(-1px); }
+.btn-trip-action.start:hover { background: #102F5E; transform: translateY(-1px); }
 
 .btn-trip-action.arrived {
   background: linear-gradient(135deg, #16a34a, #15803d);
@@ -437,9 +437,9 @@
 }
 
 .stop-timeline-card.active-stop {
-  border-color: #3b82f6;
-  background: rgba(59, 130, 246, 0.04);
-  box-shadow: 0 4px 12px rgba(59, 130, 246, 0.08);
+  border-color: #163B75;
+  background: rgba(16, 47, 94, 0.04);
+  box-shadow: 0 4px 12px rgba(16, 47, 94, 0.08);
 }
 
 .stop-left-info {
@@ -463,7 +463,7 @@
 }
 
 .stop-timeline-card.active-stop .stop-sequence-num {
-  background: #3b82f6;
+  background: #163B75;
   color: #ffffff;
 }
 
@@ -498,7 +498,7 @@
 
 .stop-timeline-card.active-stop .stop-badge {
   background: #dbeafe;
-  color: #1d4ed8;
+  color: #102F5E;
 }
 
 /* ── Vehicle Health Card ── */

@@ -7,6 +7,8 @@
   flex-direction: column;
   gap: 1.5rem;
   width: 100%;
+  max-width: 100%;
+  min-width: 0;
   box-sizing: border-box;
 }
 
@@ -42,7 +44,7 @@
   gap: 0.35rem;
   border-radius: 12px;
   background: var(--bg-card, #ffffff);
-  border: 1px solid var(--border-color, #e2e8f0);
+  border: 1px solid var(--border-color, var(--border-color));
   box-shadow: var(--shadow-sm, 0 1px 2px rgba(0, 0, 0, 0.04));
   transition: transform 0.2s, box-shadow 0.2s;
 }
@@ -71,8 +73,11 @@
 .hod-management-page .table-wrapper {
   background: var(--bg-card, #ffffff);
   border-radius: 14px;
-  border: 1px solid var(--border-color, #e2e8f0);
+  border: 1px solid var(--border-color, var(--border-color));
   overflow: hidden;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
   box-shadow: var(--shadow-sm, 0 1px 3px rgba(0, 0, 0, 0.04));
 }
 
@@ -81,7 +86,7 @@
   justify-content: space-between;
   align-items: center;
   padding: 1.1rem 1.4rem;
-  border-bottom: 1px solid var(--border-color, #e2e8f0);
+  border-bottom: 1px solid var(--border-color, var(--border-color));
   gap: 1rem;
   flex-wrap: wrap;
 }
@@ -91,7 +96,7 @@
   align-items: center;
   gap: 0.75rem;
   background-color: var(--bg-primary, #ffffff);
-  border: 1px solid var(--border-color, #cbd5e1);
+  border: 1px solid var(--border-color, var(--border-color));
   padding: 0.6rem 1rem;
   border-radius: 8px;
   min-width: 280px;
@@ -101,8 +106,8 @@
 }
 
 .hod-management-page .search-box:focus-within {
-  border-color: var(--primary, #4f46e5);
-  box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.12);
+  border-color: #0B2348;
+  box-shadow: 0 0 0 3px rgba(11, 35, 72, 0.14);
 }
 
 .hod-management-page .search-box input {
@@ -132,7 +137,7 @@
   padding: 0.9rem 1.1rem;
   font-size: 0.75rem;
   color: var(--text-muted, #64748b);
-  border-bottom: 1px solid var(--border-color, #e2e8f0);
+  border-bottom: 1px solid var(--border-color, var(--border-color));
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.05em;
@@ -143,7 +148,7 @@
 .hod-management-page td {
   padding: 0.95rem 1.1rem;
   font-size: 0.88rem;
-  border-bottom: 1px solid var(--border-color, #e2e8f0);
+  border-bottom: 1px solid var(--border-color, var(--border-color));
   vertical-align: middle;
 }
 

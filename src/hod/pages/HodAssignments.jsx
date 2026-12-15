@@ -129,7 +129,7 @@ const HodAssignments = () => {
   };
 
   const getDaysLeft = (dueDate) => {
-    if (!dueDate) return { text: 'Ongoing', color: '#2563eb', bg: '#eff6ff' };
+    if (!dueDate) return { text: 'Ongoing', color: '#0B2348', bg: '#eff6ff' };
     const today = new Date();
     const due = new Date(dueDate);
     const diffTime = due - today;
@@ -180,7 +180,7 @@ const HodAssignments = () => {
       {/* Top Header */}
       <div className="page-header" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '14px', borderBottom: '1px solid var(--border-color, #e2e8f0)', paddingBottom: '16px' }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
-          <div style={{ width: '44px', height: '44px', borderRadius: '12px', background: 'rgba(37,99,235,0.1)', color: '#2563eb', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+          <div style={{ width: '44px', height: '44px', borderRadius: '12px', background: 'rgba(11, 35, 72,0.1)', color: '#0B2348', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
             <ClipboardList size={24} />
           </div>
           <div>
@@ -208,8 +208,8 @@ const HodAssignments = () => {
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(230px, 1fr))', gap: '14px' }}>
         <div style={{ background: 'var(--bg-card, #ffffff)', padding: '18px 20px', borderRadius: '14px', border: '1px solid #bfdbfe' }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-            <span style={{ fontSize: '0.75rem', fontWeight: 700, color: '#2563eb', textTransform: 'uppercase' }}>Active Tasks</span>
-            <div style={{ width: '34px', height: '34px', borderRadius: '8px', background: 'rgba(37,99,235,0.1)', color: '#2563eb', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+            <span style={{ fontSize: '0.75rem', fontWeight: 700, color: '#0B2348', textTransform: 'uppercase' }}>Active Tasks</span>
+            <div style={{ width: '34px', height: '34px', borderRadius: '8px', background: 'rgba(11, 35, 72,0.1)', color: '#0B2348', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
               <BookOpen size={17} />
             </div>
           </div>
@@ -341,7 +341,7 @@ const HodAssignments = () => {
               >
                 <div>
                   <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '8px', gap: '8px' }}>
-                    <span style={{ fontSize: '0.72rem', fontWeight: 700, padding: '3px 8px', borderRadius: '6px', background: '#eff6ff', color: '#2563eb' }}>
+                    <span style={{ fontSize: '0.72rem', fontWeight: 700, padding: '3px 8px', borderRadius: '6px', background: '#eff6ff', color: '#0B2348' }}>
                       {a.class || DEPT}
                     </span>
                     <span style={{ fontSize: '0.72rem', fontWeight: 700, padding: '3px 8px', borderRadius: '6px', background: daysLeft.bg, color: daysLeft.color }}>
@@ -353,7 +353,7 @@ const HodAssignments = () => {
                     {a.title}
                   </h3>
 
-                  <div style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: '0.8rem', fontWeight: 600, color: '#2563eb', marginBottom: '8px' }}>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: '0.8rem', fontWeight: 600, color: '#0B2348', marginBottom: '8px' }}>
                     <BookOpen size={14} />
                     <span>{a.subject}</span>
                   </div>
@@ -379,7 +379,7 @@ const HodAssignments = () => {
                       borderRadius: '6px',
                       border: '1px solid #bfdbfe',
                       background: '#eff6ff',
-                      color: '#2563eb',
+                      color: '#0B2348',
                       fontSize: '0.75rem',
                       fontWeight: 700,
                       cursor: 'pointer'
@@ -450,7 +450,7 @@ const HodAssignments = () => {
                               )}
                             </td>
                             <td style={{ padding: '10px 12px', color: 'var(--text-muted, #64748b)' }}>{formatDate(s.submittedAt || s.createdAt)}</td>
-                            <td style={{ padding: '10px 12px', textAlign: 'center', fontWeight: 700, color: '#2563eb' }}>{s.marks !== undefined ? `${s.marks} / 100` : 'Pending Evaluation'}</td>
+                            <td style={{ padding: '10px 12px', textAlign: 'center', fontWeight: 700, color: '#0B2348' }}>{s.marks !== undefined ? `${s.marks} / 100` : 'Pending Evaluation'}</td>
                             <td style={{ padding: '10px 12px', textAlign: 'center' }}>
                               <span style={{ padding: '3px 9px', borderRadius: '12px', background: '#dcfce7', color: '#15803d', fontWeight: 700, fontSize: '0.72rem' }}>
                                 ✓ Submitted
@@ -469,7 +469,7 @@ const HodAssignments = () => {
                                     borderRadius: '6px',
                                     border: '1px solid #bfdbfe',
                                     background: '#eff6ff',
-                                    color: '#1d4ed8',
+                                    color: '#102F5E',
                                     fontWeight: 700,
                                     fontSize: '0.74rem',
                                     cursor: 'pointer'
@@ -540,7 +540,7 @@ const HodAssignments = () => {
                               gap: '4px',
                               padding: '5px 10px',
                               borderRadius: '6px',
-                              background: '#2563eb',
+                              background: '#0B2348',
                               color: '#ffffff',
                               fontSize: '0.76rem',
                               fontWeight: 700,

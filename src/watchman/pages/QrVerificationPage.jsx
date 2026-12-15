@@ -795,7 +795,7 @@ const QrVerificationPage = () => {
   const getPersonTypeBadge = (type) => {
     switch (type) {
       case 'Student':
-        return { icon: <GraduationCap size={14} />, bg: '#eff6ff', color: '#1e40af', border: '#bfdbfe' };
+        return { icon: <GraduationCap size={14} />, bg: '#eff6ff', color: '#0B2348', border: '#bfdbfe' };
       case 'Staff':
         return { icon: <UserCheck size={14} />, bg: '#f0fdf4', color: '#15803d', border: '#bbf7d0' };
       case 'HOD':
@@ -916,7 +916,7 @@ const QrVerificationPage = () => {
       <div className="wmn-page-header">
         <div className="wmn-page-title-group">
           <h2>
-            <QrCode size={24} style={{ color: '#2563eb' }} />
+            <QrCode size={24} style={{ color: '#0B2348' }} />
             <span>
               {activeMode === 'visitor_scanner'
                 ? 'Visitor Pass Verification'
@@ -949,7 +949,7 @@ const QrVerificationPage = () => {
           <button
             type="button"
             className="wmn-btn-primary"
-            style={{ fontSize: '0.82rem', padding: '6px 14px', background: '#2563eb', display: 'flex', alignItems: 'center', gap: '6px' }}
+            style={{ fontSize: '0.82rem', padding: '6px 14px', background: '#0B2348', display: 'flex', alignItems: 'center', gap: '6px' }}
             onClick={openScannerModal}
             title="Open camera to scan QR code"
           >
@@ -988,7 +988,7 @@ const QrVerificationPage = () => {
             style={{ fontSize: '0.82rem', padding: '6px 12px' }}
             onClick={() => navigate('/watchman/register-person')}
           >
-            <UserPlus size={15} style={{ color: '#2563eb' }} />
+            <UserPlus size={15} style={{ color: '#0B2348' }} />
             <span>Register Person</span>
           </button>
         </div>
@@ -1009,9 +1009,9 @@ const QrVerificationPage = () => {
           className="wmn-btn"
           style={{
             flex: 1,
-            background: activeMode === 'members_scanner' ? '#2563eb' : 'transparent',
+            background: activeMode === 'members_scanner' ? '#0B2348' : 'transparent',
             color: activeMode === 'members_scanner' ? '#ffffff' : '#334155',
-            border: activeMode === 'members_scanner' ? '1px solid #1d4ed8' : 'none',
+            border: activeMode === 'members_scanner' ? '1px solid #102F5E' : 'none',
             fontWeight: 800,
             fontSize: '0.92rem',
             padding: '12px 20px',
@@ -1020,7 +1020,7 @@ const QrVerificationPage = () => {
             alignItems: 'center',
             justifyContent: 'center',
             gap: '10px',
-            boxShadow: activeMode === 'members_scanner' ? '0 4px 12px rgba(37,99,235,0.25)' : 'none',
+            boxShadow: activeMode === 'members_scanner' ? '0 4px 12px rgba(11, 35, 72,0.25)' : 'none',
             transition: 'all 0.15s ease'
           }}
           onClick={() => {
@@ -1051,9 +1051,9 @@ const QrVerificationPage = () => {
           className="wmn-btn"
           style={{
             flex: 1,
-            background: activeMode === 'visitor_scanner' ? '#2563eb' : 'transparent',
+            background: activeMode === 'visitor_scanner' ? '#0B2348' : 'transparent',
             color: activeMode === 'visitor_scanner' ? '#ffffff' : '#334155',
-            border: activeMode === 'visitor_scanner' ? '1px solid #1d4ed8' : 'none',
+            border: activeMode === 'visitor_scanner' ? '1px solid #102F5E' : 'none',
             fontWeight: 800,
             fontSize: '0.92rem',
             padding: '12px 20px',
@@ -1062,7 +1062,7 @@ const QrVerificationPage = () => {
             alignItems: 'center',
             justifyContent: 'center',
             gap: '10px',
-            boxShadow: activeMode === 'visitor_scanner' ? '0 4px 12px rgba(37,99,235,0.25)' : 'none',
+            boxShadow: activeMode === 'visitor_scanner' ? '0 4px 12px rgba(11, 35, 72,0.25)' : 'none',
             transition: 'all 0.15s ease'
           }}
           onClick={() => {
@@ -1118,7 +1118,7 @@ const QrVerificationPage = () => {
             </div>
 
             <div style={{ padding: '12px 16px', background: '#ffffff', borderRadius: '10px', border: '1px solid #e2e8f0', display: 'flex', alignItems: 'center', gap: '12px' }}>
-              <div style={{ width: '36px', height: '36px', borderRadius: '8px', background: '#eff6ff', color: '#2563eb', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+              <div style={{ width: '36px', height: '36px', borderRadius: '8px', background: '#eff6ff', color: '#0B2348', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
                 <Users size={20} />
               </div>
               <div>
@@ -1142,12 +1142,12 @@ const QrVerificationPage = () => {
         ) : (
           <>
             <div style={{ padding: '12px 16px', background: '#ffffff', borderRadius: '10px', border: '1px solid #e2e8f0', display: 'flex', alignItems: 'center', gap: '12px' }}>
-              <div style={{ width: '36px', height: '36px', borderRadius: '8px', background: '#eff6ff', color: '#2563eb', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+              <div style={{ width: '36px', height: '36px', borderRadius: '8px', background: '#eff6ff', color: '#0B2348', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
                 <Users size={20} />
               </div>
               <div>
                 <div style={{ fontSize: '0.72rem', color: '#64748b', textTransform: 'uppercase', fontWeight: 700 }}>Registered Visitors</div>
-                <div style={{ fontSize: '1.25rem', fontWeight: 800, color: '#2563eb' }}>{visitorRegisteredCount}</div>
+                <div style={{ fontSize: '1.25rem', fontWeight: 800, color: '#0B2348' }}>{visitorRegisteredCount}</div>
               </div>
             </div>
 
@@ -1324,7 +1324,7 @@ const QrVerificationPage = () => {
           {/* Left: Input for Hardware Barcode Gun / Manual Roll # Entry */}
           <div style={{ flex: 1, minWidth: '320px' }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '8px' }}>
-              <Scan size={16} style={{ color: '#2563eb' }} />
+              <Scan size={16} style={{ color: '#0B2348' }} />
               <span style={{ fontSize: '0.8rem', fontWeight: 800, color: '#334155', textTransform: 'uppercase', letterSpacing: '0.04em' }}>
                 {activeMode === 'visitor_scanner' ? 'Visitor Pass Scanner / Pass ID Verification' : 'Member Scanner Gun / Roll # & ID Verification'}
               </span>
@@ -1361,7 +1361,7 @@ const QrVerificationPage = () => {
               <button
                 type="button"
                 className="wmn-btn-primary"
-                style={{ fontSize: '0.85rem', padding: '9px 20px', background: '#2563eb', display: 'flex', alignItems: 'center', gap: '6px' }}
+                style={{ fontSize: '0.85rem', padding: '9px 20px', background: '#0B2348', display: 'flex', alignItems: 'center', gap: '6px' }}
                 onClick={() => {
                   if (activeMode === 'visitor_scanner') {
                     handleLookupVisitorDirect(passQuery);
@@ -1433,7 +1433,7 @@ const QrVerificationPage = () => {
             <div className="wmn-card">
               <div className="wmn-card-header" style={{ marginBottom: '14px', flexWrap: 'wrap', gap: '10px' }}>
                 <div className="wmn-card-title">
-                  <Users size={18} style={{ color: '#2563eb' }} />
+                  <Users size={18} style={{ color: '#0B2348' }} />
                   <h3>Registered Campus Members ({filteredMembers.length})</h3>
                 </div>
                 <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
@@ -1450,7 +1450,7 @@ const QrVerificationPage = () => {
                   <button
                     type="button"
                     className="wmn-btn-sec"
-                    style={{ fontSize: '0.74rem', padding: '4px 10px', color: '#2563eb' }}
+                    style={{ fontSize: '0.74rem', padding: '4px 10px', color: '#0B2348' }}
                     onClick={() => navigate('/watchman/register-person')}
                   >
                     <UserPlus size={12} />
@@ -1480,9 +1480,9 @@ const QrVerificationPage = () => {
                       style={{
                         padding: '4px 10px',
                         borderRadius: '6px',
-                        border: memberRoleFilter === role ? '1.5px solid #2563eb' : '1px solid #cbd5e1',
+                        border: memberRoleFilter === role ? '1.5px solid #0B2348' : '1px solid #cbd5e1',
                         background: memberRoleFilter === role ? '#eff6ff' : '#ffffff',
-                        color: memberRoleFilter === role ? '#1d4ed8' : '#475569',
+                        color: memberRoleFilter === role ? '#102F5E' : '#475569',
                         fontWeight: memberRoleFilter === role ? 800 : 600,
                         fontSize: '0.74rem',
                         cursor: 'pointer'
@@ -1546,8 +1546,8 @@ const QrVerificationPage = () => {
                           padding: '10px 14px',
                           borderRadius: '8px',
                           background: isSelected ? '#eff6ff' : '#ffffff',
-                          border: isSelected ? '2px solid #2563eb' : '1px solid #e2e8f0',
-                          boxShadow: isSelected ? '0 2px 8px rgba(37,99,235,0.15)' : 'none',
+                          border: isSelected ? '2px solid #0B2348' : '1px solid #e2e8f0',
+                          boxShadow: isSelected ? '0 2px 8px rgba(11, 35, 72,0.15)' : 'none',
                           cursor: 'pointer',
                           transition: 'all 0.15s ease'
                         }}
@@ -1587,7 +1587,7 @@ const QrVerificationPage = () => {
                               </span>
                             </div>
                             <div style={{ fontSize: '0.74rem', color: '#64748b', marginTop: '2px' }}>
-                              <span style={{ fontFamily: 'monospace', fontWeight: 700, color: '#2563eb' }}>{m.personId}</span>
+                              <span style={{ fontFamily: 'monospace', fontWeight: 700, color: '#0B2348' }}>{m.personId}</span>
                               {m.department ? ` • ${m.department}` : ''}
                               {m.phone ? ` • 📞 ${m.phone}` : ''}
                             </div>
@@ -1682,7 +1682,7 @@ const QrVerificationPage = () => {
 
               return (
                 <div className="wmn-card" style={{
-                  border: isInside ? '2px solid #059669' : '2px solid #2563eb',
+                  border: isInside ? '2px solid #059669' : '2px solid #0B2348',
                   boxShadow: '0 10px 25px -5px rgba(0, 0, 0, 0.1)'
                 }}>
                   {/* Status Banner */}
@@ -1695,9 +1695,9 @@ const QrVerificationPage = () => {
                     gap: '12px',
                     background: isInside ? '#ecfdf5' : '#eff6ff',
                     border: `1.5px solid ${isInside ? '#6ee7b7' : '#93c5fd'}`,
-                    color: isInside ? '#065f46' : '#1e40af'
+                    color: isInside ? '#065f46' : '#0B2348'
                   }}>
-                    {isInside ? <CheckCircle2 size={24} style={{ color: '#059669', flexShrink: 0 }} /> : <Clock size={24} style={{ color: '#2563eb', flexShrink: 0 }} />}
+                    {isInside ? <CheckCircle2 size={24} style={{ color: '#059669', flexShrink: 0 }} /> : <Clock size={24} style={{ color: '#0B2348', flexShrink: 0 }} />}
                     <div>
                       <div style={{ fontWeight: 800, fontSize: '0.98rem' }}>
                         {isInside ? 'MEMBER CURRENTLY LOGGED IN (INSIDE CAMPUS)' : 'MEMBER CURRENTLY LOGGED OUT (OUTSIDE CAMPUS)'}
@@ -1758,7 +1758,7 @@ const QrVerificationPage = () => {
                         padding: '4px 10px',
                         borderRadius: '6px',
                         border: '1px solid #cbd5e1',
-                        color: '#2563eb',
+                        color: '#0B2348',
                         display: 'inline-block',
                         whiteSpace: 'nowrap'
                       }}>
@@ -1773,7 +1773,7 @@ const QrVerificationPage = () => {
                           borderRadius: '6px',
                           padding: '4px 10px',
                           fontSize: '0.74rem',
-                          color: '#1e40af',
+                          color: '#0B2348',
                           cursor: 'pointer',
                           fontWeight: 700,
                           display: 'inline-flex',
@@ -1970,7 +1970,7 @@ const QrVerificationPage = () => {
                   height: '60px',
                   borderRadius: '50%',
                   background: '#eff6ff',
-                  color: '#2563eb',
+                  color: '#0B2348',
                   display: 'flex',
                   alignItems: 'center',
                   justifyContent: 'center',
@@ -1986,7 +1986,7 @@ const QrVerificationPage = () => {
                   <button
                     type="button"
                     className="wmn-btn-primary"
-                    style={{ fontSize: '0.84rem', padding: '9px 16px', background: '#2563eb', display: 'flex', alignItems: 'center', gap: '6px' }}
+                    style={{ fontSize: '0.84rem', padding: '9px 16px', background: '#0B2348', display: 'flex', alignItems: 'center', gap: '6px' }}
                     onClick={openScannerModal}
                   >
                     <Camera size={15} />
@@ -2018,7 +2018,7 @@ const QrVerificationPage = () => {
             <div className="wmn-card">
               <div className="wmn-card-header" style={{ marginBottom: '14px', flexWrap: 'wrap', gap: '10px' }}>
                 <div className="wmn-card-title">
-                  <ShieldCheck size={20} style={{ color: '#2563eb' }} />
+                  <ShieldCheck size={20} style={{ color: '#0B2348' }} />
                   <div>
                     <h3 style={{ margin: 0, fontSize: '1rem', fontWeight: 800 }}>Registered Visitors Directory</h3>
                     <span style={{ fontSize: '0.75rem', color: '#64748b' }}>
@@ -2040,7 +2040,7 @@ const QrVerificationPage = () => {
                   <button
                     type="button"
                     className="wmn-btn-primary"
-                    style={{ fontSize: '0.74rem', padding: '5px 12px', background: '#2563eb' }}
+                    style={{ fontSize: '0.74rem', padding: '5px 12px', background: '#0B2348' }}
                     onClick={() => navigate('/watchman/visitor-entry')}
                   >
                     <UserPlus size={13} />
@@ -2076,9 +2076,9 @@ const QrVerificationPage = () => {
                       style={{
                         padding: '4px 10px',
                         borderRadius: '6px',
-                        border: visitorStatusFilter === tab.key ? '1.5px solid #2563eb' : '1px solid #cbd5e1',
+                        border: visitorStatusFilter === tab.key ? '1.5px solid #0B2348' : '1px solid #cbd5e1',
                         background: visitorStatusFilter === tab.key ? '#eff6ff' : '#ffffff',
-                        color: visitorStatusFilter === tab.key ? '#1d4ed8' : '#475569',
+                        color: visitorStatusFilter === tab.key ? '#102F5E' : '#475569',
                         fontWeight: visitorStatusFilter === tab.key ? 800 : 600,
                         fontSize: '0.74rem',
                         cursor: 'pointer'
@@ -2116,7 +2116,7 @@ const QrVerificationPage = () => {
                     const isSelected = (passQuery === v.passNumber || passQuery === v.visitorId || visitorResult?.data?.passNumber === v.passNumber || visitorResult?.data?._id === v._id);
 
                     let badgeBg = '#eff6ff';
-                    let badgeColor = '#1d4ed8';
+                    let badgeColor = '#102F5E';
                     let badgeBorder = '#bfdbfe';
                     let badgeText = '🟡 REGISTERED';
 
@@ -2147,8 +2147,8 @@ const QrVerificationPage = () => {
                           padding: '12px 14px',
                           borderRadius: '8px',
                           background: isSelected ? '#eff6ff' : '#ffffff',
-                          border: isSelected ? '2px solid #2563eb' : '1px solid #e2e8f0',
-                          boxShadow: isSelected ? '0 2px 8px rgba(37,99,235,0.15)' : 'none',
+                          border: isSelected ? '2px solid #0B2348' : '1px solid #e2e8f0',
+                          boxShadow: isSelected ? '0 2px 8px rgba(11, 35, 72,0.15)' : 'none',
                           cursor: 'pointer',
                           transition: 'all 0.15s ease'
                         }}
@@ -2178,7 +2178,7 @@ const QrVerificationPage = () => {
                                 fontFamily: 'monospace',
                                 fontWeight: 800,
                                 fontSize: '0.74rem',
-                                color: '#2563eb',
+                                color: '#0B2348',
                                 background: '#f1f5f9',
                                 padding: '1px 6px',
                                 borderRadius: '4px'
@@ -2315,9 +2315,9 @@ const QrVerificationPage = () => {
                 headerSubtitle = visitorResult.statusMessage || `Visitor has completed visit and departed campus.`;
               } else if (isPreRegApproved) {
                 headerBg = '#eff6ff';
-                headerColor = '#1e40af';
+                headerColor = '#0B2348';
                 headerBorder = '#93c5fd';
-                headerIcon = <CheckCircle2 size={24} style={{ color: '#2563eb', flexShrink: 0 }} />;
+                headerIcon = <CheckCircle2 size={24} style={{ color: '#0B2348', flexShrink: 0 }} />;
                 headerTitle = 'PRE-REGISTERED PASS APPROVED (READY FOR ENTRY)';
                 headerSubtitle = 'Visitor pass is approved by host department. Ready for campus entry check-in.';
               } else if (isPreRegPending) {
@@ -2378,7 +2378,7 @@ const QrVerificationPage = () => {
                             background: '#f1f5f9',
                             padding: '5px 12px',
                             borderRadius: '6px',
-                            color: '#2563eb',
+                            color: '#0B2348',
                             border: '1px solid #cbd5e1'
                           }}>
                             {visitor.passNumber || visitor.visitorId}
@@ -2392,7 +2392,7 @@ const QrVerificationPage = () => {
                               borderRadius: '6px',
                               padding: '5px 10px',
                               fontSize: '0.74rem',
-                              color: '#1e40af',
+                              color: '#0B2348',
                               cursor: 'pointer',
                               fontWeight: 700,
                               display: 'flex',
@@ -2570,7 +2570,7 @@ const QrVerificationPage = () => {
                   height: '60px',
                   borderRadius: '50%',
                   background: '#eff6ff',
-                  color: '#2563eb',
+                  color: '#0B2348',
                   display: 'flex',
                   alignItems: 'center',
                   justifyContent: 'center',
@@ -2586,7 +2586,7 @@ const QrVerificationPage = () => {
                   <button
                     type="button"
                     className="wmn-btn-primary"
-                    style={{ fontSize: '0.84rem', padding: '9px 16px', background: '#2563eb', display: 'flex', alignItems: 'center', gap: '6px' }}
+                    style={{ fontSize: '0.84rem', padding: '9px 16px', background: '#0B2348', display: 'flex', alignItems: 'center', gap: '6px' }}
                     onClick={openScannerModal}
                   >
                     <Camera size={15} />
@@ -2648,7 +2648,7 @@ const QrVerificationPage = () => {
                   width: '34px',
                   height: '34px',
                   borderRadius: '8px',
-                  background: '#2563eb',
+                  background: '#0B2348',
                   color: '#ffffff',
                   display: 'flex',
                   alignItems: 'center',
@@ -2757,8 +2757,8 @@ const QrVerificationPage = () => {
                       left: 0,
                       right: 0,
                       height: '2px',
-                      background: 'linear-gradient(90deg, transparent, #ef4444, #3b82f6, transparent)',
-                      boxShadow: '0 0 8px #3b82f6',
+                      background: 'linear-gradient(90deg, transparent, #ef4444, #163B75, transparent)',
+                      boxShadow: '0 0 8px #163B75',
                       animation: 'laserScan 2s ease-in-out infinite'
                     }} />
                   </div>
@@ -2807,7 +2807,7 @@ const QrVerificationPage = () => {
               <button
                 type="button"
                 className="wmn-btn-primary"
-                style={{ fontSize: '0.82rem', padding: '8px 16px', background: '#2563eb' }}
+                style={{ fontSize: '0.82rem', padding: '8px 16px', background: '#0B2348' }}
                 onClick={() => {
                   if (!modalInputCode.trim()) return;
                   const code = modalInputCode.trim();

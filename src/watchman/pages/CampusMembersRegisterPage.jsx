@@ -830,12 +830,12 @@ const CampusMembersRegisterPage = ({ defaultTab }) => {
               width: '48px',
               height: '48px',
               borderRadius: '12px',
-              background: 'linear-gradient(135deg, #2563eb, #1d4ed8)',
+              background: 'linear-gradient(135deg, #0B2348, #102F5E)',
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'center',
               color: '#ffffff',
-              boxShadow: '0 4px 12px rgba(37,99,235,0.3)',
+              boxShadow: '0 4px 12px rgba(11, 35, 72,0.3)',
               flexShrink: 0
             }}>
               <Users size={26} />
@@ -865,7 +865,7 @@ const CampusMembersRegisterPage = ({ defaultTab }) => {
               type="button"
               className="wmn-btn-sec"
               onClick={() => navigate('/watchman/qr-verification?type=members')}
-              style={{ background: '#eff6ff', color: '#2563eb', border: '1.5px solid #bfdbfe', display: 'flex', alignItems: 'center', gap: '6px' }}
+              style={{ background: '#eff6ff', color: '#0B2348', border: '1.5px solid #bfdbfe', display: 'flex', alignItems: 'center', gap: '6px' }}
             >
               <QrCode size={15} />
               <span>Member QR Scanner</span>
@@ -935,19 +935,19 @@ const CampusMembersRegisterPage = ({ defaultTab }) => {
         <div
           className="wmn-ov-card"
           style={{
-            '--accent-bar': '#2563eb',
+            '--accent-bar': '#0B2348',
             cursor: 'pointer',
-            border: activeRoleTab === 'student' ? '2px solid #2563eb' : '1px solid #e2e8f0',
+            border: activeRoleTab === 'student' ? '2px solid #0B2348' : '1px solid #e2e8f0',
             background: activeRoleTab === 'student' ? '#f0f7ff' : '#ffffff'
           }}
           onClick={() => setActiveRoleTab('student')}
         >
           <div className="wmn-ov-info">
             <h5>Students on Campus</h5>
-            <span className="count" style={{ color: '#2563eb' }}>{liveStats.studentsInside}</span>
+            <span className="count" style={{ color: '#0B2348' }}>{liveStats.studentsInside}</span>
             <span style={{ fontSize: '0.74rem', color: '#64748b' }}>{liveStats.studentsTotal} registered students</span>
           </div>
-          <div className="wmn-ov-icon" style={{ background: '#eff6ff', color: '#2563eb' }}>
+          <div className="wmn-ov-icon" style={{ background: '#eff6ff', color: '#0B2348' }}>
             <GraduationCap size={26} />
           </div>
         </div>
@@ -1092,7 +1092,7 @@ const CampusMembersRegisterPage = ({ defaultTab }) => {
               style={{
                 border: 'none',
                 background: activeRoleTab === 'student' ? '#ffffff' : 'transparent',
-                color: activeRoleTab === 'student' ? '#2563eb' : '#64748b',
+                color: activeRoleTab === 'student' ? '#0B2348' : '#64748b',
                 fontWeight: activeRoleTab === 'student' ? 800 : 600,
                 fontSize: '0.86rem',
                 padding: '8px 16px',
@@ -1139,8 +1139,8 @@ const CampusMembersRegisterPage = ({ defaultTab }) => {
               onClick={() => setActiveRoleTab('report')}
               style={{
                 border: 'none',
-                background: activeRoleTab === 'report' ? '#4f46e5' : 'transparent',
-                color: activeRoleTab === 'report' ? '#ffffff' : '#4338ca',
+                background: activeRoleTab === 'report' ? '#0B2348' : 'transparent',
+                color: activeRoleTab === 'report' ? '#ffffff' : '#102F5E',
                 fontWeight: activeRoleTab === 'report' ? 800 : 700,
                 fontSize: '0.86rem',
                 padding: '8px 16px',
@@ -1149,7 +1149,7 @@ const CampusMembersRegisterPage = ({ defaultTab }) => {
                 display: 'inline-flex',
                 alignItems: 'center',
                 gap: '8px',
-                boxShadow: activeRoleTab === 'report' ? '0 2px 8px rgba(79, 70, 229, 0.35)' : 'none',
+                boxShadow: activeRoleTab === 'report' ? '0 2px 8px rgba(11, 35, 72, 0.35)' : 'none',
                 transition: 'all 0.15s ease'
               }}
             >
@@ -1174,7 +1174,7 @@ const CampusMembersRegisterPage = ({ defaultTab }) => {
             className="wmn-btn-primary"
             onClick={() => handleOpenLogModal(activeRoleTab)}
             style={{
-              background: activeRoleTab === 'student' ? '#2563eb' : activeRoleTab === 'hod' ? '#d97706' : '#059669',
+              background: activeRoleTab === 'student' ? '#0B2348' : activeRoleTab === 'hod' ? '#d97706' : '#059669',
               color: '#ffffff',
               padding: '8px 16px',
               borderRadius: '8px',
@@ -1263,8 +1263,8 @@ const CampusMembersRegisterPage = ({ defaultTab }) => {
                   onClick={() => setReportRoleFilter('all')}
                   style={{
                     border: '1px solid',
-                    borderColor: reportRoleFilter === 'all' ? '#4f46e5' : '#cbd5e1',
-                    background: reportRoleFilter === 'all' ? '#4f46e5' : '#ffffff',
+                    borderColor: reportRoleFilter === 'all' ? '#0B2348' : '#cbd5e1',
+                    background: reportRoleFilter === 'all' ? '#0B2348' : '#ffffff',
                     color: reportRoleFilter === 'all' ? '#ffffff' : '#334155',
                     padding: '5px 12px',
                     borderRadius: '8px',
@@ -1297,8 +1297,8 @@ const CampusMembersRegisterPage = ({ defaultTab }) => {
                   onClick={() => setReportRoleFilter('student')}
                   style={{
                     border: '1px solid',
-                    borderColor: reportRoleFilter === 'student' ? '#2563eb' : '#cbd5e1',
-                    background: reportRoleFilter === 'student' ? '#2563eb' : '#ffffff',
+                    borderColor: reportRoleFilter === 'student' ? '#0B2348' : '#cbd5e1',
+                    background: reportRoleFilter === 'student' ? '#0B2348' : '#ffffff',
                     color: reportRoleFilter === 'student' ? '#ffffff' : '#334155',
                     padding: '5px 12px',
                     borderRadius: '8px',
@@ -1452,7 +1452,7 @@ const CampusMembersRegisterPage = ({ defaultTab }) => {
                 {loadingMovements ? (
                   <tr>
                     <td colSpan={7} style={{ textAlign: 'center', padding: '40px 20px' }}>
-                      <RefreshCw size={26} className="wmn-spin" style={{ color: '#2563eb', margin: '0 auto 10px auto' }} />
+                      <RefreshCw size={26} className="wmn-spin" style={{ color: '#0B2348', margin: '0 auto 10px auto' }} />
                       <div style={{ fontWeight: 700, color: '#475569' }}>Loading movements...</div>
                     </td>
                   </tr>
@@ -1490,7 +1490,7 @@ const CampusMembersRegisterPage = ({ defaultTab }) => {
                               fontWeight: 800,
                               fontSize: '0.82rem',
                               background: isStudent
-                                ? 'linear-gradient(135deg, #2563eb, #1d4ed8)'
+                                ? 'linear-gradient(135deg, #0B2348, #102F5E)'
                                 : isHod
                                   ? 'linear-gradient(135deg, #d97706, #b45309)'
                                   : 'linear-gradient(135deg, #059669, #047857)',
@@ -1521,7 +1521,7 @@ const CampusMembersRegisterPage = ({ defaultTab }) => {
                             fontWeight: 800,
                             textTransform: 'uppercase',
                             background: isStudent ? '#eff6ff' : isHod ? '#fef3c7' : '#ecfdf5',
-                            color: isStudent ? '#1d4ed8' : isHod ? '#92400e' : '#065f46',
+                            color: isStudent ? '#102F5E' : isHod ? '#92400e' : '#065f46',
                             border: `1px solid ${isStudent ? '#bfdbfe' : isHod ? '#fde68a' : '#a7f3d0'}`
                           }}>
                             {isStudent ? 'STUDENT' : isHod ? 'HOD' : 'STAFF'}
@@ -1571,7 +1571,7 @@ const CampusMembersRegisterPage = ({ defaultTab }) => {
                         {/* Vehicle & Pass */}
                         <td>
                           {m.vehicleNumber ? (
-                            <div style={{ fontSize: '0.78rem', color: '#2563eb', fontWeight: 700, display: 'flex', alignItems: 'center', gap: '4px' }}>
+                            <div style={{ fontSize: '0.78rem', color: '#0B2348', fontWeight: 700, display: 'flex', alignItems: 'center', gap: '4px' }}>
                               <Car size={13} />
                               <span>{m.vehicleNumber}</span>
                             </div>
@@ -1752,13 +1752,13 @@ const CampusMembersRegisterPage = ({ defaultTab }) => {
               borderRadius: '12px',
               padding: '16px',
               border: '1px solid #bfdbfe',
-              boxShadow: '0 2px 6px rgba(37, 99, 235, 0.08)',
+              boxShadow: '0 2px 6px rgba(11, 35, 72, 0.08)',
               display: 'flex',
               flexDirection: 'column',
               justifyContent: 'space-between'
             }}>
               <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-                <span style={{ fontSize: '0.8rem', fontWeight: 800, textTransform: 'uppercase', color: '#1e40af', letterSpacing: '0.04em' }}>
+                <span style={{ fontSize: '0.8rem', fontWeight: 800, textTransform: 'uppercase', color: '#0B2348', letterSpacing: '0.04em' }}>
                   Currently Inside
                 </span>
                 <span style={{
@@ -1766,7 +1766,7 @@ const CampusMembersRegisterPage = ({ defaultTab }) => {
                   height: '32px',
                   borderRadius: '8px',
                   background: '#eff6ff',
-                  color: '#2563eb',
+                  color: '#0B2348',
                   display: 'flex',
                   alignItems: 'center',
                   justifyContent: 'center'
@@ -1778,7 +1778,7 @@ const CampusMembersRegisterPage = ({ defaultTab }) => {
                 <div style={{ fontSize: '2rem', fontWeight: 900, color: '#1e3a8a', lineHeight: 1 }}>
                   {dailyReportSummary.insideTotal}
                 </div>
-                <div style={{ fontSize: '0.74rem', color: '#2563eb', fontWeight: 600, marginTop: '6px' }}>
+                <div style={{ fontSize: '0.74rem', color: '#0B2348', fontWeight: 600, marginTop: '6px' }}>
                   Exited: <strong>{dailyReportSummary.exitedTotal}</strong> logged out today
                 </div>
               </div>
@@ -1806,7 +1806,7 @@ const CampusMembersRegisterPage = ({ defaultTab }) => {
                   {loadingMovements || loadingDirectory ? (
                     <tr>
                       <td colSpan={9} style={{ textAlign: 'center', padding: '40px 20px' }}>
-                        <RefreshCw size={26} className="wmn-spin" style={{ color: '#2563eb', margin: '0 auto 10px auto' }} />
+                        <RefreshCw size={26} className="wmn-spin" style={{ color: '#0B2348', margin: '0 auto 10px auto' }} />
                         <div style={{ fontWeight: 700, color: '#475569' }}>Compiling Attendance & Timing Report...</div>
                       </td>
                     </tr>
@@ -1841,7 +1841,7 @@ const CampusMembersRegisterPage = ({ defaultTab }) => {
                                 fontWeight: 800,
                                 fontSize: '0.82rem',
                                 background: isStudent
-                                  ? 'linear-gradient(135deg, #2563eb, #1d4ed8)'
+                                  ? 'linear-gradient(135deg, #0B2348, #102F5E)'
                                   : isHod
                                     ? 'linear-gradient(135deg, #d97706, #b45309)'
                                     : 'linear-gradient(135deg, #059669, #047857)',
@@ -1872,7 +1872,7 @@ const CampusMembersRegisterPage = ({ defaultTab }) => {
                               fontWeight: 800,
                               textTransform: 'uppercase',
                               background: isStudent ? '#eff6ff' : isHod ? '#fef3c7' : '#ecfdf5',
-                              color: isStudent ? '#1d4ed8' : isHod ? '#92400e' : '#065f46',
+                              color: isStudent ? '#102F5E' : isHod ? '#92400e' : '#065f46',
                               border: `1px solid ${isStudent ? '#bfdbfe' : isHod ? '#fde68a' : '#a7f3d0'}`
                             }}>
                               {item.role}
@@ -1918,7 +1918,7 @@ const CampusMembersRegisterPage = ({ defaultTab }) => {
                                   fontSize: '0.76rem',
                                   fontWeight: 800,
                                   background: '#eff6ff',
-                                  color: '#1d4ed8',
+                                  color: '#102F5E',
                                   border: '1px solid #bfdbfe'
                                 }}>
                                   <LogOut size={13} />
@@ -2129,7 +2129,7 @@ const CampusMembersRegisterPage = ({ defaultTab }) => {
                   height: '36px',
                   borderRadius: '8px',
                   background: modalRole === 'student' ? '#eff6ff' : modalRole === 'hod' ? '#fef3c7' : '#ecfdf5',
-                  color: modalRole === 'student' ? '#2563eb' : modalRole === 'hod' ? '#d97706' : '#059669',
+                  color: modalRole === 'student' ? '#0B2348' : modalRole === 'hod' ? '#d97706' : '#059669',
                   display: 'flex',
                   alignItems: 'center',
                   justifyContent: 'center'
@@ -2200,9 +2200,9 @@ const CampusMembersRegisterPage = ({ defaultTab }) => {
                     style={{
                       padding: '8px',
                       borderRadius: '8px',
-                      border: `1.5px solid ${modalRole === 'student' ? '#2563eb' : '#cbd5e1'}`,
+                      border: `1.5px solid ${modalRole === 'student' ? '#0B2348' : '#cbd5e1'}`,
                       background: modalRole === 'student' ? '#eff6ff' : '#ffffff',
-                      color: modalRole === 'student' ? '#2563eb' : '#475569',
+                      color: modalRole === 'student' ? '#0B2348' : '#475569',
                       fontWeight: 700,
                       fontSize: '0.82rem',
                       cursor: 'pointer',

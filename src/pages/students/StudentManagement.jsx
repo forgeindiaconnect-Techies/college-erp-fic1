@@ -9,6 +9,7 @@ import {
 import { getStudents, createStudent, updateStudent, deleteStudent, getDepartments } from '../../api/index';
 import useRealtimeSync from '../../hooks/useRealtimeSync';
 import { cleanPhoneInput, cleanEmailInput, getMobileValidationError, getEmailValidationError, cleanAadhaarInput, getAadhaarValidationError } from '../../utils/validationHelper';
+import { MgmtHeaderCard } from '../../components/common/ErpUI';
 import './StudentManagement.css';
 
 const SEMESTERS  = ['Sem 1','Sem 2','Sem 3','Sem 4','Sem 5','Sem 6','Sem 7','Sem 8'];
@@ -290,28 +291,22 @@ const StudentManagement = () => {
   /* ══════════════════════════════════════════════════════════════ */
   return (
     <div className="student-management animate-fade-in">
-
-      {/* ── Page Header ── */}
-      <div className="page-header">
-        <div>
-          <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', flexWrap: 'wrap', marginBottom: '0.25rem' }}>
-            <h1>Student Management 🎓</h1>
-            <div className="erp-live-sync-pill">
-              <span className="erp-live-pulse-dot"></span>
-              <span>Real-Time ERP Synced</span>
-            </div>
-          </div>
-          <p className="text-muted">Centralized registry for student admissions, academic performance, fee tracking, hostel, and transport allocations.</p>
-        </div>
-        <button id="add-student-btn" className="btn-primary shadow-glow" onClick={openAdd}>
-          <Plus size={18} /> Add Student
-        </button>
-      </div>
+      <MgmtHeaderCard
+        syncLabel="Real-Time Student Directory Sync Active"
+        title="Student Management"
+        subtitle="Centralized registry for student admissions, academic performance, fee tracking, hostel, and transport allocations."
+        onSync={() => window.location.reload()}
+        addLabel="Add Student"
+        addId="add-student-btn"
+        onAdd={openAdd}
+        department="Admissions & Student Records"
+        permissionLevel="Full Student Lifecycle Authority"
+      />
 
       {/* ── Summary KPI Cards ── */}
       <div className="sm-summary-row">
         {[
-          { label: 'Total Enrolled', value: students.length, cls: '', icon: <User size={20} color="#4f46e5" />, bg: 'rgba(79, 70, 229, 0.08)' },
+          { label: 'Total Enrolled', value: students.length, cls: '', icon: <User size={20} color="#0B2348" />, bg: 'rgba(11, 35, 72, 0.08)' },
           { label: 'Active Students', value: students.filter(s => s.status === 'Active').length, cls: 'text-success', icon: <CheckCircle size={20} color="#10b981" />, bg: 'rgba(16, 185, 129, 0.08)' },
           { label: 'Avg CGPA', value: students.length ? (students.reduce((a,b) => a + (Number(b.cgpa) || 0), 0)/students.length).toFixed(2) : '—', cls: 'gradient-text', icon: <BookOpen size={20} color="#8b5cf6" />, bg: 'rgba(139, 92, 246, 0.08)' },
           { label: 'Fee Pending', value: students.filter(s => s.feeStatus === 'Pending').length, cls: 'text-danger', icon: <DollarSign size={20} color="#ef4444" />, bg: 'rgba(239, 68, 68, 0.08)' },
@@ -412,7 +407,7 @@ const StudentManagement = () => {
                         <td className="cell-num" style={{ textAlign: 'center', fontWeight: 600, color: 'var(--text-muted)' }}>{idx + 1}</td>
                         <td>
                           <div className="name-cell" style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
-                            <div className="avatar-sm" style={{ background: `linear-gradient(135deg, ${['#4f46e5', '#8b5cf6', '#06b6d4', '#10b981', '#f59e0b', '#ec4899'][idx % 6]}, ${['#3730a3', '#6d28d9', '#0891b2', '#059669', '#d97706', '#db2777'][idx % 6]})` }}>
+                            <div className="avatar-sm" style={{ background: `linear-gradient(135deg, ${['#0B2348', '#8b5cf6', '#06b6d4', '#10b981', '#f59e0b', '#ec4899'][idx % 6]}, ${['#3730a3', '#6d28d9', '#0891b2', '#059669', '#d97706', '#db2777'][idx % 6]})` }}>
                               {getInitials(s.name)}
                             </div>
                             <div>
@@ -531,7 +526,7 @@ const StudentManagement = () => {
               Showing <strong style={{ color: 'var(--text-main)' }}>{filtered.length}</strong> of <strong style={{ color: 'var(--text-main)' }}>{students.length}</strong> students
             </div>
             {(deptFilter !== 'All' || semFilter !== 'All' || feeFilter !== 'All' || hostelFilter !== 'All' || search) && (
-              <button className="clear-filters-link" style={{ background: 'none', border: 'none', color: 'var(--primary, #4f46e5)', fontWeight: 600, cursor: 'pointer' }} onClick={() => { setSearch(''); setDeptFilter('All'); setSemFilter('All'); setFeeFilter('All'); setHostelFilter('All'); }}>
+              <button className="clear-filters-link" style={{ background: 'none', border: 'none', color: 'var(--primary, #0B2348)', fontWeight: 600, cursor: 'pointer' }} onClick={() => { setSearch(''); setDeptFilter('All'); setSemFilter('All'); setFeeFilter('All'); setHostelFilter('All'); }}>
                 Clear all filters ×
               </button>
             )}

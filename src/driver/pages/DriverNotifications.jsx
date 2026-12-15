@@ -71,8 +71,8 @@ const DriverNotifications = () => {
       case 'Info':
       default: 
         return { 
-          bg: '#eff6ff', border: '#bfdbfe', iconBg: 'white', iconColor: '#2563eb', 
-          icon: <Info size={20} style={{ color: '#2563eb' }} /> 
+          bg: '#eff6ff', border: '#bfdbfe', iconBg: 'white', iconColor: '#0B2348', 
+          icon: <Info size={20} style={{ color: '#0B2348' }} /> 
         };
     }
   };
@@ -118,15 +118,15 @@ const DriverNotifications = () => {
 
       {/* ── 3 Mini KPI Summary Cards ── */}
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '1rem', marginBottom: '1.25rem' }}>
-        <div style={{ background: '#ffffff', border: '1px solid #e2e8f0', borderLeft: '4px solid #2563eb', padding: '14px 18px', borderRadius: '12px', boxShadow: '0 2px 6px rgba(0,0,0,0.02)' }}>
+        <div style={{ background: '#ffffff', border: '1px solid #e2e8f0', borderLeft: '4px solid #0B2348', padding: '14px 18px', borderRadius: '12px', boxShadow: '0 2px 6px rgba(0,0,0,0.02)' }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
             <span style={{ fontSize: '0.72rem', fontWeight: 700, color: '#64748b', textTransform: 'uppercase' }}>Total Notifications</span>
-            <Bell size={18} style={{ color: '#2563eb' }} />
+            <Bell size={18} style={{ color: '#0B2348' }} />
           </div>
           <div style={{ fontSize: '1.4rem', fontWeight: 800, color: '#0f172a', margin: '4px 0 2px' }}>
             {notifications.length} <span style={{ fontSize: '0.8rem', fontWeight: 600, color: '#64748b' }}>Messages</span>
           </div>
-          <div style={{ fontSize: '0.72rem', color: '#2563eb', fontWeight: 600 }}>
+          <div style={{ fontSize: '0.72rem', color: '#0B2348', fontWeight: 600 }}>
             Broadcasts Received from Central Control
           </div>
         </div>
@@ -182,7 +182,7 @@ const DriverNotifications = () => {
                   backgroundColor: filterType === type ? 'var(--primary)' : 'white',
                   color: filterType === type ? 'white' : '#4b5563',
                   transition: 'all 0.2s',
-                  boxShadow: filterType === type ? '0 4px 6px -1px rgba(79, 70, 229, 0.3)' : 'none'
+                  boxShadow: filterType === type ? '0 4px 6px -1px rgba(11, 35, 72, 0.3)' : 'none'
                 }}
               >
                 {type}

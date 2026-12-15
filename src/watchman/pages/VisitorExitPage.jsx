@@ -129,7 +129,7 @@ const VisitorExitPage = () => {
             onClick={() => navigate('/watchman/qr-verification?type=visitor')}
             title="Scan QR pass with camera or barcode gun"
           >
-            <QrCode size={15} style={{ color: '#2563eb' }} />
+            <QrCode size={15} style={{ color: '#0B2348' }} />
             <span>Open Pass Scanner</span>
           </button>
           <button
@@ -205,7 +205,7 @@ const VisitorExitPage = () => {
               {loading ? (
                 <tr>
                   <td colSpan={7} style={{ textAlign: 'center', padding: '36px' }}>
-                    <RefreshCw size={20} className="animate-spin" style={{ margin: '0 auto 8px auto', color: '#2563eb' }} />
+                    <RefreshCw size={20} className="animate-spin" style={{ margin: '0 auto 8px auto', color: '#0B2348' }} />
                     <p style={{ margin: 0, color: '#64748b' }}>Loading active visitors...</p>
                   </td>
                 </tr>
@@ -223,7 +223,7 @@ const VisitorExitPage = () => {
                 filtered.map(v => (
                   <tr key={v._id}>
                     <td>
-                      <span style={{ fontFamily: 'monospace', fontWeight: 800, color: '#2563eb', background: '#eff6ff', padding: '4px 8px', borderRadius: '6px' }}>
+                      <span style={{ fontFamily: 'monospace', fontWeight: 800, color: '#0B2348', background: '#eff6ff', padding: '4px 8px', borderRadius: '6px' }}>
                         {v.passNumber}
                       </span>
                     </td>
@@ -262,7 +262,7 @@ const VisitorExitPage = () => {
                           onClick={() => setQrModalVisitor(v)}
                           title={`Scan & verify pass for ${v.name}`}
                         >
-                          <QrCode size={13} style={{ color: '#2563eb' }} />
+                          <QrCode size={13} style={{ color: '#0B2348' }} />
                           <span>Scan</span>
                         </button>
                         <button
@@ -363,7 +363,7 @@ const VisitorExitPage = () => {
           <div className="wmn-modal-card" style={{ maxWidth: '520px' }}>
             <div className="wmn-modal-header">
               <div className="wmn-modal-title">
-                <QrCode size={20} style={{ color: '#2563eb' }} />
+                <QrCode size={20} style={{ color: '#0B2348' }} />
                 <h3>Visitor Gate Pass & QR Clearance</h3>
               </div>
               <button
@@ -388,8 +388,8 @@ const VisitorExitPage = () => {
                 marginBottom: '16px'
               }}>
                 <div>
-                  <span style={{ fontSize: '0.72rem', color: '#1e40af', fontWeight: 700, textTransform: 'uppercase' }}>Official Gate Pass</span>
-                  <div style={{ fontFamily: 'monospace', fontSize: '1.05rem', fontWeight: 800, color: '#1e40af' }}>
+                  <span style={{ fontSize: '0.72rem', color: '#0B2348', fontWeight: 700, textTransform: 'uppercase' }}>Official Gate Pass</span>
+                  <div style={{ fontFamily: 'monospace', fontSize: '1.05rem', fontWeight: 800, color: '#0B2348' }}>
                     {qrModalVisitor.passNumber}
                   </div>
                 </div>
@@ -492,7 +492,7 @@ const VisitorExitPage = () => {
                 }}
                 title="Open this pass directly in Gate Camera Scanner"
               >
-                <ExternalLink size={14} style={{ color: '#2563eb' }} />
+                <ExternalLink size={14} style={{ color: '#0B2348' }} />
                 <span>Open in Gate Scanner</span>
               </button>
 

@@ -49,7 +49,7 @@
 
 .modal-content, .erp-modal-box {
   background: var(--bg-card, #ffffff) !important;
-  border: 1px solid var(--border-color, #e2e8f0) !important;
+  border: 1px solid var(--border-color, var(--border-color)) !important;
   border-radius: 16px !important;
   box-shadow: 0 25px 50px -12px rgba(15, 23, 42, 0.35), 0 0 0 1px rgba(255, 255, 255, 0.15) !important;
   width: 100% !important;
@@ -86,7 +86,7 @@
 .erp-modal-header {
   padding: 14px 22px !important;
   background: var(--bg-secondary, #f8fafc) !important;
-  border-bottom: 1px solid var(--border-color, #e2e8f0) !important;
+  border-bottom: 1px solid var(--border-color, var(--border-color)) !important;
   display: flex !important;
   justify-content: space-between !important;
   align-items: center !important;
@@ -129,8 +129,8 @@
   width: 32px;
   height: 32px;
   border-radius: 8px;
-  border: 1px solid var(--border-color, #e2e8f0);
-  background: #ffffff;
+  border: 1px solid var(--border-color, var(--border-color));
+  background: var(--bg-card);
   color: var(--text-muted, #64748b);
   display: flex;
   align-items: center;
@@ -195,7 +195,7 @@
   width: 100%;
   height: 40px;
   background: var(--bg-card, #ffffff);
-  border: 1px solid var(--border-color, #cbd5e1);
+  border: 1px solid var(--border-color, var(--border-color));
   border-radius: 9px;
   transition: all 0.15s ease;
   overflow: hidden;
@@ -204,7 +204,7 @@
 .erp-input-group:focus-within {
   border-color: #16a34a !important;
   box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.15) !important;
-  background: #ffffff;
+  background: var(--bg-card);
 }
 
 .erp-input-icon-box {
@@ -212,7 +212,7 @@
   align-items: center;
   justify-content: center;
   padding: 0 8px 0 10px;
-  color: #64748b;
+  color: var(--text-muted);
   flex-shrink: 0;
   background: transparent;
 }
@@ -255,7 +255,7 @@
 .erp-modal-footer {
   padding: 12px 20px !important;
   background: var(--bg-secondary, #f8fafc) !important;
-  border-top: 1px solid var(--border-color, #e2e8f0) !important;
+  border-top: 1px solid var(--border-color, var(--border-color)) !important;
   display: flex !important;
   justify-content: flex-end !important;
   align-items: center !important;
@@ -266,10 +266,10 @@
 
 .erp-btn-cancel {
   padding: 9px 18px;
-  background: #ffffff;
-  border: 1px solid var(--border-color, #cbd5e1);
+  background: var(--bg-card);
+  border: 1px solid var(--border-color, var(--border-color));
   border-radius: 9px;
-  color: #475569;
+  color: var(--text-muted);
   font-weight: 700;
   font-size: 0.85rem;
   cursor: pointer;
@@ -277,14 +277,14 @@
 }
 
 .erp-btn-cancel:hover {
-  background: #f1f5f9;
-  color: #0f172a;
+  background: var(--bg-primary);
+  color: var(--text-main);
   border-color: #94a3b8;
 }
 
 .erp-btn-submit {
   padding: 9px 22px;
-  background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+  background: linear-gradient(135deg, #0B2348 0%, #102F5E 100%);
   border: none;
   border-radius: 9px;
   color: #ffffff;
@@ -294,13 +294,13 @@
   display: flex;
   align-items: center;
   gap: 8px;
-  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25);
+  box-shadow: 0 4px 12px rgba(11, 35, 72, 0.25);
   transition: all 0.15s ease;
 }
 
 .erp-btn-submit:hover {
-  background: linear-gradient(135deg, #1d4ed8 0%, #1e40af 100%);
-  box-shadow: 0 6px 16px rgba(37, 99, 235, 0.35);
+  background: linear-gradient(135deg, #102F5E 0%, #0B2348 100%);
+  box-shadow: 0 6px 16px rgba(11, 35, 72, 0.35);
   transform: translateY(-1px);
 }
 
@@ -489,9 +489,9 @@
   -ms-overflow-style: none !important;
   gap: 8px !important;
   padding: 6px 8px 4px !important;
-  background: #f8fafc !important;
+  background: var(--bg-primary) !important;
   border-radius: 12px !important;
-  border: 1px solid #e2e8f0 !important;
+  border: 1px solid var(--border-color) !important;
 }
 
 .placement-reports-subtabs::-webkit-scrollbar {

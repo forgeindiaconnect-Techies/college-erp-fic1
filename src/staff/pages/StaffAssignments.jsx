@@ -329,7 +329,7 @@ const StaffAssignments = () => {
             <h1 style={{ fontSize: '1.65rem', fontWeight: 800, margin: 0, color: '#0f172a' }}>
               Assignments & Coursework Hub
             </h1>
-            <span style={{ fontSize: '0.75rem', fontWeight: 700, color: '#4338ca', background: '#e0e7ff', padding: '3px 10px', borderRadius: '20px' }}>
+            <span style={{ fontSize: '0.75rem', fontWeight: 700, color: '#102F5E', background: '#e0e7ff', padding: '3px 10px', borderRadius: '20px' }}>
               {staffDept}
             </span>
           </div>
@@ -340,7 +340,7 @@ const StaffAssignments = () => {
 
         <button 
           onClick={openAdd}
-          style={{ background: '#3730A5', border: 'none', padding: '10px 20px', borderRadius: '10px', display: 'flex', alignItems: 'center', gap: '8px', fontWeight: 700, cursor: 'pointer', color: '#ffffff', boxShadow: '0 4px 12px rgba(55, 48, 165, 0.25)', fontSize: '0.88rem' }}
+          style={{ background: '#102F5E', border: 'none', padding: '10px 20px', borderRadius: '10px', display: 'flex', alignItems: 'center', gap: '8px', fontWeight: 700, cursor: 'pointer', color: '#ffffff', boxShadow: '0 4px 12px rgba(55, 48, 165, 0.25)', fontSize: '0.88rem' }}
         >
           <Plus size={18} /> New Assignment
         </button>
@@ -348,7 +348,7 @@ const StaffAssignments = () => {
 
       {/* 4-KPI Row */}
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '14px' }}>
-        <div style={{ padding: '16px 20px', borderRadius: '14px', background: '#ffffff', border: '1px solid #e2e8f0', borderLeft: '4px solid #3b82f6', boxShadow: '0 2px 6px rgba(0,0,0,0.02)' }}>
+        <div style={{ padding: '16px 20px', borderRadius: '14px', background: '#ffffff', border: '1px solid #e2e8f0', borderLeft: '4px solid #163B75', boxShadow: '0 2px 6px rgba(0,0,0,0.02)' }}>
           <div style={{ fontSize: '0.72rem', fontWeight: 700, color: '#64748b', textTransform: 'uppercase' }}>Total Courseworks</div>
           <div style={{ fontSize: '1.65rem', fontWeight: 800, color: '#0f172a', margin: '4px 0 2px' }}>{metrics.total} Active</div>
           <div style={{ fontSize: '0.75rem', color: '#64748b' }}>Assigned across your classes</div>
@@ -360,10 +360,10 @@ const StaffAssignments = () => {
           <div style={{ fontSize: '0.75rem', color: '#16a34a', fontWeight: 600 }}>✓ Verified scholar turn-ins</div>
         </div>
 
-        <div style={{ padding: '16px 20px', borderRadius: '14px', background: '#ffffff', border: '1px solid #e2e8f0', borderLeft: '4px solid #6366f1', boxShadow: '0 2px 6px rgba(0,0,0,0.02)' }}>
-          <div style={{ fontSize: '0.72rem', fontWeight: 700, color: '#4f46e5', textTransform: 'uppercase' }}>Active Open Windows</div>
-          <div style={{ fontSize: '1.65rem', fontWeight: 800, color: '#4338ca', margin: '4px 0 2px' }}>{metrics.activeCount} Open</div>
-          <div style={{ fontSize: '0.75rem', color: '#4f46e5', fontWeight: 600 }}>⏳ Open for scholar turn-in</div>
+        <div style={{ padding: '16px 20px', borderRadius: '14px', background: '#ffffff', border: '1px solid #e2e8f0', borderLeft: '4px solid #163B75', boxShadow: '0 2px 6px rgba(0,0,0,0.02)' }}>
+          <div style={{ fontSize: '0.72rem', fontWeight: 700, color: '#0B2348', textTransform: 'uppercase' }}>Active Open Windows</div>
+          <div style={{ fontSize: '1.65rem', fontWeight: 800, color: '#102F5E', margin: '4px 0 2px' }}>{metrics.activeCount} Open</div>
+          <div style={{ fontSize: '0.75rem', color: '#0B2348', fontWeight: 600 }}>⏳ Open for scholar turn-in</div>
         </div>
 
         <div style={{ padding: '16px 20px', borderRadius: '14px', background: '#ffffff', border: '1px solid #e2e8f0', borderLeft: '4px solid #f59e0b', boxShadow: '0 2px 6px rgba(0,0,0,0.02)' }}>
@@ -380,13 +380,13 @@ const StaffAssignments = () => {
         <div style={{ display: 'flex', gap: '8px' }}>
           <button 
             onClick={() => setActiveFilterTab('all')}
-            style={{ padding: '7px 16px', borderRadius: '8px', border: activeFilterTab === 'all' ? '1px solid #3730A5' : '1px solid #e2e8f0', background: activeFilterTab === 'all' ? '#3730A5' : '#f8fafc', color: activeFilterTab === 'all' ? '#fff' : '#475569', fontWeight: 700, fontSize: '0.82rem', cursor: 'pointer' }}
+            style={{ padding: '7px 16px', borderRadius: '8px', border: activeFilterTab === 'all' ? '1px solid #102F5E' : '1px solid #e2e8f0', background: activeFilterTab === 'all' ? '#102F5E' : '#f8fafc', color: activeFilterTab === 'all' ? '#fff' : '#475569', fontWeight: 700, fontSize: '0.82rem', cursor: 'pointer' }}
           >
             All Courseworks ({metrics.total})
           </button>
           <button 
             onClick={() => setActiveFilterTab('active')}
-            style={{ padding: '7px 16px', borderRadius: '8px', border: activeFilterTab === 'active' ? '1px solid #2563eb' : '1px solid #e2e8f0', background: activeFilterTab === 'active' ? '#2563eb' : '#f8fafc', color: activeFilterTab === 'active' ? '#fff' : '#475569', fontWeight: 700, fontSize: '0.82rem', cursor: 'pointer' }}
+            style={{ padding: '7px 16px', borderRadius: '8px', border: activeFilterTab === 'active' ? '1px solid #0B2348' : '1px solid #e2e8f0', background: activeFilterTab === 'active' ? '#0B2348' : '#f8fafc', color: activeFilterTab === 'active' ? '#fff' : '#475569', fontWeight: 700, fontSize: '0.82rem', cursor: 'pointer' }}
           >
             Open Deadlines ({metrics.activeCount})
           </button>
@@ -422,7 +422,7 @@ const StaffAssignments = () => {
             <ClipboardList size={42} color="#94a3b8" style={{ marginBottom: '10px' }} />
             <h3 style={{ margin: '0 0 4px', fontSize: '1.1rem', color: '#0f172a' }}>No Courseworks Found</h3>
             <p style={{ margin: '0 0 16px', fontSize: '0.85rem', color: '#64748b' }}>Click "New Assignment" to post homework or lab project tasks.</p>
-            <button onClick={openAdd} style={{ background: '#3730A5', color: '#fff', border: 'none', padding: '8px 18px', borderRadius: '8px', fontWeight: 700, cursor: 'pointer', fontSize: '0.84rem' }}>
+            <button onClick={openAdd} style={{ background: '#102F5E', color: '#fff', border: 'none', padding: '8px 18px', borderRadius: '8px', fontWeight: 700, cursor: 'pointer', fontSize: '0.84rem' }}>
               + Create Assignment
             </button>
           </div>
@@ -453,7 +453,7 @@ const StaffAssignments = () => {
                 }}
               >
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                  <span style={{ fontSize: '0.72rem', fontWeight: 800, color: '#4338ca', background: '#e0e7ff', padding: '3px 10px', borderRadius: '6px' }}>
+                  <span style={{ fontSize: '0.72rem', fontWeight: 800, color: '#102F5E', background: '#e0e7ff', padding: '3px 10px', borderRadius: '6px' }}>
                     {staffDept} • {a.class || 'Semester 4'}
                   </span>
                   <button 
@@ -470,7 +470,7 @@ const StaffAssignments = () => {
                     {a.title}
                   </h3>
                   <div style={{ fontSize: '0.8rem', fontWeight: 700, color: '#475569', display: 'flex', alignItems: 'center', gap: '6px' }}>
-                    <BookOpen size={14} color="#3b82f6" /> {a.subject}
+                    <BookOpen size={14} color="#163B75" /> {a.subject}
                   </div>
                   {a.description && (
                     <p style={{ margin: '8px 0 0 0', fontSize: '0.82rem', color: '#64748b', lineHeight: 1.4, background: '#f8fafc', padding: '8px 12px', borderRadius: '8px', border: '1px solid #f1f5f9' }}>
@@ -500,9 +500,9 @@ const StaffAssignments = () => {
 
                   <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', background: '#f8fafc', padding: '8px 12px', borderRadius: '8px', border: '1px solid #e2e8f0' }}>
                     <span style={{ fontSize: '0.78rem', fontWeight: 700, color: '#334155', display: 'flex', alignItems: 'center', gap: '6px' }}>
-                      <FolderOpen size={15} color="#6366f1" /> Submissions: <strong>{subsCount} Turned-in</strong>
+                      <FolderOpen size={15} color="#163B75" /> Submissions: <strong>{subsCount} Turned-in</strong>
                     </span>
-                    <span style={{ fontSize: '0.74rem', color: '#2563eb', fontWeight: 700 }}>
+                    <span style={{ fontSize: '0.74rem', color: '#0B2348', fontWeight: 700 }}>
                       Inspect Folder →
                     </span>
                   </div>
@@ -626,7 +626,7 @@ const StaffAssignments = () => {
                 </button>
                 <button
                   type="submit"
-                  style={{ display: 'inline-flex', alignItems: 'center', gap: '0.4rem', padding: '0.65rem 1.35rem', borderRadius: '8px', border: 'none', background: 'linear-gradient(135deg, #3730a5, #4f46e5)', color: '#ffffff', fontSize: '0.85rem', fontWeight: 700, cursor: 'pointer', fontFamily: 'inherit', boxShadow: '0 4px 12px rgba(55, 48, 165, 0.25)' }}
+                  style={{ display: 'inline-flex', alignItems: 'center', gap: '0.4rem', padding: '0.65rem 1.35rem', borderRadius: '8px', border: 'none', background: 'linear-gradient(135deg, #102F5E, #0B2348)', color: '#ffffff', fontSize: '0.85rem', fontWeight: 700, cursor: 'pointer', fontFamily: 'inherit', boxShadow: '0 4px 12px rgba(55, 48, 165, 0.25)' }}
                 >
                   Publish Assignment
                 </button>
@@ -733,7 +733,7 @@ const StaffAssignments = () => {
                                     cursor: 'pointer'
                                   }}
                                 >
-                                  <Download size={13} color="#2563eb" /> Download
+                                  <Download size={13} color="#0B2348" /> Download
                                 </button>
                               )}
                               <span style={{ 

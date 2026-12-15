@@ -297,7 +297,7 @@ const SuperAdminSubscriptions = () => {
               <div className="sa-kpi-title">Monthly Run-Rate (MRR)</div>
               <div className="sa-kpi-value">₹{(metrics.mrr / 100000).toFixed(1)}L</div>
             </div>
-            <div className="sa-kpi-icon-box" style={{ background: 'linear-gradient(135deg, #4f46e5, #6366f1)' }}>
+            <div className="sa-kpi-icon-box" style={{ background: 'linear-gradient(135deg, #0B2348, #163B75)' }}>
               <CreditCard size={22} />
             </div>
           </div>
@@ -342,7 +342,7 @@ const SuperAdminSubscriptions = () => {
           <div className="sa-kpi-footer">
             <button 
               onClick={() => navigate('/superadmin/trials')} 
-              style={{ background: 'none', border: 'none', color: '#6366f1', fontSize: '0.78rem', fontWeight: 700, cursor: 'pointer', padding: 0 }}
+              style={{ background: 'none', border: 'none', color: '#163B75', fontSize: '0.78rem', fontWeight: 700, cursor: 'pointer', padding: 0 }}
             >
               Manage Trials Pipeline &rarr;
             </button>
@@ -450,7 +450,7 @@ const SuperAdminSubscriptions = () => {
               {loading ? (
                 <tr>
                   <td colSpan="6" style={{ textAlign: 'center', padding: '3rem', color: 'var(--text-muted)' }}>
-                    <RefreshCw size={24} className="animate-spin" color="#6366f1" style={{ margin: '0 auto 8px auto' }} />
+                    <RefreshCw size={24} className="animate-spin" color="#163B75" style={{ margin: '0 auto 8px auto' }} />
                     <div>Loading subscription ledger...</div>
                   </td>
                 </tr>
@@ -481,7 +481,7 @@ const SuperAdminSubscriptions = () => {
                           {collegeName}
                         </div>
                         <div style={{ display: 'flex', alignItems: 'center', gap: '6px', margin: '2px 0' }}>
-                          <span style={{ fontSize: '0.72rem', background: 'rgba(99,102,241,0.12)', color: '#818cf8', padding: '1px 6px', borderRadius: '4px', fontFamily: 'monospace', fontWeight: 700 }}>
+                          <span style={{ fontSize: '0.72rem', background: 'rgba(11, 35, 72,0.12)', color: '#818cf8', padding: '1px 6px', borderRadius: '4px', fontFamily: 'monospace', fontWeight: 700 }}>
                             {college.tenantId || college._id?.slice(-8) || 'COL-ID'}
                           </span>
                           <span style={{ fontSize: '0.72rem', color: 'var(--text-muted)' }}>
@@ -562,7 +562,7 @@ const SuperAdminSubscriptions = () => {
                       <td>
                         <div style={{ display: 'flex', flexDirection: 'column', gap: '3px' }}>
                           <div style={{ display: 'flex', alignItems: 'center', gap: '5px', fontSize: '0.78rem', color: 'var(--text-main)', fontWeight: 600 }}>
-                            <Calendar size={13} color="#6366f1" />
+                            <Calendar size={13} color="#163B75" />
                             <span>Exp: {expiryStr}</span>
                           </div>
                           <div style={{ fontSize: '0.72rem', color: 'var(--text-muted)' }}>
@@ -606,9 +606,9 @@ const SuperAdminSubscriptions = () => {
                             onClick={() => handleActionClick('Upgrade Plan', college._id, collegeName, plan)}
                             title="Change Subscription Plan & Amount" 
                             style={{ 
-                              background: 'rgba(99,102,241,0.1)', 
-                              color: '#6366f1', 
-                              border: '1px solid rgba(99,102,241,0.2)', 
+                              background: 'rgba(11, 35, 72,0.1)', 
+                              color: '#163B75', 
+                              border: '1px solid rgba(11, 35, 72,0.2)', 
                               padding: '5px 8px', 
                               borderRadius: '6px', 
                               cursor: 'pointer',
@@ -700,7 +700,7 @@ const SuperAdminSubscriptions = () => {
           <div className="sa-modal-card" style={{ maxWidth: '600px', width: '92%' }} onClick={(e) => e.stopPropagation()}>
             <div className="sa-modal-header">
               <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-                <Crown size={22} color="#6366f1" />
+                <Crown size={22} color="#163B75" />
                 <div>
                   <h3 style={{ margin: 0, fontSize: '1.15rem', fontWeight: 700, color: 'var(--text-main)' }}>
                     Change Plan & Pricing for {targetCollegeForUpgrade.collegeName || 'Institution'}
@@ -730,8 +730,8 @@ const SuperAdminSubscriptions = () => {
                   <div 
                     onClick={() => handleSelectUpgradeTier('Elite')}
                     style={{
-                      border: selectedUpgradePlan === 'Elite' ? '2px solid #6366f1' : '1px solid var(--border-color)',
-                      background: selectedUpgradePlan === 'Elite' ? 'rgba(99,102,241,0.08)' : 'var(--bg-primary)',
+                      border: selectedUpgradePlan === 'Elite' ? '2px solid #163B75' : '1px solid var(--border-color)',
+                      background: selectedUpgradePlan === 'Elite' ? 'rgba(11, 35, 72,0.08)' : 'var(--bg-primary)',
                       borderRadius: '10px',
                       padding: '12px',
                       cursor: 'pointer',
@@ -740,7 +740,7 @@ const SuperAdminSubscriptions = () => {
                   >
                     <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '4px' }}>
                       <strong style={{ color: 'var(--text-main)', fontSize: '0.9rem' }}>Enterprise Elite</strong>
-                      <span style={{ color: '#6366f1', fontSize: '0.78rem', fontWeight: 800 }}>₹35,000/mo</span>
+                      <span style={{ color: '#163B75', fontSize: '0.78rem', fontWeight: 800 }}>₹35,000/mo</span>
                     </div>
                     <span style={{ fontSize: '0.72rem', color: 'var(--text-muted)', display: 'block' }}>Unlimited students & AI features</span>
                   </div>
@@ -749,8 +749,8 @@ const SuperAdminSubscriptions = () => {
                   <div 
                     onClick={() => handleSelectUpgradeTier('Premium')}
                     style={{
-                      border: selectedUpgradePlan === 'Premium' ? '2px solid #3b82f6' : '1px solid var(--border-color)',
-                      background: selectedUpgradePlan === 'Premium' ? 'rgba(59,130,246,0.08)' : 'var(--bg-primary)',
+                      border: selectedUpgradePlan === 'Premium' ? '2px solid #163B75' : '1px solid var(--border-color)',
+                      background: selectedUpgradePlan === 'Premium' ? 'rgba(16, 47, 94,0.08)' : 'var(--bg-primary)',
                       borderRadius: '10px',
                       padding: '12px',
                       cursor: 'pointer',
@@ -759,7 +759,7 @@ const SuperAdminSubscriptions = () => {
                   >
                     <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '4px' }}>
                       <strong style={{ color: 'var(--text-main)', fontSize: '0.9rem' }}>Premium Standard</strong>
-                      <span style={{ color: '#3b82f6', fontSize: '0.78rem', fontWeight: 800 }}>₹20,000/mo</span>
+                      <span style={{ color: '#163B75', fontSize: '0.78rem', fontWeight: 800 }}>₹20,000/mo</span>
                     </div>
                     <span style={{ fontSize: '0.72rem', color: 'var(--text-muted)', display: 'block' }}>Up to 5,000 students, full ERP</span>
                   </div>
@@ -871,9 +871,9 @@ const SuperAdminSubscriptions = () => {
                         setUpgradeDurationMonths(cycle.months);
                       }}
                       style={{
-                        background: upgradeBillingCycle === cycle.id ? 'rgba(99,102,241,0.15)' : 'transparent',
-                        color: upgradeBillingCycle === cycle.id ? '#6366f1' : 'var(--text-muted)',
-                        border: upgradeBillingCycle === cycle.id ? '1px solid #6366f1' : '1px solid var(--border-color)',
+                        background: upgradeBillingCycle === cycle.id ? 'rgba(11, 35, 72,0.15)' : 'transparent',
+                        color: upgradeBillingCycle === cycle.id ? '#163B75' : 'var(--text-muted)',
+                        border: upgradeBillingCycle === cycle.id ? '1px solid #163B75' : '1px solid var(--border-color)',
                         borderRadius: '8px',
                         padding: '8px',
                         fontSize: '0.78rem',
@@ -890,8 +890,8 @@ const SuperAdminSubscriptions = () => {
 
               {/* Calculated Invoice Summary */}
               <div style={{ 
-                background: 'rgba(99,102,241,0.05)', 
-                border: '1px dashed rgba(99,102,241,0.3)', 
+                background: 'rgba(11, 35, 72,0.05)', 
+                border: '1px dashed rgba(11, 35, 72,0.3)', 
                 borderRadius: '10px', 
                 padding: '12px 16px',
                 display: 'flex',
@@ -906,7 +906,7 @@ const SuperAdminSubscriptions = () => {
                 </div>
                 <div style={{ textAlign: 'right' }}>
                   <div style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}>Rate per cycle</div>
-                  <strong style={{ fontSize: '1.2rem', color: '#6366f1' }}>
+                  <strong style={{ fontSize: '1.2rem', color: '#163B75' }}>
                     ₹{Number(customUpgradeAmount || 0).toLocaleString('en-IN')}
                   </strong>
                 </div>
@@ -937,7 +937,7 @@ const SuperAdminSubscriptions = () => {
           <div className="sa-modal-card" onClick={(e) => e.stopPropagation()}>
             <div className="sa-modal-header">
               <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-                <CreditCard size={22} color="#6366f1" />
+                <CreditCard size={22} color="#163B75" />
                 <div>
                   <h3 style={{ margin: 0, fontSize: '1.15rem', fontWeight: 700, color: 'var(--text-main)' }}>
                     Billing & License Breakdown
@@ -991,7 +991,7 @@ const SuperAdminSubscriptions = () => {
 
                 <div style={{ display: 'flex', justifyContent: 'space-between', padding: '10px', background: 'var(--bg-primary)', borderRadius: '8px' }}>
                   <span>Subscription Plan:</span>
-                  <strong style={{ color: '#6366f1' }}>{selectedBillingDetails.planName || 'Trial'}</strong>
+                  <strong style={{ color: '#163B75' }}>{selectedBillingDetails.planName || 'Trial'}</strong>
                 </div>
 
                 <div style={{ display: 'flex', justifyContent: 'space-between', padding: '10px', background: 'var(--bg-primary)', borderRadius: '8px' }}>
@@ -1074,7 +1074,7 @@ const SuperAdminSubscriptions = () => {
 
                 <button 
                   className="sa-btn" 
-                  style={{ background: 'rgba(99,102,241,0.15)', color: '#6366f1', border: '1px solid rgba(99,102,241,0.3)' }}
+                  style={{ background: 'rgba(11, 35, 72,0.15)', color: '#163B75', border: '1px solid rgba(11, 35, 72,0.3)' }}
                   onClick={() => {
                     const c = selectedBillingDetails;
                     setSelectedBillingDetails(null);

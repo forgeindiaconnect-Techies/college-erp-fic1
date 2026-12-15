@@ -312,7 +312,7 @@ const Sidebar = ({ isOpen, onClose }) => {
               <linearGradient id="goldRibbon" x1="0" y1="0" x2="240" y2="0" gradientUnits="userSpaceOnUse">
                 <stop offset="0%" stopColor="#f59e0b" />
                 <stop offset="50%" stopColor="#fbbf24" />
-                <stop offset="100%" stopColor="#2563eb" stopOpacity="0.4" />
+                <stop offset="100%" stopColor="#0B2348" stopOpacity="0.4" />
               </linearGradient>
               <linearGradient id="capTop" x1="0" y1="0" x2="1" y2="1">
                 <stop offset="0%" stopColor="#1e3a8a" />
@@ -327,9 +327,9 @@ const Sidebar = ({ isOpen, onClose }) => {
             {/* Stacked 3D Books */}
             <g transform="translate(62, 12)">
               {/* Bottom Blue Book */}
-              <rect x="6" y="70" width="96" height="14" rx="3" fill="#2563eb" />
+              <rect x="6" y="70" width="96" height="14" rx="3" fill="#0B2348" />
               <rect x="12" y="73" width="84" height="8" rx="1.5" fill="#e2e8f0" />
-              <rect x="4" y="69" width="12" height="16" rx="2" fill="#1d4ed8" />
+              <rect x="4" y="69" width="12" height="16" rx="2" fill="#102F5E" />
 
               {/* Middle Green Book */}
               <rect x="12" y="55" width="86" height="14" rx="3" fill="#16a34a" />

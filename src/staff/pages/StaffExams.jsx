@@ -189,7 +189,7 @@ const StaffExams = () => {
       <div className="page-header" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '1rem' }}>
         <div>
           <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-            <div style={{ background: 'rgba(99, 102, 241, 0.12)', padding: '10px', borderRadius: '10px', color: '#4f46e5' }}>
+            <div style={{ background: 'rgba(11, 35, 72, 0.12)', padding: '10px', borderRadius: '10px', color: '#0B2348' }}>
               <ShieldAlert size={26} />
             </div>
             <div>
@@ -203,7 +203,7 @@ const StaffExams = () => {
         <div style={{ display: 'flex', gap: '10px' }}>
           <button 
             onClick={() => navigate('/staff/marks')}
-            style={{ padding: '0.6rem 1.2rem', borderRadius: '8px', background: '#3b82f6', color: '#fff', fontWeight: 600, border: 'none', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '0.5rem' }}
+            style={{ padding: '0.6rem 1.2rem', borderRadius: '8px', background: '#163B75', color: '#fff', fontWeight: 600, border: 'none', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '0.5rem' }}
           >
             <Award size={18} /> Upload Exam Marks
           </button>
@@ -226,7 +226,7 @@ const StaffExams = () => {
 
         <div className="sm-summary-card glass-card" style={{ padding: '1.25rem', background: 'var(--bg-secondary)', borderRadius: '12px', border: '1px solid var(--border-color)' }}>
           <span className="sm-summary-label" style={{ fontSize: '0.85rem', color: 'var(--text-muted)', fontWeight: 600 }}>Total Department Exams</span>
-          <div className="sm-summary-value" style={{ fontSize: '1.85rem', fontWeight: 800, marginTop: '0.4rem', color: '#3b82f6' }}>
+          <div className="sm-summary-value" style={{ fontSize: '1.85rem', fontWeight: 800, marginTop: '0.4rem', color: '#163B75' }}>
             {exams.length} <span style={{ fontSize: '0.9rem', fontWeight: 500, color: 'var(--text-muted)' }}>slots</span>
           </div>
         </div>
@@ -271,7 +271,7 @@ const StaffExams = () => {
                 display: 'flex',
                 alignItems: 'center',
                 gap: '8px',
-                background: activeTab === 'my-duties' ? '#4f46e5' : 'var(--bg-primary)',
+                background: activeTab === 'my-duties' ? '#0B2348' : 'var(--bg-primary)',
                 color: activeTab === 'my-duties' ? '#ffffff' : 'var(--text-main)',
                 transition: 'all 0.2s'
               }}
@@ -290,7 +290,7 @@ const StaffExams = () => {
                 display: 'flex',
                 alignItems: 'center',
                 gap: '8px',
-                background: activeTab === 'all-exams' ? '#4f46e5' : 'var(--bg-primary)',
+                background: activeTab === 'all-exams' ? '#0B2348' : 'var(--bg-primary)',
                 color: activeTab === 'all-exams' ? '#ffffff' : 'var(--text-main)',
                 transition: 'all 0.2s'
               }}
@@ -373,7 +373,7 @@ const StaffExams = () => {
                         {app.studentName}
                       </td>
                       <td style={{ padding: '0.85rem 1rem', fontFamily: 'monospace', fontWeight: 600 }}>
-                        <span style={{ padding: '3px 8px', borderRadius: '6px', background: 'rgba(99, 102, 241, 0.1)', color: '#4f46e5' }}>
+                        <span style={{ padding: '3px 8px', borderRadius: '6px', background: 'rgba(11, 35, 72, 0.1)', color: '#0B2348' }}>
                           {app.registerNo}
                         </span>
                       </td>
@@ -477,12 +477,12 @@ const StaffExams = () => {
                       key={ex._id || ex.id || idx} 
                       style={{ 
                         borderBottom: '1px solid var(--border-color)',
-                        background: assigned ? 'rgba(99, 102, 241, 0.03)' : 'transparent'
+                        background: assigned ? 'rgba(11, 35, 72, 0.03)' : 'transparent'
                       }}
                     >
                       <td style={{ padding: '0.85rem 1rem' }}>
                         <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                          <GraduationCap size={16} color="#4f46e5" />
+                          <GraduationCap size={16} color="#0B2348" />
                           <span style={{ fontWeight: 700, color: 'var(--text-main)' }}>{ex.name}</span>
                         </div>
                         <span style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}>Max: {ex.maxMarks || 100} Marks</span>
@@ -501,15 +501,15 @@ const StaffExams = () => {
                           <Calendar size={13} className="text-muted" />
                           <span style={{ fontSize: '0.85rem', fontWeight: 600 }}>{ex.date}</span>
                         </div>
-                        <div style={{ display: 'flex', alignItems: 'center', gap: '6px', marginTop: '2px', color: '#4f46e5', fontSize: '0.8rem', fontWeight: 700 }}>
+                        <div style={{ display: 'flex', alignItems: 'center', gap: '6px', marginTop: '2px', color: '#0B2348', fontSize: '0.8rem', fontWeight: 700 }}>
                           <Clock size={12} />
                           <span>{timeSlot}</span>
                         </div>
                       </td>
                       <td style={{ padding: '0.85rem 1rem' }}>
                         <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
-                          <MapPin size={14} color="#3b82f6" />
-                          <span style={{ background: 'rgba(59, 130, 246, 0.1)', color: '#2563eb', padding: '3px 8px', borderRadius: '6px', fontSize: '0.82rem', fontWeight: 700 }}>
+                          <MapPin size={14} color="#163B75" />
+                          <span style={{ background: 'rgba(16, 47, 94, 0.1)', color: '#0B2348', padding: '3px 8px', borderRadius: '6px', fontSize: '0.82rem', fontWeight: 700 }}>
                             {roomName}
                           </span>
                         </div>
@@ -571,7 +571,7 @@ const StaffExams = () => {
                   <UserCheck size={22} color="#10b981" /> Exam Hall Attendance — {selectedExam.subject || selectedExam.subjectId?.subjectName || 'Subject'}
                 </h3>
                 <p className="text-muted" style={{ margin: '0.25rem 0 0 0', fontSize: '0.85rem' }}>
-                  {selectedExam.name} • Venue: <strong style={{ color: '#3b82f6' }}>{selectedExam.hallName || selectedExam.room || 'Assigned Hall'}</strong> • Slot: {selectedExam.startTime || selectedExam.time}
+                  {selectedExam.name} • Venue: <strong style={{ color: '#163B75' }}>{selectedExam.hallName || selectedExam.room || 'Assigned Hall'}</strong> • Slot: {selectedExam.startTime || selectedExam.time}
                 </p>
               </div>
               <button onClick={() => setAttendanceModal(false)} style={{ background: 'transparent', border: 'none', cursor: 'pointer', color: 'var(--text-muted)' }}><X size={20}/></button>
@@ -599,7 +599,7 @@ const StaffExams = () => {
                         const status = attendanceRecords[id] || 'Present';
                         return (
                           <tr key={id} style={{ borderBottom: '1px solid var(--border-color)' }}>
-                            <td style={{ padding: '0.75rem 1rem', fontWeight: 700, color: '#4f46e5' }}>{st.id || st.rollNo || st.admissionNo || 'CS2026-001'}</td>
+                            <td style={{ padding: '0.75rem 1rem', fontWeight: 700, color: '#0B2348' }}>{st.id || st.rollNo || st.admissionNo || 'CS2026-001'}</td>
                             <td style={{ padding: '0.75rem 1rem', fontWeight: 600 }}>{st.name}</td>
                             <td style={{ padding: '0.75rem 1rem', textAlign: 'center' }}>
                               <button 
@@ -760,7 +760,7 @@ const StaffExams = () => {
               <button 
                 type="button" 
                 onClick={() => setViewSlipModal(null)}
-                style={{ padding: '8px 20px', background: '#2563eb', color: '#ffffff', border: 'none', borderRadius: '8px', fontWeight: 700, fontSize: '0.82rem', cursor: 'pointer' }}
+                style={{ padding: '8px 20px', background: '#0B2348', color: '#ffffff', border: 'none', borderRadius: '8px', fontWeight: 700, fontSize: '0.82rem', cursor: 'pointer' }}
               >
                 Close
               </button>

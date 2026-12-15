@@ -17,11 +17,11 @@
   gap: 0.5rem;
   border-left: 4px solid var(--border-color);
 }
-.notif-summary-card.blue { border-left-color: #3b82f6; }
+.notif-summary-card.blue { border-left-color: #163B75; }
 .notif-summary-card.yellow { border-left-color: #f59e0b; }
 .notif-summary-card.red { border-left-color: #ef4444; }
 .notif-summary-card.green { border-left-color: #10b981; }
-.notif-summary-card.purple { border-left-color: #6366F1; }
+.notif-summary-card.purple { border-left-color: #163B75; }
 
 .notif-label {
   font-size: 0.85rem;
@@ -45,7 +45,7 @@
   white-space: nowrap;
 }
 .notif-badge.emergency { background: rgba(239, 68, 68, 0.1); color: #ef4444; border: 1px solid rgba(239, 68, 68, 0.2); }
-.notif-badge.standard { background: rgba(59, 130, 246, 0.1); color: #3b82f6; border: 1px solid rgba(59, 130, 246, 0.2); }
+.notif-badge.standard { background: rgba(16, 47, 94, 0.1); color: #163B75; border: 1px solid rgba(16, 47, 94, 0.2); }
 
 .delivery-methods {
   display: flex;
@@ -63,9 +63,9 @@
   font-size: 0.7rem;
   border: 1px solid var(--border-color);
 }
-.delivery-icon.active-email { background: rgba(59, 130, 246, 0.1); color: #3b82f6; border-color: rgba(59, 130, 246, 0.3); }
+.delivery-icon.active-email { background: rgba(16, 47, 94, 0.1); color: #163B75; border-color: rgba(16, 47, 94, 0.3); }
 .delivery-icon.active-sms { background: rgba(16, 185, 129, 0.1); color: #10b981; border-color: rgba(16, 185, 129, 0.3); }
-.delivery-icon.active-app { background: rgba(99, 102, 241, 0.1); color: #6366F1; border-color: rgba(99, 102, 241, 0.3); }
+.delivery-icon.active-app { background: rgba(11, 35, 72, 0.1); color: #163B75; border-color: rgba(11, 35, 72, 0.3); }
 
 .status-dot {
   width: 8px;

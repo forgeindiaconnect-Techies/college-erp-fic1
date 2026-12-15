@@ -12,7 +12,7 @@ const DEFAULT_LEAVES = [];
 
 const TABS = ['Pending', 'Approved', 'Rejected', 'Parent Requests', 'My Leaves'];
 
-const ROLE_COLORS = { Student:'#3b82f6', Staff:'#6366F1', Parent:'#10b981' };
+const ROLE_COLORS = { Student:'#163B75', Staff:'#163B75', Parent:'#10b981' };
 
 const isDeptMatch = (leaveDept, hodDept) => {
   if (!leaveDept || !hodDept) return true;
@@ -165,7 +165,7 @@ const HodLeaves = () => {
             <h1 style={{ fontSize: '1.65rem', fontWeight: 800, margin: 0, color: '#0f172a' }}>
               Leave Approvals & Management
             </h1>
-            <span style={{ fontSize: '0.75rem', fontWeight: 700, color: '#2563eb', background: '#eff6ff', padding: '3px 10px', borderRadius: '20px', border: '1px solid #bfdbfe' }}>
+            <span style={{ fontSize: '0.75rem', fontWeight: 700, color: '#0B2348', background: '#eff6ff', padding: '3px 10px', borderRadius: '20px', border: '1px solid #bfdbfe' }}>
               {DEPT} Department
             </span>
           </div>
@@ -184,7 +184,7 @@ const HodLeaves = () => {
               padding: '10px 18px',
               borderRadius: '12px',
               border: 'none',
-              background: '#2563eb',
+              background: '#0B2348',
               color: '#ffffff',
               fontWeight: 800,
               fontSize: '0.86rem',
@@ -192,7 +192,7 @@ const HodLeaves = () => {
               display: 'flex',
               alignItems: 'center',
               gap: '8px',
-              boxShadow: '0 4px 12px rgba(37,99,235,0.25)'
+              boxShadow: '0 4px 12px rgba(11, 35, 72,0.25)'
             }}
           >
             <PlusCircle size={17} /> Apply for Leave
@@ -234,12 +234,12 @@ const HodLeaves = () => {
           <div style={{ fontSize: '0.75rem', color: '#dc2626', fontWeight: 600 }}>Denied application history</div>
         </div>
 
-        <div style={{ padding: '16px 20px', borderRadius: '14px', background: '#ffffff', border: '1px solid #e2e8f0', borderLeft: '4px solid #6366f1', boxShadow: '0 2px 6px rgba(0,0,0,0.02)' }}>
-          <div style={{ fontSize: '0.72rem', fontWeight: 700, color: '#4f46e5', textTransform: 'uppercase' }}>My Personal Leaves</div>
-          <div style={{ fontSize: '1.65rem', fontWeight: 800, color: '#4338ca', margin: '4px 0 2px' }}>
-            {leaves.filter(l => l.role === 'HOD' && l.name === hod.name).length} <span style={{ fontSize: '0.85rem', fontWeight: 600, color: '#4f46e5' }}>Submitted</span>
+        <div style={{ padding: '16px 20px', borderRadius: '14px', background: '#ffffff', border: '1px solid #e2e8f0', borderLeft: '4px solid #163B75', boxShadow: '0 2px 6px rgba(0,0,0,0.02)' }}>
+          <div style={{ fontSize: '0.72rem', fontWeight: 700, color: '#0B2348', textTransform: 'uppercase' }}>My Personal Leaves</div>
+          <div style={{ fontSize: '1.65rem', fontWeight: 800, color: '#102F5E', margin: '4px 0 2px' }}>
+            {leaves.filter(l => l.role === 'HOD' && l.name === hod.name).length} <span style={{ fontSize: '0.85rem', fontWeight: 600, color: '#0B2348' }}>Submitted</span>
           </div>
-          <div style={{ fontSize: '0.75rem', color: '#4f46e5', fontWeight: 600 }}>Routed to Principal Office</div>
+          <div style={{ fontSize: '0.75rem', color: '#0B2348', fontWeight: 600 }}>Routed to Principal Office</div>
         </div>
       </div>
 
@@ -353,7 +353,7 @@ const HodLeaves = () => {
                             display: 'flex', 
                             alignItems: 'center', 
                             justifyContent: 'center', 
-                            color: isParent ? '#065f46' : (role === 'Staff' ? '#4338ca' : '#1e40af'), 
+                            color: isParent ? '#065f46' : (role === 'Staff' ? '#102F5E' : '#0B2348'), 
                             fontWeight: 800, 
                             fontSize: '0.86rem' 
                           }}>
@@ -373,7 +373,7 @@ const HodLeaves = () => {
                             
                             {/* Which Student's Parent Requested the Leave */}
                             {isParent && (
-                              <div style={{ fontSize: '0.78rem', color: '#2563eb', fontWeight: 700, marginTop: '2px', display: 'flex', alignItems: 'center', gap: '4px' }}>
+                              <div style={{ fontSize: '0.78rem', color: '#0B2348', fontWeight: 700, marginTop: '2px', display: 'flex', alignItems: 'center', gap: '4px' }}>
                                 <span>🎓 Ward:</span>
                                 <span>{studentName || 'Student Scholar'}</span>
                                 {studentId && <span style={{ color: '#64748b', fontWeight: 600 }}>({studentId})</span>}
@@ -392,7 +392,7 @@ const HodLeaves = () => {
                           padding: '3px 9px',
                           borderRadius: '12px',
                           background: isParent ? '#ecfdf5' : (role === 'Staff' ? '#e0e7ff' : (role === 'HOD' ? '#f3e8ff' : '#dbeafe')),
-                          color: isParent ? '#047857' : (role === 'Staff' ? '#3730a3' : (role === 'HOD' ? '#6b21a8' : '#1e40af')),
+                          color: isParent ? '#047857' : (role === 'Staff' ? '#3730a3' : (role === 'HOD' ? '#6b21a8' : '#0B2348')),
                           border: `1px solid ${isParent ? '#a7f3d0' : (role === 'Staff' ? '#c7d2fe' : (role === 'HOD' ? '#e9d5ff' : '#bfdbfe'))}`
                         }}>
                           {isParent ? 'Parent (for Ward)' : role}
@@ -443,7 +443,7 @@ const HodLeaves = () => {
                           }
                           if (isHodApproved) {
                             return (
-                              <span style={{ fontSize: '0.74rem', fontWeight: 800, padding: '4px 10px', borderRadius: '20px', display: 'inline-flex', alignItems: 'center', gap: '4px', background: '#eff6ff', color: '#1d4ed8', border: '1px solid #bfdbfe' }}>
+                              <span style={{ fontSize: '0.74rem', fontWeight: 800, padding: '4px 10px', borderRadius: '20px', display: 'inline-flex', alignItems: 'center', gap: '4px', background: '#eff6ff', color: '#102F5E', border: '1px solid #bfdbfe' }}>
                                 <Clock size={13} /> HOD Approved – Awaiting Admin
                               </span>
                             );
@@ -529,7 +529,7 @@ const HodLeaves = () => {
             
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '18px' }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                <Calendar size={20} color="#2563eb" />
+                <Calendar size={20} color="#0B2348" />
                 <h2 style={{ fontSize: '1.25rem', fontWeight: 800, margin: 0, color: '#0f172a' }}>
                   Apply for HOD Leave
                 </h2>
@@ -578,7 +578,7 @@ const HodLeaves = () => {
                 <button type="button" onClick={() => setShowApplyModal(false)} style={{ padding: '10px 18px', borderRadius: '10px', border: '1px solid #cbd5e1', background: '#ffffff', color: '#475569', fontWeight: 700, fontSize: '0.86rem', cursor: 'pointer' }}>
                   Cancel
                 </button>
-                <button type="submit" style={{ padding: '10px 20px', borderRadius: '10px', border: 'none', background: '#2563eb', color: '#ffffff', fontWeight: 800, fontSize: '0.86rem', cursor: 'pointer', boxShadow: '0 4px 12px rgba(37,99,235,0.25)' }}>
+                <button type="submit" style={{ padding: '10px 20px', borderRadius: '10px', border: 'none', background: '#0B2348', color: '#ffffff', fontWeight: 800, fontSize: '0.86rem', cursor: 'pointer', boxShadow: '0 4px 12px rgba(11, 35, 72,0.25)' }}>
                   Submit HOD Request
                 </button>
               </div>

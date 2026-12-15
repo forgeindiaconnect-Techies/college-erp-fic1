@@ -1147,7 +1147,7 @@ export default function ScholarshipManagement() {
               
               <div className="sm-audit-card">
                 <div className="sm-audit-top">
-                  <div className="sm-audit-icon" style={{ background: "rgba(79, 70, 229, 0.1)", color: "#4f46e5" }}>
+                  <div className="sm-audit-icon" style={{ background: "rgba(11, 35, 72, 0.1)", color: "#0B2348" }}>
                     <IndianRupee size={20}/>
                   </div>
                   <div>

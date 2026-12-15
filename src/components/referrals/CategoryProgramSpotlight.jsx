@@ -36,7 +36,7 @@ export default function CategoryProgramSpotlight({
             left: 0,
             right: 0,
             height: '4px',
-            background: config.gradient || 'linear-gradient(90deg, #2563eb, #10b981)'
+            background: config.gradient || 'linear-gradient(90deg, #0B2348, #10b981)'
           }}
         />
 
@@ -50,7 +50,7 @@ export default function CategoryProgramSpotlight({
                   textTransform: 'uppercase',
                   letterSpacing: '0.04em',
                   background: '#eff6ff',
-                  color: '#1d4ed8',
+                  color: '#102F5E',
                   padding: '3px 9px',
                   borderRadius: '6px',
                   border: '1px solid #bfdbfe'
@@ -95,7 +95,7 @@ export default function CategoryProgramSpotlight({
                 onMouseLeave={(e) => { e.currentTarget.style.background = '#f8fafc'; e.currentTarget.style.borderColor = '#cbd5e1'; }}
                 title="Edit this category's title, rewards, turnaround, and highlights"
               >
-                <Edit size={14} style={{ color: '#2563eb' }} />
+                <Edit size={14} style={{ color: '#0B2348' }} />
                 <span>Edit Category Details</span>
               </button>
             )}
@@ -105,12 +105,12 @@ export default function CategoryProgramSpotlight({
         {/* 3 Metric Pills */}
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 180px), 1fr))', gap: '10px', marginBottom: '16px' }}>
           <div style={{ background: '#f8fafc', padding: '10px 12px', borderRadius: '10px', border: '1px solid #e2e8f0', display: 'flex', alignItems: 'center', gap: '10px', minWidth: 0, overflow: 'hidden' }}>
-            <div style={{ width: '34px', height: '34px', borderRadius: '8px', background: 'rgba(37, 99, 235, 0.1)', color: '#2563eb', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
+            <div style={{ width: '34px', height: '34px', borderRadius: '8px', background: 'rgba(11, 35, 72, 0.1)', color: '#0B2348', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
               <Award size={17} />
             </div>
             <div style={{ minWidth: 0, overflow: 'hidden' }}>
               <div style={{ fontSize: '0.68rem', color: '#64748b', fontWeight: 700, textTransform: 'uppercase', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>Configured Reward</div>
-              <div style={{ fontSize: '0.88rem', fontWeight: 800, color: '#1d4ed8', marginTop: '1px', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+              <div style={{ fontSize: '0.88rem', fontWeight: 800, color: '#102F5E', marginTop: '1px', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
                 {config.metrics?.earningPotential || 'Institutional Rates'}
               </div>
             </div>
@@ -129,7 +129,7 @@ export default function CategoryProgramSpotlight({
           </div>
 
           <div style={{ background: '#f8fafc', padding: '10px 12px', borderRadius: '10px', border: '1px solid #e2e8f0', display: 'flex', alignItems: 'center', gap: '10px', minWidth: 0, overflow: 'hidden' }}>
-            <div style={{ width: '34px', height: '34px', borderRadius: '8px', background: 'rgba(99, 102, 241, 0.1)', color: '#6366f1', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
+            <div style={{ width: '34px', height: '34px', borderRadius: '8px', background: 'rgba(11, 35, 72, 0.1)', color: '#163B75', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
               <Building2 size={17} />
             </div>
             <div style={{ minWidth: 0, flex: 1, overflow: 'hidden' }}>

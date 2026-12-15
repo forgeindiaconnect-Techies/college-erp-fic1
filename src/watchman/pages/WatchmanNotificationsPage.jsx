@@ -40,7 +40,7 @@ const WatchmanNotificationsPage = () => {
       case 'Success':
         return <CheckCircle size={20} color="#10b981" />;
       default:
-        return <Info size={20} color="#2563eb" />;
+        return <Info size={20} color="#0B2348" />;
     }
   };
 

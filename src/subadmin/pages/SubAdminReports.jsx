@@ -221,9 +221,9 @@ const SubAdminReports = () => {
       {/* Summary Cards */}
       <div className="rpt-summary-row">
         {[
-          { label:'Total Students', value: cgpaReport ? cgpaReport.totalStudents : '...', sub:'Across all departments',  cls:'rpt-card-blue',   icon:<Users size={16} style={{color:'#3b82f6'}}/> },
+          { label:'Total Students', value: cgpaReport ? cgpaReport.totalStudents : '...', sub:'Across all departments',  cls:'rpt-card-blue',   icon:<Users size={16} style={{color:'#163B75'}}/> },
           { label:'Avg Attendance',  value: attReport ? attReport.averageAttendance + '%' : '...', sub:'College-wide average',  cls:'rpt-card-green',  icon:<BarChart2 size={16} style={{color:'#10b981'}}/> },
-          { label:'Avg CGPA',        value: cgpaReport ? cgpaReport.averageCgpa : '...', sub:'All departments',       cls:'rpt-card-purple', icon:<TrendingUp size={16} style={{color:'#6366F1'}}/> },
+          { label:'Avg CGPA',        value: cgpaReport ? cgpaReport.averageCgpa : '...', sub:'All departments',       cls:'rpt-card-purple', icon:<TrendingUp size={16} style={{color:'#163B75'}}/> },
           { label:'Fees Collected',  value: feesReport ? fmtCurrency(feesReport.totalCollected) : '...', sub:'Current semester',  cls:'rpt-card-orange', icon:<DollarSign size={16} style={{color:'#f97316'}}/> },
         ].map((c,i)=>(
           <div key={i} className={`rpt-summary-card glass-card ${c.cls}`}>
@@ -278,7 +278,7 @@ const SubAdminReports = () => {
                   <XAxis dataKey="sem" stroke="var(--text-muted)" fontSize={11} tickLine={false}/>
                   <YAxis domain={[7,10]} stroke="var(--text-muted)" fontSize={11} tickLine={false}/>
                   <Tooltip contentStyle={{borderRadius:8,border:'none',background:'var(--bg-secondary)',color:'var(--text-main)',fontSize:12}}/>
-                  <Line type="monotone" dataKey="avg" name="Avg CGPA" stroke="#6366F1" strokeWidth={2.5} dot={{r:4,fill:'#6366F1',stroke:'white',strokeWidth:2}} activeDot={{r:7}}/>
+                  <Line type="monotone" dataKey="avg" name="Avg CGPA" stroke="#163B75" strokeWidth={2.5} dot={{r:4,fill:'#163B75',stroke:'white',strokeWidth:2}} activeDot={{r:7}}/>
                 </LineChart>
               </ResponsiveContainer>
             </div>

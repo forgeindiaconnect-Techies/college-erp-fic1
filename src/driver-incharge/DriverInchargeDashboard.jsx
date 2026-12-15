@@ -27,6 +27,7 @@ import {
 import useRealtimeSync from '../hooks/useRealtimeSync';
 import DriverFormModal from '../pages/admin/DriverFormModal';
 import EmployeeAttendanceCard from '../components/common/EmployeeAttendanceCard';
+import { RoleHeroSection } from '../components/common/RoleDashboardUI';
 
 const SECTION_META = {
   dashboard: { title: 'Transport Operations Dashboard', subtitle: 'Real-time driver, vehicle, route, and trip overview for your college.' },
@@ -433,10 +434,10 @@ const DriverInchargeDashboard = ({ defaultSection = 'dashboard' }) => {
               <h3 style={{ margin: '0 0 14px', fontSize: '1rem', fontWeight: 700 }}>Fleet & Driver Oversight</h3>
               <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, minmax(0, 1fr))', gap: '12px' }}>
                 {[
-                  ['Total Drivers', stats.total, '#4f46e5'],
+                  ['Total Drivers', stats.total, '#0B2348'],
                   ['Active Drivers', stats.active, '#059669'],
                   ['Drivers Added by You', myAddedDrivers, '#0f766e'],
-                  ['Vehicles / Routes', `${stats.vehiclesCount} / ${stats.routesCount}`, '#2563eb']
+                  ['Vehicles / Routes', `${stats.vehiclesCount} / ${stats.routesCount}`, '#0B2348']
                 ].map(([lbl, val, clr]) => (
                   <div key={lbl} style={{ padding: '12px', borderRadius: '10px', background: 'var(--bg-secondary, #f8fafc)', border: '1px solid var(--border-color, #e2e8f0)' }}>
                     <span className="text-muted" style={{ fontSize: '0.72rem', fontWeight: 700, textTransform: 'uppercase' }}>{lbl}</span>
@@ -455,11 +456,11 @@ const DriverInchargeDashboard = ({ defaultSection = 'dashboard' }) => {
         <>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(190px, 1fr))', gap: '14px' }}>
             {[
-              { label: 'Total Drivers', value: stats.total, color: '#4f46e5', bg: '#eef2ff', icon: Users },
+              { label: 'Total Drivers', value: stats.total, color: '#0B2348', bg: '#eef2ff', icon: Users },
               { label: 'Active Drivers', value: stats.active, color: '#059669', bg: '#ecfdf5', icon: CheckCircle },
               { label: 'Inactive Drivers', value: stats.inactive, color: '#e11d48', bg: '#fff1f2', icon: XCircle },
               { label: 'Expiring Licenses', value: stats.expiring, color: '#d97706', bg: '#fffbeb', icon: Clock },
-              { label: 'Vehicles', value: stats.vehiclesCount, color: '#2563eb', bg: '#eff6ff', icon: Bus },
+              { label: 'Vehicles', value: stats.vehiclesCount, color: '#0B2348', bg: '#eff6ff', icon: Bus },
               { label: 'Routes', value: stats.routesCount, color: '#0f766e', bg: '#f0fdfa', icon: MapPin },
               { label: 'Trips Logged', value: stats.tripsCount, color: '#7c3aed', bg: '#f5f3ff', icon: Navigation },
               { label: 'Pending Leaves', value: stats.pendingLeaves, color: '#dc2626', bg: '#fef2f2', icon: Calendar },
@@ -562,7 +563,7 @@ const DriverInchargeDashboard = ({ defaultSection = 'dashboard' }) => {
                 <div key={d._id || d.driverId} className="glass-card" style={{ padding: '18px', borderRadius: '14px', display: 'flex', flexDirection: 'column', gap: '12px', justifyContent: 'space-between', border: '1px solid var(--border-color, #e2e8f0)' }}>
                   <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '10px' }}>
                     <div style={{ display: 'flex', alignItems: 'center', gap: '12px', minWidth: 0 }}>
-                      <div style={{ width: '44px', height: '44px', borderRadius: '12px', background: 'linear-gradient(135deg, #4f46e5, #2563eb)', color: '#fff', display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: 800, fontSize: '1rem', flexShrink: 0 }}>
+                      <div style={{ width: '44px', height: '44px', borderRadius: '12px', background: 'linear-gradient(135deg, #0B2348, #0B2348)', color: '#fff', display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: 800, fontSize: '1rem', flexShrink: 0 }}>
                         {(d.name || 'D').charAt(0).toUpperCase()}
                       </div>
                       <div style={{ minWidth: 0 }}>
@@ -897,7 +898,7 @@ const DriverInchargeDashboard = ({ defaultSection = 'dashboard' }) => {
                     <tr key={t._id || i} style={{ borderBottom: '1px solid var(--border-color)' }}>
                       <td style={{ padding: '12px 14px', fontWeight: 600 }}>{t.date || '—'}</td>
                       <td style={{ padding: '12px 14px', fontWeight: 700 }}>{t.routeName || t.routeId || '—'}</td>
-                      <td style={{ padding: '12px 14px', fontWeight: 700, color: '#2563eb' }}>{vehNum}</td>
+                      <td style={{ padding: '12px 14px', fontWeight: 700, color: '#0B2348' }}>{vehNum}</td>
                       <td style={{ padding: '12px 14px' }}>
                         <div style={{ fontWeight: 600 }}>{drvName}</div>
                         {t.driverId && drvName !== t.driverId && (
@@ -912,7 +913,7 @@ const DriverInchargeDashboard = ({ defaultSection = 'dashboard' }) => {
                         <span style={{
                           padding: '3px 10px', borderRadius: '999px', fontSize: '0.74rem', fontWeight: 700,
                           background: st === 'Completed' ? '#dcfce7' : st === 'Started' ? '#dbeafe' : '#f1f5f9',
-                          color: st === 'Completed' ? '#15803d' : st === 'Started' ? '#1d4ed8' : '#475569'
+                          color: st === 'Completed' ? '#15803d' : st === 'Started' ? '#102F5E' : '#475569'
                         }}>
                           {st}
                         </span>
@@ -1322,7 +1323,7 @@ const DriverInchargeDashboard = ({ defaultSection = 'dashboard' }) => {
                           <div style={{ fontWeight: 700 }}>{t.title || t.description || t.complaintType || 'Task'}</div>
                           <div style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}>By: {t.assignedBy || t.name || t.reporterType || 'System'}</div>
                           {lastReply && (
-                            <div style={{ marginTop: '4px', fontSize: '0.74rem', color: '#1d4ed8', background: '#eff6ff', padding: '3px 8px', borderRadius: '6px', display: 'inline-block' }}>
+                            <div style={{ marginTop: '4px', fontSize: '0.74rem', color: '#102F5E', background: '#eff6ff', padding: '3px 8px', borderRadius: '6px', display: 'inline-block' }}>
                               💬 <strong>{lastReply.sender}:</strong> {lastReply.message}
                             </div>
                           )}
@@ -1354,7 +1355,7 @@ const DriverInchargeDashboard = ({ defaultSection = 'dashboard' }) => {
                           <span style={{
                             padding: '3px 10px', borderRadius: '999px', fontSize: '0.74rem', fontWeight: 700,
                             background: st === 'Resolved' || st === 'Closed' ? '#dcfce7' : st === 'Assigned' || st === 'In Progress' ? '#dbeafe' : '#fef3c7',
-                            color: st === 'Resolved' || st === 'Closed' ? '#15803d' : st === 'Assigned' || st === 'In Progress' ? '#1d4ed8' : '#b45309'
+                            color: st === 'Resolved' || st === 'Closed' ? '#15803d' : st === 'Assigned' || st === 'In Progress' ? '#102F5E' : '#b45309'
                           }}>
                             {st}
                           </span>
@@ -1614,32 +1615,19 @@ const DriverInchargeDashboard = ({ defaultSection = 'dashboard' }) => {
 
   return (
     <div className="animate-fade-in" style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem', width: '100%', maxWidth: '100%', minWidth: 0, boxSizing: 'border-box' }}>
-      <div className="page-header" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '12px', width: '100%', boxSizing: 'border-box' }}>
-        <div style={{ flex: '1 1 280px', minWidth: 0 }}>
-          <h1 style={{ margin: 0, display: 'flex', alignItems: 'center', gap: '10px' }}>
-            <ShieldCheck size={24} style={{ color: '#0f766e', flexShrink: 0 }} />
-            <span>{meta.title}</span>
-          </h1>
-          <p className="text-muted" style={{ margin: '4px 0 0', fontSize: '0.88rem' }}>
-            {meta.subtitle}
-          </p>
-        </div>
-        <div style={{ display: 'flex', alignItems: 'center', gap: '10px', flexWrap: 'wrap', flexShrink: 0 }}>
-          <button type="button" className="btn-secondary" onClick={loadData} style={{ display: 'inline-flex', alignItems: 'center', gap: '8px' }}>
-            <RefreshCw size={15} className={loading ? 'animate-spin' : ''} /> Refresh
-          </button>
-          {defaultSection === 'all' && (
-            <button
-              type="button"
-              className="btn-primary shadow-glow"
-              onClick={() => { setEditDriverTarget(null); setDriverModalOpen(true); }}
-              style={{ display: 'inline-flex', alignItems: 'center', gap: '8px' }}
-            >
-              <Plus size={16} /> Add New Driver
-            </button>
-          )}
-        </div>
-      </div>
+      <RoleHeroSection
+        title={meta.title || 'Transport Incharge'}
+        highlight="Fleet Control"
+        subtitle={meta.subtitle || 'Real-time drivers, vehicles, routes, trips, and attendance operations.'}
+        ctaLabel={defaultSection === 'all' ? 'Add New Driver' : 'Refresh Live Data'}
+        onCta={defaultSection === 'all' ? () => { setEditDriverTarget(null); setDriverModalOpen(true); } : loadData}
+        ctaIcon={defaultSection === 'all' ? <Plus size={16} /> : <RefreshCw size={15} className={loading ? 'animate-spin' : ''} />}
+        summaryRows={[
+          { icon: <Users size={18} />, iconBg: '#dbeafe', iconColor: '#2563eb', label: 'Registered Drivers', value: String(drivers?.length ?? 0), pillText: 'Active' },
+          { icon: <Bus size={18} />, iconBg: '#e0e7ff', iconColor: '#4f46e5', label: 'Fleet Vehicles', value: String(vehicles?.length ?? 0) },
+          { icon: <MapPin size={18} />, iconBg: '#dcfce7', iconColor: '#16a34a', label: 'Active Routes', value: String(routes?.length ?? 0), pillText: 'Live', pillTone: 'trend' },
+        ]}
+      />
 
       {defaultSection === 'dashboard' && <EmployeeAttendanceCard />}
 
@@ -1652,7 +1640,7 @@ const DriverInchargeDashboard = ({ defaultSection = 'dashboard' }) => {
             <div className="modal-hd">
               <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
                 <div style={{
-                  width: '42px', height: '42px', borderRadius: '50%', background: '#eff6ff', color: '#2563eb',
+                  width: '42px', height: '42px', borderRadius: '50%', background: '#eff6ff', color: '#0B2348',
                   display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: 800, fontSize: '1rem', flexShrink: 0
                 }}>
                   {(selectedDriver.name || 'D').slice(0, 2).toUpperCase()}

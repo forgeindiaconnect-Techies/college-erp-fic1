@@ -97,6 +97,7 @@ const Navbar = ({ role = 'Admin', onMenuToggle }) => {
           <div style={{ position: 'relative' }}>
             <button
               type="button"
+              className="navbar-daily-attendance-btn"
               onClick={() => {
                 setShowDailyAttendance(!showDailyAttendance);
                 setShowNotifications(false);
@@ -183,7 +184,7 @@ const Navbar = ({ role = 'Admin', onMenuToggle }) => {
                         style={{
                           padding: '10px 12px',
                           borderBottom: '1px solid var(--border-color, #e5e7eb)',
-                          background: !notif.isRead ? 'rgba(99, 102, 241, 0.06)' : 'transparent',
+                          background: !notif.isRead ? 'rgba(11, 35, 72, 0.06)' : 'transparent',
                           cursor: 'pointer',
                           borderRadius: '6px',
                           marginBottom: '4px'
@@ -194,7 +195,7 @@ const Navbar = ({ role = 'Admin', onMenuToggle }) => {
                           <span className={`font-bold text-sm ${notif.type === 'Error' ? 'text-red-500' : notif.type === 'Warning' ? 'text-amber-500' : notif.type === 'Success' ? 'text-emerald-500' : 'text-indigo-500'}`} style={{ fontWeight: 600, fontSize: '0.85rem' }}>
                             {notif.type === 'Error' ? '🔴 ' : notif.type === 'Warning' ? '⚠️ ' : notif.type === 'Success' ? '✅ ' : 'ℹ️ '}{notif.title}
                           </span>
-                          {!notif.isRead && <span className="w-2 h-2 rounded-full bg-blue-500" style={{ width: '8px', height: '8px', borderRadius: '50%', backgroundColor: '#6366f1', display: 'inline-block' }}></span>}
+                          {!notif.isRead && <span className="w-2 h-2 rounded-full bg-slate-800" style={{ width: '8px', height: '8px', borderRadius: '50%', backgroundColor: '#163B75', display: 'inline-block' }}></span>}
                         </div>
                         <p className="text-xs text-muted mb-1" style={{ margin: '4px 0', fontSize: '0.8rem', color: 'var(--text-muted)' }}>{notif.message}</p>
                         <span className="text-xs text-muted opacity-70" style={{ fontSize: '0.7rem', opacity: 0.7 }}>{new Date(notif.createdAt || Date.now()).toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'})}</span>

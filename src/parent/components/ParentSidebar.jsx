@@ -182,7 +182,7 @@ const ParentSidebar = ({ isOpen, onClose }) => {
 
       {/* Child Profile Quick Badge */}
       <div style={{ padding: '0.75rem 1rem', margin: '0.5rem 0.85rem 0.75rem', background: 'rgba(255, 255, 255, 0.05)', borderRadius: '10px', border: '1px solid rgba(255, 255, 255, 0.1)', display: 'flex', alignItems: 'center', gap: '10px' }}>
-        <div style={{ width: '32px', height: '32px', borderRadius: '8px', background: 'rgba(59, 130, 246, 0.2)', color: '#60a5fa', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
+        <div style={{ width: '32px', height: '32px', borderRadius: '8px', background: 'rgba(16, 47, 94, 0.2)', color: '#60a5fa', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
           <GraduationCap size={18} />
         </div>
         <div style={{ overflow: 'hidden', display: 'flex', flexDirection: 'column' }}>

@@ -885,13 +885,13 @@ const FeeStructure = () => {
             <ChevronRight size={13} style={{ flexShrink: 0 }} />
             <span style={{ whiteSpace: "nowrap" }}>Fee Management</span>
             <ChevronRight size={13} style={{ flexShrink: 0 }} />
-            <span style={{ color: "#2563eb", fontWeight: "700", whiteSpace: "nowrap" }}>{isAdmin ? "Fee Structure Master" : "Fee Structure Catalog"}</span>
+            <span style={{ color: "#0B2348", fontWeight: "700", whiteSpace: "nowrap" }}>{isAdmin ? "Fee Structure Master" : "Fee Structure Catalog"}</span>
           </div>
 
           <div style={{ display: "flex", alignItems: "center", gap: "14px" }}>
             <div
               style={{
-                background: "linear-gradient(135deg, #1d4ed8 0%, #2563eb 100%)",
+                background: "linear-gradient(135deg, #102F5E 0%, #0B2348 100%)",
                 width: "46px",
                 height: "46px",
                 borderRadius: "12px",
@@ -900,7 +900,7 @@ const FeeStructure = () => {
                 justifyContent: "center",
                 color: "#ffffff",
                 flexShrink: 0,
-                boxShadow: "0 6px 18px rgba(37, 99, 235, 0.28)"
+                boxShadow: "0 6px 18px rgba(11, 35, 72, 0.28)"
               }}
             >
               <Layers3 size={24} />
@@ -914,7 +914,7 @@ const FeeStructure = () => {
                   <span
                     style={{
                       background: "#eff6ff",
-                      color: "#1d4ed8",
+                      color: "#102F5E",
                       border: "1px solid #bfdbfe",
                       padding: "3px 10px",
                       borderRadius: "6px",
@@ -970,13 +970,13 @@ const FeeStructure = () => {
               gap: "7px",
               padding: "10px 18px",
               borderRadius: "10px",
-              background: "linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%)",
+              background: "linear-gradient(135deg, #0B2348 0%, #102F5E 100%)",
               color: "#ffffff",
               fontWeight: "700",
               fontSize: "13.5px",
               cursor: "pointer",
               border: "none",
-              boxShadow: "0 4px 12px rgba(37, 99, 235, 0.3)",
+              boxShadow: "0 4px 12px rgba(11, 35, 72, 0.3)",
               transition: "all 0.15s ease"
             }}
           >
@@ -1027,7 +1027,7 @@ const FeeStructure = () => {
               transition: "all 0.15s ease"
             }}
           >
-            <RefreshCw size={15} className={loading ? "spin" : ""} color="#2563eb" />
+            <RefreshCw size={15} className={loading ? "spin" : ""} color="#0B2348" />
             Sync Records
           </button>
         </div>
@@ -1036,7 +1036,7 @@ const FeeStructure = () => {
       {/* ── KPI Metrics Ribbon ── */}
       <div className="fs-kpi-grid">
         <div className="fs-kpi-card">
-          <div className="fs-icon-box" style={{ width: "46px", height: "46px", borderRadius: "12px", background: "#eff6ff", color: "#2563eb", display: "flex", alignItems: "center", justifyContent: "center" }}>
+          <div className="fs-icon-box" style={{ width: "46px", height: "46px", borderRadius: "12px", background: "#eff6ff", color: "#0B2348", display: "flex", alignItems: "center", justifyContent: "center" }}>
             <Layers size={22} />
           </div>
           <div>
@@ -1171,7 +1171,7 @@ const FeeStructure = () => {
                 <span
                   style={{
                     background: "#eff6ff",
-                    color: "#2563eb",
+                    color: "#0B2348",
                     padding: "2px 9px",
                     borderRadius: "12px",
                     fontSize: "12px",
@@ -1355,7 +1355,7 @@ const FeeStructure = () => {
         {/* Table Content */}
         {loading ? (
           <div style={{ textAlign: "center", padding: "80px 20px", color: "#64748b" }}>
-            <RefreshCw size={26} className="spin" style={{ marginBottom: "10px", color: "#2563eb" }} />
+            <RefreshCw size={26} className="spin" style={{ marginBottom: "10px", color: "#0B2348" }} />
             <p style={{ margin: 0, fontSize: "14px", fontWeight: "600" }}>Loading fee structures from ERP...</p>
           </div>
         ) : filteredStructures.length === 0 ? (
@@ -1376,7 +1376,7 @@ const FeeStructure = () => {
                 height: "54px",
                 borderRadius: "14px",
                 background: "#eff6ff",
-                color: "#3b82f6",
+                color: "#163B75",
                 display: "inline-flex",
                 alignItems: "center",
                 justifyContent: "center",
@@ -1507,7 +1507,7 @@ const FeeStructure = () => {
                             style={{
                               background: "#eff6ff",
                               border: "1px solid #bfdbfe",
-                              color: "#1d4ed8",
+                              color: "#102F5E",
                               padding: "6px 10px",
                               borderRadius: "7px",
                               cursor: "pointer",
@@ -1532,7 +1532,7 @@ const FeeStructure = () => {
                                 style={{
                                   background: "#f1f5f9",
                                   border: "1px solid #cbd5e1",
-                                  color: "#1e40af",
+                                  color: "#0B2348",
                                   padding: "6px 9px",
                                   borderRadius: "7px",
                                   cursor: "pointer",
@@ -1656,7 +1656,7 @@ const FeeStructure = () => {
             <div
               style={{
                 padding: "16px 24px",
-                background: editingFee ? "linear-gradient(135deg, #065f46, #047857)" : "linear-gradient(135deg, #1e3a8a, #2563eb)",
+                background: editingFee ? "linear-gradient(135deg, #065f46, #047857)" : "linear-gradient(135deg, #1e3a8a, #0B2348)",
                 color: "#ffffff",
                 display: "flex",
                 justifyContent: "space-between",
@@ -1717,7 +1717,7 @@ const FeeStructure = () => {
                   }}
                 >
                   <div style={{ display: "flex", flexDirection: "column", gap: "12px" }}>
-                    <div style={{ display: "flex", alignItems: "center", gap: "6px", fontSize: "11.5px", fontWeight: "800", color: "#2563eb", textTransform: "uppercase", letterSpacing: "0.6px" }}>
+                    <div style={{ display: "flex", alignItems: "center", gap: "6px", fontSize: "11.5px", fontWeight: "800", color: "#0B2348", textTransform: "uppercase", letterSpacing: "0.6px" }}>
                       <GraduationCap size={14} />
                       <span>1. Academic Mapping</span>
                     </div>
@@ -1888,11 +1888,11 @@ const FeeStructure = () => {
                   }}
                 >
                   <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "4px" }}>
-                    <span style={{ fontSize: "12px", fontWeight: "800", color: "#1e40af", display: "flex", alignItems: "center", gap: "5px" }}>
+                    <span style={{ fontSize: "12px", fontWeight: "800", color: "#0B2348", display: "flex", alignItems: "center", gap: "5px" }}>
                       <Bookmark size={14} />
                       2. Core Academic Fees
                     </span>
-                    <span style={{ fontSize: "11px", fontWeight: "700", color: "#1e40af", background: "#eff6ff", padding: "2px 7px", borderRadius: "6px" }}>
+                    <span style={{ fontSize: "11px", fontWeight: "700", color: "#0B2348", background: "#eff6ff", padding: "2px 7px", borderRadius: "6px" }}>
                       Subtotal: ₹{formCoreTotal.toLocaleString("en-IN")}
                     </span>
                   </div>
@@ -1903,7 +1903,7 @@ const FeeStructure = () => {
                       Tuition Fee (₹) <span style={{ color: "#ef4444" }}>*</span>
                     </label>
                     <div style={{ position: "relative" }}>
-                      <span style={{ position: "absolute", left: "9px", top: "7px", color: "#2563eb", fontWeight: "700", fontSize: "12px" }}>₹</span>
+                      <span style={{ position: "absolute", left: "9px", top: "7px", color: "#0B2348", fontWeight: "700", fontSize: "12px" }}>₹</span>
                       <input
                         type="number"
                         min="0"
@@ -2150,13 +2150,13 @@ const FeeStructure = () => {
                     borderRadius: "8px",
                     background: editingFee
                       ? "linear-gradient(135deg, #059669, #047857)"
-                      : "linear-gradient(135deg, #2563eb, #1d4ed8)",
+                      : "linear-gradient(135deg, #0B2348, #102F5E)",
                     color: "#ffffff",
                     border: "none",
                     fontWeight: "700",
                     fontSize: "13.5px",
                     cursor: "pointer",
-                    boxShadow: "0 4px 12px rgba(37, 99, 235, 0.25)"
+                    boxShadow: "0 4px 12px rgba(11, 35, 72, 0.25)"
                   }}
                 >
                   {saving ? (
@@ -2220,7 +2220,7 @@ const FeeStructure = () => {
               <div
                 style={{
                   padding: "20px 24px",
-                  background: "linear-gradient(135deg, #1e3a8a, #2563eb)",
+                  background: "linear-gradient(135deg, #1e3a8a, #0B2348)",
                   color: "#ffffff",
                   display: "flex",
                   justifyContent: "space-between",
@@ -2265,7 +2265,7 @@ const FeeStructure = () => {
               <div style={{ padding: "24px", overflowY: "auto", flex: 1 }}>
                 {/* Meta summary badges */}
                 <div style={{ display: "flex", gap: "10px", flexWrap: "wrap", marginBottom: "20px" }}>
-                  <span style={{ background: "#eff6ff", color: "#1e40af", border: "1px solid #bfdbfe", padding: "6px 12px", borderRadius: "8px", fontSize: "13px", fontWeight: "700" }}>
+                  <span style={{ background: "#eff6ff", color: "#0B2348", border: "1px solid #bfdbfe", padding: "6px 12px", borderRadius: "8px", fontSize: "13px", fontWeight: "700" }}>
                     Total Base Tariff: ₹{Number(breakdown.total).toLocaleString("en-IN")}
                   </span>
                   <span style={{ background: "#f8fafc", padding: "6px 12px", borderRadius: "8px", fontSize: "13px", fontWeight: "600", color: "#475569", border: "1px solid #e2e8f0" }}>
@@ -2301,7 +2301,7 @@ const FeeStructure = () => {
                       ].map((item, idx) => (
                         <tr key={idx} style={{ borderBottom: "1px solid #f1f5f9", background: idx % 2 === 1 ? "#fafafa" : "#ffffff" }}>
                           <td style={{ padding: "10px 16px", color: "#64748b", fontWeight: "600", width: "40px" }}>{idx + 1}</td>
-                          <td style={{ padding: "10px 16px", color: item.highlight ? "#1e40af" : "#1e293b", fontWeight: item.highlight ? "800" : "500" }}>{item.label}</td>
+                          <td style={{ padding: "10px 16px", color: item.highlight ? "#0B2348" : "#1e293b", fontWeight: item.highlight ? "800" : "500" }}>{item.label}</td>
                           <td style={{ padding: "10px 16px", textAlign: "right", color: "#0f172a", fontWeight: "700" }}>₹{Number(item.val || 0).toLocaleString("en-IN")}</td>
                         </tr>
                       ))}
@@ -2331,7 +2331,7 @@ const FeeStructure = () => {
                   style={{
                     padding: "9px 22px",
                     borderRadius: "8px",
-                    background: "#2563eb",
+                    background: "#0B2348",
                     color: "#ffffff",
                     border: "none",
                     fontWeight: 700,

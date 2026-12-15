@@ -299,7 +299,7 @@ export default function PrincipalApprovals() {
       <div className="flex justify-between items-center mb-6 flex-wrap gap-4">
         <div>
           <h1 className="text-2xl font-bold" style={{ color: 'var(--text-main)', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-            <CheckSquare style={{ color: '#3730A5' }} size={28} /> Approvals & Decision Center
+            <CheckSquare style={{ color: '#102F5E' }} size={28} /> Approvals & Decision Center
           </h1>
           <p style={{ color: 'var(--text-muted)', fontSize: '0.9rem', marginTop: '0.2rem' }}>
             Executive oversight desk: authorize budgets, leaves, events, placements, and statutory timetables.
@@ -307,8 +307,8 @@ export default function PrincipalApprovals() {
         </div>
 
         {/* Security / Permissions Profile */}
-        <div className="glass-card" style={{ padding: '0.5rem 1rem', display: 'flex', alignItems: 'center', gap: '0.5rem', borderRadius: '10px', borderLeft: '3px solid #3730A5' }}>
-          <UserCheck size={18} style={{ color: '#3730A5' }} />
+        <div className="glass-card" style={{ padding: '0.5rem 1rem', display: 'flex', alignItems: 'center', gap: '0.5rem', borderRadius: '10px', borderLeft: '3px solid #102F5E' }}>
+          <UserCheck size={18} style={{ color: '#102F5E' }} />
           <div>
             <span style={{ fontSize: '0.72rem', display: 'block', color: 'var(--text-muted)', fontWeight: 600, textTransform: 'uppercase' }}>Security Bounds</span>
             <strong style={{ fontSize: '0.82rem', color: 'var(--text-main)' }}>Executive Signatory Active</strong>
@@ -346,7 +346,7 @@ export default function PrincipalApprovals() {
         </div>
 
         <div className="stat-card" style={{ border: '1px solid #E3E5EC' }}>
-          <div className="stat-icon-wrapper" style={{ background: '#EFF6FF', color: '#3b82f6' }}><AlertTriangle size={20} /></div>
+          <div className="stat-icon-wrapper" style={{ background: '#EFF6FF', color: '#163B75' }}><AlertTriangle size={20} /></div>
           <div className="stat-details">
             <h3>Urgent Action</h3>
             <p className="stat-value" style={{ color: 'var(--text-main)' }}>{countUrgent}</p>
@@ -434,7 +434,7 @@ export default function PrincipalApprovals() {
                         </span>
                       </td>
                       <td>
-                        <span className="dept-code-badge" style={{ backgroundColor: 'rgba(79, 70, 229, 0.08)', color: 'var(--primary)', padding: '2px 8px', borderRadius: '6px', fontSize: '0.72rem', fontWeight: 700 }}>
+                        <span className="dept-code-badge" style={{ backgroundColor: 'rgba(11, 35, 72, 0.08)', color: 'var(--primary)', padding: '2px 8px', borderRadius: '6px', fontSize: '0.72rem', fontWeight: 700 }}>
                           {req.department}
                         </span>
                       </td>
@@ -442,7 +442,7 @@ export default function PrincipalApprovals() {
                       <td style={{ color: 'var(--text-muted)', fontSize: '0.82rem' }}>{req.date}</td>
                       <td>
                         <span style={{ 
-                          color: req.priority === 'High' ? '#ef4444' : req.priority === 'Medium' ? '#f59e0b' : '#3b82f6',
+                          color: req.priority === 'High' ? '#ef4444' : req.priority === 'Medium' ? '#f59e0b' : '#163B75',
                           fontWeight: 700, fontSize: '0.8rem'
                         }}>
                           ⚠️ {req.priority}
@@ -595,7 +595,7 @@ export default function PrincipalApprovals() {
               <div className="flex justify-between items-center mb-6">
                 <div>
                   <span style={{ 
-                    backgroundColor: 'rgba(79, 70, 229, 0.08)', color: 'var(--primary)', 
+                    backgroundColor: 'rgba(11, 35, 72, 0.08)', color: 'var(--primary)', 
                     padding: '3px 8px', borderRadius: '6px', fontSize: '0.72rem', fontWeight: 700 
                   }}>
                     {selectedReq.department} department
@@ -625,7 +625,7 @@ export default function PrincipalApprovals() {
 
               {/* AI COMPLIANCE RECOMMENDATION WIDGET */}
               <div style={{ 
-                background: 'rgba(79, 70, 229, 0.05)', padding: '1rem', borderRadius: '12px', 
+                background: 'rgba(11, 35, 72, 0.05)', padding: '1rem', borderRadius: '12px', 
                 borderLeft: '4px solid var(--primary)', marginBottom: '1.2rem' 
               }}>
                 <div className="flex justify-between items-center mb-2">
@@ -713,7 +713,7 @@ export default function PrincipalApprovals() {
                   onClick={() => handleGeneratePDF(selectedReq)}
                   disabled={isGeneratingPDF}
                   className="btn-primary"
-                  style={{ display: 'inline-flex', alignItems: 'center', gap: '4px', fontSize: '0.8rem', padding: '0.5rem 1rem', background: '#3b82f6' }}
+                  style={{ display: 'inline-flex', alignItems: 'center', gap: '4px', fontSize: '0.8rem', padding: '0.5rem 1rem', background: '#163B75' }}
                 >
                   <Download size={14} /> {isGeneratingPDF ? 'Packaging Document...' : 'Download Signed PDF Letter'}
                 </button>
@@ -722,7 +722,7 @@ export default function PrincipalApprovals() {
                   onClick={() => handleForwardToAdmin(selectedReq)}
                   disabled={isForwarding}
                   className="btn-primary"
-                  style={{ display: 'inline-flex', alignItems: 'center', gap: '4px', fontSize: '0.8rem', padding: '0.5rem 1rem', background: '#4F46E5' }}
+                  style={{ display: 'inline-flex', alignItems: 'center', gap: '4px', fontSize: '0.8rem', padding: '0.5rem 1rem', background: '#0B2348' }}
                 >
                   <Send size={14} /> {isForwarding ? 'Forwarding queue...' : 'Forward to Admin'}
                 </button>
@@ -735,7 +735,7 @@ export default function PrincipalApprovals() {
               )}
 
               {forwardSuccess && (
-                <div style={{ padding: '0.5rem 1rem', borderRadius: '8px', background: 'rgba(79, 70, 229, 0.08)', color: '#4F46E5', fontSize: '0.78rem', fontWeight: 600, marginBottom: '0.8rem' }}>
+                <div style={{ padding: '0.5rem 1rem', borderRadius: '8px', background: 'rgba(11, 35, 72, 0.08)', color: '#0B2348', fontSize: '0.78rem', fontWeight: 600, marginBottom: '0.8rem' }}>
                   ✓ Request successfully forwarded to the Central Super Admin database queue.
                 </div>
               )}

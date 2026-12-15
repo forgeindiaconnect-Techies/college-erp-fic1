@@ -26,7 +26,7 @@ import FeeStructure from '../../accounts/pages/FeeStructure';
 import './FeesManagement.css';
 
 const SEMESTERS   = ['All','Sem 1','Sem 2','Sem 3','Sem 4','Sem 5','Sem 6','Sem 7','Sem 8'];
-const PIE_COLORS  = { Paid:'#10b981', Pending:'#ef4444', Partial:'#f59e0b', Waived:'#6366f1' };
+const PIE_COLORS  = { Paid:'#10b981', Pending:'#ef4444', Partial:'#f59e0b', Waived:'#163B75' };
 const AVATAR_COLORS = ['bg-gradient-blue','bg-gradient-purple','bg-gradient-green','bg-gradient-orange','bg-gradient-pink','bg-gradient-teal'];
 const getInitials = n => (n || 'Student').split(' ').map(x=>x[0]).join('').slice(0,2).toUpperCase();
 const fmtCurrency = n => '₹' + Number(n || 0).toLocaleString('en-IN');
@@ -117,7 +117,7 @@ const printOfficialReceipt = (student) => {
         .summary-amount { font-size: 18px; font-weight: 800; margin-top: 4px; }
         .text-green { color: #059669; }
         .text-red { color: #dc2626; }
-        .text-blue { color: #2563eb; }
+        .text-blue { color: #0B2348; }
         .ledger-box { border: 1px solid #cbd5e1; border-radius: 6px; padding: 12px 16px; margin-bottom: 24px; background: #f8fafc; }
         .ledger-title { font-size: 13px; font-weight: 700; text-transform: uppercase; color: #475569; margin-bottom: 8px; }
         .ledger-row { display: flex; justify-content: space-between; font-size: 13px; padding: 4px 0; }
@@ -838,7 +838,7 @@ const FeesManagement = () => {
                   <BarChart data={getDynamicMonthlyCollection()} barSize={40}>
                     <defs>
                       <linearGradient id="feesBarGrad" x1="0" y1="0" x2="0" y2="1">
-                        <stop offset="0%" stopColor="var(--primary)"/><stop offset="100%" stopColor="#4F46E5"/>
+                        <stop offset="0%" stopColor="var(--primary)"/><stop offset="100%" stopColor="#0B2348"/>
                       </linearGradient>
                     </defs>
                     <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="var(--border-color)"/>
@@ -1029,12 +1029,12 @@ const FeesManagement = () => {
                 No scholarships granted yet. Go to <strong>Accounts → Scholarships</strong> to grant one.
               </div>
             ) : scholarships.map((sch, i) => (
-              <div key={sch.id || i} className="glass-card p-4 flex justify-between items-center border-l-4 border-[#6366F1]">
+              <div key={sch.id || i} className="glass-card p-4 flex justify-between items-center border-l-4 border-[#163B75]">
                 <div>
                   <h3 className="font-bold text-lg mb-1">{sch.studentName || sch.name}</h3>
                   <p className="text-sm text-muted">{sch.studentId || sch.regNo}</p>
                   <div className="flex items-center gap-2 mt-3">
-                    <span className="fee-badge" style={{background: 'rgba(99, 102, 241, 0.1)', color: '#6366F1'}}>{sch.type}</span>
+                    <span className="fee-badge" style={{background: 'rgba(11, 35, 72, 0.1)', color: '#163B75'}}>{sch.type}</span>
                     <span className="fee-badge" style={{background: 'rgba(16, 185, 129, 0.1)', color: '#10b981'}}>{sch.status}</span>
                   </div>
                 </div>
@@ -1439,7 +1439,7 @@ const FeesManagement = () => {
                       className="erp-progress-bar-fill" 
                       style={{ 
                         width: `${paidPercent}%`,
-                        backgroundColor: paidPercent >= 100 ? '#10b981' : paidPercent > 50 ? '#3b82f6' : '#f59e0b'
+                        backgroundColor: paidPercent >= 100 ? '#10b981' : paidPercent > 50 ? '#163B75' : '#f59e0b'
                       }}
                     />
                   </div>

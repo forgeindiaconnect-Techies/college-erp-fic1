@@ -23,7 +23,7 @@ const DEFAULT_STUDENT = {
   email: ''
 };
 
-const CHART_COLORS = ['#3730A5', '#06B6D4', '#10B981', '#F59E0B', '#8B5CF6', '#EC4899', '#6366F1'];
+const CHART_COLORS = ['#102F5E', '#06B6D4', '#10B981', '#F59E0B', '#8B5CF6', '#EC4899', '#163B75'];
 
 const StudentFees = () => {
   const navigate = useNavigate();

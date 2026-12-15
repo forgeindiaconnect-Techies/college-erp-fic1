@@ -334,7 +334,7 @@ const CampusInOutPage = () => {
       <div className="wm-header">
         <div>
           <h1 className="wm-title">
-            <ArrowLeftRight size={26} color="#2563eb" />
+            <ArrowLeftRight size={26} color="#0B2348" />
             Campus In & Campus Out Control
           </h1>
           <p className="wm-subtitle">
@@ -414,13 +414,13 @@ const CampusInOutPage = () => {
 
       {/* 5 Real-Time KPI Cards */}
       <div className="wmn-ov-grid" style={{ marginBottom: 20 }}>
-        <div className="wmn-ov-card" style={{ '--accent-bar': '#2563eb' }}>
+        <div className="wmn-ov-card" style={{ '--accent-bar': '#0B2348' }}>
           <div className="wmn-ov-info">
             <h5>Total Registered Personnel</h5>
-            <span className="count" style={{ color: '#2563eb' }}>{stats.totalRegistered || people.length}</span>
+            <span className="count" style={{ color: '#0B2348' }}>{stats.totalRegistered || people.length}</span>
             <span style={{ fontSize: '0.74rem', color: '#64748b' }}>Students, staff & regular visitors</span>
           </div>
-          <div className="wmn-ov-icon" style={{ background: '#eff6ff', color: '#2563eb' }}>
+          <div className="wmn-ov-icon" style={{ background: '#eff6ff', color: '#0B2348' }}>
             <Users size={24} />
           </div>
         </div>
@@ -447,13 +447,13 @@ const CampusInOutPage = () => {
           </div>
         </div>
 
-        <div className="wmn-ov-card" style={{ '--accent-bar': '#4f46e5' }}>
+        <div className="wmn-ov-card" style={{ '--accent-bar': '#0B2348' }}>
           <div className="wmn-ov-info">
             <h5>Today's Campus In</h5>
-            <span className="count" style={{ color: '#4f46e5' }}>{stats.todayEntries || 0}</span>
+            <span className="count" style={{ color: '#0B2348' }}>{stats.todayEntries || 0}</span>
             <span style={{ fontSize: '0.74rem', color: '#64748b' }}>Gate arrivals logged</span>
           </div>
-          <div className="wmn-ov-icon" style={{ background: '#eef2ff', color: '#4f46e5' }}>
+          <div className="wmn-ov-icon" style={{ background: '#eef2ff', color: '#0B2348' }}>
             <ArrowRight size={24} />
           </div>
         </div>
@@ -492,7 +492,7 @@ const CampusInOutPage = () => {
             style={{
               border: 'none',
               background: activeTab === 'directory' ? '#ffffff' : 'transparent',
-              color: activeTab === 'directory' ? '#1d4ed8' : '#64748b',
+              color: activeTab === 'directory' ? '#102F5E' : '#64748b',
               fontWeight: activeTab === 'directory' ? 700 : 500,
               fontSize: '0.88rem',
               padding: '8px 18px',
@@ -514,7 +514,7 @@ const CampusInOutPage = () => {
             style={{
               border: 'none',
               background: activeTab === 'movements' ? '#ffffff' : 'transparent',
-              color: activeTab === 'movements' ? '#1d4ed8' : '#64748b',
+              color: activeTab === 'movements' ? '#102F5E' : '#64748b',
               fontWeight: activeTab === 'movements' ? 700 : 500,
               fontSize: '0.88rem',
               padding: '8px 18px',
@@ -660,7 +660,7 @@ const CampusInOutPage = () => {
                               borderRadius: 10,
                               fontWeight: 700,
                               background: person.personType === 'Student' ? '#eff6ff' : person.personType === 'Staff' ? '#ecfdf5' : '#fef3c7',
-                              color: person.personType === 'Student' ? '#1d4ed8' : person.personType === 'Staff' ? '#047857' : '#b45309'
+                              color: person.personType === 'Student' ? '#102F5E' : person.personType === 'Staff' ? '#047857' : '#b45309'
                             }}>
                               {person.personType || 'Visitor'}
                             </span>
@@ -672,7 +672,7 @@ const CampusInOutPage = () => {
                             {person.phone || 'No phone'}
                           </div>
                           {person.vehicleNumber && (
-                            <div style={{ fontSize: '0.74rem', color: '#2563eb', display: 'flex', alignItems: 'center', gap: 4, marginTop: 2 }}>
+                            <div style={{ fontSize: '0.74rem', color: '#0B2348', display: 'flex', alignItems: 'center', gap: 4, marginTop: 2 }}>
                               <Car size={12} />
                               <span>{person.vehicleNumber}</span>
                             </div>
@@ -749,7 +749,7 @@ const CampusInOutPage = () => {
                                 fontSize: '0.78rem',
                                 borderRadius: 6,
                                 background: '#eff6ff',
-                                color: '#1d4ed8',
+                                color: '#102F5E',
                                 border: '1px solid #bfdbfe',
                                 cursor: 'pointer',
                                 display: 'inline-flex',
@@ -782,7 +782,7 @@ const CampusInOutPage = () => {
                                 fontWeight: 600
                               }}
                             >
-                              <QrCode size={13} color="#2563eb" />
+                              <QrCode size={13} color="#0B2348" />
                               <span>View QR</span>
                             </button>
 
@@ -1043,7 +1043,7 @@ const CampusInOutPage = () => {
                             <span style={{
                               fontSize: '0.76rem',
                               fontWeight: 700,
-                              color: '#2563eb',
+                              color: '#0B2348',
                               background: '#eff6ff',
                               padding: '2px 8px',
                               borderRadius: 8
@@ -1059,7 +1059,7 @@ const CampusInOutPage = () => {
 
                         <td>
                           {mov.vehicleNumber && (
-                            <div style={{ fontSize: '0.74rem', color: '#1d4ed8', fontWeight: 600 }}>
+                            <div style={{ fontSize: '0.74rem', color: '#102F5E', fontWeight: 600 }}>
                               Veh: {mov.vehicleNumber}
                             </div>
                           )}
@@ -1083,7 +1083,7 @@ const CampusInOutPage = () => {
           <div className="wm-modal-content" style={{ maxWidth: 520 }}>
             <div className="wm-modal-header">
               <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-                <UserPlus size={20} color="#2563eb" />
+                <UserPlus size={20} color="#0B2348" />
                 <h2 className="wm-modal-title">Register Person Once</h2>
               </div>
               <button className="wm-close-btn" onClick={() => setShowRegisterModal(false)}>×</button>
@@ -1277,7 +1277,7 @@ const CampusInOutPage = () => {
           <div className="wm-modal-content" style={{ maxWidth: 540 }}>
             <div className="wm-modal-header">
               <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-                <Eye size={20} color="#2563eb" />
+                <Eye size={20} color="#0B2348" />
                 <h2 className="wm-modal-title">Personnel Profile Details</h2>
               </div>
               <button className="wm-close-btn" onClick={() => setDetailsPersonModal(null)}>×</button>
@@ -1297,7 +1297,7 @@ const CampusInOutPage = () => {
                   height: 52,
                   borderRadius: '50%',
                   background: detailsPersonModal.currentStatus === 'Inside Campus' ? '#dcfce7' : '#eff6ff',
-                  color: detailsPersonModal.currentStatus === 'Inside Campus' ? '#15803d' : '#1d4ed8',
+                  color: detailsPersonModal.currentStatus === 'Inside Campus' ? '#15803d' : '#102F5E',
                   display: 'flex',
                   alignItems: 'center',
                   justifyContent: 'center',
@@ -1316,7 +1316,7 @@ const CampusInOutPage = () => {
                       background: '#f1f5f9',
                       padding: '2px 8px',
                       borderRadius: 4,
-                      color: '#2563eb',
+                      color: '#0B2348',
                       fontSize: '0.82rem'
                     }}>
                       {detailsPersonModal.personId}
@@ -1397,7 +1397,7 @@ const CampusInOutPage = () => {
                   }}
                   style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}
                 >
-                  <QrCode size={15} color="#2563eb" />
+                  <QrCode size={15} color="#0B2348" />
                   <span>View QR Code</span>
                 </button>
                 <button
@@ -1432,7 +1432,7 @@ const CampusInOutPage = () => {
           <div className="wm-modal-content" style={{ maxWidth: 440, textAlign: 'center' }}>
             <div className="wm-modal-header">
               <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-                <QrCode size={20} color="#2563eb" />
+                <QrCode size={20} color="#0B2348" />
                 <h2 className="wm-modal-title">Official Campus QR Pass</h2>
               </div>
               <button className="wm-close-btn" onClick={() => setQrPassModal(null)}>×</button>
@@ -1442,7 +1442,7 @@ const CampusInOutPage = () => {
               <span style={{
                 display: 'inline-block',
                 background: '#eff6ff',
-                color: '#1d4ed8',
+                color: '#102F5E',
                 fontSize: '0.74rem',
                 fontWeight: 800,
                 textTransform: 'uppercase',
@@ -1454,7 +1454,7 @@ const CampusInOutPage = () => {
               </span>
               <h3 style={{ margin: '0 0 2px 0', fontSize: '1.3rem', color: '#0f172a' }}>{qrPassModal.name}</h3>
               <p style={{ margin: '0 0 16px 0', fontSize: '0.82rem', color: '#64748b' }}>
-                ID: <span style={{ fontFamily: 'monospace', fontWeight: 800, color: '#2563eb' }}>{qrPassModal.personId}</span> • {qrPassModal.department || 'General'}
+                ID: <span style={{ fontFamily: 'monospace', fontWeight: 800, color: '#0B2348' }}>{qrPassModal.personId}</span> • {qrPassModal.department || 'General'}
               </p>
 
               <div style={{

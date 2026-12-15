@@ -9,11 +9,11 @@ import { getStaffSupportRequests, createStaffSupportRequest } from '../../api/in
 import useRealtimeSync from '../../hooks/useRealtimeSync';
 
 const SUPPORT_CATEGORIES = [
-  { id: 'Leave', title: 'Leave Management', icon: Calendar, color: '#6366f1', bg: 'rgba(99, 102, 241, 0.1)' },
+  { id: 'Leave', title: 'Leave Management', icon: Calendar, color: '#163B75', bg: 'rgba(11, 35, 72, 0.1)' },
   { id: 'Salary Query', title: 'Salary & Payroll', icon: CreditCard, color: '#10b981', bg: 'rgba(16, 185, 129, 0.1)' },
   { id: 'Complaint', title: 'Complaints & Feedback', icon: AlertOctagon, color: '#ef4444', bg: 'rgba(239, 68, 68, 0.1)' },
   { id: 'Counseling', title: 'Wellness & Training', icon: BrainCircuit, color: '#f59e0b', bg: 'rgba(245, 158, 11, 0.1)' },
-  { id: 'IT Support', title: 'IT & Facilities', icon: Monitor, color: '#3b82f6', bg: 'rgba(59, 130, 246, 0.1)' }
+  { id: 'IT Support', title: 'IT & Facilities', icon: Monitor, color: '#163B75', bg: 'rgba(16, 47, 94, 0.1)' }
 ];
 
 const StaffSupport = () => {
@@ -101,7 +101,7 @@ const StaffSupport = () => {
 
   if (loading) return (
     <div style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', height: '60vh', gap: '10px' }}>
-      <RotateCcw size={20} className="animate-spin text-[#3b82f6]" />
+      <RotateCcw size={20} className="animate-spin text-[#163B75]" />
       <span style={{ color: 'var(--text-muted)', fontWeight: 600, fontSize: '0.9rem' }}>Loading Staff Support Desk...</span>
     </div>
   );
@@ -126,8 +126,8 @@ const StaffSupport = () => {
             width: '44px', 
             height: '44px', 
             borderRadius: '12px', 
-            background: 'rgba(99,102,241,0.12)', 
-            color: '#6366f1', 
+            background: 'rgba(11, 35, 72,0.12)', 
+            color: '#163B75', 
             display: 'flex', 
             alignItems: 'center', 
             justifyContent: 'center' 
@@ -152,7 +152,7 @@ const StaffSupport = () => {
         <button 
           onClick={() => setShowModal(true)}
           style={{ 
-            background: '#4f46e5', 
+            background: '#0B2348', 
             color: '#ffffff', 
             border: 'none', 
             padding: '10px 18px', 
@@ -163,7 +163,7 @@ const StaffSupport = () => {
             alignItems: 'center', 
             gap: '6px', 
             cursor: 'pointer', 
-            boxShadow: '0 4px 12px rgba(79,70,229,0.25)',
+            boxShadow: '0 4px 12px rgba(11, 35, 72,0.25)',
             transition: 'all 0.15s' 
           }}
           onMouseEnter={e => e.currentTarget.style.transform = 'translateY(-1px)'}
@@ -180,8 +180,8 @@ const StaffSupport = () => {
           style={{ 
             padding: '1.1rem 1.25rem', 
             borderRadius: '10px',
-            background: activeTab === 'All' ? 'rgba(79,70,229,0.08)' : 'var(--bg-secondary)', 
-            border: activeTab === 'All' ? '2px solid #4f46e5' : '1px solid var(--border-color)',
+            background: activeTab === 'All' ? 'rgba(11, 35, 72,0.08)' : 'var(--bg-secondary)', 
+            border: activeTab === 'All' ? '2px solid #0B2348' : '1px solid var(--border-color)',
             display: 'flex', 
             alignItems: 'center', 
             gap: '12px', 
@@ -189,7 +189,7 @@ const StaffSupport = () => {
             transition: 'all 0.15s'
           }}
         >
-          <div style={{ padding: '10px', borderRadius: '10px', background: 'rgba(79,70,229,0.12)', color: '#4f46e5', display: 'flex' }}>
+          <div style={{ padding: '10px', borderRadius: '10px', background: 'rgba(11, 35, 72,0.12)', color: '#0B2348', display: 'flex' }}>
             <Clock size={20} />
           </div>
           <div>
@@ -209,8 +209,8 @@ const StaffSupport = () => {
               style={{ 
                 padding: '1.1rem 1.25rem', 
                 borderRadius: '10px',
-                background: isActive ? 'rgba(79,70,229,0.08)' : 'var(--bg-secondary)', 
-                border: isActive ? '2px solid #4f46e5' : '1px solid var(--border-color)',
+                background: isActive ? 'rgba(11, 35, 72,0.08)' : 'var(--bg-secondary)', 
+                border: isActive ? '2px solid #0B2348' : '1px solid var(--border-color)',
                 display: 'flex', 
                 alignItems: 'center', 
                 gap: '12px', 
@@ -286,9 +286,9 @@ const StaffSupport = () => {
                 padding: '6px 14px',
                 borderRadius: '8px',
                 border: '1px solid',
-                borderColor: statusFilter === st ? '#4f46e5' : 'var(--border-color)',
-                background: statusFilter === st ? 'rgba(79,70,229,0.12)' : 'var(--bg-primary)',
-                color: statusFilter === st ? '#4f46e5' : 'var(--text-muted)',
+                borderColor: statusFilter === st ? '#0B2348' : 'var(--border-color)',
+                background: statusFilter === st ? 'rgba(11, 35, 72,0.12)' : 'var(--bg-primary)',
+                color: statusFilter === st ? '#0B2348' : 'var(--text-muted)',
                 fontWeight: 700,
                 fontSize: '0.78rem',
                 cursor: 'pointer',
@@ -305,7 +305,7 @@ const StaffSupport = () => {
       <div className="glass-card" style={{ padding: '0', overflow: 'hidden', border: '1px solid var(--border-color)', borderRadius: '12px' }}>
         {filteredRequests.length === 0 ? (
           <div style={{ textAlign: 'center', padding: '3.5rem 1.5rem', color: 'var(--text-muted)' }}>
-            <Layers size={42} style={{ margin: '0 auto 10px', opacity: 0.4, color: '#4f46e5' }} />
+            <Layers size={42} style={{ margin: '0 auto 10px', opacity: 0.4, color: '#0B2348' }} />
             <h3 style={{ margin: 0, fontSize: '1rem', fontWeight: 700, color: 'var(--text-main)' }}>No requests found</h3>
             <p style={{ fontSize: '0.84rem', margin: '4px 0 0' }}>No support requests match your active filters.</p>
           </div>
@@ -322,7 +322,7 @@ const StaffSupport = () => {
               </thead>
               <tbody>
                 {filteredRequests.map(r => (
-                  <tr key={r._id} style={{ borderBottom: '1px solid var(--border-color)', transition: 'background 0.15s' }} onMouseOver={(e) => e.currentTarget.style.background = 'rgba(79,70,229,0.04)'} onMouseOut={(e) => e.currentTarget.style.background = 'transparent'}>
+                  <tr key={r._id} style={{ borderBottom: '1px solid var(--border-color)', transition: 'background 0.15s' }} onMouseOver={(e) => e.currentTarget.style.background = 'rgba(11, 35, 72,0.04)'} onMouseOut={(e) => e.currentTarget.style.background = 'transparent'}>
                     <td style={{ padding: '10px 14px', verticalAlign: 'top' }}>
                       <span style={{ fontWeight: 800, color: 'var(--text-main)', display: 'block' }}>{r.requestType}</span>
                       <span style={{ fontSize: '0.76rem', color: 'var(--text-muted)', display: 'inline-flex', alignItems: 'center', gap: '4px', marginTop: '2px' }}>
@@ -331,7 +331,7 @@ const StaffSupport = () => {
                     </td>
                     <td style={{ padding: '10px 14px', color: 'var(--text-main)', maxWidth: '400px', verticalAlign: 'top' }}>
                       {r.subType && (
-                        <span style={{ display: 'inline-block', fontSize: '0.72rem', fontWeight: 700, background: 'rgba(79,70,229,0.1)', color: '#4f46e5', padding: '2px 8px', borderRadius: '4px', marginBottom: '4px' }}>
+                        <span style={{ display: 'inline-block', fontSize: '0.72rem', fontWeight: 700, background: 'rgba(11, 35, 72,0.1)', color: '#0B2348', padding: '2px 8px', borderRadius: '4px', marginBottom: '4px' }}>
                           {r.subType}
                         </span>
                       )}
@@ -348,8 +348,8 @@ const StaffSupport = () => {
                         fontWeight: 800, 
                         padding: '3px 8px',
                         borderRadius: '6px',
-                        background: r.priority === 'High' || r.priority === 'Critical' ? 'rgba(239,68,68,0.1)' : r.priority === 'Medium' ? 'rgba(245,158,11,0.1)' : 'rgba(59,130,246,0.1)',
-                        color: r.priority === 'High' || r.priority === 'Critical' ? '#ef4444' : r.priority === 'Medium' ? '#f59e0b' : '#3b82f6' 
+                        background: r.priority === 'High' || r.priority === 'Critical' ? 'rgba(239,68,68,0.1)' : r.priority === 'Medium' ? 'rgba(245,158,11,0.1)' : 'rgba(16, 47, 94,0.1)',
+                        color: r.priority === 'High' || r.priority === 'Critical' ? '#ef4444' : r.priority === 'Medium' ? '#f59e0b' : '#163B75' 
                       }}>
                         {r.priority}
                       </span>
@@ -360,8 +360,8 @@ const StaffSupport = () => {
                         borderRadius: '12px', 
                         fontSize: '0.75rem', 
                         fontWeight: 800, 
-                        background: r.status === 'Resolved' || r.status === 'Approved' ? 'rgba(16,185,129,0.12)' : r.status === 'Rejected' ? 'rgba(239,68,68,0.12)' : r.status === 'Pending' || r.status === 'Under Review' ? 'rgba(245,158,11,0.12)' : 'rgba(59,130,246,0.12)', 
-                        color: r.status === 'Resolved' || r.status === 'Approved' ? '#10b981' : r.status === 'Rejected' ? '#ef4444' : r.status === 'Pending' || r.status === 'Under Review' ? '#f59e0b' : '#3b82f6' 
+                        background: r.status === 'Resolved' || r.status === 'Approved' ? 'rgba(16,185,129,0.12)' : r.status === 'Rejected' ? 'rgba(239,68,68,0.12)' : r.status === 'Pending' || r.status === 'Under Review' ? 'rgba(245,158,11,0.12)' : 'rgba(16, 47, 94,0.12)', 
+                        color: r.status === 'Resolved' || r.status === 'Approved' ? '#10b981' : r.status === 'Rejected' ? '#ef4444' : r.status === 'Pending' || r.status === 'Under Review' ? '#f59e0b' : '#163B75' 
                       }}>
                         {r.status || 'Pending'}
                       </span>
@@ -380,7 +380,7 @@ const StaffSupport = () => {
           <div style={{ background: 'var(--bg-primary)', border: '1px solid var(--border-color)', width: '100%', maxWidth: '520px', borderRadius: '14px', boxShadow: '0 20px 40px rgba(0,0,0,0.3)', overflow: 'hidden' }}>
             <div style={{ padding: '1rem 1.25rem', borderBottom: '1px solid var(--border-color)', background: 'var(--bg-secondary)', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
               <h3 style={{ fontWeight: 800, color: 'var(--text-main)', display: 'flex', alignItems: 'center', gap: '8px', margin: 0, fontSize: '1rem' }}>
-                <Plus size={18} color="#4f46e5"/> Create Support Request
+                <Plus size={18} color="#0B2348"/> Create Support Request
               </h3>
               <button onClick={() => setShowModal(false)} style={{ color: 'var(--text-muted)', background: 'transparent', border: 'none', cursor: 'pointer', padding: 0 }}><X size={18}/></button>
             </div>
@@ -465,7 +465,7 @@ const StaffSupport = () => {
 
               <div style={{ display: 'flex', justifyContent: 'flex-end', gap: '10px', marginTop: '1.25rem' }}>
                 <button type="button" onClick={() => setShowModal(false)} style={{ padding: '8px 16px', borderRadius: '8px', fontWeight: 600, color: 'var(--text-muted)', background: 'none', border: '1px solid var(--border-color)', cursor: 'pointer', fontSize: '0.85rem' }}>Cancel</button>
-                <button type="submit" disabled={submitting} style={{ padding: '8px 20px', borderRadius: '8px', background: '#4f46e5', color: '#ffffff', fontWeight: 700, border: 'none', cursor: submitting ? 'not-allowed' : 'pointer', fontSize: '0.85rem', boxShadow: '0 4px 12px rgba(79,70,229,0.3)' }}>
+                <button type="submit" disabled={submitting} style={{ padding: '8px 20px', borderRadius: '8px', background: '#0B2348', color: '#ffffff', fontWeight: 700, border: 'none', cursor: submitting ? 'not-allowed' : 'pointer', fontSize: '0.85rem', boxShadow: '0 4px 12px rgba(11, 35, 72,0.3)' }}>
                   {submitting ? "Submitting..." : "Submit Request"}
                 </button>
               </div>

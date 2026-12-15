@@ -119,7 +119,7 @@ const MyDocumentChecklist = ({ title = "Required Compliance Documents", category
 
       <div className="doc-checklist-header" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1rem', borderBottom: '1px solid #f1f5f9', paddingBottom: '0.75rem', flexWrap: 'wrap', gap: '8px' }}>
         <div>
-          <div style={{ display: 'inline-flex', alignItems: 'center', gap: '4px', fontSize: '0.72rem', fontWeight: 700, color: '#2563eb', background: '#eff6ff', padding: '0.15rem 0.5rem', borderRadius: '4px', marginBottom: '0.2rem' }}>
+          <div style={{ display: 'inline-flex', alignItems: 'center', gap: '4px', fontSize: '0.72rem', fontWeight: 700, color: '#0B2348', background: '#eff6ff', padding: '0.15rem 0.5rem', borderRadius: '4px', marginBottom: '0.2rem' }}>
             <ShieldCheck size={12} /> Official Audit Records
           </div>
           <h3 className="doc-checklist-title" style={{ margin: 0, fontSize: '1.05rem', fontWeight: 800, color: '#0f172a' }}>
@@ -166,7 +166,7 @@ const MyDocumentChecklist = ({ title = "Required Compliance Documents", category
               <div key={doc._id} style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '0.75rem', padding: '0.85rem 1rem', background: '#f8fafc', borderRadius: '8px', border: '1px solid #e2e8f0' }}>
                 <div style={{ flex: 1, minWidth: '220px' }}>
                   <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                    <FileText size={16} color="#2563eb" />
+                    <FileText size={16} color="#0B2348" />
                     <span style={{ fontWeight: 800, color: '#0f172a', fontSize: '0.9rem' }}>
                       {doc.documentType}
                     </span>
@@ -192,7 +192,7 @@ const MyDocumentChecklist = ({ title = "Required Compliance Documents", category
                         type="button"
                         disabled={isWorking}
                         onClick={() => openFile(doc)}
-                        style={{ padding: '0.35rem 0.65rem', borderRadius: '4px', border: '1px solid #bfdbfe', background: '#eff6ff', color: '#1d4ed8', fontWeight: 700, fontSize: '0.76rem', cursor: isWorking ? 'wait' : 'pointer', display: 'inline-flex', alignItems: 'center', gap: '4px' }}
+                        style={{ padding: '0.35rem 0.65rem', borderRadius: '4px', border: '1px solid #bfdbfe', background: '#eff6ff', color: '#102F5E', fontWeight: 700, fontSize: '0.76rem', cursor: isWorking ? 'wait' : 'pointer', display: 'inline-flex', alignItems: 'center', gap: '4px' }}
                       >
                         <Eye size={13} /> View
                       </button>

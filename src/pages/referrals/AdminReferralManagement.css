@@ -63,8 +63,8 @@
 }
 
 .ref-breadcrumb-link:hover {
-  color: var(--primary, #2563eb);
-  background: rgba(37, 99, 235, 0.08);
+  color: var(--primary, #0B2348);
+  background: rgba(11, 35, 72, 0.08);
 }
 
 .ref-breadcrumb-sep {
@@ -73,7 +73,7 @@
 }
 
 .ref-breadcrumb-active {
-  color: var(--primary, #3730A5);
+  color: var(--primary, #102F5E);
   font-weight: 700;
 }
 
@@ -134,7 +134,7 @@
 }
 
 .ref-btn-primary {
-  background: var(--primary, #3730A5);
+  background: var(--primary, #102F5E);
   color: #ffffff !important;
   border: none;
   padding: 0.55rem 1.15rem;
@@ -312,9 +312,9 @@
 }
 
 .ref-cat-pill.active {
-  border-color: var(--primary, #3730A5);
+  border-color: var(--primary, #102F5E);
   background: rgba(55, 48, 165, 0.04);
-  box-shadow: 0 0 0 1px var(--primary, #3730A5), 0 4px 12px rgba(55, 48, 165, 0.1);
+  box-shadow: 0 0 0 1px var(--primary, #102F5E), 0 4px 12px rgba(55, 48, 165, 0.1);
 }
 
 .ref-cat-pill-icon {
@@ -383,8 +383,8 @@
 }
 
 .ref-tab-btn.active {
-  color: var(--primary, #3730A5);
-  border-bottom-color: var(--primary, #3730A5);
+  color: var(--primary, #102F5E);
+  border-bottom-color: var(--primary, #102F5E);
   font-weight: 700;
   background: rgba(55, 48, 165, 0.04);
 }
@@ -400,7 +400,7 @@
 
 .ref-tab-btn.active .ref-tab-badge {
   background: rgba(55, 48, 165, 0.12);
-  color: var(--primary, #3730A5);
+  color: var(--primary, #102F5E);
 }
 
 /* Filter Controls Bar */
@@ -443,7 +443,7 @@
 
 .ref-search-input:focus {
   outline: none;
-  border-color: #2563eb;
+  border-color: #0B2348;
   background: #ffffff;
 }
 
@@ -459,7 +459,7 @@
 
 .ref-select-filter:focus {
   outline: none;
-  border-color: #2563eb;
+  border-color: #0B2348;
 }
 
 /* Responsive Filter Toolbar Suite */
@@ -511,8 +511,8 @@
 }
 
 .ref-search-input:focus {
-  border-color: #2563eb;
-  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+  border-color: #0B2348;
+  box-shadow: 0 0 0 3px rgba(11, 35, 72, 0.1);
 }
 
 .ref-search-clear {
@@ -688,7 +688,7 @@
   white-space: nowrap;
 }
 
-.ref-badge-submitted { background: #eff6ff; color: #1d4ed8; border: 1px solid #bfdbfe; }
+.ref-badge-submitted { background: #eff6ff; color: #102F5E; border: 1px solid #bfdbfe; }
 .ref-badge-progress { background: #fefce8; color: #a16207; border: 1px solid #fef08a; }
 .ref-badge-success { background: #ecfdf5; color: #047857; border: 1px solid #a7f3d0; }
 .ref-badge-rejected { background: #fef2f2; color: #b91c1c; border: 1px solid #fecaca; }
@@ -704,7 +704,7 @@
   font-weight: 700;
 }
 
-.ref-cat-insurance { background: #eff6ff; color: #2563eb; }
+.ref-cat-insurance { background: #eff6ff; color: #0B2348; }
 .ref-cat-creditcard { background: #f5f3ff; color: #7c3aed; }
 .ref-cat-bank { background: #ecfdf5; color: #059669; }
 .ref-cat-job { background: #fff7ed; color: #ea580c; }
@@ -757,7 +757,7 @@
 
 .ref-btn-review {
   background: #eff6ff;
-  color: #1d4ed8;
+  color: #102F5E;
   border-color: #bfdbfe;
 }
 
@@ -910,7 +910,7 @@
   height: 32px;
   border-radius: 50%;
   background: #eff6ff;
-  color: #2563eb;
+  color: #0B2348;
   border: 2px solid #93c5fd;
   display: flex;
   align-items: center;
@@ -985,8 +985,8 @@
 .ref-select:focus,
 .ref-textarea:focus {
   outline: none;
-  border-color: #2563eb;
-  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+  border-color: #0B2348;
+  box-shadow: 0 0 0 3px rgba(11, 35, 72, 0.12);
 }
 
 .ref-textarea,
@@ -1185,10 +1185,10 @@
 }
 
 .ref-step.current .ref-step-dot {
-  background: #2563eb;
-  border-color: #2563eb;
+  background: #0B2348;
+  border-color: #0B2348;
   color: #ffffff;
-  box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.2);
+  box-shadow: 0 0 0 4px rgba(11, 35, 72, 0.2);
 }
 
 .ref-step-label {
@@ -1204,7 +1204,7 @@
 }
 
 .ref-step.current .ref-step-label {
-  color: #2563eb;
+  color: #0B2348;
   font-weight: 700;
 }
 
@@ -1234,7 +1234,7 @@
 }
 
 .ref-step.current .ref-step-sublabel {
-  color: #3b82f6;
+  color: #163B75;
   font-weight: 600;
 }
 
@@ -1375,7 +1375,7 @@
 }
 
 .opp-module-tab.active {
-  color: #1d4ed8;
+  color: #102F5E;
   background: #ffffff;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
 }
@@ -1392,7 +1392,7 @@
 
 .opp-module-tab.active .opp-badge-count {
   background: #eff6ff;
-  color: #2563eb;
+  color: #0B2348;
   border: 1px solid #bfdbfe;
 }
 
@@ -1416,8 +1416,8 @@
 .ref-input:focus,
 .ref-select:focus,
 .ref-textarea:focus {
-  border-color: #2563eb;
-  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+  border-color: #0B2348;
+  box-shadow: 0 0 0 3px rgba(11, 35, 72, 0.15);
   background: #ffffff;
 }
 
@@ -1612,7 +1612,7 @@
   flex: 1;
   padding: 8px 12px;
   border: none;
-  background: #2563eb;
+  background: #0B2348;
   color: #ffffff;
   border-radius: 8px;
   font-size: 0.82rem;
@@ -1626,7 +1626,7 @@
 }
 
 .opp-btn-primary:hover {
-  background: #1d4ed8;
+  background: #102F5E;
 }
 
 /* ── REAL-TIME ERP OPPORTUNITY TOOLBAR ── */
@@ -1675,8 +1675,8 @@
 
 .opp-search-input:focus {
   background: #ffffff;
-  border-color: #2563eb;
-  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+  border-color: #0B2348;
+  box-shadow: 0 0 0 3px rgba(11, 35, 72, 0.12);
 }
 
 .opp-filter-select {
@@ -1695,9 +1695,9 @@
 }
 
 .opp-filter-select:focus {
-  border-color: #2563eb;
+  border-color: #0B2348;
   background: #ffffff;
-  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+  box-shadow: 0 0 0 3px rgba(11, 35, 72, 0.12);
 }
 
 .opp-publish-btn {
@@ -1706,22 +1706,22 @@
   align-items: center;
   gap: 8px;
   padding: 0 20px;
-  background: linear-gradient(135deg, #2563eb, #1d4ed8);
+  background: linear-gradient(135deg, #0B2348, #102F5E);
   color: #ffffff;
   border: none;
   border-radius: 10px;
   font-weight: 700;
   font-size: 0.88rem;
   cursor: pointer;
-  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.22);
+  box-shadow: 0 4px 12px rgba(11, 35, 72, 0.22);
   transition: all 0.2s;
   white-space: nowrap;
 }
 
 .opp-publish-btn:hover {
-  background: linear-gradient(135deg, #1d4ed8, #1e40af);
+  background: linear-gradient(135deg, #102F5E, #0B2348);
   transform: translateY(-1px);
-  box-shadow: 0 6px 16px rgba(37, 99, 235, 0.32);
+  box-shadow: 0 6px 16px rgba(11, 35, 72, 0.32);
 }
 
 /* ── REAL-TIME ERP EMPTY STATE ── */
@@ -1741,12 +1741,12 @@
   height: 68px;
   border-radius: 18px;
   background: linear-gradient(135deg, #eff6ff, #dbeafe);
-  color: #2563eb;
+  color: #0B2348;
   display: flex;
   align-items: center;
   justify-content: center;
   margin: 0 auto 16px;
-  box-shadow: 0 6px 14px rgba(37, 99, 235, 0.12);
+  box-shadow: 0 6px 14px rgba(11, 35, 72, 0.12);
 }
 
 .opp-empty-title {
@@ -1887,10 +1887,10 @@
 
 .ref-nav-tab-btn.active {
   background: #eff6ff !important;
-  border-color: #2563eb !important;
-  color: #1d4ed8 !important;
+  border-color: #0B2348 !important;
+  color: #102F5E !important;
   font-weight: 700 !important;
-  box-shadow: 0 1px 2px rgba(37, 99, 235, 0.1) !important;
+  box-shadow: 0 1px 2px rgba(11, 35, 72, 0.1) !important;
 }
 
 .ref-nav-tab-badge {
@@ -1910,7 +1910,7 @@
 
 .ref-nav-tab-badge.active,
 .ref-nav-tab-btn.active .ref-nav-tab-badge {
-  background: #2563eb !important;
+  background: #0B2348 !important;
   color: #ffffff !important;
 }
 
@@ -2306,7 +2306,7 @@
     padding: 7px 12px !important;
     margin-bottom: 8px !important;
     background: #eff6ff !important;
-    color: #1d4ed8 !important;
+    color: #102F5E !important;
     border: 1px solid #bfdbfe !important;
     border-radius: 8px !important;
     font-size: 0.74rem !important;

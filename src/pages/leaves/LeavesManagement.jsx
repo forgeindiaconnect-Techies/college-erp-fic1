@@ -227,7 +227,7 @@ const LeavesManagement = () => {
       );
     }
     return (
-      <span style={{ fontWeight: 800, fontSize: '0.72rem', padding: '3px 9px', borderRadius: '12px', background: '#dbeafe', color: '#1e40af', border: '1px solid #bfdbfe' }}>
+      <span style={{ fontWeight: 800, fontSize: '0.72rem', padding: '3px 9px', borderRadius: '12px', background: '#dbeafe', color: '#0B2348', border: '1px solid #bfdbfe' }}>
         {role || 'Student'}
       </span>
     );
@@ -243,7 +243,7 @@ const LeavesManagement = () => {
             <h1 style={{ fontSize: '1.65rem', fontWeight: 800, margin: 0, color: '#0f172a' }}>
               Institutional Leave & Attendance Console
             </h1>
-            <span style={{ fontSize: '0.75rem', fontWeight: 700, color: '#2563eb', background: '#eff6ff', padding: '3px 10px', borderRadius: '20px', border: '1px solid #bfdbfe' }}>
+            <span style={{ fontSize: '0.75rem', fontWeight: 700, color: '#0B2348', background: '#eff6ff', padding: '3px 10px', borderRadius: '20px', border: '1px solid #bfdbfe' }}>
               Central HRMS & Gate Operations
             </span>
           </div>
@@ -329,8 +329,8 @@ const LeavesManagement = () => {
         <div className="leaves-kpi-grid">
           
           {/* 1. Total Employees */}
-          <div style={{ padding: '14px 18px', borderRadius: '12px', background: '#f8fafc', border: '1px solid #e2e8f0', borderLeft: '4px solid #3b82f6' }}>
-            <div style={{ fontSize: '0.72rem', fontWeight: 800, color: '#2563eb', textTransform: 'uppercase' }}>Total Employees</div>
+          <div style={{ padding: '14px 18px', borderRadius: '12px', background: '#f8fafc', border: '1px solid #e2e8f0', borderLeft: '4px solid #163B75' }}>
+            <div style={{ fontSize: '0.72rem', fontWeight: 800, color: '#0B2348', textTransform: 'uppercase' }}>Total Employees</div>
             <div style={{ fontSize: '1.55rem', fontWeight: 800, color: '#0f172a', margin: '4px 0 2px' }}>
               {attendanceStats.totalEmployees} <span style={{ fontSize: '0.8rem', fontWeight: 600, color: '#64748b' }}>Staff</span>
             </div>
@@ -356,12 +356,12 @@ const LeavesManagement = () => {
           </div>
 
           {/* 4. Number of Employees on Approved Leave */}
-          <div style={{ padding: '14px 18px', borderRadius: '12px', background: '#eff6ff', border: '1px solid #bfdbfe', borderLeft: '4px solid #2563eb' }}>
-            <div style={{ fontSize: '0.72rem', fontWeight: 800, color: '#1d4ed8', textTransform: 'uppercase' }}>On Approved Leave</div>
-            <div style={{ fontSize: '1.55rem', fontWeight: 800, color: '#1e40af', margin: '4px 0 2px' }}>
-              {attendanceStats.approvedLeaveCount} <span style={{ fontSize: '0.8rem', fontWeight: 700, color: '#2563eb' }}>Sanctioned</span>
+          <div style={{ padding: '14px 18px', borderRadius: '12px', background: '#eff6ff', border: '1px solid #bfdbfe', borderLeft: '4px solid #0B2348' }}>
+            <div style={{ fontSize: '0.72rem', fontWeight: 800, color: '#102F5E', textTransform: 'uppercase' }}>On Approved Leave</div>
+            <div style={{ fontSize: '1.55rem', fontWeight: 800, color: '#0B2348', margin: '4px 0 2px' }}>
+              {attendanceStats.approvedLeaveCount} <span style={{ fontSize: '0.8rem', fontWeight: 700, color: '#0B2348' }}>Sanctioned</span>
             </div>
-            <div style={{ fontSize: '0.74rem', color: '#1e40af' }}>Officially granted absence for date</div>
+            <div style={{ fontSize: '0.74rem', color: '#0B2348' }}>Officially granted absence for date</div>
           </div>
 
           {/* 5. Number of Pending Leave Requests */}
@@ -520,7 +520,7 @@ const LeavesManagement = () => {
                             display: 'flex',
                             alignItems: 'center',
                             justifyContent: 'center',
-                            color: role === 'Watchman' ? '#0891b2' : (role === 'Driver' || role === 'DriverIncharge') ? '#b45309' : isParent ? '#065f46' : '#4338ca',
+                            color: role === 'Watchman' ? '#0891b2' : (role === 'Driver' || role === 'DriverIncharge') ? '#b45309' : isParent ? '#065f46' : '#102F5E',
                             fontWeight: 800,
                             fontSize: '0.84rem'
                           }}>
@@ -534,7 +534,7 @@ const LeavesManagement = () => {
                               {empId} • {l.createdAt || l.startDate}
                             </div>
                             {isParent && (
-                              <div style={{ fontSize: '0.72rem', color: '#2563eb', fontWeight: 700, marginTop: '2px' }}>
+                              <div style={{ fontSize: '0.72rem', color: '#0B2348', fontWeight: 700, marginTop: '2px' }}>
                                 Ward: {studentName || 'Student'} ({studentId})
                               </div>
                             )}
@@ -558,7 +558,7 @@ const LeavesManagement = () => {
                         <div style={{ display: 'flex', alignItems: 'center', gap: '5px', fontSize: '0.76rem', color: '#334155', fontWeight: 600 }}>
                           <Calendar size={12} color="#64748b" />
                           {l.startDate} → {l.endDate}
-                          {l.daysCount ? <span style={{ color: '#2563eb', fontWeight: 700 }}>({l.daysCount}d)</span> : null}
+                          {l.daysCount ? <span style={{ color: '#0B2348', fontWeight: 700 }}>({l.daysCount}d)</span> : null}
                         </div>
                       </td>
 
@@ -585,7 +585,7 @@ const LeavesManagement = () => {
                             <Clock size={12} /> Awaiting Transport Incharge
                           </span>
                         ) : status === 'Transport Incharge Approved – Pending Admin Approval' ? (
-                          <span style={{ fontSize: '0.72rem', fontWeight: 800, padding: '4px 9px', borderRadius: '20px', display: 'inline-flex', alignItems: 'center', gap: '4px', background: '#eff6ff', color: '#1d4ed8', border: '1px solid #bfdbfe' }}>
+                          <span style={{ fontSize: '0.72rem', fontWeight: 800, padding: '4px 9px', borderRadius: '20px', display: 'inline-flex', alignItems: 'center', gap: '4px', background: '#eff6ff', color: '#102F5E', border: '1px solid #bfdbfe' }}>
                             <Clock size={12} /> Incharge Approved
                           </span>
                         ) : status === 'Pending Admin Approval' ? (
@@ -593,7 +593,7 @@ const LeavesManagement = () => {
                             <Clock size={12} /> Pending Admin
                           </span>
                         ) : status === 'HOD Approved – Pending Admin Approval' ? (
-                          <span style={{ fontSize: '0.72rem', fontWeight: 800, padding: '4px 9px', borderRadius: '20px', display: 'inline-flex', alignItems: 'center', gap: '4px', background: '#eff6ff', color: '#1d4ed8', border: '1px solid #bfdbfe' }}>
+                          <span style={{ fontSize: '0.72rem', fontWeight: 800, padding: '4px 9px', borderRadius: '20px', display: 'inline-flex', alignItems: 'center', gap: '4px', background: '#eff6ff', color: '#102F5E', border: '1px solid #bfdbfe' }}>
                             <Clock size={12} /> HOD Approved
                           </span>
                         ) : (

@@ -2472,7 +2472,7 @@ const StudentLibrary = () => {
                       setPaySuccessReceipt(null);
                     }}
                     className="btn-fine-submit flex-1"
-                    style={{ background: 'linear-gradient(135deg, #1e3a8a 0%, #2563eb 100%)' }}
+                    style={{ background: 'linear-gradient(135deg, #1e3a8a 0%, #0B2348 100%)' }}
                   >
                     <Printer size={16} />
                     <span>View & Print Official Receipt</span>

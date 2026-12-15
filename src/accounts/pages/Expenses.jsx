@@ -201,7 +201,7 @@ const Expenses = () => {
           <button 
             type="button"
             onClick={() => setIsModalOpen(true)}
-            style={{ background: 'linear-gradient(135deg, #2563eb, #4f46e5)', color: '#ffffff' }}
+            style={{ background: 'linear-gradient(135deg, #0B2348, #0B2348)', color: '#ffffff' }}
             className="flex items-center gap-2 px-4 py-2.5 font-bold rounded-lg hover:brightness-110 transition-all shadow-md text-sm"
           >
             <Plus size={16} /> Log Expense Voucher
@@ -212,10 +212,10 @@ const Expenses = () => {
       {/* 4-Card Executive KPI Metrics Row */}
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: '16px', marginBottom: '22px' }}>
         
-        <div className="glass-card" style={{ padding: '18px 20px', borderLeft: '4px solid #3b82f6' }}>
+        <div className="glass-card" style={{ padding: '18px 20px', borderLeft: '4px solid #163B75' }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
             <span style={{ fontSize: '0.8rem', fontWeight: 700, color: 'var(--text-muted)', textTransform: 'uppercase' }}>Total Budgeted / Incurred</span>
-            <div style={{ width: '32px', height: '32px', borderRadius: '8px', background: 'rgba(59,130,246,0.12)', color: '#3b82f6', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+            <div style={{ width: '32px', height: '32px', borderRadius: '8px', background: 'rgba(16, 47, 94,0.12)', color: '#163B75', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
               <IndianRupee size={17} />
             </div>
           </div>
@@ -299,7 +299,7 @@ const Expenses = () => {
               placeholder="Search expenses by Title, Voucher ID, or Vendor..."
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              className="w-full bg-[var(--bg-primary)] border border-[var(--border-color)] text-[var(--text-main)] rounded-lg pl-10 pr-4 py-2 text-sm outline-none focus:border-[#3b82f6]"
+              className="w-full bg-[var(--bg-primary)] border border-[var(--border-color)] text-[var(--text-main)] rounded-lg pl-10 pr-4 py-2 text-sm outline-none focus:border-[#163B75]"
             />
             {search && (
               <button onClick={() => setSearch('')} className="absolute right-3 top-1/2 -translate-y-1/2 text-[var(--text-muted)] hover:text-[var(--text-main)]">
@@ -361,7 +361,7 @@ const Expenses = () => {
                 <tr>
                   <td colSpan={8} className="p-12 text-center text-[var(--text-muted)]">
                     <div className="flex flex-col items-center justify-center gap-2">
-                      <Receipt size={36} className="text-[#3b82f6]" />
+                      <Receipt size={36} className="text-[#163B75]" />
                       <div className="font-bold text-base text-[var(--text-main)]">No Expense Records Found</div>
                       <div className="text-xs">Adjust search filters or log a new institutional operational expense.</div>
                     </div>
@@ -371,7 +371,7 @@ const Expenses = () => {
                 filteredExpenses.map((exp, idx) => (
                   <tr key={exp.id || exp._id || idx} className="border-b border-[var(--border-color)] last:border-0 hover:bg-[var(--bg-secondary)] transition-colors">
                     {/* Voucher ID */}
-                    <td className="p-4 font-mono font-bold text-[#3b82f6]">
+                    <td className="p-4 font-mono font-bold text-[#163B75]">
                       <div className="flex items-center gap-1.5">
                         <FileText size={14} />
                         <span>{exp.id || `EXP-${idx + 1}`}</span>
@@ -388,7 +388,7 @@ const Expenses = () => {
 
                     {/* Category */}
                     <td className="p-4">
-                      <span style={{ fontSize: '0.75rem', fontWeight: 700, padding: '3px 8px', borderRadius: '6px', background: 'rgba(59,130,246,0.1)', color: '#3b82f6' }}>
+                      <span style={{ fontSize: '0.75rem', fontWeight: 700, padding: '3px 8px', borderRadius: '6px', background: 'rgba(16, 47, 94,0.1)', color: '#163B75' }}>
                         {exp.category}
                       </span>
                     </td>
@@ -433,7 +433,7 @@ const Expenses = () => {
                         <button
                           type="button"
                           onClick={() => setViewVoucher(exp)}
-                          className="p-1.5 hover:bg-[var(--bg-primary)] rounded text-[var(--text-muted)] hover:text-[#3b82f6] transition-colors"
+                          className="p-1.5 hover:bg-[var(--bg-primary)] rounded text-[var(--text-muted)] hover:text-[#163B75] transition-colors"
                           title="View Voucher Breakdown"
                         >
                           <Eye size={15} />
@@ -477,7 +477,7 @@ const Expenses = () => {
           >
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '18px', borderBottom: '1px solid var(--border-color)', paddingBottom: '12px' }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-                <div style={{ width: '38px', height: '38px', borderRadius: '10px', background: 'rgba(59,130,246,0.15)', color: '#3b82f6', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                <div style={{ width: '38px', height: '38px', borderRadius: '10px', background: 'rgba(16, 47, 94,0.15)', color: '#163B75', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
                   <Plus size={20} />
                 </div>
                 <div>
@@ -603,7 +603,7 @@ const Expenses = () => {
                 </button>
                 <button
                   type="submit"
-                  style={{ padding: '9px 22px', borderRadius: '8px', border: 'none', background: 'linear-gradient(to right, #3b82f6, #1d4ed8)', color: '#ffffff', fontWeight: 800, cursor: 'pointer', fontSize: '0.9rem', display: 'flex', alignItems: 'center', gap: '6px' }}
+                  style={{ padding: '9px 22px', borderRadius: '8px', border: 'none', background: 'linear-gradient(to right, #163B75, #102F5E)', color: '#ffffff', fontWeight: 800, cursor: 'pointer', fontSize: '0.9rem', display: 'flex', alignItems: 'center', gap: '6px' }}
                 >
                   <CheckCircle size={16} /> Save & Post Voucher
                 </button>
@@ -628,7 +628,7 @@ const Expenses = () => {
           >
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '16px', borderBottom: '1px solid var(--border-color)', paddingBottom: '12px' }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                <FileText size={20} className="text-[#3b82f6]" />
+                <FileText size={20} className="text-[#163B75]" />
                 <h3 style={{ margin: 0, fontWeight: 800, color: 'var(--text-main)', fontSize: '1.1rem' }}>
                   Expenditure Voucher: {viewVoucher.id || 'EXP'}
                 </h3>
@@ -647,16 +647,16 @@ const Expenses = () => {
               <div><span style={{ color: 'var(--text-muted)' }}>Status:</span> <strong style={{ display: 'block', color: viewVoucher.status === 'Paid' ? '#10b981' : '#f59e0b' }}>{viewVoucher.status}</strong></div>
             </div>
 
-            <div style={{ padding: '14px', background: 'rgba(59,130,246,0.08)', borderRadius: '10px', border: '1px solid rgba(59,130,246,0.2)', marginBottom: '18px', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+            <div style={{ padding: '14px', background: 'rgba(16, 47, 94,0.08)', borderRadius: '10px', border: '1px solid rgba(16, 47, 94,0.2)', marginBottom: '18px', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
               <span style={{ fontWeight: 700, color: 'var(--text-main)', fontSize: '0.9rem' }}>Voucher Total:</span>
-              <span style={{ fontWeight: 900, fontSize: '1.3rem', color: '#3b82f6' }}>₹{Number(viewVoucher.amount || 0).toLocaleString('en-IN')}</span>
+              <span style={{ fontWeight: 900, fontSize: '1.3rem', color: '#163B75' }}>₹{Number(viewVoucher.amount || 0).toLocaleString('en-IN')}</span>
             </div>
 
             <div style={{ display: 'flex', justifyContent: 'flex-end' }}>
               <button 
                 type="button" 
                 onClick={() => setViewVoucher(null)}
-                style={{ padding: '8px 20px', borderRadius: '8px', border: 'none', background: '#3b82f6', color: '#ffffff', fontWeight: 700, cursor: 'pointer' }}
+                style={{ padding: '8px 20px', borderRadius: '8px', border: 'none', background: '#163B75', color: '#ffffff', fontWeight: 700, cursor: 'pointer' }}
               >
                 Close
               </button>

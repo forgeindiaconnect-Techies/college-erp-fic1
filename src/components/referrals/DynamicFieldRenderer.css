@@ -19,7 +19,7 @@
   gap: 4px;
   font-size: 0.82rem;
   font-weight: 700;
-  color: #334155;
+  color: var(--text-muted);
   letter-spacing: -0.01em;
 }
 
@@ -31,26 +31,26 @@
 .dfr-description {
   margin: -2px 0 4px 0;
   font-size: 0.74rem;
-  color: #64748b;
+  color: var(--text-muted);
   line-height: 1.35;
 }
 
 .dfr-input {
   width: 100%;
   padding: 8px 12px;
-  border: 1px solid #cbd5e1;
+  border: 1px solid var(--border-color);
   border-radius: 8px;
   font-size: 0.85rem;
-  color: #0f172a;
-  background: #ffffff;
+  color: var(--text-main);
+  background: var(--bg-card);
   transition: all 0.15s ease;
   box-sizing: border-box;
 }
 
 .dfr-input:focus {
   outline: none;
-  border-color: #2563eb;
-  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+  border-color: #0B2348;
+  box-shadow: 0 0 0 3px rgba(11, 35, 72, 0.12);
 }
 
 .dfr-input.dfr-error {
@@ -73,34 +73,34 @@
 .dfr-select {
   width: 100%;
   padding: 8px 12px;
-  border: 1px solid #cbd5e1;
+  border: 1px solid var(--border-color);
   border-radius: 8px;
   font-size: 0.85rem;
-  color: #0f172a;
-  background: #ffffff;
+  color: var(--text-main);
+  background: var(--bg-card);
   appearance: auto;
   box-sizing: border-box;
 }
 
 .dfr-select:focus {
   outline: none;
-  border-color: #2563eb;
-  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+  border-color: #0B2348;
+  box-shadow: 0 0 0 3px rgba(11, 35, 72, 0.12);
 }
 
 .dfr-phone-wrap {
   display: flex;
   align-items: center;
-  border: 1px solid #cbd5e1;
+  border: 1px solid var(--border-color);
   border-radius: 8px;
   overflow: hidden;
-  background: #ffffff;
+  background: var(--bg-card);
   transition: border-color 0.15s ease;
 }
 
 .dfr-phone-wrap:focus-within {
-  border-color: #2563eb;
-  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+  border-color: #0B2348;
+  box-shadow: 0 0 0 3px rgba(11, 35, 72, 0.12);
 }
 
 .dfr-phone-wrap.dfr-error {
@@ -110,11 +110,11 @@
 
 .dfr-phone-prefix {
   padding: 0 10px;
-  background: #f1f5f9;
-  border-right: 1px solid #cbd5e1;
+  background: var(--bg-primary);
+  border-right: 1px solid var(--border-color);
   font-size: 0.8rem;
   font-weight: 700;
-  color: #475569;
+  color: var(--text-muted);
   display: flex;
   align-items: center;
   height: 38px;
@@ -125,7 +125,7 @@
   border: none;
   padding: 8px 12px;
   font-size: 0.85rem;
-  color: #0f172a;
+  color: var(--text-main);
   outline: none;
 }
 
@@ -143,11 +143,11 @@
   align-items: center;
   gap: 7px;
   padding: 6px 12px;
-  background: #f8fafc;
-  border: 1px solid #e2e8f0;
+  background: var(--bg-primary);
+  border: 1px solid var(--border-color);
   border-radius: 8px;
   font-size: 0.82rem;
-  color: #334155;
+  color: var(--text-muted);
   cursor: pointer;
   transition: all 0.15s ease;
   user-select: none;
@@ -155,8 +155,8 @@
 
 .dfr-radio-label:hover,
 .dfr-checkbox-label:hover {
-  background: #f1f5f9;
-  border-color: #cbd5e1;
+  background: var(--bg-primary);
+  border-color: var(--border-color);
 }
 
 .dfr-checkbox-label.single {
@@ -167,7 +167,7 @@
 
 .dfr-help {
   font-size: 0.72rem;
-  color: #64748b;
+  color: var(--text-muted);
 }
 
 .dfr-error-msg {

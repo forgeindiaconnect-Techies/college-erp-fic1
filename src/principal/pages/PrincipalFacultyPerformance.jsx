@@ -352,9 +352,9 @@ export default function PrincipalFacultyPerformance() {
       {/* Embedded Animations CSS style tag */}
       <style dangerouslySetInnerHTML={{__html: `
         @keyframes pulseGlow {
-          0% { box-shadow: 0 0 5px rgba(99, 102, 241, 0.4); }
-          50% { box-shadow: 0 0 15px rgba(99, 102, 241, 0.8); }
-          100% { box-shadow: 0 0 5px rgba(99, 102, 241, 0.4); }
+          0% { box-shadow: 0 0 5px rgba(11, 35, 72, 0.4); }
+          50% { box-shadow: 0 0 15px rgba(11, 35, 72, 0.8); }
+          100% { box-shadow: 0 0 5px rgba(11, 35, 72, 0.4); }
         }
         .ai-pulse-btn {
           animation: pulseGlow 2.5s infinite ease-in-out;
@@ -384,7 +384,7 @@ export default function PrincipalFacultyPerformance() {
       <div className="flex justify-between items-center mb-6 flex-wrap gap-4">
         <div>
           <h1 className="text-2xl font-bold" style={{ color: 'var(--text-main)', display: 'flex', alignItems: 'center', gap: '0.6rem' }}>
-            <UserCheck style={{ color: '#3730A5' }} size={28} /> Faculty & HOD Performance Center
+            <UserCheck style={{ color: '#102F5E' }} size={28} /> Faculty & HOD Performance Center
           </h1>
           <p style={{ color: 'var(--text-muted)', fontSize: '0.9rem', marginTop: '0.2rem' }}>
             Monitor teaching workloads, analyze student feedback sentiment logs, review HOD ratings, and audit faculty efficiency parameters.
@@ -392,8 +392,8 @@ export default function PrincipalFacultyPerformance() {
         </div>
 
         {/* Oversight Bounds Info */}
-        <div className="glass-card" style={{ padding: '0.5rem 1rem', display: 'flex', alignItems: 'center', gap: '0.5rem', borderRadius: '10px', borderLeft: '3px solid #3730A5' }}>
-          <Users size={18} style={{ color: '#3730A5' }} />
+        <div className="glass-card" style={{ padding: '0.5rem 1rem', display: 'flex', alignItems: 'center', gap: '0.5rem', borderRadius: '10px', borderLeft: '3px solid #102F5E' }}>
+          <Users size={18} style={{ color: '#102F5E' }} />
           <div>
             <span style={{ fontSize: '0.7rem', display: 'block', color: 'var(--text-muted)', fontWeight: 600, textTransform: 'uppercase' }}>Scope clearance</span>
             <strong style={{ fontSize: '0.8rem', color: 'var(--text-main)' }}>Principal Account - Academic Monitor</strong>
@@ -407,7 +407,7 @@ export default function PrincipalFacultyPerformance() {
           onClick={() => setActiveTab('tracking')}
           style={{
             padding: '0.6rem 1.2rem', borderRadius: '8px', fontSize: '0.85rem', fontWeight: 700,
-            backgroundColor: activeTab === 'tracking' ? '#3730A5' : 'transparent',
+            backgroundColor: activeTab === 'tracking' ? '#102F5E' : 'transparent',
             color: activeTab === 'tracking' ? 'white' : 'var(--text-muted)', transition: 'all 0.2s ease'
           }}
         >
@@ -417,7 +417,7 @@ export default function PrincipalFacultyPerformance() {
           onClick={() => setActiveTab('hod-review')}
           style={{
             padding: '0.6rem 1.2rem', borderRadius: '8px', fontSize: '0.85rem', fontWeight: 700,
-            backgroundColor: activeTab === 'hod-review' ? '#3730A5' : 'transparent',
+            backgroundColor: activeTab === 'hod-review' ? '#102F5E' : 'transparent',
             color: activeTab === 'hod-review' ? 'white' : 'var(--text-muted)', transition: 'all 0.2s ease'
           }}
         >
@@ -428,7 +428,7 @@ export default function PrincipalFacultyPerformance() {
           className="ai-pulse-btn"
           style={{
             padding: '0.6rem 1.2rem', borderRadius: '8px', fontSize: '0.85rem', fontWeight: 700,
-            backgroundColor: activeTab === 'ai-insights' ? '#3730A5' : 'transparent',
+            backgroundColor: activeTab === 'ai-insights' ? '#102F5E' : 'transparent',
             color: activeTab === 'ai-insights' ? 'white' : 'var(--text-muted)', transition: 'all 0.2s ease',
             display: 'flex', alignItems: 'center', gap: '5px'
           }}
@@ -577,7 +577,7 @@ export default function PrincipalFacultyPerformance() {
                           <span style={{ fontSize: '0.7rem', color: 'var(--text-muted)', display: 'block' }}>{staff.role}</span>
                         </td>
                         <td>
-                          <span style={{ backgroundColor: 'rgba(99, 102, 241, 0.08)', color: 'var(--primary)', padding: '2px 6px', borderRadius: '4px', fontSize: '0.72rem', fontWeight: 600 }}>
+                          <span style={{ backgroundColor: 'rgba(11, 35, 72, 0.08)', color: 'var(--primary)', padding: '2px 6px', borderRadius: '4px', fontSize: '0.72rem', fontWeight: 600 }}>
                             {staff.department.replace(' Department', '')}
                           </span>
                         </td>
@@ -649,7 +649,7 @@ export default function PrincipalFacultyPerformance() {
                 <div className="animate-fade-in">
                   <div className="flex justify-between items-start mb-3">
                     <div>
-                      <span style={{ fontSize: '0.7rem', backgroundColor: 'rgba(99, 102, 241, 0.08)', color: 'var(--primary)', padding: '2px 6px', borderRadius: '4px', fontWeight: 700 }}>
+                      <span style={{ fontSize: '0.7rem', backgroundColor: 'rgba(11, 35, 72, 0.08)', color: 'var(--primary)', padding: '2px 6px', borderRadius: '4px', fontWeight: 700 }}>
                         {selectedStaff.role}
                       </span>
                       <h3 style={{ fontSize: '1.1rem', fontWeight: 700, color: 'var(--text-main)', marginTop: '4px' }}>
@@ -671,7 +671,7 @@ export default function PrincipalFacultyPerformance() {
                   <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '0.5rem' }}>
                     <button
                       onClick={() => handleOpenMeeting(selectedStaff)}
-                      style={{ padding: '0.5rem', background: '#3b82f6', border: 'none', color: 'white', borderRadius: '6px', fontSize: '0.7rem', fontWeight: 700, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '3px', cursor: 'pointer' }}
+                      style={{ padding: '0.5rem', background: '#163B75', border: 'none', color: 'white', borderRadius: '6px', fontSize: '0.7rem', fontWeight: 700, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '3px', cursor: 'pointer' }}
                     >
                       <Calendar size={12} /> Assign Meeting
                     </button>
@@ -753,7 +753,7 @@ export default function PrincipalFacultyPerformance() {
           {/* AI Audits & Alerts */}
           <div className="glass-card" style={{ padding: '1.5rem', borderRadius: '16px' }}>
             <h3 style={{ fontSize: '1.1rem', fontWeight: 700, color: 'var(--text-main)', marginBottom: '0.5rem', display: 'flex', alignItems: 'center', gap: '6px' }}>
-              <Cpu size={18} className="text-[#6366F1]" /> AI Performance Engine
+              <Cpu size={18} className="text-[#163B75]" /> AI Performance Engine
             </h3>
             <p style={{ fontSize: '0.75rem', color: 'var(--text-muted)', marginBottom: '1.2rem', lineHeight: '1.4' }}>
               Run sentiment analysis audit over student reviews and map teaching workloads against performance benchmarks.
@@ -816,7 +816,7 @@ export default function PrincipalFacultyPerformance() {
                         <XAxis dataKey="name" />
                         <YAxis label={{ value: 'Hours/Wk', angle: -90, position: 'insideLeft' }} />
                         <Tooltip />
-                        <Bar dataKey="workload" fill="#6366F1" radius={[4, 4, 0, 0]} />
+                        <Bar dataKey="workload" fill="#163B75" radius={[4, 4, 0, 0]} />
                       </BarChart>
                     </ResponsiveContainer>
                   </div>
@@ -836,7 +836,7 @@ export default function PrincipalFacultyPerformance() {
                         <Tooltip />
                         <Legend />
                         <Bar dataKey="score" fill="#10b981" name="Appraisal Score" radius={[4, 4, 0, 0]} />
-                        <Bar dataKey="feedback" fill="#3b82f6" name="Student Feedback Rating" radius={[4, 4, 0, 0]} />
+                        <Bar dataKey="feedback" fill="#163B75" name="Student Feedback Rating" radius={[4, 4, 0, 0]} />
                       </BarChart>
                     </ResponsiveContainer>
                   </div>
@@ -866,7 +866,7 @@ export default function PrincipalFacultyPerformance() {
           <div className="glass-card animate-fade-in" style={{ padding: '2rem', borderRadius: '16px', width: '100%', maxWidth: '580px', maxHeight: '90vh', overflowY: 'auto', background: 'var(--bg-secondary)', transition: 'none' }}>
             <div className="flex justify-between items-center mb-4">
               <h3 style={{ fontSize: '1.2rem', fontWeight: 700, color: 'var(--text-main)', display: 'flex', alignItems: 'center', gap: '6px' }}>
-                <BarChart2 className="text-[#6366F1]" size={20} /> Performance Analytics: {selectedStaff.name}
+                <BarChart2 className="text-[#163B75]" size={20} /> Performance Analytics: {selectedStaff.name}
               </h3>
               <button onClick={() => setShowPerformanceModal(false)} style={{ background: 'transparent', border: 'none', color: 'var(--text-muted)', cursor: 'pointer' }}><X size={20} /></button>
             </div>
@@ -1131,7 +1131,7 @@ export default function PrincipalFacultyPerformance() {
           <div className="glass-card animate-fade-in" style={{ padding: '2rem', borderRadius: '16px', width: '100%', maxWidth: '500px', background: 'var(--bg-secondary)', transition: 'none' }}>
             <div className="flex justify-between items-center mb-4">
               <h3 style={{ fontSize: '1.1rem', fontWeight: 700, color: 'var(--text-main)', display: 'flex', alignItems: 'center', gap: '6px' }}>
-                <CalendarCheck className="text-[#3b82f6]" size={20} /> Schedule Staff Audit Meeting
+                <CalendarCheck className="text-[#163B75]" size={20} /> Schedule Staff Audit Meeting
               </h3>
               <button onClick={() => setShowMeetingModal(false)} style={{ background: 'transparent', border: 'none', color: 'var(--text-muted)', cursor: 'pointer' }}><X size={20} /></button>
             </div>

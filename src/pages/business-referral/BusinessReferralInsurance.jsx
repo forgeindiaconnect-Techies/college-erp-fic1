@@ -306,7 +306,6 @@ export default function BusinessReferralInsurance() {
                 <button
                   type="button"
                   className="mgmt-btn-primary"
-                  style={{ background: '#059669', borderColor: '#059669' }}
                   onClick={handleOpenCreateOpportunity}
                   title="Publish a new Insurance Product or Policy Offering"
                 >
@@ -319,7 +318,6 @@ export default function BusinessReferralInsurance() {
             <button
               type="button"
               className="mgmt-btn-primary"
-              style={{ background: '#059669', borderColor: '#059669' }}
               onClick={() => handleOpenSubmit('Health', 'Star Health & Allied Insurance')}
               title="Submit a student or faculty insurance referral"
             >
@@ -372,7 +370,7 @@ export default function BusinessReferralInsurance() {
         </div>
 
         <div className="mgmt-kpi-card">
-          <div className="mgmt-kpi-icon" style={{ background: 'rgba(37, 99, 235, 0.1)', color: '#2563eb' }}>
+          <div className="mgmt-kpi-icon" style={{ background: 'rgba(11, 35, 72, 0.1)', color: '#0B2348' }}>
             <ShieldCheck size={22} />
           </div>
           <div className="mgmt-kpi-info">
@@ -1072,12 +1070,12 @@ export default function BusinessReferralInsurance() {
                       alignItems: 'center',
                       gap: '12px'
                     }}>
-                      <Sliders size={20} style={{ color: '#2563eb' }} />
+                      <Sliders size={20} style={{ color: '#0B2348' }} />
                       <div>
                         <div style={{ fontWeight: 700, fontSize: '0.88rem', color: '#1e3a8a' }}>
                           Insurance Opportunity Form Schema
                         </div>
-                        <div style={{ fontSize: '0.78rem', color: '#3b82f6' }}>
+                        <div style={{ fontSize: '0.78rem', color: '#163B75' }}>
                           Add, edit, or customize form fields required when submitting referrals for this insurance policy.
                         </div>
                       </div>
@@ -1184,7 +1182,7 @@ export default function BusinessReferralInsurance() {
                   <button type="button" className="ref-btn-secondary" onClick={() => setShowOpportunityModal(false)}>
                     Cancel
                   </button>
-                  <button type="submit" className="ref-btn-primary" style={{ background: '#059669', borderColor: '#059669' }} disabled={savingOpp}>
+                  <button type="submit" className="ref-btn-primary" disabled={savingOpp}>
                     <Check size={16} /> {savingOpp ? 'Publishing...' : 'Save & Publish Insurance Opportunity'}
                   </button>
                 </div>

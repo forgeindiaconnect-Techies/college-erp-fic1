@@ -229,7 +229,7 @@ export default function PrincipalHodManagement() {
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '1rem', marginBottom: '1.75rem' }}>
         <div>
           <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-            <div style={{ width: 40, height: 40, borderRadius: 10, background: 'rgba(99, 102, 241, 0.12)', color: '#6366f1', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+            <div style={{ width: 40, height: 40, borderRadius: 10, background: 'rgba(11, 35, 72, 0.12)', color: '#163B75', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
               <Award size={22} />
             </div>
             <div>
@@ -273,7 +273,7 @@ export default function PrincipalHodManagement() {
       {/* 4 ERP KPI Cards */}
       <div className="principal-kpi-grid">
         {[
-          { label: 'Total Department Heads', value: hodList.length, icon: <Users size={20} />, bgTint: 'rgba(99, 102, 241, 0.1)', iconColor: '#6366f1', sub: 'Assigned divisions' },
+          { label: 'Total Department Heads', value: hodList.length, icon: <Users size={20} />, bgTint: 'rgba(11, 35, 72, 0.1)', iconColor: '#163B75', sub: 'Assigned divisions' },
           { label: 'Active on Duty', value: hodList.filter(h => h.status === 'Active').length, icon: <CheckCircle size={20} />, bgTint: 'rgba(16, 185, 129, 0.1)', iconColor: '#10b981', sub: 'Currently present' },
           { label: 'Avg HOD Attendance', value: hodList.length ? `${(hodList.reduce((a,b) => a + Number(b.attendance || 0), 0) / hodList.length).toFixed(1)}%` : '0%', icon: <TrendingUp size={20} />, bgTint: 'rgba(14, 165, 233, 0.1)', iconColor: '#0ea5e9', sub: 'Current semester' },
           { label: 'Avg Pass Performance', value: hodList.length ? `${(hodList.reduce((a,b) => a + Number(b.passRate || 0), 0) / hodList.length).toFixed(1)}%` : '0%', icon: <Star size={20} />, bgTint: 'rgba(245, 158, 11, 0.1)', iconColor: '#f59e0b', sub: 'Across departments' }
@@ -358,7 +358,7 @@ export default function PrincipalHodManagement() {
           {/* Table */}
           {filtered.length === 0 ? (
             <div style={{ padding: '3.5rem 1rem', textAlign: 'center', background: 'var(--bg-primary)', borderRadius: 12, border: '1px dashed var(--border-color)' }}>
-              <div style={{ width: 54, height: 54, borderRadius: 16, background: 'rgba(99, 102, 241, 0.1)', color: '#6366f1', display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 12px auto' }}>
+              <div style={{ width: 54, height: 54, borderRadius: 16, background: 'rgba(11, 35, 72, 0.1)', color: '#163B75', display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 12px auto' }}>
                 <Users size={28} />
               </div>
               <h3 style={{ fontSize: '1.05rem', fontWeight: 700, color: 'var(--text-main)', margin: '0 0 4px 0' }}>
@@ -392,13 +392,13 @@ export default function PrincipalHodManagement() {
                       style={{ 
                         borderBottom: '1px solid var(--border-color)', 
                         cursor: 'pointer',
-                        background: selected?.id === h.id ? 'rgba(99, 102, 241, 0.05)' : 'transparent',
+                        background: selected?.id === h.id ? 'rgba(11, 35, 72, 0.05)' : 'transparent',
                         transition: 'background 0.15s ease'
                       }}
                     >
                       <td style={{ padding: '12px 14px' }}>
                         <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-                          <div style={{ width: 34, height: 34, borderRadius: 8, background: '#6366f1', color: '#fff', fontWeight: 800, fontSize: '0.85rem', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                          <div style={{ width: 34, height: 34, borderRadius: 8, background: '#163B75', color: '#fff', fontWeight: 800, fontSize: '0.85rem', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
                             {h.name.charAt(0)}
                           </div>
                           <div>
@@ -409,7 +409,7 @@ export default function PrincipalHodManagement() {
                       </td>
 
                       <td style={{ padding: '12px 14px' }}>
-                        <span style={{ background: 'rgba(99, 102, 241, 0.1)', color: '#6366f1', padding: '3px 8px', borderRadius: 6, fontSize: '0.75rem', fontWeight: 700 }}>
+                        <span style={{ background: 'rgba(11, 35, 72, 0.1)', color: '#163B75', padding: '3px 8px', borderRadius: 6, fontSize: '0.75rem', fontWeight: 700 }}>
                           {h.code}
                         </span>
                         <div style={{ fontSize: '0.72rem', color: 'var(--text-muted)', marginTop: 2 }}>{h.dept}</div>
@@ -453,13 +453,13 @@ export default function PrincipalHodManagement() {
                         <div style={{ display: 'inline-flex', gap: 6 }}>
                           <button 
                             onClick={() => { setSelected(h); setModal('view'); }} 
-                            style={{ padding: '5px 10px', background: 'rgba(99, 102, 241, 0.1)', color: '#6366f1', border: 'none', borderRadius: 6, fontSize: '0.75rem', fontWeight: 700, cursor: 'pointer' }}
+                            style={{ padding: '5px 10px', background: 'rgba(11, 35, 72, 0.1)', color: '#163B75', border: 'none', borderRadius: 6, fontSize: '0.75rem', fontWeight: 700, cursor: 'pointer' }}
                           >
                             Profile
                           </button>
                           <button 
                             onClick={() => { setSelected(h); setModal('meeting'); }} 
-                            style={{ padding: '5px 10px', background: 'rgba(59, 130, 246, 0.1)', color: '#3b82f6', border: 'none', borderRadius: 6, fontSize: '0.75rem', fontWeight: 700, cursor: 'pointer' }}
+                            style={{ padding: '5px 10px', background: 'rgba(16, 47, 94, 0.1)', color: '#163B75', border: 'none', borderRadius: 6, fontSize: '0.75rem', fontWeight: 700, cursor: 'pointer' }}
                           >
                             Meeting
                           </button>
@@ -479,14 +479,14 @@ export default function PrincipalHodManagement() {
             <div style={{ background: 'var(--bg-card)', borderRadius: 16, border: '1px solid var(--border-color)', padding: '1.5rem', boxShadow: 'var(--shadow-card)' }}>
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: '1.2rem' }}>
                 <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
-                  <div style={{ width: 48, height: 48, borderRadius: 12, background: '#6366f1', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#fff', fontWeight: 800, fontSize: '1.2rem' }}>
+                  <div style={{ width: 48, height: 48, borderRadius: 12, background: '#163B75', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#fff', fontWeight: 800, fontSize: '1.2rem' }}>
                     {selected.name.charAt(0)}
                   </div>
                   <div>
                     <h3 style={{ fontWeight: 800, color: 'var(--text-main)', fontSize: '1.05rem', margin: 0 }}>
                       {selected.name}
                     </h3>
-                    <p style={{ fontSize: '0.78rem', color: '#6366f1', margin: '2px 0 0 0', fontWeight: 600 }}>
+                    <p style={{ fontSize: '0.78rem', color: '#163B75', margin: '2px 0 0 0', fontWeight: 600 }}>
                       Head of {selected.dept}
                     </p>
                   </div>
@@ -517,7 +517,7 @@ export default function PrincipalHodManagement() {
                   <RadarChart data={radarData}>
                     <PolarGrid />
                     <PolarAngleAxis dataKey="subject" tick={{ fontSize: 10 }} />
-                    <Radar dataKey="value" stroke="#6366f1" fill="#6366f1" fillOpacity={0.3} />
+                    <Radar dataKey="value" stroke="#163B75" fill="#163B75" fillOpacity={0.3} />
                   </RadarChart>
                 </ResponsiveContainer>
               </div>
@@ -525,7 +525,7 @@ export default function PrincipalHodManagement() {
               <div style={{ display: 'flex', gap: 8, marginTop: '0.5rem' }}>
                 <button 
                   onClick={() => setModal('meeting')} 
-                  style={{ flex: 1, padding: '8px', background: '#6366f1', color: '#fff', border: 'none', borderRadius: 8, fontSize: '0.8rem', fontWeight: 700, cursor: 'pointer' }}
+                  style={{ flex: 1, padding: '8px', background: '#163B75', color: '#fff', border: 'none', borderRadius: 8, fontSize: '0.8rem', fontWeight: 700, cursor: 'pointer' }}
                 >
                   📅 Schedule Meeting
                 </button>
@@ -547,7 +547,7 @@ export default function PrincipalHodManagement() {
           {/* Department Performance Chart */}
           <div style={{ background: 'var(--bg-card)', borderRadius: 16, border: '1px solid var(--border-color)', padding: '1.25rem', boxShadow: 'var(--shadow-card)' }}>
             <h4 style={{ fontWeight: 700, color: 'var(--text-main)', fontSize: '0.88rem', margin: '0 0 1rem 0', display: 'flex', alignItems: 'center', gap: 6 }}>
-              <TrendingUp size={16} color="#6366f1" /> Department Pass Benchmarks
+              <TrendingUp size={16} color="#163B75" /> Department Pass Benchmarks
             </h4>
             {perfData.length === 0 ? (
               <div style={{ padding: '2rem', textAlign: 'center', color: 'var(--text-muted)', fontSize: '0.8rem' }}>
@@ -560,7 +560,7 @@ export default function PrincipalHodManagement() {
                   <XAxis dataKey="dept" tick={{ fontSize: 10 }} stroke="var(--text-muted)" />
                   <YAxis domain={[60, 100]} tick={{ fontSize: 10 }} stroke="var(--text-muted)" />
                   <Tooltip />
-                  <Bar dataKey="Pass %" fill="#6366f1" radius={[4, 4, 0, 0]} />
+                  <Bar dataKey="Pass %" fill="#163B75" radius={[4, 4, 0, 0]} />
                   <Bar dataKey="Attendance %" fill="#10b981" radius={[4, 4, 0, 0]} />
                 </BarChart>
               </ResponsiveContainer>
@@ -575,7 +575,7 @@ export default function PrincipalHodManagement() {
           <div className="animate-fade-in" style={{ padding: '2rem', borderRadius: 16, width: 540, background: 'var(--bg-card)', border: '1px solid var(--border-color)', maxHeight: '85vh', overflowY: 'auto', boxShadow: '0 20px 50px rgba(0,0,0,0.3)' }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1.5rem' }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-                <div style={{ width: 38, height: 38, borderRadius: 10, background: '#6366f1', color: '#fff', fontWeight: 800, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                <div style={{ width: 38, height: 38, borderRadius: 10, background: '#163B75', color: '#fff', fontWeight: 800, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
                   {selected.name.charAt(0)}
                 </div>
                 <div>
@@ -612,7 +612,7 @@ export default function PrincipalHodManagement() {
               </div>
               <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>
                 {selected.subjects.map(s => (
-                  <span key={s} style={{ background: 'rgba(99, 102, 241, 0.1)', color: '#6366f1', padding: '4px 10px', borderRadius: 20, fontSize: '0.76rem', fontWeight: 600 }}>
+                  <span key={s} style={{ background: 'rgba(11, 35, 72, 0.1)', color: '#163B75', padding: '4px 10px', borderRadius: 20, fontSize: '0.76rem', fontWeight: 600 }}>
                     {s}
                   </span>
                 ))}
@@ -620,7 +620,7 @@ export default function PrincipalHodManagement() {
             </div>
 
             <div style={{ display: 'flex', gap: 8, marginTop: '1.5rem', justifyContent: 'flex-end' }}>
-              <button onClick={() => { setModal('meeting'); }} style={{ padding: '8px 16px', background: '#6366f1', color: '#fff', border: 'none', borderRadius: 8, fontWeight: 700, cursor: 'pointer', fontSize: '0.84rem' }}>📅 Schedule Review</button>
+              <button onClick={() => { setModal('meeting'); }} style={{ padding: '8px 16px', background: '#163B75', color: '#fff', border: 'none', borderRadius: 8, fontWeight: 700, cursor: 'pointer', fontSize: '0.84rem' }}>📅 Schedule Review</button>
               <button onClick={() => setModal(null)} style={{ padding: '8px 16px', background: 'var(--bg-primary)', color: 'var(--text-main)', border: '1px solid var(--border-color)', borderRadius: 8, fontWeight: 600, cursor: 'pointer', fontSize: '0.84rem' }}>Close</button>
             </div>
           </div>
@@ -677,7 +677,7 @@ export default function PrincipalHodManagement() {
 
               <div style={{ display: 'flex', gap: 8, justifyContent: 'flex-end', marginTop: 8 }}>
                 <button type="button" onClick={() => setModal(null)} style={{ padding: '8px 14px', borderRadius: 8, border: '1px solid var(--border-color)', background: 'transparent', color: 'var(--text-muted)', fontWeight: 600, cursor: 'pointer', fontSize: '0.85rem' }}>Cancel</button>
-                <button type="submit" style={{ padding: '8px 18px', background: '#6366f1', color: '#fff', border: 'none', borderRadius: 8, fontWeight: 700, cursor: 'pointer', fontSize: '0.85rem' }}>⚡ Dispatch Schedule</button>
+                <button type="submit" style={{ padding: '8px 18px', background: '#163B75', color: '#fff', border: 'none', borderRadius: 8, fontWeight: 700, cursor: 'pointer', fontSize: '0.85rem' }}>⚡ Dispatch Schedule</button>
               </div>
             </form>
           </div>

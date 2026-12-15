@@ -660,7 +660,7 @@ const HostelDashboard = ({ defaultTab = 'Dashboard' }) => {
     <div className="hostel-container">
       {/* ── Real-Time ERP Header Card ── */}
       <div className="hostel-hero-header">
-        <div style={{ position: 'absolute', top: 0, left: 0, right: 0, height: '4px', background: 'linear-gradient(90deg, #4f46e5, #06b6d4, #10b981)' }}></div>
+        <div style={{ position: 'absolute', top: 0, left: 0, right: 0, height: '4px', background: 'linear-gradient(90deg, #0B2348, #06b6d4, #10b981)' }}></div>
         
         <div className="hostel-hero-header-content">
           <div>
@@ -814,7 +814,7 @@ const HostelDashboard = ({ defaultTab = 'Dashboard' }) => {
 
             <div className="hostel-kpi-card" onClick={() => setActiveTab('Hostel Fees')} style={{ cursor: 'pointer' }}>
               <div className="hostel-kpi-top">
-                <div className="hostel-kpi-icon" style={{ background: '#e0e7ff', color: '#4f46e5' }}>
+                <div className="hostel-kpi-icon" style={{ background: '#e0e7ff', color: '#0B2348' }}>
                   <CreditCard size={20} />
                 </div>
                 <span className="text-xs font-bold text-indigo-600 bg-indigo-50 px-2 py-0.5 rounded">Fee Realization</span>
@@ -931,7 +931,7 @@ const HostelDashboard = ({ defaultTab = 'Dashboard' }) => {
                     <div>
                       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '10px' }}>
                         <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                          <div style={{ width: '28px', height: '28px', borderRadius: '6px', background: 'rgba(79, 70, 229, 0.1)', color: '#4f46e5', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                          <div style={{ width: '28px', height: '28px', borderRadius: '6px', background: 'rgba(11, 35, 72, 0.1)', color: '#0B2348', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
                             <Building size={16} />
                           </div>
                           <h3 style={{ margin: 0, fontSize: '0.92rem', fontWeight: 700, color: 'var(--text-main, #0f172a)' }}>{block.name}</h3>
@@ -953,7 +953,7 @@ const HostelDashboard = ({ defaultTab = 'Dashboard' }) => {
                         </div>
                         <div style={{ padding: '8px', background: 'var(--bg-card, #ffffff)', borderRadius: '8px', border: '1px solid var(--border-color, #e2e8f0)' }}>
                           <span style={{ fontSize: '0.68rem', color: 'var(--text-muted, #64748b)', display: 'block', textTransform: 'uppercase', fontWeight: 600 }}>Occupied</span>
-                          <span style={{ fontSize: '0.88rem', fontWeight: 700, color: '#4f46e5' }}>{blockOccupied} Beds</span>
+                          <span style={{ fontSize: '0.88rem', fontWeight: 700, color: '#0B2348' }}>{blockOccupied} Beds</span>
                         </div>
                         <div style={{ padding: '8px', background: 'var(--bg-card, #ffffff)', borderRadius: '8px', border: '1px solid var(--border-color, #e2e8f0)' }}>
                           <span style={{ fontSize: '0.68rem', color: 'var(--text-muted, #64748b)', display: 'block', textTransform: 'uppercase', fontWeight: 600 }}>Vacant</span>
@@ -964,7 +964,7 @@ const HostelDashboard = ({ defaultTab = 'Dashboard' }) => {
 
                     <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontSize: '0.78rem', color: 'var(--text-muted)', borderTop: '1px solid var(--border-color, #e2e8f0)', paddingTop: '10px' }}>
                       <span>Warden: <strong style={{ color: 'var(--text-main)' }}>{block.warden}</strong></span>
-                      <button style={{ background: 'none', border: 'none', color: '#4f46e5', fontWeight: 700, cursor: 'pointer', fontSize: '0.78rem' }} onClick={() => setActiveTab('Rooms')}>
+                      <button style={{ background: 'none', border: 'none', color: '#0B2348', fontWeight: 700, cursor: 'pointer', fontSize: '0.78rem' }} onClick={() => setActiveTab('Rooms')}>
                         View Rooms →
                       </button>
                     </div>
@@ -981,7 +981,7 @@ const HostelDashboard = ({ defaultTab = 'Dashboard' }) => {
               <div>
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '4px' }}>
                   <h2 style={{ fontSize: '1.05rem', fontWeight: 800, margin: 0, color: 'var(--text-main, #0f172a)' }}>Overall Campus Bed Allocation</h2>
-                  <span style={{ fontSize: '0.72rem', fontWeight: 700, padding: '2px 8px', borderRadius: '10px', background: '#e0e7ff', color: '#4338ca' }}>Live Roster</span>
+                  <span style={{ fontSize: '0.72rem', fontWeight: 700, padding: '2px 8px', borderRadius: '10px', background: '#e0e7ff', color: '#102F5E' }}>Live Roster</span>
                 </div>
                 <p style={{ fontSize: '0.78rem', color: 'var(--text-muted, #64748b)', margin: '0 0 16px 0' }}>Total campus residential capacity and live distribution.</p>
               </div>
@@ -1014,7 +1014,7 @@ const HostelDashboard = ({ defaultTab = 'Dashboard' }) => {
               <div>
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '4px' }}>
                   <h2 style={{ fontSize: '1.05rem', fontWeight: 800, margin: 0, color: 'var(--text-main, #0f172a)' }}>Maintenance & Grievance Tickets SLA</h2>
-                  <button style={{ fontSize: '0.78rem', color: '#4f46e5', fontWeight: 700, background: 'none', border: 'none', cursor: 'pointer' }} onClick={() => setActiveTab('Complaints')}>
+                  <button style={{ fontSize: '0.78rem', color: '#0B2348', fontWeight: 700, background: 'none', border: 'none', cursor: 'pointer' }} onClick={() => setActiveTab('Complaints')}>
                     View All ({complaints.length})
                   </button>
                 </div>
@@ -1046,7 +1046,7 @@ const HostelDashboard = ({ defaultTab = 'Dashboard' }) => {
                         borderRadius: '20px', 
                         flexShrink: 0,
                         background: comp.status === 'Resolved' ? '#dcfce7' : comp.status === 'In Progress' ? '#dbeafe' : '#fef3c7',
-                        color: comp.status === 'Resolved' ? '#15803d' : comp.status === 'In Progress' ? '#1d4ed8' : '#b45309'
+                        color: comp.status === 'Resolved' ? '#15803d' : comp.status === 'In Progress' ? '#102F5E' : '#b45309'
                       }}>
                         {comp.status}
                       </span>
@@ -1104,7 +1104,7 @@ const HostelDashboard = ({ defaultTab = 'Dashboard' }) => {
                       <tr key={pass.id ? `${pass.id}-${pIdx}` : (pass._id ? `${pass._id}-${pIdx}` : pIdx)}>
                         <td className="font-mono text-xs font-bold">{pass.id}</td>
                         <td className="font-medium">{pass.studentName}</td>
-                        <td><span style={{ background: '#e0e7ff', color: '#4338ca', padding: '2px 8px', borderRadius: '6px', fontSize: '0.74rem', fontWeight: 700 }}>{pass.room}</span></td>
+                        <td><span style={{ background: '#e0e7ff', color: '#102F5E', padding: '2px 8px', borderRadius: '6px', fontSize: '0.74rem', fontWeight: 700 }}>{pass.room}</span></td>
                         <td>{pass.type}</td>
                         <td className="text-xs text-muted">{pass.dates}</td>
                         <td>
@@ -1385,8 +1385,8 @@ const HostelDashboard = ({ defaultTab = 'Dashboard' }) => {
           {/* Executive Header Strip */}
           <div style={{ background: '#ffffff', borderRadius: '16px', padding: '1.25rem 1.5rem', border: '1px solid #e2e8f0', boxShadow: '0 2px 8px rgba(0, 0, 0, 0.03)', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '1rem' }}>
             <div>
-              <div style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', background: '#eff6ff', color: '#1d4ed8', padding: '4px 12px', borderRadius: '20px', fontSize: '0.72rem', fontWeight: 700, letterSpacing: '0.05em', textTransform: 'uppercase', marginBottom: '0.4rem', border: '1px solid #bfdbfe' }}>
-                <Building size={13} style={{ color: '#2563eb' }} /> Residential Infrastructure Overview
+              <div style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', background: '#eff6ff', color: '#102F5E', padding: '4px 12px', borderRadius: '20px', fontSize: '0.72rem', fontWeight: 700, letterSpacing: '0.05em', textTransform: 'uppercase', marginBottom: '0.4rem', border: '1px solid #bfdbfe' }}>
+                <Building size={13} style={{ color: '#0B2348' }} /> Residential Infrastructure Overview
               </div>
               <h2 style={{ fontSize: '1.35rem', fontWeight: 800, margin: '0 0 0.2rem 0', color: '#0f172a', letterSpacing: '-0.01em' }}>
                 Hostel Buildings & Accommodation Blocks
@@ -1399,7 +1399,7 @@ const HostelDashboard = ({ defaultTab = 'Dashboard' }) => {
             <button 
               type="button" 
               onClick={() => setShowAddBlockModal(true)} 
-              style={{ background: '#2563eb', color: '#ffffff', border: 'none', padding: '0.55rem 1.15rem', borderRadius: '10px', fontWeight: 700, fontSize: '0.82rem', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '6px', boxShadow: '0 2px 6px rgba(37, 99, 235, 0.25)' }}
+              style={{ background: '#0B2348', color: '#ffffff', border: 'none', padding: '0.55rem 1.15rem', borderRadius: '10px', fontWeight: 700, fontSize: '0.82rem', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '6px', boxShadow: '0 2px 6px rgba(11, 35, 72, 0.25)' }}
             >
               <Plus size={15} /> Add New Block
             </button>
@@ -1434,7 +1434,7 @@ const HostelDashboard = ({ defaultTab = 'Dashboard' }) => {
                     {/* Header: Block Name & Badge */}
                     <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '0.85rem' }}>
                       <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-                        <div style={{ width: '38px', height: '38px', borderRadius: '10px', background: '#eff6ff', color: '#2563eb', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                        <div style={{ width: '38px', height: '38px', borderRadius: '10px', background: '#eff6ff', color: '#0B2348', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
                           <Building size={20} />
                         </div>
                         <div>
@@ -1450,7 +1450,7 @@ const HostelDashboard = ({ defaultTab = 'Dashboard' }) => {
 
                     {/* Warden Details Pill */}
                     <div style={{ background: '#f8fafc', padding: '0.65rem 0.85rem', borderRadius: '10px', border: '1px solid #f1f5f9', display: 'flex', alignItems: 'center', gap: '8px', fontSize: '0.82rem', marginBottom: '1rem' }}>
-                      <UserCheck size={16} style={{ color: '#4f46e5' }} />
+                      <UserCheck size={16} style={{ color: '#0B2348' }} />
                       <span style={{ color: '#64748b', fontWeight: 500 }}>Chief Warden:</span>
                       <strong style={{ color: '#0f172a', fontWeight: 700 }}>{block.warden || 'Unassigned'}</strong>
                     </div>
@@ -1477,8 +1477,8 @@ const HostelDashboard = ({ defaultTab = 'Dashboard' }) => {
                         <div style={{ fontSize: '1rem', fontWeight: 800, color: '#15803d', marginTop: '2px' }}>{blockOccupied}</div>
                       </div>
                       <div style={{ background: '#eff6ff', padding: '0.6rem', borderRadius: '8px', border: '1px solid #bfdbfe' }}>
-                        <div style={{ fontSize: '0.68rem', color: '#2563eb', fontWeight: 700, textTransform: 'uppercase' }}>Available</div>
-                        <div style={{ fontSize: '1rem', fontWeight: 800, color: '#1d4ed8', marginTop: '2px' }}>{available}</div>
+                        <div style={{ fontSize: '0.68rem', color: '#0B2348', fontWeight: 700, textTransform: 'uppercase' }}>Available</div>
+                        <div style={{ fontSize: '1rem', fontWeight: 800, color: '#102F5E', marginTop: '2px' }}>{available}</div>
                       </div>
                     </div>
                   </div>
@@ -1487,7 +1487,7 @@ const HostelDashboard = ({ defaultTab = 'Dashboard' }) => {
                   <div style={{ display: 'flex', gap: '8px', paddingTop: '0.75rem', borderTop: '1px solid #f1f5f9' }}>
                     <button 
                       onClick={() => setShowAllocateModal(true)} 
-                      style={{ flex: 1, padding: '0.5rem 0.75rem', borderRadius: '8px', background: '#2563eb', color: '#ffffff', border: 'none', fontWeight: 700, fontSize: '0.78rem', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '4px' }}
+                      style={{ flex: 1, padding: '0.5rem 0.75rem', borderRadius: '8px', background: '#0B2348', color: '#ffffff', border: 'none', fontWeight: 700, fontSize: '0.78rem', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '4px' }}
                     >
                       <Plus size={14} /> Allocate Bed
                     </button>
@@ -1600,8 +1600,8 @@ const HostelDashboard = ({ defaultTab = 'Dashboard' }) => {
           {/* Executive Mess Hero Banner */}
           <div style={{ background: '#ffffff', borderRadius: '16px', padding: '1.25rem 1.5rem', color: '#0f172a', border: '1px solid #e2e8f0', boxShadow: '0 2px 8px rgba(0, 0, 0, 0.03)', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '1rem' }}>
             <div>
-              <div style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', background: '#eff6ff', color: '#1d4ed8', padding: '4px 12px', borderRadius: '20px', fontSize: '0.72rem', fontWeight: 700, letterSpacing: '0.05em', textTransform: 'uppercase', marginBottom: '0.5rem', border: '1px solid #bfdbfe' }}>
-                <Sparkles size={13} style={{ color: '#2563eb' }} /> Campus Dining & Nutrition Center
+              <div style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', background: '#eff6ff', color: '#102F5E', padding: '4px 12px', borderRadius: '20px', fontSize: '0.72rem', fontWeight: 700, letterSpacing: '0.05em', textTransform: 'uppercase', marginBottom: '0.5rem', border: '1px solid #bfdbfe' }}>
+                <Sparkles size={13} style={{ color: '#0B2348' }} /> Campus Dining & Nutrition Center
               </div>
               <h2 style={{ fontSize: '1.35rem', fontWeight: 800, margin: '0 0 0.2rem 0', color: '#0f172a', letterSpacing: '-0.01em' }}>
                 Weekly Hostel Mess & Catering Schedule
@@ -1615,7 +1615,7 @@ const HostelDashboard = ({ defaultTab = 'Dashboard' }) => {
               <button 
                 type="button" 
                 onClick={() => { setEditMenuForm([...messMenu]); setShowEditMenuModal(true); }} 
-                style={{ background: '#2563eb', color: '#ffffff', border: 'none', padding: '0.55rem 1.1rem', borderRadius: '10px', fontWeight: 700, fontSize: '0.82rem', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '6px', boxShadow: '0 2px 6px rgba(37, 99, 235, 0.25)' }}
+                style={{ background: '#0B2348', color: '#ffffff', border: 'none', padding: '0.55rem 1.1rem', borderRadius: '10px', fontWeight: 700, fontSize: '0.82rem', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '6px', boxShadow: '0 2px 6px rgba(11, 35, 72, 0.25)' }}
               >
                 <Utensils size={15} /> Edit Menu Schedule
               </button>
@@ -1655,7 +1655,7 @@ const HostelDashboard = ({ defaultTab = 'Dashboard' }) => {
             </div>
 
             <div style={{ background: '#ffffff', padding: '0.85rem 1rem', borderRadius: '12px', border: '1px solid #e2e8f0', display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
-              <div style={{ width: '38px', height: '38px', borderRadius: '10px', background: '#e0e7ff', color: '#4338ca', display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: 800 }}>
+              <div style={{ width: '38px', height: '38px', borderRadius: '10px', background: '#e0e7ff', color: '#102F5E', display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: 800 }}>
                 🍽️
               </div>
               <div>
@@ -1677,7 +1677,7 @@ const HostelDashboard = ({ defaultTab = 'Dashboard' }) => {
                     background: '#ffffff', 
                     borderRadius: '14px', 
                     padding: '1.25rem', 
-                    border: isToday ? '2px solid #4338ca' : '1px solid #e2e8f0', 
+                    border: isToday ? '2px solid #102F5E' : '1px solid #e2e8f0', 
                     boxShadow: isToday ? '0 10px 25px -5px rgba(67, 56, 202, 0.15)' : '0 2px 6px rgba(0,0,0,0.02)',
                     position: 'relative'
                   }}
@@ -1685,14 +1685,14 @@ const HostelDashboard = ({ defaultTab = 'Dashboard' }) => {
                   {/* Card Header */}
                   <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1rem', paddingBottom: '0.75rem', borderBottom: '1px solid #f1f5f9' }}>
                     <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                      <span style={{ fontSize: '1.1rem', fontWeight: 800, color: isToday ? '#4338ca' : '#0f172a' }}>
+                      <span style={{ fontSize: '1.1rem', fontWeight: 800, color: isToday ? '#102F5E' : '#0f172a' }}>
                         {menu.day}
                       </span>
                     </div>
 
                     <div style={{ display: 'flex', gap: '6px' }}>
                       {isToday && (
-                        <span style={{ fontSize: '0.7rem', fontWeight: 800, padding: '3px 10px', borderRadius: '20px', background: '#4338ca', color: '#ffffff', textTransform: 'uppercase', letterSpacing: '0.04em' }}>
+                        <span style={{ fontSize: '0.7rem', fontWeight: 800, padding: '3px 10px', borderRadius: '20px', background: '#102F5E', color: '#ffffff', textTransform: 'uppercase', letterSpacing: '0.04em' }}>
                           TODAY
                         </span>
                       )}
@@ -1734,7 +1734,7 @@ const HostelDashboard = ({ defaultTab = 'Dashboard' }) => {
                     {/* Dinner */}
                     <div style={{ background: '#eff6ff', border: '1px solid #bfdbfe', borderRadius: '10px', padding: '0.75rem 0.9rem' }}>
                       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '4px' }}>
-                        <span style={{ fontSize: '0.7rem', fontWeight: 800, color: '#1d4ed8', textTransform: 'uppercase', letterSpacing: '0.04em', display: 'flex', alignItems: 'center', gap: '4px' }}>
+                        <span style={{ fontSize: '0.7rem', fontWeight: 800, color: '#102F5E', textTransform: 'uppercase', letterSpacing: '0.04em', display: 'flex', alignItems: 'center', gap: '4px' }}>
                           🍽️ DINNER (7:30 – 9:30 PM)
                         </span>
                       </div>
@@ -1758,7 +1758,7 @@ const HostelDashboard = ({ defaultTab = 'Dashboard' }) => {
           {/* Mess Committee & Feedback Section */}
           <div style={{ background: '#ffffff', borderRadius: '14px', border: '1px solid #e2e8f0', padding: '1.25rem 1.5rem', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '1rem' }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
-              <div style={{ width: '42px', height: '42px', borderRadius: '10px', background: '#eff6ff', color: '#2563eb', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+              <div style={{ width: '42px', height: '42px', borderRadius: '10px', background: '#eff6ff', color: '#0B2348', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
                 <CheckCircle2 size={22} />
               </div>
               <div>

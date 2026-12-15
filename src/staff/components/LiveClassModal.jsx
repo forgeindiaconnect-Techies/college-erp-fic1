@@ -281,7 +281,7 @@ const LiveClassModal = ({ slot, onClose, onSessionUpdated }) => {
               display: 'flex',
               alignItems: 'center',
               gap: '0.4rem',
-              background: activeTab === 'attendance' ? '#2563eb' : '#e2e8f0',
+              background: activeTab === 'attendance' ? '#0B2348' : '#e2e8f0',
               color: activeTab === 'attendance' ? '#ffffff' : '#334155'
             }}
           >
@@ -300,7 +300,7 @@ const LiveClassModal = ({ slot, onClose, onSessionUpdated }) => {
               display: 'flex',
               alignItems: 'center',
               gap: '0.4rem',
-              background: activeTab === 'notes' ? '#2563eb' : '#e2e8f0',
+              background: activeTab === 'notes' ? '#0B2348' : '#e2e8f0',
               color: activeTab === 'notes' ? '#ffffff' : '#334155'
             }}
           >
@@ -319,7 +319,7 @@ const LiveClassModal = ({ slot, onClose, onSessionUpdated }) => {
               display: 'flex',
               alignItems: 'center',
               gap: '0.4rem',
-              background: activeTab === 'assignment' ? '#2563eb' : '#e2e8f0',
+              background: activeTab === 'assignment' ? '#0B2348' : '#e2e8f0',
               color: activeTab === 'assignment' ? '#ffffff' : '#334155'
             }}
           >
@@ -456,7 +456,7 @@ const LiveClassModal = ({ slot, onClose, onSessionUpdated }) => {
                 <button 
                   type="submit"
                   disabled={uploadingNotes}
-                  style={{ padding: '0.6rem 1.2rem', background: '#2563eb', color: '#ffffff', fontWeight: 800, fontSize: '0.8rem', border: 'none', borderRadius: '8px', cursor: uploadingNotes ? 'not-allowed' : 'pointer', alignSelf: 'flex-start', display: 'flex', alignItems: 'center', gap: '0.4rem' }}
+                  style={{ padding: '0.6rem 1.2rem', background: '#0B2348', color: '#ffffff', fontWeight: 800, fontSize: '0.8rem', border: 'none', borderRadius: '8px', cursor: uploadingNotes ? 'not-allowed' : 'pointer', alignSelf: 'flex-start', display: 'flex', alignItems: 'center', gap: '0.4rem' }}
                 >
                   <Upload size={15} /> {uploadingNotes ? 'Publishing...' : 'Publish Material'}
                 </button>
@@ -470,7 +470,7 @@ const LiveClassModal = ({ slot, onClose, onSessionUpdated }) => {
                   {notesList.map((n, idx) => (
                     <div key={idx} style={{ padding: '0.75rem', background: '#eff6ff', border: '1px solid #bfdbfe', borderRadius: '10px', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
                       <div style={{ fontWeight: 700, color: '#1e3a8a' }}>{n.title}</div>
-                      <a href={n.fileUrl} target="_blank" rel="noreferrer" style={{ fontSize: '0.75rem', fontWeight: 800, color: '#2563eb', textDecoration: 'underline' }}>
+                      <a href={n.fileUrl} target="_blank" rel="noreferrer" style={{ fontSize: '0.75rem', fontWeight: 800, color: '#0B2348', textDecoration: 'underline' }}>
                         View File
                       </a>
                     </div>
@@ -522,7 +522,7 @@ const LiveClassModal = ({ slot, onClose, onSessionUpdated }) => {
               <button 
                 type="submit"
                 disabled={creatingAssign}
-                style={{ padding: '0.6rem 1.2rem', background: '#2563eb', color: '#ffffff', fontWeight: 800, fontSize: '0.8rem', border: 'none', borderRadius: '8px', cursor: creatingAssign ? 'not-allowed' : 'pointer', alignSelf: 'flex-start', display: 'flex', alignItems: 'center', gap: '0.4rem' }}
+                style={{ padding: '0.6rem 1.2rem', background: '#0B2348', color: '#ffffff', fontWeight: 800, fontSize: '0.8rem', border: 'none', borderRadius: '8px', cursor: creatingAssign ? 'not-allowed' : 'pointer', alignSelf: 'flex-start', display: 'flex', alignItems: 'center', gap: '0.4rem' }}
               >
                 <FileText size={15} /> {creatingAssign ? 'Publishing...' : 'Publish Assignment'}
               </button>

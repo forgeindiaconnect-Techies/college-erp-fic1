@@ -239,8 +239,8 @@ const DriverVehicle = () => {
 
   if (loading) {
     return (
-      <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', minHeight: '60vh', color: '#2563eb', fontFamily: 'Inter, sans-serif' }}>
-        <div style={{ width: '32px', height: '32px', border: '3px solid #e0e7ff', borderTopColor: '#2563eb', borderRadius: '50%', animation: 'spin 0.8s linear infinite', marginBottom: '0.75rem' }}></div>
+      <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', minHeight: '60vh', color: '#0B2348', fontFamily: 'Inter, sans-serif' }}>
+        <div style={{ width: '32px', height: '32px', border: '3px solid #e0e7ff', borderTopColor: '#0B2348', borderRadius: '50%', animation: 'spin 0.8s linear infinite', marginBottom: '0.75rem' }}></div>
         <p style={{ fontWeight: 600, fontSize: '0.88rem', color: '#475569' }}>Loading vehicle master record...</p>
       </div>
     );
@@ -275,7 +275,7 @@ const DriverVehicle = () => {
           </button>
           <Link 
             to="/driver/trip"
-            style={{ display: 'inline-flex', alignItems: 'center', gap: '0.4rem', padding: '8px 14px', backgroundColor: '#2563eb', color: '#ffffff', border: 'none', borderRadius: '8px', fontWeight: 700, fontSize: '0.82rem', textDecoration: 'none', cursor: 'pointer' }}
+            style={{ display: 'inline-flex', alignItems: 'center', gap: '0.4rem', padding: '8px 14px', backgroundColor: '#0B2348', color: '#ffffff', border: 'none', borderRadius: '8px', fontWeight: 700, fontSize: '0.82rem', textDecoration: 'none', cursor: 'pointer' }}
           >
             <Compass size={15} /> Trip Ops →
           </Link>
@@ -292,7 +292,7 @@ const DriverVehicle = () => {
       {/* ── 4 ERP Key Metric Cards ── */}
       <div className="driver-stats-grid driver-kpi-grid">
         
-        <div style={{ background: '#ffffff', border: '1px solid #e2e8f0', borderLeft: '4px solid #6366F1', padding: '16px 18px', borderRadius: '14px', boxShadow: '0 2px 8px rgba(0,0,0,0.02)' }}>
+        <div style={{ background: '#ffffff', border: '1px solid #e2e8f0', borderLeft: '4px solid #163B75', padding: '16px 18px', borderRadius: '14px', boxShadow: '0 2px 8px rgba(0,0,0,0.02)' }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start' }}>
             <div>
               <span style={{ fontSize: '0.72rem', fontWeight: 700, color: '#64748b', textTransform: 'uppercase', letterSpacing: '0.04em' }}>Assigned Route</span>
@@ -300,13 +300,13 @@ const DriverVehicle = () => {
                 {vehicle?.assignedRoute || 'EAST'}
               </div>
             </div>
-            <div style={{ width: 44, height: 44, borderRadius: 12, background: 'rgba(99, 102, 241, 0.1)', color: '#6366F1', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+            <div style={{ width: 44, height: 44, borderRadius: 12, background: 'rgba(11, 35, 72, 0.1)', color: '#163B75', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
               <MapPin size={22} />
             </div>
           </div>
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginTop: '10px', paddingTop: '10px', borderTop: '1px solid #f1f5f9', fontSize: '0.75rem' }}>
             <span style={{ color: '#0284c7', fontWeight: 600 }}>{routeInfo ? `${routeInfo.points?.length || 0} Scheduled Stops` : 'Shift Route 01'}</span>
-            <span style={{ color: '#6366F1', fontWeight: 700 }}>Route Specs →</span>
+            <span style={{ color: '#163B75', fontWeight: 700 }}>Route Specs →</span>
           </div>
         </div>
 
@@ -373,7 +373,7 @@ const DriverVehicle = () => {
         <div style={{ background: '#ffffff', border: '1px solid #e2e8f0', borderRadius: '8px', overflow: 'hidden' }}>
           <div style={{ padding: '0.75rem 1rem', background: '#f8fafc', borderBottom: '1px solid #e2e8f0', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
             <h3 style={{ margin: 0, fontSize: '0.88rem', fontWeight: 800, color: '#0f172a', textTransform: 'uppercase', letterSpacing: '0.03em', display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
-              <FileText size={15} style={{ color: '#2563eb' }} /> Vehicle Technical & Registration Specifications
+              <FileText size={15} style={{ color: '#0B2348' }} /> Vehicle Technical & Registration Specifications
             </h3>
             <span style={{ fontSize: '0.72rem', color: '#64748b', fontFamily: 'monospace' }}>DOC-REF: VE-9842</span>
           </div>
@@ -427,7 +427,7 @@ const DriverVehicle = () => {
           <div style={{ background: '#ffffff', border: '1px solid #e2e8f0', borderRadius: '8px', overflow: 'hidden' }}>
             <div style={{ padding: '0.75rem 1rem', background: '#f8fafc', borderBottom: '1px solid #e2e8f0' }}>
               <h3 style={{ margin: 0, fontSize: '0.88rem', fontWeight: 800, color: '#0f172a', textTransform: 'uppercase', letterSpacing: '0.03em', display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
-                <UserCheck size={15} style={{ color: '#2563eb' }} /> Active Driver Assignment
+                <UserCheck size={15} style={{ color: '#0B2348' }} /> Active Driver Assignment
               </h3>
             </div>
             
@@ -438,7 +438,7 @@ const DriverVehicle = () => {
               </div>
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '0.75rem', paddingBottom: '0.5rem', borderBottom: '1px solid #f1f5f9' }}>
                 <span style={{ fontSize: '0.8rem', color: '#64748b' }}>Driver ID:</span>
-                <span style={{ fontSize: '0.85rem', fontFamily: 'monospace', fontWeight: 700, color: '#2563eb' }}>{driverInfo?.driverId || session.referenceId || 'DRV-001'}</span>
+                <span style={{ fontSize: '0.85rem', fontFamily: 'monospace', fontWeight: 700, color: '#0B2348' }}>{driverInfo?.driverId || session.referenceId || 'DRV-001'}</span>
               </div>
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '0.75rem', paddingBottom: '0.5rem', borderBottom: '1px solid #f1f5f9' }}>
                 <span style={{ fontSize: '0.8rem', color: '#64748b' }}>Assigned Shift:</span>
@@ -455,7 +455,7 @@ const DriverVehicle = () => {
           <div style={{ background: '#ffffff', border: '1px solid #e2e8f0', borderRadius: '8px', padding: '1rem' }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '0.5rem' }}>
               <span style={{ fontSize: '0.75rem', fontWeight: 700, textTransform: 'uppercase', color: '#64748b' }}>Assigned Transit Route</span>
-              <Link to="/driver/route" style={{ fontSize: '0.75rem', fontWeight: 700, color: '#2563eb', textDecoration: 'none' }}>
+              <Link to="/driver/route" style={{ fontSize: '0.75rem', fontWeight: 700, color: '#0B2348', textDecoration: 'none' }}>
                 View Stops Map ➔
               </Link>
             </div>
@@ -463,7 +463,7 @@ const DriverVehicle = () => {
               Route {vehicle?.assignedRoute || 'EAST'}
             </div>
             <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '0.5rem' }}>
-              <Link to="/driver/trip" style={{ padding: '0.5rem', background: '#eff6ff', color: '#1d4ed8', border: '1px solid #bfdbfe', borderRadius: '6px', fontSize: '0.78rem', fontWeight: 700, textAlign: 'center', textDecoration: 'none' }}>
+              <Link to="/driver/trip" style={{ padding: '0.5rem', background: '#eff6ff', color: '#102F5E', border: '1px solid #bfdbfe', borderRadius: '6px', fontSize: '0.78rem', fontWeight: 700, textAlign: 'center', textDecoration: 'none' }}>
                 Trip Controller
               </Link>
               <Link to="/driver/students" style={{ padding: '0.5rem', background: '#f8fafc', color: '#334155', border: '1px solid #cbd5e1', borderRadius: '6px', fontSize: '0.78rem', fontWeight: 700, textAlign: 'center', textDecoration: 'none' }}>
@@ -565,7 +565,7 @@ const DriverVehicle = () => {
           >
             {/* Modal Header */}
             <div style={{ 
-              background: 'linear-gradient(135deg, #1e3a8a 0%, #2563eb 100%)', 
+              background: 'linear-gradient(135deg, #1e3a8a 0%, #0B2348 100%)', 
               color: '#ffffff', 
               padding: '1.15rem 1.25rem', 
               display: 'flex', 
@@ -675,7 +675,7 @@ const DriverVehicle = () => {
                 </button>
                 <button 
                   type="submit" 
-                  style={{ padding: '0.6rem 1.3rem', backgroundColor: '#2563eb', color: '#ffffff', borderRadius: '8px', fontWeight: 700, border: 'none', cursor: 'pointer', fontSize: '0.85rem', display: 'flex', alignItems: 'center', gap: '0.4rem', boxShadow: '0 4px 6px -1px rgba(37, 99, 235, 0.2)' }}
+                  style={{ padding: '0.6rem 1.3rem', backgroundColor: '#0B2348', color: '#ffffff', borderRadius: '8px', fontWeight: 700, border: 'none', cursor: 'pointer', fontSize: '0.85rem', display: 'flex', alignItems: 'center', gap: '0.4rem', boxShadow: '0 4px 6px -1px rgba(11, 35, 72, 0.2)' }}
                 >
                   Submit Defect Ticket
                 </button>

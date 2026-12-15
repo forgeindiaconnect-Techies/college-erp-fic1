@@ -229,7 +229,7 @@ const Layout = () => {
                 <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '6px' }}>
                   {['All Modules Access', 'Regular Updates', 'Priority Support', 'Data Security'].map((item, i) => (
                     <div key={i} style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
-                      <CheckCircle2 size={13} color="#6366F1" />
+                      <CheckCircle2 size={13} color="#163B75" />
                       <span style={{ fontSize: '0.76rem', color: '#475569', fontWeight: 500 }}>{item}</span>
                     </div>
                   ))}
@@ -242,13 +242,13 @@ const Layout = () => {
               <button
                 onClick={() => navigate('/upgrade-plan')}
                 style={{
-                  flex: 1, padding: '12px', background: '#3B82F6', color: '#fff',
+                  flex: 1, padding: '12px', background: '#163B75', color: '#fff',
                   border: 'none', borderRadius: '10px', fontWeight: 700, fontSize: '0.88rem',
                   cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '8px',
                   transition: 'background 0.2s'
                 }}
-                onMouseOver={(e) => e.currentTarget.style.background = '#2563EB'}
-                onMouseOut={(e) => e.currentTarget.style.background = '#3B82F6'}
+                onMouseOver={(e) => e.currentTarget.style.background = '#0B2348'}
+                onMouseOut={(e) => e.currentTarget.style.background = '#163B75'}
               >
                 <RefreshCw size={15} /> Renew Now
               </button>
@@ -302,7 +302,7 @@ const Layout = () => {
               <LogOut size={15} /> Sign Out
             </button>
             <span style={{ fontSize: '0.78rem', color: '#94A3B8' }}>Need help? Our support team is here for you.</span>
-            <a href="tel:+919876543210" style={{ color: '#3B82F6', fontSize: '0.82rem', fontWeight: 600, textDecoration: 'none', display: 'flex', alignItems: 'center', gap: '5px' }}>
+            <a href="tel:+919876543210" style={{ color: '#163B75', fontSize: '0.82rem', fontWeight: 600, textDecoration: 'none', display: 'flex', alignItems: 'center', gap: '5px' }}>
               <Phone size={13} /> +91 98765 43210
             </a>
           </div>

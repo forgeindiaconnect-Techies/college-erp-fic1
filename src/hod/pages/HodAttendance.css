@@ -63,7 +63,7 @@
 table { width: 100%; border-collapse: separate; border-spacing: 0; }
 th { text-align: left; padding: 0.875rem 1rem; font-size: 0.78rem; color: var(--text-muted); border-bottom: 1px solid var(--border-color); font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; background: rgba(0,0,0,0.015); }
 td { padding: 0.9rem 1rem; font-size: 0.9rem; border-bottom: 1px solid var(--border-color); transition: background 0.15s; }
-tr:hover td { background: rgba(79,70,229,0.04); }
+tr:hover td { background: rgba(11, 35, 72,0.04); }
 
 .roll-no { font-weight: 600; font-family: monospace; font-size: 0.85rem; color: var(--primary); }
 .badge-outline { padding: 0.2rem 0.7rem; border-radius: 6px; border: 1px solid var(--border-color); font-size: 0.8rem; font-weight: 500; background: var(--bg-primary); color: var(--text-muted); }

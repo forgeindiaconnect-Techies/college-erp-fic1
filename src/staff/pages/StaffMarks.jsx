@@ -653,7 +653,7 @@ const StaffMarks = () => {
             <span style={{
               fontSize: '0.75rem',
               fontWeight: 700,
-              color: submissionStatus === 'Revision Requested' ? '#dc2626' : (submissionStatus === 'Approved by HOD' ? '#059669' : (submissionStatus === 'Submitted to HOD' ? '#2563eb' : '#64748b')),
+              color: submissionStatus === 'Revision Requested' ? '#dc2626' : (submissionStatus === 'Approved by HOD' ? '#059669' : (submissionStatus === 'Submitted to HOD' ? '#0B2348' : '#64748b')),
               background: submissionStatus === 'Revision Requested' ? '#fee2e2' : (submissionStatus === 'Approved by HOD' ? '#ecfdf5' : (submissionStatus === 'Submitted to HOD' ? '#eff6ff' : '#f1f5f9')),
               padding: '3px 10px',
               borderRadius: '20px',
@@ -677,7 +677,7 @@ const StaffMarks = () => {
           <button 
             onClick={handleSaveDraft}
             disabled={saving}
-            style={{ display: 'flex', alignItems: 'center', gap: '6px', background: '#2563eb', border: 'none', padding: '9px 16px', borderRadius: '10px', color: '#ffffff', fontWeight: 700, fontSize: '0.82rem', cursor: 'pointer', boxShadow: '0 2px 6px rgba(37,99,235,0.25)' }}
+            style={{ display: 'flex', alignItems: 'center', gap: '6px', background: '#0B2348', border: 'none', padding: '9px 16px', borderRadius: '10px', color: '#ffffff', fontWeight: 700, fontSize: '0.82rem', cursor: 'pointer', boxShadow: '0 2px 6px rgba(11, 35, 72,0.25)' }}
           >
             <Save size={15} /> {saving ? 'Saving...' : 'Save Draft'}
           </button>
@@ -700,7 +700,7 @@ const StaffMarks = () => {
 
       {/* 4 Interactive KPI Cards */}
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '14px' }}>
-        <div style={{ padding: '16px 20px', borderRadius: '14px', background: '#ffffff', border: '1px solid #e2e8f0', borderLeft: '4px solid #3b82f6', boxShadow: '0 2px 6px rgba(0,0,0,0.02)' }}>
+        <div style={{ padding: '16px 20px', borderRadius: '14px', background: '#ffffff', border: '1px solid #e2e8f0', borderLeft: '4px solid #163B75', boxShadow: '0 2px 6px rgba(0,0,0,0.02)' }}>
           <div style={{ fontSize: '0.72rem', fontWeight: 700, color: '#64748b', textTransform: 'uppercase' }}>Enrolled Scholars</div>
           <div style={{ fontSize: '1.65rem', fontWeight: 800, color: '#0f172a', margin: '4px 0 2px' }}>{metrics.total} Students</div>
           <div style={{ fontSize: '0.75rem', color: '#64748b' }}>{targetSem} • Section {targetSection}</div>
@@ -712,10 +712,10 @@ const StaffMarks = () => {
           <div style={{ fontSize: '0.75rem', color: '#16a34a', fontWeight: 600 }}>Based on continuous evaluations</div>
         </div>
 
-        <div style={{ padding: '16px 20px', borderRadius: '14px', background: '#ffffff', border: '1px solid #e2e8f0', borderLeft: '4px solid #6366f1', boxShadow: '0 2px 6px rgba(0,0,0,0.02)' }}>
-          <div style={{ fontSize: '0.72rem', fontWeight: 700, color: '#4f46e5', textTransform: 'uppercase' }}>Pass Percentage</div>
-          <div style={{ fontSize: '1.65rem', fontWeight: 800, color: '#4338ca', margin: '4px 0 2px' }}>{metrics.passPercentage}%</div>
-          <div style={{ fontSize: '0.75rem', color: '#4f46e5', fontWeight: 600 }}>Passing threshold ≥ 50%</div>
+        <div style={{ padding: '16px 20px', borderRadius: '14px', background: '#ffffff', border: '1px solid #e2e8f0', borderLeft: '4px solid #163B75', boxShadow: '0 2px 6px rgba(0,0,0,0.02)' }}>
+          <div style={{ fontSize: '0.72rem', fontWeight: 700, color: '#0B2348', textTransform: 'uppercase' }}>Pass Percentage</div>
+          <div style={{ fontSize: '1.65rem', fontWeight: 800, color: '#102F5E', margin: '4px 0 2px' }}>{metrics.passPercentage}%</div>
+          <div style={{ fontSize: '0.75rem', color: '#0B2348', fontWeight: 600 }}>Passing threshold ≥ 50%</div>
         </div>
 
         <div style={{ padding: '16px 20px', borderRadius: '14px', background: '#ffffff', border: '1px solid #e2e8f0', borderLeft: '4px solid #f59e0b', boxShadow: '0 2px 6px rgba(0,0,0,0.02)' }}>
@@ -735,13 +735,13 @@ const StaffMarks = () => {
           <div style={{ display: 'flex', gap: '8px' }}>
             <button 
               onClick={() => setMarksView('cia')}
-              style={{ padding: '7px 18px', borderRadius: '8px', border: marksView === 'cia' ? '1px solid #2563eb' : '1px solid #e2e8f0', background: marksView === 'cia' ? '#2563eb' : '#f8fafc', color: marksView === 'cia' ? '#fff' : '#475569', fontWeight: 700, fontSize: '0.82rem', cursor: 'pointer' }}
+              style={{ padding: '7px 18px', borderRadius: '8px', border: marksView === 'cia' ? '1px solid #0B2348' : '1px solid #e2e8f0', background: marksView === 'cia' ? '#0B2348' : '#f8fafc', color: marksView === 'cia' ? '#fff' : '#475569', fontWeight: 700, fontSize: '0.82rem', cursor: 'pointer' }}
             >
               CIA Marks Entry (Internal)
             </button>
             <button 
               onClick={() => setMarksView('semester')}
-              style={{ padding: '7px 18px', borderRadius: '8px', border: marksView === 'semester' ? '1px solid #2563eb' : '1px solid #e2e8f0', background: marksView === 'semester' ? '#2563eb' : '#f8fafc', color: marksView === 'semester' ? '#fff' : '#475569', fontWeight: 700, fontSize: '0.82rem', cursor: 'pointer' }}
+              style={{ padding: '7px 18px', borderRadius: '8px', border: marksView === 'semester' ? '1px solid #0B2348' : '1px solid #e2e8f0', background: marksView === 'semester' ? '#0B2348' : '#f8fafc', color: marksView === 'semester' ? '#fff' : '#475569', fontWeight: 700, fontSize: '0.82rem', cursor: 'pointer' }}
             >
               End-Semester Results
             </button>
@@ -899,19 +899,19 @@ const StaffMarks = () => {
         <div style={{
           background: '#eff6ff',
           border: '1.5px solid #bfdbfe',
-          borderLeft: '6px solid #2563eb',
+          borderLeft: '6px solid #0B2348',
           borderRadius: '14px',
           padding: '14px 20px',
           display: 'flex',
           alignItems: 'center',
           gap: '12px'
         }}>
-          <CheckCircle size={22} color="#2563eb" />
+          <CheckCircle size={22} color="#0B2348" />
           <div>
-            <div style={{ fontSize: '0.94rem', fontWeight: 800, color: '#1e40af' }}>
+            <div style={{ fontSize: '0.94rem', fontWeight: 800, color: '#0B2348' }}>
               ⏳ Submitted to HOD — Pending Official Review
             </div>
-            <div style={{ fontSize: '0.82rem', color: '#1d4ed8' }}>
+            <div style={{ fontSize: '0.82rem', color: '#102F5E' }}>
               Assessment batch for {selectedSubject} ({targetSem}) is awaiting HOD verification.
             </div>
           </div>
@@ -922,7 +922,7 @@ const StaffMarks = () => {
       <div style={{ background: '#ffffff', borderRadius: '16px', border: '1px solid #e2e8f0', overflow: 'hidden', boxShadow: '0 2px 8px rgba(0,0,0,0.02)' }}>
         <div style={{ padding: '14px 20px', background: '#f8fafc', borderBottom: '1px solid #e2e8f0', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
           <div style={{ fontSize: '0.84rem', fontWeight: 700, color: '#334155' }}>
-            Evaluating Course: <strong style={{ color: '#2563eb' }}>{selectedSubject}</strong> • {targetSem} ({targetSection === 'All' ? 'All Sections' : `Section ${targetSection}`})
+            Evaluating Course: <strong style={{ color: '#0B2348' }}>{selectedSubject}</strong> • {targetSem} ({targetSection === 'All' ? 'All Sections' : `Section ${targetSection}`})
           </div>
           <div style={{ fontSize: '0.78rem', color: '#64748b', fontWeight: 600 }}>
             Showing {filteredStudents.length} Real Scholars
@@ -1027,7 +1027,7 @@ const StaffMarks = () => {
                               style={{ width: '65px', padding: '6px', textAlign: 'center', borderRadius: '6px', border: '1px solid #cbd5e1', fontWeight: 800, fontSize: '0.85rem' }}
                             />
                           </td>
-                          <td style={{ padding: '12px 18px', textAlign: 'center', fontWeight: 900, color: '#2563eb', background: '#eff6ff' }}>
+                          <td style={{ padding: '12px 18px', textAlign: 'center', fontWeight: 900, color: '#0B2348', background: '#eff6ff' }}>
                             {ciaTotal} / 75
                           </td>
                           <td style={{ padding: '12px 18px', textAlign: 'center', fontWeight: 800, color: '#1e293b', background: '#f8fafc' }}>
@@ -1062,7 +1062,7 @@ const StaffMarks = () => {
                               style={{ width: '65px', padding: '6px', textAlign: 'center', borderRadius: '6px', border: '1px solid #cbd5e1', fontWeight: 800, fontSize: '0.85rem' }}
                             />
                           </td>
-                          <td style={{ padding: '12px 18px', textAlign: 'center', fontWeight: 900, fontSize: '0.92rem', color: isOverallPass ? '#2563eb' : '#dc2626', background: isOverallPass ? '#eff6ff' : '#fef2f2' }}>
+                          <td style={{ padding: '12px 18px', textAlign: 'center', fontWeight: 900, fontSize: '0.92rem', color: isOverallPass ? '#0B2348' : '#dc2626', background: isOverallPass ? '#eff6ff' : '#fef2f2' }}>
                             {total} / 100
                           </td>
                           <td style={{ padding: '12px 18px', textAlign: 'center' }}>
@@ -1084,7 +1084,7 @@ const StaffMarks = () => {
                             borderRadius: '6px',
                             border: '1px solid #cbd5e1',
                             background: '#ffffff',
-                            color: '#2563eb',
+                            color: '#0B2348',
                             fontWeight: 700,
                             fontSize: '0.78rem',
                             cursor: 'pointer'
@@ -1233,7 +1233,7 @@ const StaffMarks = () => {
                 <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: '8px', background: '#f8fafc', padding: '12px', borderRadius: '10px', border: '1px solid #e2e8f0', textAlign: 'center' }}>
                   <div>
                     <div style={{ fontSize: '0.68rem', color: '#64748b', fontWeight: 600 }}>Total CIA</div>
-                    <div style={{ fontSize: '0.92rem', fontWeight: 800, color: '#2563eb' }}>{ciaTot}/75</div>
+                    <div style={{ fontSize: '0.92rem', fontWeight: 800, color: '#0B2348' }}>{ciaTot}/75</div>
                   </div>
                   <div>
                     <div style={{ fontSize: '0.68rem', color: '#64748b', fontWeight: 600 }}>Internal</div>
@@ -1241,7 +1241,7 @@ const StaffMarks = () => {
                   </div>
                   <div>
                     <div style={{ fontSize: '0.68rem', color: '#64748b', fontWeight: 600 }}>Total</div>
-                    <div style={{ fontSize: '0.92rem', fontWeight: 900, color: isPass ? '#2563eb' : '#dc2626' }}>{grandTot}/100</div>
+                    <div style={{ fontSize: '0.92rem', fontWeight: 900, color: isPass ? '#0B2348' : '#dc2626' }}>{grandTot}/100</div>
                   </div>
                   <div>
                     <div style={{ fontSize: '0.68rem', color: '#64748b', fontWeight: 600 }}>Status</div>
@@ -1263,7 +1263,7 @@ const StaffMarks = () => {
                     await handleSaveDraft();
                     setEditingStudentModal(null);
                   }}
-                  style={{ padding: '8px 16px', borderRadius: '8px', border: 'none', background: '#2563eb', color: '#ffffff', fontWeight: 700, fontSize: '0.82rem', cursor: 'pointer' }}
+                  style={{ padding: '8px 16px', borderRadius: '8px', border: 'none', background: '#0B2348', color: '#ffffff', fontWeight: 700, fontSize: '0.82rem', cursor: 'pointer' }}
                 >
                   Save Changes
                 </button>

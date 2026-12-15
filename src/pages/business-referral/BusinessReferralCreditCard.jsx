@@ -157,7 +157,7 @@ export default function BusinessReferralCreditCard() {
     <div className="management-page animate-fade-in" style={{ padding: '24px 32px' }}>
       {/* ── Real-Time ERP Header Card ── */}
       <div className="mgmt-header-card" style={{ marginBottom: '24px' }}>
-        <div className="mgmt-header-bar" style={{ background: 'linear-gradient(90deg, #2563eb, #10b981, #06b6d4)' }}></div>
+        <div className="mgmt-header-bar" style={{ background: 'linear-gradient(90deg, #0B2348, #10b981, #06b6d4)' }}></div>
         
         <div className="mgmt-header-top">
           <div className="mgmt-header-title-area">
@@ -197,7 +197,6 @@ export default function BusinessReferralCreditCard() {
             <button
               type="button"
               className="mgmt-btn-primary"
-              style={{ background: '#2563eb', borderColor: '#2563eb' }}
               onClick={() => handleOpenSubmit('HDFC Bank')}
               title="Submit a student or faculty credit card referral application"
             >
@@ -240,7 +239,7 @@ export default function BusinessReferralCreditCard() {
           >
             <CreditCard size={15} />
             <span>Cards & Partners Directory</span>
-            <span style={{ fontSize: '0.72rem', background: '#dbeafe', color: '#1e40af', padding: '1px 6px', borderRadius: '10px', fontWeight: 800 }}>
+            <span style={{ fontSize: '0.72rem', background: '#dbeafe', color: '#0B2348', padding: '1px 6px', borderRadius: '10px', fontWeight: 800 }}>
               {cardProductsMatrix.length}
             </span>
           </button>
@@ -283,7 +282,7 @@ export default function BusinessReferralCreditCard() {
           {/* ── Standard ERP KPI Stat Cards ── */}
       <div className="mgmt-kpi-grid" style={{ marginBottom: '24px' }}>
         <div className="mgmt-kpi-card">
-          <div className="mgmt-kpi-icon" style={{ background: 'rgba(37, 99, 235, 0.1)', color: '#2563eb' }}>
+          <div className="mgmt-kpi-icon" style={{ background: 'rgba(11, 35, 72, 0.1)', color: '#0B2348' }}>
             <Building2 size={22} />
           </div>
           <div className="mgmt-kpi-info">
@@ -328,7 +327,7 @@ export default function BusinessReferralCreditCard() {
         <div className="mgmt-filters-row" style={{ borderBottom: '1px solid var(--border-color, #e2e8f0)', paddingBottom: '14px' }}>
           <div>
             <h3 style={{ margin: 0, fontSize: '1rem', fontWeight: 800, color: 'var(--text-main, #0f172a)', display: 'flex', alignItems: 'center', gap: '8px' }}>
-              <Building2 size={18} style={{ color: '#2563eb' }} />
+              <Building2 size={18} style={{ color: '#0B2348' }} />
               <span>Verified Institutional Banking Partners</span>
             </h3>
             <p style={{ margin: '2px 0 0 0', fontSize: '0.8rem', color: 'var(--text-muted, #64748b)' }}>
@@ -377,7 +376,7 @@ export default function BusinessReferralCreditCard() {
                 key={partner.id || partner.name}
                 style={{
                   background: isSelectedFilter ? '#eff6ff' : 'var(--bg-main, #f8fafc)',
-                  border: `1.5px solid ${isSelectedFilter ? '#2563eb' : 'var(--border-color, #e2e8f0)'}`,
+                  border: `1.5px solid ${isSelectedFilter ? '#0B2348' : 'var(--border-color, #e2e8f0)'}`,
                   borderRadius: '12px',
                   padding: '16px',
                   display: 'flex',
@@ -391,7 +390,7 @@ export default function BusinessReferralCreditCard() {
               >
                 <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
                   <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-                    <div style={{ width: '38px', height: '38px', borderRadius: '8px', background: '#2563eb', color: '#ffffff', display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: 800, fontSize: '0.9rem' }}>
+                    <div style={{ width: '38px', height: '38px', borderRadius: '8px', background: '#0B2348', color: '#ffffff', display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: 800, fontSize: '0.9rem' }}>
                       {partner.code?.slice(0, 3) || partner.name.slice(0, 2).toUpperCase()}
                     </div>
                     <div>
@@ -408,7 +407,7 @@ export default function BusinessReferralCreditCard() {
                   <span>Approved Cards: <strong>{productCount}</strong></span>
                   <button
                     type="button"
-                    style={{ background: 'none', border: 'none', color: '#2563eb', fontWeight: 700, fontSize: '0.78rem', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '4px' }}
+                    style={{ background: 'none', border: 'none', color: '#0B2348', fontWeight: 700, fontSize: '0.78rem', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '4px' }}
                     onClick={(e) => {
                       e.stopPropagation();
                       handleOpenSubmit(partner.name);
@@ -429,7 +428,7 @@ export default function BusinessReferralCreditCard() {
         <div className="mgmt-filters-row">
           <div>
             <h3 style={{ margin: 0, fontSize: '1rem', fontWeight: 800, color: 'var(--text-main, #0f172a)', display: 'flex', alignItems: 'center', gap: '8px' }}>
-              <CreditCard size={18} style={{ color: '#2563eb' }} />
+              <CreditCard size={18} style={{ color: '#0B2348' }} />
               <span>Approved Credit Cards Specification Matrix</span>
             </h3>
             <p style={{ margin: '2px 0 0 0', fontSize: '0.8rem', color: 'var(--text-muted, #64748b)' }}>
@@ -543,7 +542,7 @@ export default function BusinessReferralCreditCard() {
                   <tr key={card.id || idx}>
                     <td>
                       <div style={{ fontWeight: 800, color: 'var(--text-main, #0f172a)' }}>{card.partnerName}</div>
-                      <span style={{ display: 'inline-block', marginTop: '4px', padding: '2px 8px', borderRadius: '4px', fontSize: '0.72rem', fontWeight: 700, background: '#eff6ff', color: '#1d4ed8' }}>
+                      <span style={{ display: 'inline-block', marginTop: '4px', padding: '2px 8px', borderRadius: '4px', fontSize: '0.72rem', fontWeight: 700, background: '#eff6ff', color: '#102F5E' }}>
                         {card.partnerCode || 'Verified Bank'}
                       </span>
                     </td>
@@ -578,8 +577,8 @@ export default function BusinessReferralCreditCard() {
                     <td style={{ textAlign: 'right' }}>
                       <button
                         type="button"
-                        className="mgmt-btn-secondary"
-                        style={{ padding: '0.4rem 0.75rem', fontSize: '0.78rem', background: '#2563eb', color: '#ffffff', borderColor: '#2563eb' }}
+                        className="mgmt-btn-primary"
+                        style={{ padding: '0.4rem 0.75rem', fontSize: '0.78rem' }}
                         onClick={() => handleOpenSubmit(card.partnerName, card.cardName, card.rawOpp)}
                       >
                         <span>Refer Now</span>
@@ -644,7 +643,7 @@ export default function BusinessReferralCreditCard() {
                 <button
                   type="button"
                   className="mgmt-btn-primary"
-                  style={{ background: '#2563eb', borderColor: '#2563eb', fontSize: '0.82rem', padding: '8px 16px' }}
+                  style={{ fontSize: '0.82rem', padding: '8px 16px' }}
                   onClick={() => handleOpenSubmit('HDFC Bank')}
                 >
                   <Send size={14} />
@@ -658,7 +657,7 @@ export default function BusinessReferralCreditCard() {
               {/* Step 1 */}
               <div style={{ border: '1px solid #e2e8f0', borderRadius: '12px', padding: '16px', background: '#f8fafc' }}>
                 <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '12px' }}>
-                  <div style={{ width: '24px', height: '24px', borderRadius: '50%', background: '#2563eb', color: '#ffffff', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '0.75rem', fontWeight: 800 }}>
+                  <div style={{ width: '24px', height: '24px', borderRadius: '50%', background: '#0B2348', color: '#ffffff', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '0.75rem', fontWeight: 800 }}>
                     1
                   </div>
                   <h4 style={{ margin: 0, fontSize: '0.92rem', fontWeight: 800, color: '#1e293b' }}>
@@ -680,7 +679,7 @@ export default function BusinessReferralCreditCard() {
               {/* Step 2 */}
               <div style={{ border: '1px solid #e2e8f0', borderRadius: '12px', padding: '16px', background: '#f8fafc' }}>
                 <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '12px' }}>
-                  <div style={{ width: '24px', height: '24px', borderRadius: '50%', background: '#2563eb', color: '#ffffff', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '0.75rem', fontWeight: 800 }}>
+                  <div style={{ width: '24px', height: '24px', borderRadius: '50%', background: '#0B2348', color: '#ffffff', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '0.75rem', fontWeight: 800 }}>
                     2
                   </div>
                   <h4 style={{ margin: 0, fontSize: '0.92rem', fontWeight: 800, color: '#1e293b' }}>
@@ -702,7 +701,7 @@ export default function BusinessReferralCreditCard() {
               {/* Step 3 */}
               <div style={{ border: '1px solid #e2e8f0', borderRadius: '12px', padding: '16px', background: '#f8fafc' }}>
                 <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '12px' }}>
-                  <div style={{ width: '24px', height: '24px', borderRadius: '50%', background: '#2563eb', color: '#ffffff', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '0.75rem', fontWeight: 800 }}>
+                  <div style={{ width: '24px', height: '24px', borderRadius: '50%', background: '#0B2348', color: '#ffffff', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '0.75rem', fontWeight: 800 }}>
                     3
                   </div>
                   <h4 style={{ margin: 0, fontSize: '0.92rem', fontWeight: 800, color: '#1e293b' }}>

@@ -167,7 +167,7 @@ const HodTransport = () => {
                 <CartesianGrid strokeDasharray="3 3" vertical={false} opacity={0.3} />
                 <XAxis dataKey="name" tick={{fontSize: 12}} />
                 <YAxis allowDecimals={false} />
-                <Tooltip cursor={{fill: 'rgba(79, 70, 229, 0.1)'}} contentStyle={{borderRadius: '8px', border: 'none', boxShadow: '0 4px 6px -1px rgba(0,0,0,0.1)'}} />
+                <Tooltip cursor={{fill: 'rgba(11, 35, 72, 0.1)'}} contentStyle={{borderRadius: '8px', border: 'none', boxShadow: '0 4px 6px -1px rgba(0,0,0,0.1)'}} />
                 <Bar dataKey="students" fill="var(--primary)" radius={[4, 4, 0, 0]} barSize={40} />
               </BarChart>
             </ResponsiveContainer>

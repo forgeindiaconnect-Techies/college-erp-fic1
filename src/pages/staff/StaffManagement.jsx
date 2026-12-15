@@ -5,6 +5,7 @@ import { getStaff, createStaff, updateStaff, deleteStaff, approveStaff, getSubje
 import useRealtimeSync from '../../hooks/useRealtimeSync';
 import CustomSelect from '../../components/CustomSelect';
 import { cleanPhoneInput, cleanEmailInput, getMobileValidationError, getEmailValidationError } from '../../utils/validationHelper';
+import { MgmtHeaderCard } from '../../components/common/ErpUI';
 import './StaffManagement.css';
 
 const EMPTY_FORM = { name: '', email: '', phone: '', dept: '', designation: 'Assistant Prof.', workload: '', attendance: '95', status: 'Active' };
@@ -149,27 +150,25 @@ const StaffManagement = () => {
 
   return (
     <div className="staff-management animate-fade-in">
-      <div className="page-header">
-        <div>
-          <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', flexWrap: 'wrap', marginBottom: '0.25rem' }}>
-            <h1>Staff Management 👨‍🏫</h1>
-            <div className="erp-live-sync-pill">
-              <span className="erp-live-pulse-dot"></span>
-              <span>Real-Time ERP Synced</span>
-            </div>
-          </div>
-          <p className="text-muted">Centralized faculty registry, workload allocation, and department assignments.</p>
-        </div>
-        <button className="btn-primary shadow-glow" onClick={openAdd}><Plus size={18} /> Add Staff</button>
-      </div>
+      <MgmtHeaderCard
+        syncLabel="Real-Time Faculty Directory Sync Active"
+        title="Staff Management"
+        subtitle="Centralized faculty registry, workload allocation, and department assignments."
+        onSync={() => { fetchStaff(); fetchDepartments(); }}
+        syncing={loading}
+        addLabel="Add Staff"
+        onAdd={openAdd}
+        department="Faculty & Teaching Division"
+        permissionLevel="Subject Marks & Attendance Authority"
+      />
 
       {/* Summary */}
       <div className="sm-summary-row">
         <div className="sm-summary-card glass-card">
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start' }}>
             <span className="sm-summary-label">Total Staff</span>
-            <div style={{ width: 36, height: 36, borderRadius: 8, background: 'rgba(79, 70, 229, 0.08)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-              <BookOpen size={18} color="#4f46e5" />
+            <div style={{ width: 36, height: 36, borderRadius: 8, background: 'rgba(11, 35, 72, 0.08)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+              <BookOpen size={18} color="#0B2348" />
             </div>
           </div>
           <span className="sm-summary-value">{staff.length}</span>

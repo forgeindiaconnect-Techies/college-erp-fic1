@@ -184,7 +184,7 @@ const StaffLeaves = () => {
             <h1 style={{ fontSize: '1.65rem', fontWeight: 800, margin: 0, color: '#0f172a' }}>
               Faculty Leave Portal & Quotas
             </h1>
-            <span style={{ fontSize: '0.75rem', fontWeight: 700, color: '#2563eb', background: '#eff6ff', padding: '3px 10px', borderRadius: '20px', border: '1px solid #bfdbfe' }}>
+            <span style={{ fontSize: '0.75rem', fontWeight: 700, color: '#0B2348', background: '#eff6ff', padding: '3px 10px', borderRadius: '20px', border: '1px solid #bfdbfe' }}>
               HRMS Console
             </span>
           </div>
@@ -209,12 +209,12 @@ const StaffLeaves = () => {
 
       {/* 4 Interactive KPI Cards for Leave Quotas */}
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '14px' }}>
-        <div style={{ padding: '16px 20px', borderRadius: '14px', background: '#ffffff', border: '1px solid #e2e8f0', borderLeft: '4px solid #3b82f6', boxShadow: '0 2px 6px rgba(0,0,0,0.02)' }}>
+        <div style={{ padding: '16px 20px', borderRadius: '14px', background: '#ffffff', border: '1px solid #e2e8f0', borderLeft: '4px solid #163B75', boxShadow: '0 2px 6px rgba(0,0,0,0.02)' }}>
           <div style={{ fontSize: '0.72rem', fontWeight: 700, color: '#64748b', textTransform: 'uppercase' }}>Casual Leave (CL)</div>
           <div style={{ fontSize: '1.65rem', fontWeight: 800, color: '#0f172a', margin: '4px 0 2px' }}>
             {quota.cl.remaining} / {quota.cl.max} <span style={{ fontSize: '0.85rem', fontWeight: 600, color: '#64748b' }}>Days</span>
           </div>
-          <div style={{ fontSize: '0.75rem', color: '#3b82f6', fontWeight: 600 }}>{quota.cl.used} days availed this session</div>
+          <div style={{ fontSize: '0.75rem', color: '#163B75', fontWeight: 600 }}>{quota.cl.used} days availed this session</div>
         </div>
 
         <div style={{ padding: '16px 20px', borderRadius: '14px', background: '#ffffff', border: '1px solid #e2e8f0', borderLeft: '4px solid #10b981', boxShadow: '0 2px 6px rgba(0,0,0,0.02)' }}>
@@ -225,12 +225,12 @@ const StaffLeaves = () => {
           <div style={{ fontSize: '0.75rem', color: '#16a34a', fontWeight: 600 }}>{quota.ml.used} days availed</div>
         </div>
 
-        <div style={{ padding: '16px 20px', borderRadius: '14px', background: '#ffffff', border: '1px solid #e2e8f0', borderLeft: '4px solid #6366f1', boxShadow: '0 2px 6px rgba(0,0,0,0.02)' }}>
-          <div style={{ fontSize: '0.72rem', fontWeight: 700, color: '#4f46e5', textTransform: 'uppercase' }}>On-Duty / Conference (OD)</div>
-          <div style={{ fontSize: '1.65rem', fontWeight: 800, color: '#4338ca', margin: '4px 0 2px' }}>
-            {quota.od.remaining} / {quota.od.max} <span style={{ fontSize: '0.85rem', fontWeight: 600, color: '#4f46e5' }}>Days</span>
+        <div style={{ padding: '16px 20px', borderRadius: '14px', background: '#ffffff', border: '1px solid #e2e8f0', borderLeft: '4px solid #163B75', boxShadow: '0 2px 6px rgba(0,0,0,0.02)' }}>
+          <div style={{ fontSize: '0.72rem', fontWeight: 700, color: '#0B2348', textTransform: 'uppercase' }}>On-Duty / Conference (OD)</div>
+          <div style={{ fontSize: '1.65rem', fontWeight: 800, color: '#102F5E', margin: '4px 0 2px' }}>
+            {quota.od.remaining} / {quota.od.max} <span style={{ fontSize: '0.85rem', fontWeight: 600, color: '#0B2348' }}>Days</span>
           </div>
-          <div style={{ fontSize: '0.75rem', color: '#4f46e5', fontWeight: 600 }}>Sponsored academic symposiums</div>
+          <div style={{ fontSize: '0.75rem', color: '#0B2348', fontWeight: 600 }}>Sponsored academic symposiums</div>
         </div>
 
         <div style={{ padding: '16px 20px', borderRadius: '14px', background: '#ffffff', border: '1px solid #e2e8f0', borderLeft: '4px solid #f59e0b', boxShadow: '0 2px 6px rgba(0,0,0,0.02)' }}>
@@ -248,7 +248,7 @@ const StaffLeaves = () => {
         {/* Left Card: Apply for Leave Form */}
         <div style={{ background: '#ffffff', borderRadius: '16px', border: '1px solid #e2e8f0', padding: '24px', boxShadow: '0 2px 8px rgba(0,0,0,0.02)' }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '6px' }}>
-            <Calendar size={20} color="#2563eb" />
+            <Calendar size={20} color="#0B2348" />
             <h2 style={{ fontSize: '1.2rem', fontWeight: 800, color: '#0f172a', margin: 0 }}>
               Apply for Leave
             </h2>
@@ -315,7 +315,7 @@ const StaffLeaves = () => {
                 padding: '11px',
                 borderRadius: '10px',
                 border: 'none',
-                background: '#2563eb',
+                background: '#0B2348',
                 color: '#ffffff',
                 fontWeight: 800,
                 fontSize: '0.88rem',
@@ -324,7 +324,7 @@ const StaffLeaves = () => {
                 alignItems: 'center',
                 justifyContent: 'center',
                 gap: '6px',
-                boxShadow: '0 4px 12px rgba(37,99,235,0.25)'
+                boxShadow: '0 4px 12px rgba(11, 35, 72,0.25)'
               }}
             >
               <Send size={16} /> Submit Leave Application

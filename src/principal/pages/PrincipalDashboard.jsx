@@ -10,6 +10,7 @@ import { useNavigate } from 'react-router-dom';
 import '../../pages/Dashboard.css';
 import CollegeInfoCard from '../../components/common/CollegeInfoCard';
 import EmployeeAttendanceCard from '../../components/common/EmployeeAttendanceCard';
+import { RoleHeroSection } from '../../components/common/RoleDashboardUI';
 
 export default function PrincipalDashboard() {
   const navigate = useNavigate();
@@ -167,7 +168,7 @@ export default function PrincipalDashboard() {
     return (
       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', minHeight: 'calc(100vh - 70px)', background: 'var(--bg-primary)' }}>
         <div style={{ textAlign: 'center', color: 'var(--text-muted)' }}>
-          <Sparkles size={40} className="animate-spin" style={{ color: '#6366F1', marginBottom: 12, opacity: 0.8 }} />
+          <Sparkles size={40} className="animate-spin" style={{ color: '#163B75', marginBottom: 12, opacity: 0.8 }} />
           <p style={{ fontWeight: 600, fontSize: '0.9rem' }}>Loading Institutional Roster...</p>
         </div>
       </div>
@@ -177,24 +178,18 @@ export default function PrincipalDashboard() {
   return (
     <div className="dashboard-container principal-dashboard animate-fade-in" style={{ background: 'var(--bg-primary)', minHeight: '100vh' }}>
       
-      {/* Welcome Header */}
-      <div style={{
-        marginBottom: '1.5rem',
-        display: 'flex',
-        justifyContent: 'space-between',
-        alignItems: 'center',
-        flexWrap: 'wrap',
-        gap: '1rem'
-      }}>
-        <div>
-          <h1 style={{ fontSize: '1.5rem', fontWeight: 800, color: 'var(--text-main)', margin: '0 0 4px 0', display: 'flex', alignItems: 'center', gap: '8px' }}>
-            Institution Overview
-          </h1>
-          <p style={{ margin: 0, fontSize: '0.85rem', color: 'var(--text-muted)', fontWeight: 500 }}>
-            Welcome back, {userName}. Real-time academic execution, faculty schedules, and student engagement.
-          </p>
-        </div>
-      </div>
+      <RoleHeroSection
+        title="Institution Executive"
+        highlight="Overview"
+        subtitle={`Welcome back, ${userName}. Real-time academic execution, faculty schedules, and student engagement.`}
+        ctaLabel="Approvals Hub"
+        onCta={() => navigate('/principal/approvals')}
+        summaryRows={[
+          { icon: <Calendar size={18} />, iconBg: '#dbeafe', iconColor: '#2563eb', label: 'Academic Session', value: '2026 – 2027', pillText: 'Active' },
+          { icon: <Users size={18} />, iconBg: '#e0e7ff', iconColor: '#4f46e5', label: 'Total Students', value: String(metrics?.students ?? 0) },
+          { icon: <Sparkles size={18} />, iconBg: '#dcfce7', iconColor: '#16a34a', label: 'Total Faculty', value: String(metrics?.staff ?? 0), pillText: '↑ Live', pillTone: 'trend' },
+        ]}
+      />
 
       {/* TODAY'S ACADEMIC SUMMARY */}
       <div style={{
@@ -231,8 +226,8 @@ export default function PrincipalDashboard() {
                 width: 34,
                 height: 34,
                 borderRadius: '10px',
-                background: 'rgba(99, 102, 241, 0.12)',
-                color: '#6366F1',
+                background: 'rgba(11, 35, 72, 0.12)',
+                color: '#163B75',
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center'
@@ -248,9 +243,9 @@ export default function PrincipalDashboard() {
           <span style={{
             fontSize: '0.78rem',
             fontWeight: 600,
-            color: '#4F46E5',
-            background: 'rgba(79, 70, 229, 0.08)',
-            border: '1px solid rgba(79, 70, 229, 0.18)',
+            color: '#0B2348',
+            background: 'rgba(11, 35, 72, 0.08)',
+            border: '1px solid rgba(11, 35, 72, 0.18)',
             padding: '6px 14px',
             borderRadius: '20px',
             display: 'flex',
@@ -289,7 +284,7 @@ export default function PrincipalDashboard() {
                 </p>
               </div>
             </div>
-            <span style={{ fontSize: '0.72rem', fontWeight: 700, padding: '3px 10px', borderRadius: '12px', background: 'rgba(99, 102, 241, 0.1)', color: '#4f46e5' }}>
+            <span style={{ fontSize: '0.72rem', fontWeight: 700, padding: '3px 10px', borderRadius: '12px', background: 'rgba(11, 35, 72, 0.1)', color: '#0B2348' }}>
               Executive Shortcuts
             </span>
           </div>
@@ -314,7 +309,7 @@ export default function PrincipalDashboard() {
               onClick={() => navigate('/principal/attendance')}
               style={{ display: 'flex', alignItems: 'center', gap: '10px', padding: '10px 14px', borderRadius: '10px', background: 'var(--bg-secondary, #f8fafc)', border: '1px solid var(--border-color, #e2e8f0)', cursor: 'pointer', textAlign: 'left', transition: 'all 0.15s ease' }}
             >
-              <div style={{ width: 34, height: 34, borderRadius: '8px', background: 'rgba(59, 130, 246, 0.12)', color: '#2563eb', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
+              <div style={{ width: 34, height: 34, borderRadius: '8px', background: 'rgba(16, 47, 94, 0.12)', color: '#0B2348', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
                 <Activity size={18} />
               </div>
               <div>
@@ -393,7 +388,7 @@ export default function PrincipalDashboard() {
             borderRadius: '14px',
             padding: '1.1rem',
             border: '1px solid var(--border-color)',
-            borderTop: '3px solid #3B82F6',
+            borderTop: '3px solid #163B75',
             transition: 'transform 0.2s ease, box-shadow 0.2s ease',
             display: 'flex',
             flexDirection: 'column',
@@ -403,7 +398,7 @@ export default function PrincipalDashboard() {
               <span style={{ fontSize: '0.72rem', fontWeight: 700, color: 'var(--text-muted)', textTransform: 'uppercase', letterSpacing: '0.5px' }}>
                 Classes Scheduled
               </span>
-              <div style={{ width: 30, height: 30, borderRadius: '8px', background: 'rgba(59, 130, 246, 0.12)', color: '#3B82F6', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+              <div style={{ width: 30, height: 30, borderRadius: '8px', background: 'rgba(16, 47, 94, 0.12)', color: '#163B75', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
                 <BookOpen size={16} />
               </div>
             </div>
@@ -411,7 +406,7 @@ export default function PrincipalDashboard() {
               <div style={{ fontSize: '1.75rem', fontWeight: 800, color: 'var(--text-main)', lineHeight: 1 }}>
                 {academicSummary.scheduled}
               </div>
-              <span style={{ fontSize: '0.72rem', color: '#3B82F6', fontWeight: 600, marginTop: '4px', display: 'block' }}>
+              <span style={{ fontSize: '0.72rem', color: '#163B75', fontWeight: 600, marginTop: '4px', display: 'block' }}>
                 All departments
               </span>
             </div>
@@ -574,8 +569,8 @@ export default function PrincipalDashboard() {
 
       {/* 4 Metric Cards */}
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '1.25rem', marginBottom: '1.5rem' }}>
-        <div className="glass-card" style={{ padding: '1.25rem', display: 'flex', alignItems: 'center', gap: '1rem', borderLeft: '4px solid #6366F1' }}>
-          <div style={{ width: 44, height: 44, borderRadius: 12, background: 'rgba(99, 102, 241, 0.1)', color: '#6366F1', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+        <div className="glass-card" style={{ padding: '1.25rem', display: 'flex', alignItems: 'center', gap: '1rem', borderLeft: '4px solid #163B75' }}>
+          <div style={{ width: 44, height: 44, borderRadius: 12, background: 'rgba(11, 35, 72, 0.1)', color: '#163B75', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
             <Building2 size={22} />
           </div>
           <div>
@@ -604,8 +599,8 @@ export default function PrincipalDashboard() {
           </div>
         </div>
 
-        <div className="glass-card" onClick={() => navigate('/principal/placement')} style={{ padding: '1.25rem', display: 'flex', alignItems: 'center', gap: '1rem', borderLeft: '4px solid #2563EB', cursor: 'pointer' }}>
-          <div style={{ width: 44, height: 44, borderRadius: 12, background: 'rgba(37, 99, 235, 0.1)', color: '#2563EB', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+        <div className="glass-card" onClick={() => navigate('/principal/placement')} style={{ padding: '1.25rem', display: 'flex', alignItems: 'center', gap: '1rem', borderLeft: '4px solid #0B2348', cursor: 'pointer' }}>
+          <div style={{ width: 44, height: 44, borderRadius: 12, background: 'rgba(11, 35, 72, 0.1)', color: '#0B2348', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
             <Briefcase size={22} />
           </div>
           <div>
@@ -629,7 +624,7 @@ export default function PrincipalDashboard() {
       }}>
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '10px' }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
-            <div style={{ width: 40, height: 40, borderRadius: '10px', background: 'linear-gradient(135deg, #4f46e5 0%, #3730a3 100%)', color: '#fff', display: 'flex', alignItems: 'center', justifyContent: 'center', boxShadow: '0 4px 10px rgba(79,70,229,0.25)' }}>
+            <div style={{ width: 40, height: 40, borderRadius: '10px', background: 'linear-gradient(135deg, #0B2348 0%, #3730a3 100%)', color: '#fff', display: 'flex', alignItems: 'center', justifyContent: 'center', boxShadow: '0 4px 10px rgba(11, 35, 72,0.25)' }}>
               <Calendar size={20} />
             </div>
             <div>
@@ -637,7 +632,7 @@ export default function PrincipalDashboard() {
                 <h3 style={{ margin: 0, fontSize: '1.05rem', fontWeight: 800, color: 'var(--text-main, #0f172a)' }}>
                   Scheduled Principal–HOD Executive Reviews
                 </h3>
-                <span style={{ fontSize: '0.72rem', fontWeight: 700, padding: '2px 8px', borderRadius: '10px', background: 'rgba(99, 102, 241, 0.1)', color: '#4f46e5' }}>
+                <span style={{ fontSize: '0.72rem', fontWeight: 700, padding: '2px 8px', borderRadius: '10px', background: 'rgba(11, 35, 72, 0.1)', color: '#0B2348' }}>
                   {scheduledMeetings.length} Total
                 </span>
               </div>
@@ -650,7 +645,7 @@ export default function PrincipalDashboard() {
           <button 
             type="button" 
             onClick={() => navigate('/principal/hods')}
-            style={{ display: 'flex', alignItems: 'center', gap: '6px', padding: '8px 16px', background: '#4f46e5', color: '#ffffff', border: 'none', borderRadius: '8px', fontSize: '0.82rem', fontWeight: 700, cursor: 'pointer', transition: 'all 0.15s ease' }}
+            style={{ display: 'flex', alignItems: 'center', gap: '6px', padding: '8px 16px', background: '#0B2348', color: '#ffffff', border: 'none', borderRadius: '8px', fontSize: '0.82rem', fontWeight: 700, cursor: 'pointer', transition: 'all 0.15s ease' }}
           >
             + Schedule New HOD Review
           </button>
@@ -688,7 +683,7 @@ export default function PrincipalDashboard() {
                         <span style={{ fontWeight: 800, fontSize: '0.94rem', color: 'var(--text-main, #0f172a)' }}>
                           {mtg.hodName || 'Department Head'}
                         </span>
-                        <span style={{ fontSize: '0.7rem', fontWeight: 700, padding: '2px 8px', borderRadius: '6px', background: 'rgba(99, 102, 241, 0.1)', color: '#4f46e5' }}>
+                        <span style={{ fontSize: '0.7rem', fontWeight: 700, padding: '2px 8px', borderRadius: '6px', background: 'rgba(11, 35, 72, 0.1)', color: '#0B2348' }}>
                           {mtg.hodDept || 'Department'}
                         </span>
                       </div>
@@ -729,7 +724,7 @@ export default function PrincipalDashboard() {
                   <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '8px', paddingTop: '8px', borderTop: '1px dashed var(--border-color, #e2e8f0)', fontSize: '0.78rem' }}>
                     <div style={{ display: 'flex', alignItems: 'center', gap: '12px', color: 'var(--text-muted, #475569)' }}>
                       <span style={{ display: 'inline-flex', alignItems: 'center', gap: '4px', fontWeight: 600 }}>
-                        <Calendar size={13} color="#4f46e5" /> {mtg.date}
+                        <Calendar size={13} color="#0B2348" /> {mtg.date}
                       </span>
                       <span style={{ display: 'inline-flex', alignItems: 'center', gap: '4px', fontWeight: 600 }}>
                         <Clock size={13} color="#d97706" /> {mtg.time}
@@ -782,7 +777,7 @@ export default function PrincipalDashboard() {
             <button
               type="button"
               onClick={() => navigate('/principal/hods')}
-              style={{ marginTop: '4px', padding: '6px 14px', borderRadius: '6px', background: '#4f46e5', color: '#ffffff', border: 'none', fontSize: '0.78rem', fontWeight: 700, cursor: 'pointer' }}
+              style={{ marginTop: '4px', padding: '6px 14px', borderRadius: '6px', background: '#0B2348', color: '#ffffff', border: 'none', fontSize: '0.78rem', fontWeight: 700, cursor: 'pointer' }}
             >
               Schedule First Review Session →
             </button>
@@ -804,7 +799,7 @@ export default function PrincipalDashboard() {
       }}>
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '10px' }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
-            <div style={{ width: 40, height: 40, borderRadius: '10px', background: 'linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%)', color: '#fff', display: 'flex', alignItems: 'center', justifyContent: 'center', boxShadow: '0 4px 10px rgba(37,99,235,0.2)' }}>
+            <div style={{ width: 40, height: 40, borderRadius: '10px', background: 'linear-gradient(135deg, #0B2348 0%, #102F5E 100%)', color: '#fff', display: 'flex', alignItems: 'center', justifyContent: 'center', boxShadow: '0 4px 10px rgba(11, 35, 72,0.2)' }}>
               <Briefcase size={20} />
             </div>
             <div>
@@ -820,7 +815,7 @@ export default function PrincipalDashboard() {
           <button 
             type="button" 
             onClick={() => navigate('/principal/placement')}
-            style={{ display: 'flex', alignItems: 'center', gap: '6px', padding: '8px 16px', background: '#2563eb', color: '#ffffff', border: 'none', borderRadius: '8px', fontSize: '0.82rem', fontWeight: 700, cursor: 'pointer' }}
+            style={{ display: 'flex', alignItems: 'center', gap: '6px', padding: '8px 16px', background: '#0B2348', color: '#ffffff', border: 'none', borderRadius: '8px', fontSize: '0.82rem', fontWeight: 700, cursor: 'pointer' }}
           >
             Institutional Placement Console ({placementJobs.length} Drives) →
           </button>

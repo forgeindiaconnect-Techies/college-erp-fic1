@@ -405,7 +405,7 @@ const HodStaff = () => {
                         onClick={() => toggleSubject(sub)}
                         style={{
                           padding: '0.4rem 0.8rem', borderRadius: '20px', border: '1px solid var(--border-color)',
-                          background: form.subjects.includes(sub) ? 'rgba(79,70,229,0.1)' : 'var(--bg-primary)',
+                          background: form.subjects.includes(sub) ? 'rgba(11, 35, 72,0.1)' : 'var(--bg-primary)',
                           borderColor: form.subjects.includes(sub) ? 'var(--primary)' : 'var(--border-color)',
                           color: form.subjects.includes(sub) ? 'var(--primary)' : 'var(--text-muted)',
                           fontSize: '0.82rem', fontWeight: form.subjects.includes(sub) ? '600' : '400',

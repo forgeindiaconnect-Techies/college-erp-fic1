@@ -104,7 +104,7 @@
 
 /* Welcome Banner */
 .student-welcome-banner {
-  background: var(--color-primary, #3730A5);
+  background: var(--color-primary, #102F5E);
   border-radius: var(--border-radius-lg);
   padding: 1rem 1.25rem;
   display: flex;

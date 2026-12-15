@@ -43,7 +43,7 @@ const MOCK_PLACEMENTS = [
 
 const MOCK_FEES = { totalCollected: 1250000, totalPending: 350000 };
 
-const COLORS = ['#3b82f6', '#10b981', '#f59e0b', '#ef4444', '#6366F1'];
+const COLORS = ['#163B75', '#10b981', '#f59e0b', '#ef4444', '#163B75'];
 
 import { getAnalytics, getDepartments } from '../../api';
 
@@ -315,7 +315,7 @@ const SystemAnalytics = () => {
                 <YAxis stroke="var(--text-muted)" fontSize={11} tickLine={false} domain={[0, 100]} />
                 <Tooltip contentStyle={{ borderRadius: '8px', border: 'none', background: 'var(--bg-secondary)', color: 'var(--text-main)' }} />
                 <Area type="monotone" name="Students" dataKey="students" stroke="#10b981" strokeWidth={3} fillOpacity={1} fill="url(#colorAtt)" />
-                <Area type="monotone" name="Staff" dataKey="staff" stroke="#3b82f6" strokeWidth={3} fillOpacity={0} />
+                <Area type="monotone" name="Staff" dataKey="staff" stroke="#163B75" strokeWidth={3} fillOpacity={0} />
               </AreaChart>
             </ResponsiveContainer>
           </div>
@@ -331,7 +331,7 @@ const SystemAnalytics = () => {
                   <XAxis dataKey="_id" stroke="var(--text-muted)" fontSize={11} tickLine={false} />
                   <YAxis stroke="var(--text-muted)" fontSize={11} tickLine={false} />
                   <Tooltip cursor={{ fill: 'var(--border-color)' }} contentStyle={{ borderRadius: '8px', border: 'none', background: 'var(--bg-secondary)', color: 'var(--text-main)' }} />
-                  <Bar dataKey="count" fill="#3b82f6" radius={[4, 4, 0, 0]} />
+                  <Bar dataKey="count" fill="#163B75" radius={[4, 4, 0, 0]} />
                 </BarChart>
               </ResponsiveContainer>
             </div>

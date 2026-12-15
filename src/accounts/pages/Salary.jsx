@@ -522,7 +522,7 @@ const Salary = () => {
       {/* ── 1. Page Header ── */}
       <div className="payroll-header" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '0.75rem', marginBottom: '1.25rem', paddingBottom: '0.75rem', borderBottom: '1px solid #e2e8f0' }}>
         <div>
-          <div style={{ display: 'inline-flex', alignItems: 'center', gap: '5px', fontSize: '0.72rem', color: '#2563eb', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.04em', background: '#eff6ff', padding: '0.15rem 0.5rem', borderRadius: '4px', marginBottom: '0.3rem' }}>
+          <div style={{ display: 'inline-flex', alignItems: 'center', gap: '5px', fontSize: '0.72rem', color: '#0B2348', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.04em', background: '#eff6ff', padding: '0.15rem 0.5rem', borderRadius: '4px', marginBottom: '0.3rem' }}>
             <ShieldCheck size={13} /> Central Accounts & Finance Division
           </div>
           <h1 style={{ fontSize: '1.4rem', fontWeight: 800, margin: 0, color: '#0f172a', letterSpacing: '-0.01em' }}>
@@ -555,7 +555,8 @@ const Salary = () => {
 
           <button 
             onClick={loadData} 
-            style={{ display: 'inline-flex', alignItems: 'center', gap: '0.4rem', padding: '0.5rem 0.95rem', borderRadius: '6px', border: '1px solid #cbd5e1', background: '#ffffff', color: '#334155', fontSize: '0.82rem', fontWeight: 600, cursor: 'pointer' }}
+            className="btn-secondary"
+            style={{ fontSize: '0.82rem', padding: '0.5rem 0.95rem' }}
           >
             <RefreshCw size={14} className={loading ? 'spinning' : ''} />
             Refresh
@@ -580,7 +581,7 @@ const Salary = () => {
         <div className="payroll-kpi-card" style={{ background: '#ffffff', border: '1px solid #e2e8f0', borderRadius: '8px', padding: '0.85rem 1rem' }}>
           <div className="payroll-label" style={{ fontSize: '0.72rem', fontWeight: 700, color: '#64748b', textTransform: 'uppercase' }}>Total Personnel Across College</div>
           <div className="payroll-value" style={{ fontSize: '1.3rem', fontWeight: 800, color: '#0f172a', marginTop: '0.2rem' }}>{staffList.length} Personnel</div>
-          <div className="payroll-sub" style={{ fontSize: '0.72rem', color: '#2563eb', fontWeight: 600, marginTop: '0.15rem' }}>HODs, Staff, Drivers, Hostel & Accounts</div>
+          <div className="payroll-sub" style={{ fontSize: '0.72rem', color: '#0B2348', fontWeight: 600, marginTop: '0.15rem' }}>HODs, Staff, Drivers, Hostel & Accounts</div>
         </div>
 
         <div className="payroll-kpi-card" style={{ background: '#ffffff', border: '1px solid #e2e8f0', borderRadius: '8px', padding: '0.85rem 1rem' }}>
@@ -625,8 +626,8 @@ const Salary = () => {
               fontSize: '0.78rem',
               fontWeight: 700,
               cursor: 'pointer',
-              border: categoryFilter === cat.key ? '1px solid #1d4ed8' : '1px solid #cbd5e1',
-              background: categoryFilter === cat.key ? '#2563eb' : '#ffffff',
+              border: categoryFilter === cat.key ? '1px solid #102F5E' : '1px solid #cbd5e1',
+              background: categoryFilter === cat.key ? '#0B2348' : '#ffffff',
               color: categoryFilter === cat.key ? '#ffffff' : '#334155',
               transition: 'all 0.15s ease'
             }}
@@ -681,10 +682,10 @@ const Salary = () => {
       {/* ── 5. Master Payroll Ledger Table ── */}
       <div style={{ background: '#ffffff', border: '1px solid #e2e8f0', borderRadius: '8px', overflow: 'hidden' }}>
         <div style={{ overflowX: 'auto', WebkitOverflowScrolling: 'touch' }}>
-          <table className="salary-master-table" style={{ width: '100%', borderCollapse: 'separate', borderSpacing: 0, textAlign: 'left', fontSize: '0.82rem', minWidth: '850px' }}>
+          <table className="salary-master-table" style={{ width: '100%', textAlign: 'left', fontSize: '0.82rem', minWidth: '850px' }}>
             <thead>
-              <tr style={{ background: '#f8fafc', color: '#475569', fontSize: '0.72rem', textTransform: 'uppercase', letterSpacing: '0.04em' }}>
-                <th className="salary-sticky-profile" style={{ padding: '0.75rem 1rem', position: 'sticky', left: 0, zIndex: 10, background: '#f8fafc', minWidth: '200px', maxWidth: '240px', borderRight: '1px solid #e2e8f0', borderBottom: '1px solid #e2e8f0', boxShadow: '3px 0 6px -2px rgba(0,0,0,0.12)', whiteSpace: 'nowrap' }}>
+              <tr style={{ fontSize: '0.72rem', textTransform: 'uppercase', letterSpacing: '0.04em' }}>
+                <th className="salary-sticky-profile" style={{ padding: '0.75rem 1rem', position: 'sticky', left: 0, zIndex: 10, minWidth: '200px', maxWidth: '240px', boxShadow: '3px 0 6px -2px rgba(0,0,0,0.12)', whiteSpace: 'nowrap' }}>
                   Employee Profile
                 </th>
                 <th style={{ padding: '0.75rem 1rem', minWidth: '160px', borderBottom: '1px solid #e2e8f0', whiteSpace: 'nowrap' }}>Designation & Dept</th>
@@ -698,7 +699,7 @@ const Salary = () => {
               {loading ? (
                 <tr>
                   <td colSpan="6" style={{ textAlign: 'center', padding: '3rem', color: '#64748b' }}>
-                    <div style={{ width: '24px', height: '24px', border: '2px solid #cbd5e1', borderTopColor: '#2563eb', borderRadius: '50%', animation: 'spin 0.8s linear infinite', margin: '0 auto 8px' }}></div>
+                    <div style={{ width: '24px', height: '24px', border: '2px solid #cbd5e1', borderTopColor: '#0B2348', borderRadius: '50%', animation: 'spin 0.8s linear infinite', margin: '0 auto 8px' }}></div>
                     Loading employee payroll ledger...
                   </td>
                 </tr>
@@ -731,7 +732,7 @@ const Salary = () => {
 
                       <td style={{ padding: '0.65rem 1rem' }}>
                         <div style={{ display: 'inline-flex', alignItems: 'center', gap: '4px', fontSize: '0.76rem', color: '#1e293b', fontWeight: 700 }}>
-                          <Calendar size={13} color="#2563eb" /> {selectedMonth}
+                          <Calendar size={13} color="#0B2348" /> {selectedMonth}
                         </div>
                       </td>
 
@@ -758,8 +759,10 @@ const Salary = () => {
                       <td style={{ padding: '0.65rem 1rem', textAlign: 'center' }}>
                         {!salaryRecord ? (
                           <button 
+                            type="button"
                             onClick={() => openGenerateModal(staff)} 
-                            style={{ display: 'inline-flex', alignItems: 'center', gap: '4px', padding: '0.35rem 0.75rem', borderRadius: '5px', background: '#2563eb', color: '#ffffff', fontSize: '0.75rem', fontWeight: 700, border: '1px solid #1d4ed8', cursor: 'pointer', boxShadow: '0 1px 2px rgba(37,99,235,0.2)' }}
+                            className="btn-primary"
+                            style={{ padding: '0.35rem 0.75rem', fontSize: '0.75rem' }}
                           >
                             <Plus size={13} /> Generate Payroll
                           </button>
@@ -872,7 +875,7 @@ const Salary = () => {
                         style={{ width: '100%', padding: '0.35rem 0.55rem', borderRadius: '4px', border: '1px solid #cbd5e1', fontSize: '0.85rem', fontWeight: 700, outline: 'none', fontFamily: 'monospace' }}
                       />
                     ) : (
-                      <div style={{ fontSize: '0.88rem', fontWeight: 800, color: '#2563eb', fontFamily: 'monospace' }}>{form.staffId}</div>
+                      <div style={{ fontSize: '0.88rem', fontWeight: 800, color: '#0B2348', fontFamily: 'monospace' }}>{form.staffId}</div>
                     )}
                   </div>
 
@@ -909,7 +912,7 @@ const Salary = () => {
                   </div>
 
                   <div>
-                    <label style={{ display: 'block', fontSize: '0.68rem', fontWeight: 700, color: '#1d4ed8', textTransform: 'uppercase', marginBottom: '0.15rem' }}>Salary Month / Cycle *</label>
+                    <label style={{ display: 'block', fontSize: '0.68rem', fontWeight: 700, color: '#102F5E', textTransform: 'uppercase', marginBottom: '0.15rem' }}>Salary Month / Cycle *</label>
                     <select
                       value={form.billingMonth}
                       onChange={e => setForm({ ...form, billingMonth: e.target.value })}
@@ -925,29 +928,29 @@ const Salary = () => {
 
               {/* Pay Scale Presets Selector */}
               <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '0.5rem', background: '#eff6ff', padding: '0.6rem 0.85rem', borderRadius: '6px', border: '1px solid #bfdbfe' }}>
-                <span style={{ fontSize: '0.75rem', fontWeight: 700, color: '#1d4ed8' }}>
+                <span style={{ fontSize: '0.75rem', fontWeight: 700, color: '#102F5E' }}>
                   Quick Pay Grade Preset:
                 </span>
                 <div style={{ display: 'flex', gap: '0.35rem', flexWrap: 'wrap' }}>
-                  <button type="button" onClick={() => applyPreset('HOD')} style={{ padding: '0.2rem 0.55rem', borderRadius: '4px', border: '1px solid #93c5fd', background: '#ffffff', fontSize: '0.72rem', fontWeight: 700, color: '#1e40af', cursor: 'pointer' }}>
+                  <button type="button" onClick={() => applyPreset('HOD')} style={{ padding: '0.2rem 0.55rem', borderRadius: '4px', border: '1px solid #93c5fd', background: '#ffffff', fontSize: '0.72rem', fontWeight: 700, color: '#0B2348', cursor: 'pointer' }}>
                     HOD / Dean (₹1,02,800)
                   </button>
-                  <button type="button" onClick={() => applyPreset('Professor')} style={{ padding: '0.2rem 0.55rem', borderRadius: '4px', border: '1px solid #93c5fd', background: '#ffffff', fontSize: '0.72rem', fontWeight: 700, color: '#1e40af', cursor: 'pointer' }}>
+                  <button type="button" onClick={() => applyPreset('Professor')} style={{ padding: '0.2rem 0.55rem', borderRadius: '4px', border: '1px solid #93c5fd', background: '#ffffff', fontSize: '0.72rem', fontWeight: 700, color: '#0B2348', cursor: 'pointer' }}>
                     Professor (₹84,300)
                   </button>
-                  <button type="button" onClick={() => applyPreset('AssistantProfessor')} style={{ padding: '0.2rem 0.55rem', borderRadius: '4px', border: '1px solid #93c5fd', background: '#ffffff', fontSize: '0.72rem', fontWeight: 700, color: '#1e40af', cursor: 'pointer' }}>
+                  <button type="button" onClick={() => applyPreset('AssistantProfessor')} style={{ padding: '0.2rem 0.55rem', borderRadius: '4px', border: '1px solid #93c5fd', background: '#ffffff', fontSize: '0.72rem', fontWeight: 700, color: '#0B2348', cursor: 'pointer' }}>
                     Assistant Prof (₹53,200)
                   </button>
-                  <button type="button" onClick={() => applyPreset('Driver')} style={{ padding: '0.2rem 0.55rem', borderRadius: '4px', border: '1px solid #93c5fd', background: '#ffffff', fontSize: '0.72rem', fontWeight: 700, color: '#1e40af', cursor: 'pointer' }}>
+                  <button type="button" onClick={() => applyPreset('Driver')} style={{ padding: '0.2rem 0.55rem', borderRadius: '4px', border: '1px solid #93c5fd', background: '#ffffff', fontSize: '0.72rem', fontWeight: 700, color: '#0B2348', cursor: 'pointer' }}>
                     Driver / Fleet (₹21,200)
                   </button>
-                  <button type="button" onClick={() => applyPreset('Hostel')} style={{ padding: '0.2rem 0.55rem', borderRadius: '4px', border: '1px solid #93c5fd', background: '#ffffff', fontSize: '0.72rem', fontWeight: 700, color: '#1e40af', cursor: 'pointer' }}>
+                  <button type="button" onClick={() => applyPreset('Hostel')} style={{ padding: '0.2rem 0.55rem', borderRadius: '4px', border: '1px solid #93c5fd', background: '#ffffff', fontSize: '0.72rem', fontWeight: 700, color: '#0B2348', cursor: 'pointer' }}>
                     Hostel Warden (₹39,300)
                   </button>
-                  <button type="button" onClick={() => applyPreset('Accounts')} style={{ padding: '0.2rem 0.55rem', borderRadius: '4px', border: '1px solid #93c5fd', background: '#ffffff', fontSize: '0.72rem', fontWeight: 700, color: '#1e40af', cursor: 'pointer' }}>
+                  <button type="button" onClick={() => applyPreset('Accounts')} style={{ padding: '0.2rem 0.55rem', borderRadius: '4px', border: '1px solid #93c5fd', background: '#ffffff', fontSize: '0.72rem', fontWeight: 700, color: '#0B2348', cursor: 'pointer' }}>
                     Accounts Officer (₹47,200)
                   </button>
-                  <button type="button" onClick={() => applyPreset('Staff')} style={{ padding: '0.2rem 0.55rem', borderRadius: '4px', border: '1px solid #93c5fd', background: '#ffffff', fontSize: '0.72rem', fontWeight: 700, color: '#1e40af', cursor: 'pointer' }}>
+                  <button type="button" onClick={() => applyPreset('Staff')} style={{ padding: '0.2rem 0.55rem', borderRadius: '4px', border: '1px solid #93c5fd', background: '#ffffff', fontSize: '0.72rem', fontWeight: 700, color: '#0B2348', cursor: 'pointer' }}>
                     Admin Staff (₹33,700)
                   </button>
                 </div>

@@ -29,7 +29,7 @@
   flex-shrink: 0; padding: 0.75rem;
 }
 .icon-s.teal { background: rgba(20, 184, 166, 0.1); color: #14b8a6; }
-.icon-s.blue { background: rgba(59, 130, 246, 0.1); color: #3b82f6; }
+.icon-s.blue { background: rgba(16, 47, 94, 0.1); color: #163B75; }
 .icon-s.red { background: rgba(239, 68, 68, 0.1); color: #ef4444; }
 
 .current-sem-badge {
@@ -55,14 +55,14 @@
 }
 
 .student-marks-page .page-header h1 {
-  color: #1e293b;
+  color: var(--text-main);
   font-size: 1.75rem;
   font-weight: 750;
 }
 
 .student-marks-page .summary-grade-card {
   min-height: 115px;
-  background: #ffffff;
+  background: var(--bg-card);
   border: 1px solid #dbe3ec;
   border-top: 4px solid #14b8a6;
   border-radius: 12px;
@@ -71,7 +71,7 @@
 
 .student-marks-page .table-section-card-s {
   overflow: hidden;
-  background: #ffffff;
+  background: var(--bg-card);
   border: 1px solid #dbe3ec;
   border-radius: 14px;
   box-shadow: 0 4px 14px rgba(15, 23, 42, 0.05);
@@ -97,7 +97,7 @@
 .student-marks-page thead th {
   padding: 0.9rem 1rem;
   background: #f0fdfa;
-  color: #334155;
+  color: var(--text-muted);
   border-bottom: 2px solid #99f6e4;
   font-size: 0.75rem;
   font-weight: 700;
@@ -108,14 +108,14 @@
 
 .student-marks-page tbody td {
   padding: 0.9rem 1rem;
-  color: #334155;
-  background: #ffffff;
-  border-bottom: 1px solid #e2e8f0;
+  color: var(--text-muted);
+  background: var(--bg-card);
+  border-bottom: 1px solid var(--border-color);
   white-space: nowrap;
 }
 
 .student-marks-page tbody tr:nth-child(even) td {
-  background: #f8fafc;
+  background: var(--bg-primary);
 }
 
 .student-marks-page tbody tr:hover td {

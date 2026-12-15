@@ -638,7 +638,7 @@ const DriverStudents = () => {
                 fontSize: '0.82rem',
                 fontWeight: 700,
                 cursor: 'pointer',
-                background: activeTab === 'manifest' ? '#2563eb' : 'transparent',
+                background: activeTab === 'manifest' ? '#0B2348' : 'transparent',
                 color: activeTab === 'manifest' ? '#ffffff' : '#64748b',
                 display: 'flex',
                 alignItems: 'center',
@@ -657,7 +657,7 @@ const DriverStudents = () => {
                 fontSize: '0.82rem',
                 fontWeight: 700,
                 cursor: 'pointer',
-                background: activeTab === 'report' ? '#2563eb' : 'transparent',
+                background: activeTab === 'report' ? '#0B2348' : 'transparent',
                 color: activeTab === 'report' ? '#ffffff' : '#64748b',
                 display: 'flex',
                 alignItems: 'center',
@@ -703,7 +703,7 @@ const DriverStudents = () => {
       <div className="driver-kpi-grid" style={{ marginBottom: '1.25rem', display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))', gap: '0.75rem' }}>
         <div 
           onClick={() => setSelectedFilter('ALL')}
-          style={{ background: '#ffffff', padding: '0.85rem 1rem', borderRadius: '8px', border: selectedFilter === 'ALL' ? '2px solid #2563eb' : '1px solid #e2e8f0', cursor: 'pointer' }}
+          style={{ background: '#ffffff', padding: '0.85rem 1rem', borderRadius: '8px', border: selectedFilter === 'ALL' ? '2px solid #0B2348' : '1px solid #e2e8f0', cursor: 'pointer' }}
         >
           <div style={{ fontSize: '0.72rem', fontWeight: 700, color: '#64748b', textTransform: 'uppercase' }}>Total Expected</div>
           <div style={{ fontSize: '1.3rem', fontWeight: 800, color: '#0f172a', marginTop: '0.2rem' }}>{totalCount}</div>
@@ -746,7 +746,7 @@ const DriverStudents = () => {
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '1rem', marginBottom: '1.25rem', borderBottom: '1px solid #f1f5f9', paddingBottom: '1rem' }}>
             <div>
               <h2 style={{ fontSize: '1.15rem', fontWeight: 800, margin: 0, color: '#0f172a', display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
-                <FileText size={18} style={{ color: '#2563eb' }} />
+                <FileText size={18} style={{ color: '#0B2348' }} />
                 Trip Attendance & Multi-Day Transit Report
               </h2>
               <div style={{ fontSize: '0.78rem', color: '#64748b', marginTop: '0.25rem' }}>
@@ -775,7 +775,7 @@ const DriverStudents = () => {
                   padding: '0.35rem 0.65rem',
                   borderRadius: '6px',
                   border: '1px solid #cbd5e1',
-                  background: selectedDate === todayStr ? '#2563eb' : '#ffffff',
+                  background: selectedDate === todayStr ? '#0B2348' : '#ffffff',
                   color: selectedDate === todayStr ? '#ffffff' : '#334155',
                   fontSize: '0.75rem',
                   fontWeight: 700,
@@ -792,7 +792,7 @@ const DriverStudents = () => {
                   padding: '0.35rem 0.65rem',
                   borderRadius: '6px',
                   border: '1px solid #cbd5e1',
-                  background: selectedDate === yesterdayStr ? '#2563eb' : '#ffffff',
+                  background: selectedDate === yesterdayStr ? '#0B2348' : '#ffffff',
                   color: selectedDate === yesterdayStr ? '#ffffff' : '#334155',
                   fontSize: '0.75rem',
                   fontWeight: 700,
@@ -821,7 +821,7 @@ const DriverStudents = () => {
                 padding: '0.45rem 1rem',
                 border: 'none',
                 background: reportSubTab === 'manifest' ? '#eff6ff' : 'transparent',
-                color: reportSubTab === 'manifest' ? '#1d4ed8' : '#64748b',
+                color: reportSubTab === 'manifest' ? '#102F5E' : '#64748b',
                 fontWeight: 800,
                 fontSize: '0.82rem',
                 borderRadius: '6px',
@@ -829,7 +829,7 @@ const DriverStudents = () => {
                 display: 'flex',
                 alignItems: 'center',
                 gap: '0.4rem',
-                borderBottom: reportSubTab === 'manifest' ? '2px solid #2563eb' : 'none',
+                borderBottom: reportSubTab === 'manifest' ? '2px solid #0B2348' : 'none',
                 marginBottom: '-0.6rem'
               }}
             >
@@ -842,7 +842,7 @@ const DriverStudents = () => {
                 padding: '0.45rem 1rem',
                 border: 'none',
                 background: reportSubTab === 'history' ? '#eff6ff' : 'transparent',
-                color: reportSubTab === 'history' ? '#1d4ed8' : '#64748b',
+                color: reportSubTab === 'history' ? '#102F5E' : '#64748b',
                 fontWeight: 800,
                 fontSize: '0.82rem',
                 borderRadius: '6px',
@@ -850,7 +850,7 @@ const DriverStudents = () => {
                 display: 'flex',
                 alignItems: 'center',
                 gap: '0.4rem',
-                borderBottom: reportSubTab === 'history' ? '2px solid #2563eb' : 'none',
+                borderBottom: reportSubTab === 'history' ? '2px solid #0B2348' : 'none',
                 marginBottom: '-0.6rem'
               }}
             >
@@ -945,7 +945,7 @@ const DriverStudents = () => {
                           <td style={{ padding: '0.65rem 1rem', fontFamily: 'monospace', color: '#64748b' }}>{student.studentId}</td>
                           <td style={{ padding: '0.65rem 1rem' }}>
                             <span style={{ display: 'inline-flex', alignItems: 'center', gap: '3px', fontWeight: 600, color: '#334155' }}>
-                              <MapPin size={12} color="#2563eb" /> {student.pickupPoint || 'Campus Stop'}
+                              <MapPin size={12} color="#0B2348" /> {student.pickupPoint || 'Campus Stop'}
                             </span>
                           </td>
                           <td style={{ padding: '0.65rem 1rem', textAlign: 'center' }}>
@@ -973,7 +973,7 @@ const DriverStudents = () => {
                           </td>
                           <td style={{ padding: '0.65rem 1rem', textAlign: 'center' }}>
                             {isLocked ? (
-                              <span style={{ color: '#2563eb', fontWeight: 700, fontSize: '0.72rem', display: 'inline-flex', alignItems: 'center', gap: '2px' }}>
+                              <span style={{ color: '#0B2348', fontWeight: 700, fontSize: '0.72rem', display: 'inline-flex', alignItems: 'center', gap: '2px' }}>
                                 <Lock size={12} /> Locked
                               </span>
                             ) : (
@@ -1033,7 +1033,7 @@ const DriverStudents = () => {
                           </td>
                           <td style={{ padding: '0.65rem 1rem' }}>
                             <span style={{ display: 'inline-flex', alignItems: 'center', gap: '3px', fontWeight: 600, color: '#334155' }}>
-                              <MapPin size={12} color="#2563eb" /> {item.pickupPoint || 'Campus Stop'}
+                              <MapPin size={12} color="#0B2348" /> {item.pickupPoint || 'Campus Stop'}
                             </span>
                           </td>
                           <td style={{ padding: '0.65rem 1rem', textAlign: 'center', fontWeight: 700, color: '#0f172a' }}>
@@ -1086,7 +1086,7 @@ const DriverStudents = () => {
                               style={{
                                 padding: '0.25rem 0.6rem',
                                 background: '#eff6ff',
-                                color: '#1d4ed8',
+                                color: '#102F5E',
                                 border: '1px solid #bfdbfe',
                                 borderRadius: '4px',
                                 fontSize: '0.72rem',
@@ -1179,9 +1179,9 @@ const DriverStudents = () => {
                 style={{
                   padding: '0.45rem 0.85rem',
                   borderRadius: '6px',
-                  border: isCustomizing ? '2px solid #2563eb' : '1px solid #bfdbfe',
+                  border: isCustomizing ? '2px solid #0B2348' : '1px solid #bfdbfe',
                   background: isCustomizing ? '#eff6ff' : '#ffffff',
-                  color: '#1d4ed8',
+                  color: '#102F5E',
                   fontWeight: 700,
                   fontSize: '0.78rem',
                   cursor: 'pointer',
@@ -1234,7 +1234,7 @@ const DriverStudents = () => {
           </div>
 
           {isCustomizing && (
-            <div style={{ background: '#eff6ff', border: '1px solid #bfdbfe', borderRadius: '6px', padding: '0.65rem 1rem', marginBottom: '1rem', fontSize: '0.78rem', color: '#1e40af', fontWeight: 600, display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
+            <div style={{ background: '#eff6ff', border: '1px solid #bfdbfe', borderRadius: '6px', padding: '0.65rem 1rem', marginBottom: '1rem', fontSize: '0.78rem', color: '#0B2348', fontWeight: 600, display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
               <span>✏️</span>
               <span><strong>Customize Mode Active:</strong> Click Present or Absent on any student below to modify their status without affecting other passengers. When finished, click <strong>Save Attendance</strong>.</span>
             </div>
@@ -1264,7 +1264,7 @@ const DriverStudents = () => {
                     fontSize: '0.75rem',
                     fontWeight: 700,
                     border: '1px solid #cbd5e1',
-                    background: selectedFilter === mode ? '#2563eb' : '#ffffff',
+                    background: selectedFilter === mode ? '#0B2348' : '#ffffff',
                     color: selectedFilter === mode ? '#ffffff' : '#475569',
                     cursor: 'pointer'
                   }}
@@ -1312,7 +1312,7 @@ const DriverStudents = () => {
                           </td>
                           <td style={{ padding: '0.65rem 1rem' }}>
                             <div style={{ display: 'flex', alignItems: 'center', gap: '0.35rem', color: '#334155', fontWeight: 600 }}>
-                              <MapPin size={13} style={{ color: '#2563eb' }} />
+                              <MapPin size={13} style={{ color: '#0B2348' }} />
                               {student.pickupPoint || 'Campus Stop'}
                             </div>
                           </td>
@@ -1372,7 +1372,7 @@ const DriverStudents = () => {
                                     borderRadius: '4px',
                                     border: '1px solid #bfdbfe',
                                     background: '#eff6ff',
-                                    color: '#1d4ed8',
+                                    color: '#102F5E',
                                     fontWeight: 700,
                                     fontSize: '0.72rem',
                                     cursor: 'pointer'
@@ -1438,7 +1438,7 @@ const DriverStudents = () => {
           <div style={{ background: '#ffffff', borderRadius: '8px', padding: '1.5rem', width: '100%', maxWidth: '640px', maxHeight: '85vh', overflowY: 'auto', boxShadow: '0 20px 25px -5px rgba(0,0,0,0.1)' }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1rem', borderBottom: '1px solid #e2e8f0', paddingBottom: '0.75rem' }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-                <Calendar size={20} color="#2563eb" />
+                <Calendar size={20} color="#0B2348" />
                 <div>
                   <h3 style={{ fontSize: '1.05rem', fontWeight: 800, margin: 0, color: '#0f172a' }}>
                     {historyModalStudent.name} — Transit Attendance Log
@@ -1471,8 +1471,8 @@ const DriverStudents = () => {
                 <div style={{ fontSize: '1.1rem', fontWeight: 800, color: '#b91c1c' }}>{historyModalStudent.absentDays || 0}</div>
               </div>
               <div style={{ background: '#eff6ff', padding: '0.5rem', borderRadius: '6px', textAlign: 'center', border: '1px solid #bfdbfe' }}>
-                <div style={{ fontSize: '0.68rem', color: '#1d4ed8', fontWeight: 700 }}>RATE</div>
-                <div style={{ fontSize: '1.1rem', fontWeight: 800, color: '#1d4ed8' }}>{historyModalStudent.attendancePercentage || 0}%</div>
+                <div style={{ fontSize: '0.68rem', color: '#102F5E', fontWeight: 700 }}>RATE</div>
+                <div style={{ fontSize: '1.1rem', fontWeight: 800, color: '#102F5E' }}>{historyModalStudent.attendancePercentage || 0}%</div>
               </div>
             </div>
 
@@ -1541,7 +1541,7 @@ const DriverStudents = () => {
         <div style={{ position: 'fixed', inset: 0, backgroundColor: 'rgba(0,0,0,0.5)', display: 'flex', alignItems: 'center', justifyContent: 'center', zIndex: 1000, padding: '1rem' }}>
           <div style={{ background: '#ffffff', borderRadius: '8px', padding: '1.5rem', width: '100%', maxWidth: '460px', boxShadow: '0 20px 25px -5px rgba(0,0,0,0.1)' }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginBottom: '1rem' }}>
-              <Shield size={20} color="#2563eb" />
+              <Shield size={20} color="#0B2348" />
               <h3 style={{ fontSize: '1.05rem', fontWeight: 800, margin: 0, color: '#0f172a' }}>
                 Authorized Attendance Correction
               </h3>
@@ -1605,7 +1605,7 @@ const DriverStudents = () => {
                 <button 
                   type="submit" 
                   disabled={isSubmittingCorrection || !correctionReason.trim()}
-                  style={{ padding: '0.5rem 1rem', background: '#2563eb', color: '#ffffff', border: 'none', borderRadius: '6px', fontWeight: 700, fontSize: '0.82rem', cursor: isSubmittingCorrection || !correctionReason.trim() ? 'not-allowed' : 'pointer' }}
+                  style={{ padding: '0.5rem 1rem', background: '#0B2348', color: '#ffffff', border: 'none', borderRadius: '6px', fontWeight: 700, fontSize: '0.82rem', cursor: isSubmittingCorrection || !correctionReason.trim() ? 'not-allowed' : 'pointer' }}
                 >
                   {isSubmittingCorrection ? 'Saving...' : 'Confirm Correction'}
                 </button>

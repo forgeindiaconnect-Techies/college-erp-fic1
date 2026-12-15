@@ -90,9 +90,9 @@ const SuperAdminSidebar = ({ isOpen, onClose }) => {
           alignItems: 'center', 
           justifyContent: 'space-between', 
           padding: '0 18px', 
-          height: '72px', 
-          background: '#365d7a', 
-          borderBottom: '1px solid rgba(255, 255, 255, 0.14)',
+          height: '70px', 
+          background: 'rgba(6, 20, 46, 0.45)', 
+          borderBottom: '1px solid rgba(255, 255, 255, 0.08)',
           boxSizing: 'border-box',
           width: '100%'
         }}

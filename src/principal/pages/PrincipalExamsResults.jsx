@@ -222,8 +222,8 @@ export default function PrincipalExamsResults() {
   const gradeColours = {
     O: '#10b981',
     'A+': '#22c55e',
-    A: '#3b82f6',
-    'B+': '#6366f1',
+    A: '#163B75',
+    'B+': '#163B75',
     B: '#f59e0b',
     U: '#ef4444',
     F: '#ef4444'
@@ -437,7 +437,7 @@ export default function PrincipalExamsResults() {
     <div className="main-content" style={{ padding: '2rem', background: 'var(--bg-primary)', minHeight: 'calc(100vh - 70px)' }}>
       <div style={{ marginBottom: '1.5rem' }}>
         <h1 style={{ color: 'var(--text-main)', fontSize: '1.6rem', fontWeight: 800, display: 'flex', alignItems: 'center', gap: 8 }}>
-          <FileBarChart style={{ color: '#3730A5' }} size={28} /> Exam & Results
+          <FileBarChart style={{ color: '#102F5E' }} size={28} /> Exam & Results
         </h1>
         <p style={{ color: 'var(--text-muted)', fontSize: '0.9rem' }}>College-wide exam schedule, result analytics, grade distribution, and student performance.</p>
       </div>
@@ -466,7 +466,7 @@ export default function PrincipalExamsResults() {
       {/* Tabs */}
       <div className="glass-card" style={{ padding: '0.4rem', borderRadius: 12, display: 'inline-flex', gap: '0.4rem', marginBottom: '1.5rem' }}>
         {[['schedule', '📅 Exam Schedule'], ['results', '📊 Result Analytics'], ['grades', '🏆 Grade Distribution'], ['consolidated', '🎓 Consolidated Results'], ['failed', '⚠️ Failed Students']].map(([key, label]) => (
-          <button key={key} onClick={() => setTab(key)} style={{ padding: '0.55rem 1rem', borderRadius: 8, fontSize: '0.8rem', fontWeight: 700, background: tab === key ? '#3730A5' : 'transparent', color: tab === key ? 'white' : 'var(--text-muted)', border: 'none', cursor: 'pointer', transition: 'all 0.2s' }}>{label}</button>
+          <button key={key} onClick={() => setTab(key)} style={{ padding: '0.55rem 1rem', borderRadius: 8, fontSize: '0.8rem', fontWeight: 700, background: tab === key ? '#102F5E' : 'transparent', color: tab === key ? 'white' : 'var(--text-muted)', border: 'none', cursor: 'pointer', transition: 'all 0.2s' }}>{label}</button>
         ))}
       </div>
 
@@ -485,9 +485,9 @@ export default function PrincipalExamsResults() {
                   const examType = e.name || e.type || 'Internal';
                   return (
                     <tr key={e._id || e.id || i}>
-                      <td style={{ fontWeight: 700, color: '#6366F1', fontSize: '0.82rem' }}>{examCode}</td>
+                      <td style={{ fontWeight: 700, color: '#163B75', fontSize: '0.82rem' }}>{examCode}</td>
                       <td style={{ fontWeight: 700, color: 'var(--text-main)' }}>{e.subject}</td>
-                      <td><span style={{ background: 'rgba(99, 102, 241,0.1)', color: '#6366F1', padding: '2px 7px', borderRadius: 5, fontSize: '0.72rem', fontWeight: 700 }}>{e.dept}</span></td>
+                      <td><span style={{ background: 'rgba(11, 35, 72,0.1)', color: '#163B75', padding: '2px 7px', borderRadius: 5, fontSize: '0.72rem', fontWeight: 700 }}>{e.dept}</span></td>
                       <td style={{ fontSize: '0.82rem', color: 'var(--text-muted)' }}>{e.sem || 'Sem 4'}</td>
                       <td>
                         <div style={{ fontWeight: 600, color: 'var(--text-main)', fontSize: '0.82rem' }}>{e.date}</div>
@@ -495,7 +495,7 @@ export default function PrincipalExamsResults() {
                       </td>
                       <td style={{ fontSize: '0.78rem', color: 'var(--text-muted)' }}>{e.room || e.hall || 'Seminar Hall'}</td>
                       <td>
-                        <span style={{ background: examType.includes('Sem') || examType.includes('Theory') ? 'rgba(99,102,241,0.1)' : 'rgba(245,158,11,0.1)', color: examType.includes('Sem') || examType.includes('Theory') ? '#6366f1' : '#f59e0b', padding: '2px 7px', borderRadius: 5, fontSize: '0.72rem', fontWeight: 700 }}>{examType}</span>
+                        <span style={{ background: examType.includes('Sem') || examType.includes('Theory') ? 'rgba(11, 35, 72,0.1)' : 'rgba(245,158,11,0.1)', color: examType.includes('Sem') || examType.includes('Theory') ? '#163B75' : '#f59e0b', padding: '2px 7px', borderRadius: 5, fontSize: '0.72rem', fontWeight: 700 }}>{examType}</span>
                       </td>
                       <td>
                         {(() => {
@@ -558,7 +558,7 @@ export default function PrincipalExamsResults() {
                 <YAxis domain={[70, 100]} tick={{ fontSize: 10 }} />
                 <Tooltip formatter={(v) => `${v}%`} />
                 <Legend iconSize={10} wrapperStyle={{ fontSize: 11 }} />
-                <Line type="monotone" dataKey="passRate" stroke="#6366F1" strokeWidth={2.5} dot={{ r: 4 }} name="Pass Rate %" />
+                <Line type="monotone" dataKey="passRate" stroke="#163B75" strokeWidth={2.5} dot={{ r: 4 }} name="Pass Rate %" />
                 <Line type="monotone" dataKey="avgScore" stroke="#f59e0b" strokeWidth={2} dot={{ r: 3 }} name="Avg Score %" />
               </LineChart>
             </ResponsiveContainer>
@@ -839,7 +839,7 @@ export default function PrincipalExamsResults() {
                       </td>
                       <td>
                         <div style={{ display: 'flex', gap: 6 }}>
-                          <button style={{ padding: '4px 8px', background: '#6366f1', color: 'white', border: 'none', borderRadius: 5, fontSize: '0.7rem', fontWeight: 700, cursor: 'pointer' }}>Notify</button>
+                          <button style={{ padding: '4px 8px', background: '#163B75', color: 'white', border: 'none', borderRadius: 5, fontSize: '0.7rem', fontWeight: 700, cursor: 'pointer' }}>Notify</button>
                           <button style={{ padding: '4px 8px', background: 'rgba(16,185,129,0.1)', color: '#10b981', border: 'none', borderRadius: 5, fontSize: '0.7rem', fontWeight: 700, cursor: 'pointer' }}>Counsel</button>
                         </div>
                       </td>

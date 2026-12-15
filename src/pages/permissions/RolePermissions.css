@@ -60,9 +60,9 @@
 }
 
 .role-item.active {
-  background: rgba(99, 102, 241, 0.1);
+  background: rgba(11, 35, 72, 0.1);
   color: var(--primary);
-  border-color: rgba(99, 102, 241, 0.2);
+  border-color: rgba(11, 35, 72, 0.2);
 }
 
 .role-content {

@@ -97,7 +97,7 @@ const DriverChangePassword = () => {
           <button 
             type="submit" 
             disabled={loading}
-            className="w-full py-3 bg-blue-600 hover:bg-blue-700 text-white rounded-lg font-bold flex items-center justify-center gap-2 transition-colors mt-6"
+            className="w-full py-3 bg-slate-900 hover:bg-slate-800 text-white rounded-lg font-bold flex items-center justify-center gap-2 transition-colors mt-6"
           >
             {loading ? 'Updating...' : <>Save Password & Continue <ArrowRight size={18}/></>}
           </button>

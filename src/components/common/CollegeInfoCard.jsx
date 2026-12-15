@@ -95,7 +95,7 @@ const CollegeInfoCard = () => {
     }}>
       <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
         <div style={{ 
-          background: 'linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%)', 
+          background: 'linear-gradient(135deg, #163B75 0%, #102F5E 100%)', 
           width: '38px', 
           height: '38px', 
           borderRadius: '9px', 
@@ -103,7 +103,7 @@ const CollegeInfoCard = () => {
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'center',
-          boxShadow: '0 3px 8px rgba(37,99,235,0.25)'
+          boxShadow: '0 3px 8px rgba(11, 35, 72,0.25)'
         }}>
           <Building size={20} />
         </div>
@@ -128,7 +128,7 @@ const CollegeInfoCard = () => {
           background: 'var(--bg-secondary, #f8fafc)', 
           border: '1px solid var(--border-color, #e2e8f0)' 
         }}>
-          <ShieldCheck size={15} color="#6366f1" />
+          <ShieldCheck size={15} color="#163B75" />
           <div style={{ display: 'flex', flexDirection: 'column' }}>
             <span style={{ fontSize: '0.62rem', color: 'var(--text-muted, #64748b)', fontWeight: 600, textTransform: 'uppercase', lineHeight: 1 }}>College ID</span>
             <span style={{ fontSize: '0.78rem', fontWeight: 700, color: 'var(--text-main, #0f172a)' }}>{collegeData.tenantId}</span>

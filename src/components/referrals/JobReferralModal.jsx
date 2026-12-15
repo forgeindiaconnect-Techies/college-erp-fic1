@@ -507,7 +507,7 @@ export default function JobReferralModal({
         {successReferral ? (
           <div className="cc-modal-body">
             <div className="cc-success-box">
-              <div className="cc-success-badge" style={{ background: '#eef2ff', color: '#4f46e5', borderColor: '#c7d2fe' }}>
+              <div className="cc-success-badge" style={{ background: '#eef2ff', color: '#0B2348', borderColor: '#c7d2fe' }}>
                 <CheckCircle2 size={36} />
               </div>
               <h3 style={{ margin: '0 0 6px 0', fontSize: '1.3rem', color: '#0f172a', fontWeight: 800 }}>
@@ -523,7 +523,7 @@ export default function JobReferralModal({
                   <span style={{ fontSize: '0.72rem', textTransform: 'uppercase', color: '#64748b', fontWeight: 700, display: 'block' }}>
                     Unique Referral Reference
                   </span>
-                  <span className="cc-code-text" style={{ color: '#4338ca' }}>{successReferral.referralCode}</span>
+                  <span className="cc-code-text" style={{ color: '#102F5E' }}>{successReferral.referralCode}</span>
                 </div>
                 <button
                   type="button"
@@ -542,7 +542,7 @@ export default function JobReferralModal({
                   <div><span style={{ color: '#64748b' }}>Company:</span> <strong>{successReferral.jobDetails?.companyName}</strong></div>
                   <div><span style={{ color: '#64748b' }}>Role:</span> <strong>{successReferral.jobDetails?.jobRole}</strong></div>
                   <div><span style={{ color: '#64748b' }}>Req ID:</span> <strong>{successReferral.jobDetails?.jobReferenceId}</strong></div>
-                  <div><span style={{ color: '#64748b' }}>Status:</span> <strong style={{ color: '#4f46e5' }}>Submitted</strong></div>
+                  <div><span style={{ color: '#64748b' }}>Status:</span> <strong style={{ color: '#0B2348' }}>Submitted</strong></div>
                   <div><span style={{ color: '#64748b' }}>Consent Notice:</span> <strong style={{ fontFamily: 'monospace' }}>{successReferral.jobDetails?.consentNoticeVersion}</strong></div>
                 </div>
               </div>
@@ -561,7 +561,7 @@ export default function JobReferralModal({
                 <button
                   type="button"
                   className="cc-btn-pri"
-                  style={{ background: '#4338ca', borderColor: '#4338ca' }}
+                  style={{ background: '#102F5E', borderColor: '#102F5E' }}
                   onClick={() => {
                     onClose();
                     navigate(`/${rootRole}/referrals`);
@@ -941,7 +941,7 @@ export default function JobReferralModal({
                 <button
                   type="button"
                   className="cc-btn-pri"
-                  style={{ background: '#4338ca', borderColor: '#4338ca' }}
+                  style={{ background: '#102F5E', borderColor: '#102F5E' }}
                   onClick={handleNext}
                 >
                   <span>Continue</span>
@@ -951,7 +951,7 @@ export default function JobReferralModal({
                 <button
                   type="button"
                   className="cc-btn-pri"
-                  style={{ background: '#4338ca', borderColor: '#4338ca' }}
+                  style={{ background: '#102F5E', borderColor: '#102F5E' }}
                   onClick={handleSubmit}
                   disabled={submitting}
                 >

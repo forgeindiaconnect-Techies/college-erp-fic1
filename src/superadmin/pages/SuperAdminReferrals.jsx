@@ -469,7 +469,7 @@ export default function SuperAdminReferrals() {
       <div className="sa-ref-header" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '20px', flexWrap: 'wrap', gap: '16px' }}>
         <div>
           <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-            <div style={{ padding: '10px', background: 'linear-gradient(135deg, #4f46e5, #7c3aed)', borderRadius: '12px', color: '#fff' }}>
+            <div style={{ padding: '10px', background: 'linear-gradient(135deg, #0B2348, #7c3aed)', borderRadius: '12px', color: '#fff' }}>
               <Award size={24} />
             </div>
             <div>
@@ -508,7 +508,7 @@ export default function SuperAdminReferrals() {
             }}
             title="Navigate to All Categories Referral Dashboard"
           >
-            <Layers size={16} style={{ color: '#2563eb' }} />
+            <Layers size={16} style={{ color: '#0B2348' }} />
             <span>All Categories</span>
           </button>
 
@@ -542,7 +542,7 @@ export default function SuperAdminReferrals() {
           onClick={() => navigate('/superadmin/business-referral')}
           title="All Referral Categories Dashboard"
         >
-          <Layers size={18} style={{ color: '#2563eb' }} />
+          <Layers size={18} style={{ color: '#0B2348' }} />
           <span>All Categories</span>
         </button>
 
@@ -586,7 +586,7 @@ export default function SuperAdminReferrals() {
           className={`opp-module-tab ${activeModule === 'colleges' ? 'active' : ''}`}
           onClick={() => handleSwitchModule('colleges')}
           style={{
-            borderColor: activeModule === 'colleges' ? '#3b82f6' : undefined,
+            borderColor: activeModule === 'colleges' ? '#163B75' : undefined,
             fontWeight: 700
           }}
         >
@@ -719,7 +719,7 @@ export default function SuperAdminReferrals() {
                   onClick={handleSeedDefaults}
                   style={{ height: '42px', padding: '0 18px', borderRadius: '10px' }}
                 >
-                  <Sparkles size={16} style={{ color: '#2563eb' }} />
+                  <Sparkles size={16} style={{ color: '#0B2348' }} />
                   <span>Load Standard Templates</span>
                 </button>
               </div>
@@ -828,7 +828,7 @@ export default function SuperAdminReferrals() {
             <div style={{ background: '#fff', padding: '18px 20px', borderRadius: '14px', border: '1px solid #e2e8f0', boxShadow: '0 2px 4px rgba(0,0,0,0.02)' }}>
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '8px' }}>
                 <p style={{ margin: 0, fontSize: '0.85rem', color: '#64748b', fontWeight: 600 }}>Connected Colleges</p>
-                <Building2 size={20} style={{ color: '#6366f1' }} />
+                <Building2 size={20} style={{ color: '#163B75' }} />
               </div>
               <h2 style={{ margin: 0, fontSize: '1.8rem', fontWeight: 800, color: '#1e293b' }}>
                 {summary.totalColleges}
@@ -907,7 +907,7 @@ export default function SuperAdminReferrals() {
                           {col.code || col.tenantId || 'COL001'}
                         </td>
                         <td style={{ padding: '14px 18px' }}>
-                          <span style={{ padding: '3px 8px', borderRadius: '6px', fontSize: '0.75rem', fontWeight: 700, background: '#eff6ff', color: '#2563eb' }}>
+                          <span style={{ padding: '3px 8px', borderRadius: '6px', fontSize: '0.75rem', fontWeight: 700, background: '#eff6ff', color: '#0B2348' }}>
                             {col.plan || 'Active'}
                           </span>
                         </td>
@@ -934,7 +934,7 @@ export default function SuperAdminReferrals() {
                               alignItems: 'center',
                               gap: '6px',
                               padding: '6px 12px',
-                              background: '#2563eb',
+                              background: '#0B2348',
                               color: '#fff',
                               border: 'none',
                               borderRadius: '6px',
@@ -973,7 +973,7 @@ export default function SuperAdminReferrals() {
                 }}
               >
                 <div className="sa-college-manage-left" style={{ display: 'flex', alignItems: 'center', gap: '14px', flexWrap: 'wrap' }}>
-                  <div style={{ width: '44px', height: '44px', borderRadius: '12px', background: '#eff6ff', color: '#2563eb', border: '1px solid #dbeafe', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
+                  <div style={{ width: '44px', height: '44px', borderRadius: '12px', background: '#eff6ff', color: '#0B2348', border: '1px solid #dbeafe', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
                     <Building2 size={24} />
                   </div>
                   <div>
@@ -984,7 +984,7 @@ export default function SuperAdminReferrals() {
                       {(currentCollege?.tenantId || currentCollege?.code) && (
                         <span style={{ 
                           background: '#dbeafe', 
-                          color: '#1d4ed8', 
+                          color: '#102F5E', 
                           fontFamily: 'monospace', 
                           fontWeight: 700, 
                           fontSize: '0.75rem', 
@@ -1095,7 +1095,7 @@ export default function SuperAdminReferrals() {
           <div className="ref-modal-card" style={{ maxWidth: '820px', width: '92%' }}>
             <div className="ref-modal-header">
               <div className="ref-modal-title">
-                <Plus size={20} style={{ color: '#2563eb' }} />
+                <Plus size={20} style={{ color: '#0B2348' }} />
                 <span>{editingOpportunity ? `Edit ${oppFormData.category} Opportunity` : `Publish New ${oppFormData.category} Opportunity`}</span>
               </div>
               <button type="button" className="ref-modal-close" onClick={() => setShowOpportunityModal(false)}>
@@ -1121,9 +1121,9 @@ export default function SuperAdminReferrals() {
                   gap: '6px',
                   padding: '10px 14px',
                   border: 'none',
-                  borderBottom: oppModalTab === 'details' ? '2.5px solid #2563eb' : '2.5px solid transparent',
+                  borderBottom: oppModalTab === 'details' ? '2.5px solid #0B2348' : '2.5px solid transparent',
                   background: 'transparent',
-                  color: oppModalTab === 'details' ? '#2563eb' : '#64748b',
+                  color: oppModalTab === 'details' ? '#0B2348' : '#64748b',
                   fontWeight: oppModalTab === 'details' ? 700 : 500,
                   fontSize: '0.86rem',
                   cursor: 'pointer',
@@ -1143,9 +1143,9 @@ export default function SuperAdminReferrals() {
                   gap: '6px',
                   padding: '10px 14px',
                   border: 'none',
-                  borderBottom: oppModalTab === 'benefits' ? '2.5px solid #2563eb' : '2.5px solid transparent',
+                  borderBottom: oppModalTab === 'benefits' ? '2.5px solid #0B2348' : '2.5px solid transparent',
                   background: 'transparent',
-                  color: oppModalTab === 'benefits' ? '#2563eb' : '#64748b',
+                  color: oppModalTab === 'benefits' ? '#0B2348' : '#64748b',
                   fontWeight: oppModalTab === 'benefits' ? 700 : 500,
                   fontSize: '0.86rem',
                   cursor: 'pointer',
@@ -1165,9 +1165,9 @@ export default function SuperAdminReferrals() {
                   gap: '6px',
                   padding: '10px 14px',
                   border: 'none',
-                  borderBottom: oppModalTab === 'form' ? '2.5px solid #2563eb' : '2.5px solid transparent',
+                  borderBottom: oppModalTab === 'form' ? '2.5px solid #0B2348' : '2.5px solid transparent',
                   background: 'transparent',
-                  color: oppModalTab === 'form' ? '#2563eb' : '#64748b',
+                  color: oppModalTab === 'form' ? '#0B2348' : '#64748b',
                   fontWeight: oppModalTab === 'form' ? 700 : 500,
                   fontSize: '0.86rem',
                   cursor: 'pointer',
@@ -1178,7 +1178,7 @@ export default function SuperAdminReferrals() {
                 <span>3. Form Fields Builder</span>
                 <span style={{
                   fontSize: '0.72rem',
-                  background: oppModalTab === 'form' ? '#2563eb' : '#e2e8f0',
+                  background: oppModalTab === 'form' ? '#0B2348' : '#e2e8f0',
                   color: oppModalTab === 'form' ? '#ffffff' : '#334155',
                   padding: '2px 7px',
                   borderRadius: '10px',
@@ -1197,9 +1197,9 @@ export default function SuperAdminReferrals() {
                   gap: '6px',
                   padding: '10px 14px',
                   border: 'none',
-                  borderBottom: oppModalTab === 'incentives' ? '2.5px solid #2563eb' : '2.5px solid transparent',
+                  borderBottom: oppModalTab === 'incentives' ? '2.5px solid #0B2348' : '2.5px solid transparent',
                   background: 'transparent',
-                  color: oppModalTab === 'incentives' ? '#2563eb' : '#64748b',
+                  color: oppModalTab === 'incentives' ? '#0B2348' : '#64748b',
                   fontWeight: oppModalTab === 'incentives' ? 700 : 500,
                   fontSize: '0.86rem',
                   cursor: 'pointer',
@@ -1372,14 +1372,14 @@ export default function SuperAdminReferrals() {
                       alignItems: 'center',
                       gap: '12px'
                     }}>
-                      <div style={{ width: '34px', height: '34px', borderRadius: '8px', background: '#2563eb', color: '#fff', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
+                      <div style={{ width: '34px', height: '34px', borderRadius: '8px', background: '#0B2348', color: '#fff', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
                         <Sliders size={18} />
                       </div>
                       <div>
                         <div style={{ fontWeight: 700, fontSize: '0.88rem', color: '#1e3a8a' }}>
                           Integrated Opportunity Form Fields Builder
                         </div>
-                        <div style={{ fontSize: '0.78rem', color: '#3b82f6' }}>
+                        <div style={{ fontSize: '0.78rem', color: '#163B75' }}>
                           Add, edit, or customize fields required from applicants when applying for this {oppFormData.category} opportunity.
                         </div>
                       </div>
@@ -1469,7 +1469,7 @@ export default function SuperAdminReferrals() {
                     <button
                       type="button"
                       className="ref-btn-secondary"
-                      style={{ background: '#eff6ff', borderColor: '#bfdbfe', color: '#1d4ed8', fontWeight: 600 }}
+                      style={{ background: '#eff6ff', borderColor: '#bfdbfe', color: '#102F5E', fontWeight: 600 }}
                       onClick={() => {
                         if (oppModalTab === 'details') setOppModalTab('benefits');
                         else if (oppModalTab === 'benefits') setOppModalTab('form');

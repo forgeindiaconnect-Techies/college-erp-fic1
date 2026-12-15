@@ -40,6 +40,7 @@ import {
 import api from '../../api';
 import useRealtimeSync from '../../hooks/useRealtimeSync';
 import ConfirmModal from '../../components/common/ConfirmModal';
+import { RoleHeroSection } from '../../components/common/RoleDashboardUI';
 import './SuperAdminDashboard.css';
 
 // Chart Historical Data
@@ -265,57 +266,48 @@ const SuperAdminDashboard = () => {
         {...confirmModalState}
       />
 
-      {/* Top Super Admin Header */}
-      <div className="sa-header">
-        <div className="sa-header-title-area">
-          <div className="sa-badge-cluster">
-            <span className="sa-pulse-dot"></span>
-            <span>Real-Time Multi-Tenant Command Center</span>
-          </div>
-          <h1 className="sa-header-title">
-            <Globe size={28} color="#4f46e5" />
-            Platform & Ecosystem Overview
-          </h1>
-          <p className="sa-header-subtitle">
-            Centralized monitoring of all registered institutions, cloud tenant instances, revenue, and global workloads.
-          </p>
-        </div>
+      <RoleHeroSection
+        title="Platform & Ecosystem"
+        highlight="Command Center"
+        subtitle="Centralized monitoring of registered institutions, cloud tenant instances, and real-time workloads."
+        ctaLabel="Onboard Institution"
+        onCta={() => navigate('/get-access')}
+        imageSrc="/multitenant_cloud.jpg"
+        fallbackImageSrc="/college_campus_hero.jpg"
+        summaryRows={[
+          { icon: <Server size={18} />, iconBg: '#dbeafe', iconColor: '#2563eb', label: 'Multi-Tenant Cluster', value: 'Cloud ERP', pillText: 'Active' },
+          { icon: <Building2 size={18} />, iconBg: '#e0e7ff', iconColor: '#4f46e5', label: 'Registered Colleges', value: `${metrics.total} Institutions` },
+          { icon: <Users size={18} />, iconBg: '#dcfce7', iconColor: '#16a34a', label: 'Active Tenants', value: String(metrics.active ?? metrics.total), pillText: '↑ Live', pillTone: 'trend' },
+        ]}
+      />
 
-        <div className="sa-header-actions">
-          <button 
-            className="sa-btn sa-btn-secondary" 
-            onClick={fetchColleges}
-            title="Refresh Realtime Data"
-          >
-            <RefreshCw size={16} className={refreshing ? 'animate-spin' : ''} />
-            {refreshing ? 'Syncing...' : 'Sync Live Data'}
-          </button>
+      {/* Quick Action Bar */}
+      <div className="sa-header-actions" style={{ display: 'flex', justifyContent: 'flex-end', gap: '10px', flexWrap: 'wrap', marginBottom: '1rem' }}>
+        <button 
+          className="sa-btn sa-btn-secondary" 
+          onClick={fetchColleges}
+          title="Refresh Realtime Data"
+        >
+          <RefreshCw size={16} className={refreshing ? 'animate-spin' : ''} />
+          {refreshing ? 'Syncing...' : 'Sync Live Data'}
+        </button>
 
-          <button 
-            className="sa-btn sa-btn-secondary"
-            onClick={() => setShowBroadcastModal(true)}
-          >
-            <Bell size={16} color="#6366f1" />
-            Broadcast Notice
-          </button>
+        <button 
+          className="sa-btn sa-btn-secondary"
+          onClick={() => setShowBroadcastModal(true)}
+        >
+          <Bell size={16} />
+          Broadcast Notice
+        </button>
 
-          <button 
-            className="sa-btn sa-btn-outline"
-            onClick={handleExportCSV}
-            title="Export CSV Tenant Report"
-          >
-            <Download size={16} />
-            Export Report
-          </button>
-
-          <button 
-            className="sa-btn sa-btn-primary" 
-            onClick={() => navigate('/get-access')}
-          >
-            <Building2 size={16} />
-            Onboard Institution
-          </button>
-        </div>
+        <button 
+          className="sa-btn sa-btn-outline"
+          onClick={handleExportCSV}
+          title="Export CSV Tenant Report"
+        >
+          <Download size={16} />
+          Export Report
+        </button>
       </div>
 
       {/* Real-time System Telemetry & Cluster Health Strip */}
@@ -331,7 +323,7 @@ const SuperAdminDashboard = () => {
           </div>
 
           <div className="sa-telemetry-item">
-            <Database size={16} color="#3b82f6" />
+            <Database size={16} color="#163B75" />
             <span>Database Nodes:</span>
             <strong>Healthy (4 / 4)</strong>
           </div>
@@ -368,7 +360,7 @@ const SuperAdminDashboard = () => {
                 <div className="sa-kpi-title">Total Institutions</div>
                 <div className="sa-kpi-value">{metrics.total}</div>
               </div>
-              <div className="sa-kpi-icon-box" style={{ background: 'linear-gradient(135deg, #3b82f6, #1d4ed8)' }}>
+              <div className="sa-kpi-icon-box" style={{ background: 'linear-gradient(135deg, #163B75, #102F5E)' }}>
                 <Building2 size={22} />
               </div>
             </div>
@@ -430,7 +422,7 @@ const SuperAdminDashboard = () => {
             </span>
             <button 
               onClick={() => navigate('/superadmin/trials')} 
-              style={{ background: 'none', border: 'none', color: '#6366f1', fontSize: '0.75rem', fontWeight: 700, cursor: 'pointer', padding: 0 }}
+              style={{ background: 'none', border: 'none', color: '#163B75', fontSize: '0.75rem', fontWeight: 700, cursor: 'pointer', padding: 0 }}
             >
               Review &rarr;
             </button>
@@ -477,7 +469,7 @@ const SuperAdminDashboard = () => {
         </div>
         <div className="sa-quick-actions-grid">
           <div className="sa-action-tile" onClick={() => navigate('/superadmin/colleges')}>
-            <div className="sa-action-icon" style={{ background: 'linear-gradient(135deg, #3b82f6, #2563eb)' }}>
+            <div className="sa-action-icon" style={{ background: 'linear-gradient(135deg, #163B75, #0B2348)' }}>
               <Building2 size={20} />
             </div>
             <div className="sa-action-label">College Directory</div>
@@ -485,7 +477,7 @@ const SuperAdminDashboard = () => {
           </div>
 
           <div className="sa-action-tile" onClick={() => navigate('/superadmin/subscriptions')}>
-            <div className="sa-action-icon" style={{ background: 'linear-gradient(135deg, #6366f1, #4f46e5)' }}>
+            <div className="sa-action-icon" style={{ background: 'linear-gradient(135deg, #163B75, #0B2348)' }}>
               <Crown size={20} />
             </div>
             <div className="sa-action-label">Subscriptions</div>
@@ -533,7 +525,7 @@ const SuperAdminDashboard = () => {
           <div className="sa-card-header">
             <div>
               <h3 className="sa-card-title">
-                <BarChart3 size={18} color="#6366f1" />
+                <BarChart3 size={18} color="#163B75" />
                 {chartView === 'revenue' ? 'Platform MRR Revenue Trajectory' : 'Institutions & User Scale Growth'}
               </h3>
               <p style={{ fontSize: '0.8rem', color: 'var(--text-muted)', margin: '4px 0 0 0' }}>
@@ -611,7 +603,7 @@ const SuperAdminDashboard = () => {
                     }} 
                   />
                   <Legend />
-                  <Bar dataKey="colleges" name="Institutions" fill="#6366f1" radius={[4, 4, 0, 0]} />
+                  <Bar dataKey="colleges" name="Institutions" fill="#163B75" radius={[4, 4, 0, 0]} />
                   <Bar dataKey="trials" name="Active Trials" fill="#f59e0b" radius={[4, 4, 0, 0]} />
                 </BarChart>
               )}
@@ -626,7 +618,7 @@ const SuperAdminDashboard = () => {
               <Crown size={18} color="#f59e0b" />
               Subscription Tier Share
             </h3>
-            <span style={{ fontSize: '0.75rem', fontWeight: 700, color: '#6366f1' }}>
+            <span style={{ fontSize: '0.75rem', fontWeight: 700, color: '#163B75' }}>
               {metrics.total} Active Tenants
             </span>
           </div>
@@ -636,7 +628,7 @@ const SuperAdminDashboard = () => {
             <div className="sa-tier-row">
               <div className="sa-tier-header">
                 <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
-                  <span style={{ width: '10px', height: '10px', borderRadius: '3px', background: '#6366f1' }}></span>
+                  <span style={{ width: '10px', height: '10px', borderRadius: '3px', background: '#163B75' }}></span>
                   <span>Enterprise / Elite</span>
                 </div>
                 <div>
@@ -649,7 +641,7 @@ const SuperAdminDashboard = () => {
               <div className="sa-progress-bar-bg">
                 <div 
                   className="sa-progress-bar-fill" 
-                  style={{ width: `${Math.round((metrics.enterpriseCount / metrics.total) * 100)}%`, background: '#6366f1' }}
+                  style={{ width: `${Math.round((metrics.enterpriseCount / metrics.total) * 100)}%`, background: '#163B75' }}
                 ></div>
               </div>
             </div>
@@ -658,7 +650,7 @@ const SuperAdminDashboard = () => {
             <div className="sa-tier-row">
               <div className="sa-tier-header">
                 <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
-                  <span style={{ width: '10px', height: '10px', borderRadius: '3px', background: '#3b82f6' }}></span>
+                  <span style={{ width: '10px', height: '10px', borderRadius: '3px', background: '#163B75' }}></span>
                   <span>Premium Standard</span>
                 </div>
                 <div>
@@ -671,7 +663,7 @@ const SuperAdminDashboard = () => {
               <div className="sa-progress-bar-bg">
                 <div 
                   className="sa-progress-bar-fill" 
-                  style={{ width: `${Math.round((metrics.premiumCount / metrics.total) * 100)}%`, background: '#3b82f6' }}
+                  style={{ width: `${Math.round((metrics.premiumCount / metrics.total) * 100)}%`, background: '#163B75' }}
                 ></div>
               </div>
             </div>
@@ -738,7 +730,7 @@ const SuperAdminDashboard = () => {
         <div className="sa-card-header">
           <div>
             <h3 className="sa-card-title">
-              <Building2 size={20} color="#3b82f6" />
+              <Building2 size={20} color="#163B75" />
               Institutions & Tenant Colleges Directory
             </h3>
             <p style={{ fontSize: '0.82rem', color: 'var(--text-muted)', margin: '4px 0 0 0' }}>
@@ -828,7 +820,7 @@ const SuperAdminDashboard = () => {
                 <tr>
                   <td colSpan="6" style={{ textAlign: 'center', padding: '3rem', color: 'var(--text-muted)' }}>
                     <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '10px' }}>
-                      <RefreshCw size={24} className="animate-spin" color="#6366f1" />
+                      <RefreshCw size={24} className="animate-spin" color="#163B75" />
                       <span>Loading real-time tenant directory...</span>
                     </div>
                   </td>
@@ -884,7 +876,7 @@ const SuperAdminDashboard = () => {
                       <td>
                         <div style={{ display: 'flex', flexDirection: 'column', gap: '3px' }}>
                           <div style={{ fontSize: '0.82rem', fontWeight: 600, color: 'var(--text-main)', display: 'flex', alignItems: 'center', gap: '5px' }}>
-                            <UserCheck size={13} color="#6366f1" />
+                            <UserCheck size={13} color="#163B75" />
                             {college.adminName || 'Admin'}
                           </div>
                           <div style={{ fontSize: '0.78rem', color: 'var(--text-muted)', fontFamily: 'monospace' }}>
@@ -1039,7 +1031,7 @@ const SuperAdminDashboard = () => {
                   width: '8px', 
                   height: '8px', 
                   borderRadius: '50%', 
-                  background: log.severity === 'success' ? '#10b981' : log.severity === 'info' ? '#3b82f6' : '#64748b' 
+                  background: log.severity === 'success' ? '#10b981' : log.severity === 'info' ? '#163B75' : '#64748b' 
                 }}></span>
                 <span style={{ fontWeight: 500, color: 'var(--text-main)' }}>{log.text}</span>
               </div>
@@ -1055,7 +1047,7 @@ const SuperAdminDashboard = () => {
           <div className="sa-modal-card" onClick={(e) => e.stopPropagation()}>
             <div className="sa-modal-header">
               <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-                <Building2 size={22} color="#6366f1" />
+                <Building2 size={22} color="#163B75" />
                 <div>
                   <h3 style={{ margin: 0, fontSize: '1.15rem', fontWeight: 700, color: 'var(--text-main)' }}>
                     {selectedCollege.name || selectedCollege.collegeName}
@@ -1078,7 +1070,7 @@ const SuperAdminDashboard = () => {
               <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '12px' }}>
                 <div style={{ background: 'var(--bg-primary)', padding: '12px', borderRadius: '10px', border: '1px solid var(--border-color)' }}>
                   <div style={{ fontSize: '0.75rem', color: 'var(--text-muted)', marginBottom: '4px' }}>Subscription Plan</div>
-                  <div style={{ fontWeight: 700, color: '#6366f1', fontSize: '1rem', display: 'flex', alignItems: 'center', gap: '6px' }}>
+                  <div style={{ fontWeight: 700, color: '#163B75', fontSize: '1rem', display: 'flex', alignItems: 'center', gap: '6px' }}>
                     <Crown size={16} />
                     {selectedCollege.subscriptionPlan || 'Trial'}
                   </div>
@@ -1093,14 +1085,14 @@ const SuperAdminDashboard = () => {
               </div>
 
               {/* Admin Credentials Card */}
-              <div style={{ background: 'rgba(99, 102, 241, 0.05)', border: '1px solid rgba(99, 102, 241, 0.2)', padding: '14px', borderRadius: '12px' }}>
+              <div style={{ background: 'rgba(11, 35, 72, 0.05)', border: '1px solid rgba(11, 35, 72, 0.2)', padding: '14px', borderRadius: '12px' }}>
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '8px' }}>
-                  <strong style={{ fontSize: '0.85rem', color: '#4f46e5', display: 'flex', alignItems: 'center', gap: '6px' }}>
+                  <strong style={{ fontSize: '0.85rem', color: '#0B2348', display: 'flex', alignItems: 'center', gap: '6px' }}>
                     <Lock size={14} /> Administrator Credentials
                   </strong>
                   <button 
                     onClick={() => setShowPassword(!showPassword)}
-                    style={{ background: 'transparent', border: 'none', color: '#6366f1', fontSize: '0.75rem', fontWeight: 600, cursor: 'pointer' }}
+                    style={{ background: 'transparent', border: 'none', color: '#163B75', fontSize: '0.75rem', fontWeight: 600, cursor: 'pointer' }}
                   >
                     {showPassword ? 'Hide Passwords' : 'Show Passwords'}
                   </button>
@@ -1166,7 +1158,7 @@ const SuperAdminDashboard = () => {
               {/* ERP Module Matrix */}
               <div>
                 <div style={{ fontSize: '0.85rem', fontWeight: 700, color: 'var(--text-main)', marginBottom: '8px', display: 'flex', alignItems: 'center', gap: '6px' }}>
-                  <Layers size={16} color="#6366f1" /> Provisioned ERP Modules
+                  <Layers size={16} color="#163B75" /> Provisioned ERP Modules
                 </div>
                 <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '8px', fontSize: '0.78rem' }}>
                   {['Admissions & Fees', 'Live Attendance', 'Exams & Marks', 'Timetable & Classes', 'Hostel & Mess', 'Transport GPS', 'Library System', 'Staff Payroll', 'Parent Portal'].map(module => (

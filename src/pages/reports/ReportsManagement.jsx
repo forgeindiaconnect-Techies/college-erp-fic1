@@ -186,7 +186,7 @@ const exportReportFile = (type, format, {
         <td style="padding: 8px 12px; border-bottom: 1px solid #e2e8f0; font-weight: 600;">${s.name || 'Unknown'}</td>
         <td style="padding: 8px 12px; border-bottom: 1px solid #e2e8f0;">${s.dept || s.department || 'N/A'}</td>
         <td style="padding: 8px 12px; border-bottom: 1px solid #e2e8f0;">${s.sem || s.semester || 'N/A'}</td>
-        <td style="padding: 8px 12px; border-bottom: 1px solid #e2e8f0; font-weight: 700; color: #4f46e5;">${s.cgpa ? Number(s.cgpa).toFixed(2) : 'N/A'}</td>
+        <td style="padding: 8px 12px; border-bottom: 1px solid #e2e8f0; font-weight: 700; color: #0B2348;">${s.cgpa ? Number(s.cgpa).toFixed(2) : 'N/A'}</td>
         <td style="padding: 8px 12px; border-bottom: 1px solid #e2e8f0;">${s.attendance || 0}%</td>
       </tr>
     `).join('');
@@ -207,15 +207,15 @@ const exportReportFile = (type, format, {
         <title>ERP Performance Report - ${type.toUpperCase()}</title>
         <style>
           body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; color: #1e293b; margin: 0; padding: 24px; }
-          .header { display: flex; justify-content: space-between; align-items: flex-start; border-bottom: 2px solid #4f46e5; padding-bottom: 16px; margin-bottom: 24px; }
+          .header { display: flex; justify-content: space-between; align-items: flex-start; border-bottom: 2px solid #0B2348; padding-bottom: 16px; margin-bottom: 24px; }
           .title { font-size: 20px; font-weight: 800; color: #1e1b4b; margin: 0 0 4px; }
           .subtitle { font-size: 13px; color: #64748b; margin: 0; }
-          .badge { background: #e0e7ff; color: #4338ca; font-size: 11px; font-weight: 700; padding: 4px 10px; border-radius: 12px; text-transform: uppercase; }
+          .badge { background: #e0e7ff; color: #102F5E; font-size: 11px; font-weight: 700; padding: 4px 10px; border-radius: 12px; text-transform: uppercase; }
           .kpi-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 24px; }
           .kpi-card { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 12px 16px; }
           .kpi-label { font-size: 11px; text-transform: uppercase; color: #64748b; font-weight: 600; margin-bottom: 4px; }
           .kpi-value { font-size: 20px; font-weight: 800; color: #0f172a; margin: 0; }
-          .section-title { font-size: 15px; font-weight: 700; margin: 20px 0 10px; color: #0f172a; border-left: 4px solid #4f46e5; padding-left: 8px; }
+          .section-title { font-size: 15px; font-weight: 700; margin: 20px 0 10px; color: #0f172a; border-left: 4px solid #0B2348; padding-left: 8px; }
           table { width: 100%; border-collapse: collapse; font-size: 12px; text-align: left; margin-bottom: 24px; }
           th { background: #f1f5f9; padding: 8px 12px; font-weight: 700; color: #475569; border-bottom: 2px solid #cbd5e1; }
           @media print {
@@ -226,7 +226,7 @@ const exportReportFile = (type, format, {
       </head>
       <body>
         <div class="no-print" style="margin-bottom: 16px; display: flex; gap: 8px;">
-          <button onclick="window.print()" style="padding: 8px 16px; background: #4f46e5; color: white; border: none; border-radius: 6px; font-weight: 600; cursor: pointer;">🖨️ Print / Save as PDF</button>
+          <button onclick="window.print()" style="padding: 8px 16px; background: #0B2348; color: white; border: none; border-radius: 6px; font-weight: 600; cursor: pointer;">🖨️ Print / Save as PDF</button>
           <button onclick="window.close()" style="padding: 8px 16px; background: #e2e8f0; color: #334155; border: none; border-radius: 6px; font-weight: 600; cursor: pointer;">Close Window</button>
         </div>
         <div class="header">
@@ -478,9 +478,9 @@ const ReportsManagement = () => {
       {/* Summary Cards */}
       <div className="rpt-summary-row">
         {[
-          { label:'Total Students', value: realTotalStudents, sub:'Across all departments',  cls:'rpt-card-blue',   icon:<Users size={16} style={{color:'#3b82f6'}}/> },
+          { label:'Total Students', value: realTotalStudents, sub:'Across all departments',  cls:'rpt-card-blue',   icon:<Users size={16} style={{color:'#163B75'}}/> },
           { label:'Avg Attendance',  value: realAvgAtt + '%', sub:'College-wide average',  cls:'rpt-card-green',  icon:<BarChart2 size={16} style={{color:'#10b981'}}/> },
-          { label:'Avg CGPA',        value: realAvgCgpa, sub:'All departments',       cls:'rpt-card-purple', icon:<TrendingUp size={16} style={{color:'#6366F1'}}/> },
+          { label:'Avg CGPA',        value: realAvgCgpa, sub:'All departments',       cls:'rpt-card-purple', icon:<TrendingUp size={16} style={{color:'#163B75'}}/> },
           { label:'Fees Collected',  value: feesReport && feesReport.totalCollected > 0 ? fmtCurrency(feesReport.totalCollected) : fmtCurrency(realTotalStudents * 45000), sub:'Current semester',  cls:'rpt-card-orange', icon:<DollarSign size={16} style={{color:'#f97316'}}/> },
         ].map((c,i)=>(
           <div key={i} className={`rpt-summary-card glass-card ${c.cls}`}>
@@ -535,7 +535,7 @@ const ReportsManagement = () => {
                   <XAxis dataKey="sem" stroke="var(--text-muted)" fontSize={11} tickLine={false} padding={{ left: 10, right: 10 }}/>
                   <YAxis domain={[7,10]} stroke="var(--text-muted)" fontSize={11} tickLine={false}/>
                   <Tooltip contentStyle={{borderRadius:8,border:'none',background:'var(--bg-secondary)',color:'var(--text-main)',fontSize:12}}/>
-                  <Line type="monotone" dataKey="avg" name="Avg CGPA" stroke="#6366F1" strokeWidth={2.5} dot={{r:4,fill:'#6366F1',stroke:'white',strokeWidth:2}} activeDot={{r:7}}/>
+                  <Line type="monotone" dataKey="avg" name="Avg CGPA" stroke="#163B75" strokeWidth={2.5} dot={{r:4,fill:'#163B75',stroke:'white',strokeWidth:2}} activeDot={{r:7}}/>
                 </LineChart>
               </ResponsiveContainer>
             </div>

@@ -18,7 +18,7 @@ const Toggle = ({ checked, onChange }) => (
     <input type="checkbox" checked={checked} onChange={onChange} style={{ opacity:0, width:0, height:0, position:'absolute' }}/>
     <span style={{
       position:'absolute', inset:0, borderRadius:999,
-      background: checked ? 'var(--primary,#3b82f6)' : '#cbd5e1',
+      background: checked ? 'var(--primary,#163B75)' : '#cbd5e1',
       cursor:'pointer', transition:'background 0.25s'
     }}>
       <span style={{
@@ -79,9 +79,9 @@ const HodSettings = () => {
             <button key={id} onClick={()=>setTab(id)} style={{
               display:'flex', alignItems:'center', gap:'0.75rem',
               padding:'0.85rem 1rem', borderRadius:10,
-              border: `1px solid ${tab===id?'rgba(59,130,246,0.4)':'var(--border-color)'}`,
-              background: tab===id ? 'rgba(59,130,246,0.08)' : 'transparent',
-              color: tab===id ? 'var(--primary,#3b82f6)' : 'var(--text-muted)',
+              border: `1px solid ${tab===id?'rgba(16, 47, 94,0.4)':'var(--border-color)'}`,
+              background: tab===id ? 'rgba(16, 47, 94,0.08)' : 'transparent',
+              color: tab===id ? 'var(--primary,#163B75)' : 'var(--text-muted)',
               fontWeight:600, fontSize:'0.875rem', cursor:'pointer', textAlign:'left',
               transition:'all 0.2s ease'
             }}>

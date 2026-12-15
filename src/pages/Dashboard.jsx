@@ -327,7 +327,7 @@ const Dashboard = () => {
     { label: 'Library', path: '/admin/library', icon: <Library size={18} />, bg: '#f3e8ff', cardBg: 'linear-gradient(145deg, #faf5ff 0%, #f3e8ff 100%)', color: '#7c3aed' },
     { label: 'Transport', path: '/admin/transport', icon: <Bus size={18} />, bg: '#ffedd5', cardBg: 'linear-gradient(145deg, #fff7ed 0%, #ffedd5 100%)', color: '#ea580c' },
     { label: 'Reports', path: '/admin/reports', icon: <BarChart3 size={18} />, bg: '#d1fae5', cardBg: 'linear-gradient(145deg, #ecfdf5 0%, #d1fae5 100%)', color: '#059669' },
-    { label: 'Attendance', path: '/admin/attendance', icon: <CalendarCheck size={18} />, bg: '#e0e7ff', cardBg: 'linear-gradient(145deg, #eef2ff 0%, #e0e7ff 100%)', color: '#4f46e5' },
+    { label: 'Attendance', path: '/admin/attendance', icon: <CalendarCheck size={18} />, bg: '#e0e7ff', cardBg: 'linear-gradient(145deg, #eef2ff 0%, #e0e7ff 100%)', color: '#2563EB' },
     { label: 'Results', path: '/admin/marks', icon: <Trophy size={18} />, bg: '#ede9fe', cardBg: 'linear-gradient(145deg, #f5f3ff 0%, #ede9fe 100%)', color: '#6d28d9' },
     { label: 'Settings', path: '/admin/settings', icon: <Settings size={18} />, bg: '#f1f5f9', cardBg: 'linear-gradient(145deg, #f8fafc 0%, #e2e8f0 100%)', color: '#334155' },
   ];
@@ -546,7 +546,7 @@ const Dashboard = () => {
           </div>
 
           <div className="academic-row">
-            <div className="academic-icon-badge" style={{ background: '#e0e7ff', color: '#4f46e5' }}>
+            <div className="academic-icon-badge" style={{ background: '#e0e7ff', color: '#2563EB' }}>
               <Building2 size={18} />
             </div>
             <div>

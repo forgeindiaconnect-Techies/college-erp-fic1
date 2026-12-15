@@ -136,7 +136,7 @@ const StudentLeaves = () => {
             <h1 style={{ fontSize: '1.65rem', fontWeight: 800, margin: 0, color: '#0f172a' }}>
               Student Leave Portal
             </h1>
-            <span style={{ fontSize: '0.75rem', fontWeight: 700, color: '#2563eb', background: '#eff6ff', padding: '3px 10px', borderRadius: '20px', border: '1px solid #bfdbfe' }}>
+            <span style={{ fontSize: '0.75rem', fontWeight: 700, color: '#0B2348', background: '#eff6ff', padding: '3px 10px', borderRadius: '20px', border: '1px solid #bfdbfe' }}>
               Student Self-Service
             </span>
           </div>
@@ -154,12 +154,12 @@ const StudentLeaves = () => {
 
       {/* 4 Interactive KPI Summary Cards */}
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '14px' }}>
-        <div style={{ padding: '16px 20px', borderRadius: '14px', background: '#ffffff', border: '1px solid #e2e8f0', borderLeft: '4px solid #3b82f6', boxShadow: '0 2px 6px rgba(0,0,0,0.02)' }}>
+        <div style={{ padding: '16px 20px', borderRadius: '14px', background: '#ffffff', border: '1px solid #e2e8f0', borderLeft: '4px solid #163B75', boxShadow: '0 2px 6px rgba(0,0,0,0.02)' }}>
           <div style={{ fontSize: '0.72rem', fontWeight: 700, color: '#64748b', textTransform: 'uppercase' }}>Casual Leave (CL)</div>
           <div style={{ fontSize: '1.65rem', fontWeight: 800, color: '#0f172a', margin: '4px 0 2px' }}>
             {clApproved} <span style={{ fontSize: '0.85rem', fontWeight: 600, color: '#64748b' }}>Approved</span>
           </div>
-          <div style={{ fontSize: '0.75rem', color: '#3b82f6', fontWeight: 600 }}>Personal & family absence</div>
+          <div style={{ fontSize: '0.75rem', color: '#163B75', fontWeight: 600 }}>Personal & family absence</div>
         </div>
 
         <div style={{ padding: '16px 20px', borderRadius: '14px', background: '#ffffff', border: '1px solid #e2e8f0', borderLeft: '4px solid #10b981', boxShadow: '0 2px 6px rgba(0,0,0,0.02)' }}>
@@ -170,12 +170,12 @@ const StudentLeaves = () => {
           <div style={{ fontSize: '0.75rem', color: '#16a34a', fontWeight: 600 }}>Health & doctor recommended</div>
         </div>
 
-        <div style={{ padding: '16px 20px', borderRadius: '14px', background: '#ffffff', border: '1px solid #e2e8f0', borderLeft: '4px solid #6366f1', boxShadow: '0 2px 6px rgba(0,0,0,0.02)' }}>
-          <div style={{ fontSize: '0.72rem', fontWeight: 700, color: '#4f46e5', textTransform: 'uppercase' }}>On Duty (OD)</div>
-          <div style={{ fontSize: '1.65rem', fontWeight: 800, color: '#4338ca', margin: '4px 0 2px' }}>
-            {odApproved} <span style={{ fontSize: '0.85rem', fontWeight: 600, color: '#4f46e5' }}>Approved</span>
+        <div style={{ padding: '16px 20px', borderRadius: '14px', background: '#ffffff', border: '1px solid #e2e8f0', borderLeft: '4px solid #163B75', boxShadow: '0 2px 6px rgba(0,0,0,0.02)' }}>
+          <div style={{ fontSize: '0.72rem', fontWeight: 700, color: '#0B2348', textTransform: 'uppercase' }}>On Duty (OD)</div>
+          <div style={{ fontSize: '1.65rem', fontWeight: 800, color: '#102F5E', margin: '4px 0 2px' }}>
+            {odApproved} <span style={{ fontSize: '0.85rem', fontWeight: 600, color: '#0B2348' }}>Approved</span>
           </div>
-          <div style={{ fontSize: '0.75rem', color: '#4f46e5', fontWeight: 600 }}>Symposiums & sports events</div>
+          <div style={{ fontSize: '0.75rem', color: '#0B2348', fontWeight: 600 }}>Symposiums & sports events</div>
         </div>
 
         <div style={{ padding: '16px 20px', borderRadius: '14px', background: '#ffffff', border: '1px solid #e2e8f0', borderLeft: '4px solid #f59e0b', boxShadow: '0 2px 6px rgba(0,0,0,0.02)' }}>
@@ -193,7 +193,7 @@ const StudentLeaves = () => {
         {/* Left Column: Apply Form */}
         <div style={{ background: '#ffffff', borderRadius: '16px', border: '1px solid #e2e8f0', padding: '24px', boxShadow: '0 2px 8px rgba(0,0,0,0.02)' }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '6px' }}>
-            <Send size={20} color="#2563eb" />
+            <Send size={20} color="#0B2348" />
             <h2 style={{ fontSize: '1.2rem', fontWeight: 800, color: '#0f172a', margin: 0 }}>
               Apply for Leave
             </h2>
@@ -265,7 +265,7 @@ const StudentLeaves = () => {
                 padding: '11px',
                 borderRadius: '10px',
                 border: 'none',
-                background: '#2563eb',
+                background: '#0B2348',
                 color: '#ffffff',
                 fontWeight: 800,
                 fontSize: '0.88rem',
@@ -274,7 +274,7 @@ const StudentLeaves = () => {
                 alignItems: 'center',
                 justifyContent: 'center',
                 gap: '6px',
-                boxShadow: '0 4px 12px rgba(37,99,235,0.25)'
+                boxShadow: '0 4px 12px rgba(11, 35, 72,0.25)'
               }}
             >
               <Send size={16} /> Submit Leave Application
@@ -325,7 +325,7 @@ const StudentLeaves = () => {
                   bg = '#eff6ff';
                   border = '1px solid #bfdbfe';
                   badgeBg = '#dbeafe';
-                  badgeColor = '#1d4ed8';
+                  badgeColor = '#102F5E';
                   badgeText = '⏳ HOD Approved – Awaiting Admin';
                 } else if (isRejected) {
                   bg = '#fef2f2';

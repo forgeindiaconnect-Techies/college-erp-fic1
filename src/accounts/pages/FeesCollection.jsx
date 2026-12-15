@@ -2144,7 +2144,7 @@ const FeesCollection = () => {
               padding: '8px 18px',
               borderRadius: '8px',
               border: 'none',
-              background: activeTab === 'collection' ? '#3b82f6' : 'transparent',
+              background: activeTab === 'collection' ? '#163B75' : 'transparent',
               color: activeTab === 'collection' ? '#ffffff' : 'var(--text-muted)',
               fontWeight: 700,
               fontSize: '0.88rem',
@@ -2166,7 +2166,7 @@ const FeesCollection = () => {
               padding: '8px 18px',
               borderRadius: '8px',
               border: 'none',
-              background: activeTab === 'report' ? '#3b82f6' : 'transparent',
+              background: activeTab === 'report' ? '#163B75' : 'transparent',
               color: activeTab === 'report' ? '#ffffff' : 'var(--text-muted)',
               fontWeight: 700,
               fontSize: '0.88rem',
@@ -2214,7 +2214,7 @@ const FeesCollection = () => {
           {/* Executive Real-Time ERP Financial Metrics */}
           <div className="summary-grid" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(230px, 1fr))', gap: '16px', marginBottom: '24px' }}>
             {/* 1. Total Assessed Fees */}
-            <div className="glass-card" style={{ padding: '18px 20px', display: 'flex', flexDirection: 'column', gap: '10px', borderLeft: '4px solid #6366f1', position: 'relative' }}>
+            <div className="glass-card" style={{ padding: '18px 20px', display: 'flex', flexDirection: 'column', gap: '10px', borderLeft: '4px solid #163B75', position: 'relative' }}>
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start' }}>
                 <div>
                   <span style={{ fontSize: '0.74rem', fontWeight: 800, color: 'var(--text-muted)', textTransform: 'uppercase', letterSpacing: '0.5px' }}>
@@ -2224,12 +2224,12 @@ const FeesCollection = () => {
                     ₹{totalFees.toLocaleString('en-IN')}
                   </div>
                 </div>
-                <div style={{ width: '40px', height: '40px', borderRadius: '10px', background: 'rgba(99,102,241,0.12)', color: '#6366f1', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                <div style={{ width: '40px', height: '40px', borderRadius: '10px', background: 'rgba(11, 35, 72,0.12)', color: '#163B75', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
                   <Layers size={20} />
                 </div>
               </div>
               <div style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: '0.8rem', color: 'var(--text-muted)' }}>
-                <Users size={14} style={{ color: '#6366f1' }} />
+                <Users size={14} style={{ color: '#163B75' }} />
                 <span>Enrolled Students: <strong>{totalStudents}</strong></span>
               </div>
             </div>
@@ -2281,12 +2281,12 @@ const FeesCollection = () => {
             </div>
 
             {/* 4. Student Fee Status Split */}
-            <div className="glass-card" style={{ padding: '16px 18px', display: 'flex', flexDirection: 'column', justifyContent: 'space-between', borderLeft: '4px solid #3b82f6' }}>
+            <div className="glass-card" style={{ padding: '16px 18px', display: 'flex', flexDirection: 'column', justifyContent: 'space-between', borderLeft: '4px solid #163B75' }}>
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
                 <span style={{ fontSize: '0.74rem', fontWeight: 800, color: 'var(--text-muted)', textTransform: 'uppercase', letterSpacing: '0.5px' }}>
                   Fee Clearance Status
                 </span>
-                <ShieldCheck size={16} style={{ color: '#3b82f6' }} />
+                <ShieldCheck size={16} style={{ color: '#163B75' }} />
               </div>
               <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '6px', marginTop: '8px' }}>
                 <div style={{ padding: '6px 4px', borderRadius: '6px', background: 'rgba(16,185,129,0.1)', textAlign: 'center' }}>
@@ -2339,7 +2339,7 @@ const FeesCollection = () => {
               <div className="glass-card" style={{ padding: '16px 20px', border: '1px solid var(--border-color)', position: 'relative' }}>
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '10px' }}>
                   <label style={{ fontSize: '0.85rem', fontWeight: 800, color: 'var(--text-main)', display: 'flex', alignItems: 'center', gap: '6px' }}>
-                    <Search size={16} className="text-[#3b82f6]" /> Student Search & Verification
+                    <Search size={16} className="text-[#163B75]" /> Student Search & Verification
                   </label>
                   {selectedStudent && (
                     <button
@@ -2368,12 +2368,12 @@ const FeesCollection = () => {
                       fontSize: '0.95rem',
                       fontWeight: 500,
                       borderRadius: '10px',
-                      border: '1.5px solid #3b82f6',
+                      border: '1.5px solid #163B75',
                       background: 'var(--bg-secondary)',
                       color: 'var(--text-main)',
                       outline: 'none',
                       boxSizing: 'border-box',
-                      boxShadow: '0 2px 8px rgba(59,130,246,0.1)',
+                      boxShadow: '0 2px 8px rgba(16, 47, 94,0.1)',
                     }}
                   />
                   {query && (
@@ -2397,10 +2397,10 @@ const FeesCollection = () => {
                           display:'flex', alignItems:'center', gap:'12px',
                           transition:'background 0.15s',
                         }}
-                        onMouseEnter={e => e.currentTarget.style.background = 'rgba(59,130,246,0.08)'}
+                        onMouseEnter={e => e.currentTarget.style.background = 'rgba(16, 47, 94,0.08)'}
                         onMouseLeave={e => e.currentTarget.style.background = 'transparent'}
                       >
-                        <div style={{ width:'34px', height:'34px', borderRadius:'50%', background:'rgba(59,130,246,0.12)', color:'#3b82f6', display:'flex', alignItems:'center', justifyContent:'center', fontWeight: 800, fontSize:'0.85rem', flexShrink:0 }}>
+                        <div style={{ width:'34px', height:'34px', borderRadius:'50%', background:'rgba(16, 47, 94,0.12)', color:'#163B75', display:'flex', alignItems:'center', justifyContent:'center', fontWeight: 800, fontSize:'0.85rem', flexShrink:0 }}>
                           {(s.name || 'S').charAt(0).toUpperCase()}
                         </div>
                         <div style={{ flex: 1 }}>
@@ -2413,7 +2413,7 @@ const FeesCollection = () => {
                           <span style={{ fontSize:'0.7rem', padding:'2px 8px', borderRadius:'12px', background: s.feeStatus === 'Paid' ? 'rgba(16,185,129,0.12)' : 'rgba(239,68,68,0.12)', color: s.feeStatus === 'Paid' ? '#10b981' : '#ef4444', fontWeight:700, display: 'inline-block', marginBottom: '2px' }}>
                             {s.feeStatus || 'Pending'}
                           </span>
-                          <div style={{ fontSize: '0.72rem', color: '#3b82f6', fontWeight: 600 }}>Select →</div>
+                          <div style={{ fontSize: '0.72rem', color: '#163B75', fontWeight: 600 }}>Select →</div>
                         </div>
                       </div>
                     ))}
@@ -2430,7 +2430,7 @@ const FeesCollection = () => {
                         setRegForm(prev => ({ ...prev, name: query }));
                         setShowRegModal(true);
                       }}
-                      style={{ display:'inline-flex', alignItems:'center', gap:'5px', padding:'6px 12px', background:'#3b82f6', color:'#ffffff', border:'none', borderRadius:'6px', fontSize:'0.78rem', fontWeight:700, cursor:'pointer' }}
+                      style={{ display:'inline-flex', alignItems:'center', gap:'5px', padding:'6px 12px', background:'#163B75', color:'#ffffff', border:'none', borderRadius:'6px', fontSize:'0.78rem', fontWeight:700, cursor:'pointer' }}
                     >
                       <UserPlus size={13} /> Register
                     </button>
@@ -2476,7 +2476,7 @@ const FeesCollection = () => {
                     📅 <strong>{selectedStudent.sem || selectedStudent.semester || 'Sem 1'}</strong> ({selectedStudent.academicYear || '2026-2027'})
                   </span>
                   {selectedStudent.quotaName && (
-                    <span style={{ padding:'4px 10px', borderRadius:'6px', background:'rgba(99,102,241,0.08)', color:'#6366f1', border:'1px solid rgba(99,102,241,0.2)', fontWeight:600 }}>
+                    <span style={{ padding:'4px 10px', borderRadius:'6px', background:'rgba(11, 35, 72,0.08)', color:'#163B75', border:'1px solid rgba(11, 35, 72,0.2)', fontWeight:600 }}>
                       🏷️ Quota: {selectedStudent.quotaName}
                     </span>
                   )}
@@ -2621,12 +2621,12 @@ const FeesCollection = () => {
                                 }}
                                 style={{ 
                                   cursor: 'pointer', 
-                                  background: isSelectedFee ? 'rgba(59,130,246,0.1)' : 'transparent',
+                                  background: isSelectedFee ? 'rgba(16, 47, 94,0.1)' : 'transparent',
                                   borderBottom: '1px solid var(--border-color)',
                                   transition: 'background 0.15s'
                                 }}>
                                 <td style={{ padding: '9px 12px', fontWeight: 600, color: 'var(--text-main)' }}>
-                                  {fee.label} {isSelectedFee && <span style={{ color: '#3b82f6', fontSize: '0.7rem' }}>● Selected</span>}
+                                  {fee.label} {isSelectedFee && <span style={{ color: '#163B75', fontSize: '0.7rem' }}>● Selected</span>}
                                 </td>
                                 <td style={{ padding: '9px 12px', color: 'var(--text-muted)' }}>₹{baseTotal.toLocaleString()}</td>
                                 <td style={{ padding: '9px 12px', color: 'var(--text-main)', fontWeight: 600 }}>₹{total.toLocaleString()}</td>
@@ -2650,9 +2650,9 @@ const FeesCollection = () => {
                                     style={{
                                       padding: '3px 8px',
                                       borderRadius: '4px',
-                                      border: '1px solid #3b82f6',
-                                      background: 'rgba(59,130,246,0.1)',
-                                      color: '#3b82f6',
+                                      border: '1px solid #163B75',
+                                      background: 'rgba(16, 47, 94,0.1)',
+                                      color: '#163B75',
                                       fontSize: '0.75rem',
                                       fontWeight: 700,
                                       cursor: 'pointer'
@@ -2699,7 +2699,7 @@ const FeesCollection = () => {
                                 return (
                                   <tr key={p._id || idx} style={{ borderBottom: '1px solid var(--border-color)' }}>
                                     <td style={{ padding: '8px 10px', color: 'var(--text-main)', fontWeight: 600 }}>{pDate}</td>
-                                    <td style={{ padding: '8px 10px', color: '#3b82f6', fontWeight: 700 }}>{p.receiptNo || `REC-${idx + 1}`}</td>
+                                    <td style={{ padding: '8px 10px', color: '#163B75', fontWeight: 700 }}>{p.receiptNo || `REC-${idx + 1}`}</td>
                                     <td style={{ padding: '8px 10px', color: 'var(--text-muted)' }}>{p.feeType || 'Tuition Fee'}</td>
                                     <td style={{ padding: '8px 10px', color: '#16a34a', fontWeight: 800 }}>₹{Number(p.paidAmount || 0).toLocaleString('en-IN')}</td>
                                     <td style={{ padding: '8px 10px', color: 'var(--text-main)' }}>{p.paymentMode || 'Cash'}</td>
@@ -2716,7 +2716,7 @@ const FeesCollection = () => {
                                         <button
                                           type="button"
                                           onClick={() => handleEditDeskPayment(selectedStudent, p)}
-                                          style={{ background: 'rgba(59,130,246,0.1)', border: '1px solid #3b82f6', borderRadius: '4px', padding: '3px 7px', cursor: 'pointer', color: '#3b82f6', fontSize: '0.75rem', fontWeight: 600, display: 'inline-flex', alignItems: 'center', gap: '3px' }}
+                                          style={{ background: 'rgba(16, 47, 94,0.1)', border: '1px solid #163B75', borderRadius: '4px', padding: '3px 7px', cursor: 'pointer', color: '#163B75', fontSize: '0.75rem', fontWeight: 600, display: 'inline-flex', alignItems: 'center', gap: '3px' }}
                                           title="Edit Payment"
                                         >
                                           <Edit size={12} />
@@ -2775,9 +2775,9 @@ const FeesCollection = () => {
                       transition: 'all 0.2s',
                     }}
                     onMouseEnter={e => {
-                      e.currentTarget.style.borderColor = '#3b82f6';
+                      e.currentTarget.style.borderColor = '#163B75';
                       e.currentTarget.style.transform = 'translateY(-2px)';
-                      e.currentTarget.style.boxShadow = '0 4px 12px rgba(59,130,246,0.15)';
+                      e.currentTarget.style.boxShadow = '0 4px 12px rgba(16, 47, 94,0.15)';
                     }}
                     onMouseLeave={e => {
                       e.currentTarget.style.borderColor = 'var(--border-color)';
@@ -2786,7 +2786,7 @@ const FeesCollection = () => {
                     }}
                   >
                     <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-                      <div style={{ width: '36px', height: '36px', borderRadius: '8px', background: 'rgba(59,130,246,0.12)', color: '#3b82f6', display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: 800, fontSize: '0.9rem' }}>
+                      <div style={{ width: '36px', height: '36px', borderRadius: '8px', background: 'rgba(16, 47, 94,0.12)', color: '#163B75', display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: 800, fontSize: '0.9rem' }}>
                         {(st.name || 'S').charAt(0).toUpperCase()}
                       </div>
                       <div>
@@ -2813,9 +2813,9 @@ const FeesCollection = () => {
             {/* ----------------------------------------------------------------------- */}
             {/* RIGHT PANEL: PAYMENT REGISTER POS CASHIER TERMINAL (ALWAYS VISIBLE)     */}
             {/* ----------------------------------------------------------------------- */}
-            <div className="glass-card" style={{ padding:'24px', border: selectedStudent ? (editingPayment ? '2px solid #3b82f6' : '2px solid #10b981') : '1px solid var(--border-color)', height: 'fit-content' }}>
+            <div className="glass-card" style={{ padding:'24px', border: selectedStudent ? (editingPayment ? '2px solid #163B75' : '2px solid #10b981') : '1px solid var(--border-color)', height: 'fit-content' }}>
               <div style={{ display:'flex', alignItems:'center', gap:'10px', marginBottom:'18px', paddingBottom:'14px', borderBottom:'1px solid var(--border-color)' }}>
-                <div style={{ width:'36px', height:'36px', borderRadius:'10px', background: editingPayment ? 'rgba(59,130,246,0.15)' : 'rgba(16,185,129,0.15)', color: editingPayment ? '#3b82f6' : '#10b981', display:'flex', alignItems:'center', justifyContent:'center', fontWeight:800 }}>
+                <div style={{ width:'36px', height:'36px', borderRadius:'10px', background: editingPayment ? 'rgba(16, 47, 94,0.15)' : 'rgba(16,185,129,0.15)', color: editingPayment ? '#163B75' : '#10b981', display:'flex', alignItems:'center', justifyContent:'center', fontWeight:800 }}>
                   {editingPayment ? <Edit size={18} /> : <IndianRupee size={18} />}
                 </div>
                 <div>
@@ -2958,7 +2958,7 @@ const FeesCollection = () => {
 
                 {/* Cash Tender Calculator — Instant Cashier Feature */}
                 {paymentMode === 'Cash' && Number(amount) > 0 && (
-                  <div style={{ padding:'12px 14px', background:'rgba(59,130,246,0.06)', border:'1px solid rgba(59,130,246,0.2)', borderRadius:'8px', marginBottom:'14px' }}>
+                  <div style={{ padding:'12px 14px', background:'rgba(16, 47, 94,0.06)', border:'1px solid rgba(16, 47, 94,0.2)', borderRadius:'8px', marginBottom:'14px' }}>
                     <div style={{ display:'flex', justifyContent:'space-between', alignItems:'center', gap:'10px', flexWrap: 'wrap' }}>
                       <div style={{ flex: 1, minWidth: '130px' }}>
                         <label style={{ fontSize:'0.76rem', fontWeight:700, color:'var(--text-muted)', display:'block', marginBottom:'3px' }}>Cash Tendered / Received (₹)</label>
@@ -3016,7 +3016,7 @@ const FeesCollection = () => {
                       padding:'10px 22px', 
                       borderRadius:'8px', 
                       border:'none', 
-                      background: (selectedStudent && Number(amount) > 0) ? (editingPayment ? 'linear-gradient(to right, #3b82f6, #1d4ed8)' : 'linear-gradient(to right, #10b981, #059669)') : 'var(--border-color)', 
+                      background: (selectedStudent && Number(amount) > 0) ? (editingPayment ? 'linear-gradient(to right, #163B75, #102F5E)' : 'linear-gradient(to right, #10b981, #059669)') : 'var(--border-color)', 
                       color: (selectedStudent && Number(amount) > 0) ? '#ffffff' : 'var(--text-muted)', 
                       fontWeight:800, 
                       cursor: (selectedStudent && Number(amount) > 0) ? 'pointer' : 'not-allowed', 
@@ -3073,7 +3073,7 @@ const FeesCollection = () => {
               <RotateCcw size={13} className={loading ? 'animate-spin' : ''} />
               {loading ? "Refreshing..." : "Refresh"}
             </button>
-            <span style={{ fontSize: '0.82rem', padding: '6px 12px', borderRadius: '6px', background: 'rgba(59,130,246,0.1)', color: '#3b82f6', fontWeight: 700 }}>
+            <span style={{ fontSize: '0.82rem', padding: '6px 12px', borderRadius: '6px', background: 'rgba(16, 47, 94,0.1)', color: '#163B75', fontWeight: 700 }}>
               {searchTerm || courseFilter !== 'All' || statusFilter !== 'All' ? `Filtered: ${totalRecords} Records` : `Total Records: ${totalRecords}`}
             </span>
           </div>
@@ -3216,9 +3216,9 @@ const FeesCollection = () => {
           <div
             style={{
               padding: '30px 20px',
-              background: 'rgba(59,130,246,0.06)',
+              background: 'rgba(16, 47, 94,0.06)',
               borderRadius: '10px',
-              border: '1px solid rgba(59,130,246,0.15)',
+              border: '1px solid rgba(16, 47, 94,0.15)',
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'center',
@@ -3226,7 +3226,7 @@ const FeesCollection = () => {
               marginBottom: '18px'
             }}
           >
-            <RotateCcw size={18} className="animate-spin text-[#3b82f6]" />
+            <RotateCcw size={18} className="animate-spin text-[#163B75]" />
             <span style={{ fontWeight: 600, color: 'var(--text-main)', fontSize: '0.9rem' }}>
               Loading fee ledger directory...
             </span>
@@ -3349,7 +3349,7 @@ const FeesCollection = () => {
                           transition: 'background 0.15s'
                         }}
                         onMouseEnter={(e) => {
-                          if (!isCurrentSelected) e.currentTarget.style.background = 'rgba(59,130,246,0.04)';
+                          if (!isCurrentSelected) e.currentTarget.style.background = 'rgba(16, 47, 94,0.04)';
                         }}
                         onMouseLeave={(e) => {
                           if (!isCurrentSelected) e.currentTarget.style.background = 'transparent';
@@ -3358,14 +3358,14 @@ const FeesCollection = () => {
                         {/* Student Profile (Avatar + Name + Roll No) */}
                         <td style={{ padding: '11px 14px' }}>
                           <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-                            <div style={{ width: '32px', height: '32px', borderRadius: '8px', background: 'rgba(59,130,246,0.12)', color: '#3b82f6', display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: 800, fontSize: '0.85rem', flexShrink: 0 }}>
+                            <div style={{ width: '32px', height: '32px', borderRadius: '8px', background: 'rgba(16, 47, 94,0.12)', color: '#163B75', display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: 800, fontSize: '0.85rem', flexShrink: 0 }}>
                               {(admission.studentName || 'S').charAt(0).toUpperCase()}
                             </div>
                             <div>
                               <div style={{ fontWeight: 700, color: 'var(--text-main)', fontSize: '0.88rem' }}>
                                 {admission.studentName}
                               </div>
-                              <div style={{ fontSize: '0.75rem', fontWeight: 600, color: '#3b82f6' }}>
+                              <div style={{ fontSize: '0.75rem', fontWeight: 600, color: '#163B75' }}>
                                 {admission.admissionNumber || admission.id || 'N/A'}
                               </div>
                             </div>
@@ -3397,12 +3397,12 @@ const FeesCollection = () => {
                               fontSize: '0.72rem',
                               fontWeight: 700,
                               background: String(quotaName).includes('Sports')
-                                ? 'rgba(59,130,246,0.12)'
+                                ? 'rgba(16, 47, 94,0.12)'
                                 : String(quotaName).includes('Gov')
                                 ? 'rgba(16,185,129,0.12)'
                                 : 'rgba(100,116,139,0.12)',
                               color: String(quotaName).includes('Sports')
-                                ? '#3b82f6'
+                                ? '#163B75'
                                 : String(quotaName).includes('Gov')
                                 ? '#10b981'
                                 : 'var(--text-muted)'
@@ -3462,7 +3462,7 @@ const FeesCollection = () => {
                               style={{
                                 padding: '5px 11px',
                                 borderRadius: '6px',
-                                background: isCurrentSelected ? '#10b981' : '#3b82f6',
+                                background: isCurrentSelected ? '#10b981' : '#163B75',
                                 border: 'none',
                                 color: '#ffffff',
                                 fontWeight: 700,
@@ -3472,7 +3472,7 @@ const FeesCollection = () => {
                                 alignItems: 'center',
                                 gap: '3px',
                                 transition: 'all 0.15s',
-                                boxShadow: isCurrentSelected ? '0 2px 8px rgba(16,185,129,0.3)' : '0 2px 6px rgba(59,130,246,0.25)'
+                                boxShadow: isCurrentSelected ? '0 2px 8px rgba(16,185,129,0.3)' : '0 2px 6px rgba(16, 47, 94,0.25)'
                               }}
                               title="Load Student into Cashier Terminal"
                             >
@@ -3506,9 +3506,9 @@ const FeesCollection = () => {
                               style={{
                                 padding: '5px 8px',
                                 borderRadius: '6px',
-                                background: 'rgba(99, 102, 241, 0.08)',
-                                border: '1px solid rgba(99, 102, 241, 0.25)',
-                                color: '#6366f1',
+                                background: 'rgba(11, 35, 72, 0.08)',
+                                border: '1px solid rgba(11, 35, 72, 0.25)',
+                                color: '#163B75',
                                 fontWeight: 600,
                                 fontSize: '0.75rem',
                                 cursor: 'pointer',
@@ -3628,14 +3628,14 @@ const FeesCollection = () => {
                         onClick={() => setCurrentPage(pageNumber)}
                         className={`rounded-lg px-3 py-2 ${
                           currentPage === pageNumber
-                            ? "bg-blue-600 text-white"
+                            ? "bg-slate-900 text-white"
                             : "border bg-white text-gray-700"
                         }`}
                         style={{
                           padding: '6px 12px',
                           borderRadius: '8px',
                           border: currentPage === pageNumber ? 'none' : '1px solid var(--border-color)',
-                          background: currentPage === pageNumber ? '#3b82f6' : 'var(--bg-secondary)',
+                          background: currentPage === pageNumber ? '#163B75' : 'var(--bg-secondary)',
                           color: currentPage === pageNumber ? '#ffffff' : 'var(--text-main)',
                           fontSize: '0.85rem',
                           fontWeight: 700,
@@ -3722,7 +3722,7 @@ const FeesCollection = () => {
                 <button
                   type="button"
                   onClick={handlePrintReport}
-                  className="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700"
+                  className="bg-slate-900 text-white px-4 py-2 rounded-lg hover:bg-slate-800"
                   style={{
                     padding: '9px 18px',
                     borderRadius: '8px',
@@ -3987,16 +3987,16 @@ const FeesCollection = () => {
                             borderBottom: '1px solid var(--border-color)',
                             transition: 'background 0.15s'
                           }}
-                          onMouseEnter={(e) => (e.currentTarget.style.background = 'rgba(59,130,246,0.04)')}
+                          onMouseEnter={(e) => (e.currentTarget.style.background = 'rgba(16, 47, 94,0.04)')}
                           onMouseLeave={(e) => (e.currentTarget.style.background = 'transparent')}
                         >
-                          <td style={{ padding: '12px 16px', fontWeight: 700, color: '#3b82f6' }}>
+                          <td style={{ padding: '12px 16px', fontWeight: 700, color: '#163B75' }}>
                             {payment.receiptNumber || payment.receiptNo || "—"}
                           </td>
                           <td style={{ padding: '12px 16px', fontWeight: 600, color: 'var(--text-main)' }}>
                             {payment.studentName}
                           </td>
-                          <td style={{ padding: '12px 16px', color: '#1e40af', fontWeight: 600 }}>
+                          <td style={{ padding: '12px 16px', color: '#0B2348', fontWeight: 600 }}>
                             {payment.admissionNumber || payment.studentId}
                           </td>
                           <td style={{ padding: '12px 16px', color: 'var(--text-main)' }}>
@@ -4038,9 +4038,9 @@ const FeesCollection = () => {
                               style={{
                                 padding: '5px 10px',
                                 borderRadius: '6px',
-                                background: 'rgba(59,130,246,0.1)',
-                                border: '1px solid #3b82f6',
-                                color: '#3b82f6',
+                                background: 'rgba(16, 47, 94,0.1)',
+                                border: '1px solid #163B75',
+                                color: '#163B75',
                                 fontWeight: 700,
                                 fontSize: '0.78rem',
                                 cursor: 'pointer',
@@ -4190,7 +4190,7 @@ const FeesCollection = () => {
                       padding: '7px 14px',
                       borderRadius: '8px',
                       border: clearanceStatusFilter === st ? 'none' : '1px solid var(--border-color)',
-                      background: clearanceStatusFilter === st ? (st === 'Approved' ? '#10b981' : (st === 'Pending' ? '#f59e0b' : (st === 'Rejected' ? '#ef4444' : '#3b82f6'))) : 'var(--bg-secondary)',
+                      background: clearanceStatusFilter === st ? (st === 'Approved' ? '#10b981' : (st === 'Pending' ? '#f59e0b' : (st === 'Rejected' ? '#ef4444' : '#163B75'))) : 'var(--bg-secondary)',
                       color: clearanceStatusFilter === st ? '#ffffff' : 'var(--text-muted)',
                       fontWeight: 700,
                       fontSize: '0.8rem',
@@ -4529,10 +4529,10 @@ const FeesCollection = () => {
                       <div style={{ display:'flex', borderRadius:'6px', overflow:'hidden', border:'1px solid var(--border-color)' }}>
                         <div 
                           onClick={() => setRegForm({...regForm, status: 'ACTIVE'})}
-                          style={{ flex:1, padding:'12px', textAlign:'center', background: regForm.status === 'ACTIVE' ? 'rgba(79,70,229,0.1)' : 'transparent', color: regForm.status === 'ACTIVE' ? 'var(--primary)' : 'var(--text-muted)', fontWeight: regForm.status === 'ACTIVE' ? 700 : 600, borderRight:'1px solid var(--border-color)', cursor:'pointer', fontSize:'0.9rem' }}>ACTIVE</div>
+                          style={{ flex:1, padding:'12px', textAlign:'center', background: regForm.status === 'ACTIVE' ? 'rgba(11, 35, 72,0.1)' : 'transparent', color: regForm.status === 'ACTIVE' ? 'var(--primary)' : 'var(--text-muted)', fontWeight: regForm.status === 'ACTIVE' ? 700 : 600, borderRight:'1px solid var(--border-color)', cursor:'pointer', fontSize:'0.9rem' }}>ACTIVE</div>
                         <div 
                           onClick={() => setRegForm({...regForm, status: 'INACTIVE'})}
-                          style={{ flex:1, padding:'12px', textAlign:'center', background: regForm.status === 'INACTIVE' ? 'rgba(79,70,229,0.1)' : 'transparent', color: regForm.status === 'INACTIVE' ? 'var(--primary)' : 'var(--text-muted)', fontWeight: regForm.status === 'INACTIVE' ? 700 : 600, cursor:'pointer', fontSize:'0.9rem' }}>INACTIVE</div>
+                          style={{ flex:1, padding:'12px', textAlign:'center', background: regForm.status === 'INACTIVE' ? 'rgba(11, 35, 72,0.1)' : 'transparent', color: regForm.status === 'INACTIVE' ? 'var(--primary)' : 'var(--text-muted)', fontWeight: regForm.status === 'INACTIVE' ? 700 : 600, cursor:'pointer', fontSize:'0.9rem' }}>INACTIVE</div>
                       </div>
                     </div>
                   </div>
@@ -4670,7 +4670,7 @@ const FeesCollection = () => {
                     Cancel
                   </button>
                   <button type="submit"
-                    style={{ padding:'12px 32px', borderRadius:'8px', border:'none', background:'var(--primary)', color:'white', fontWeight:700, cursor:'pointer', fontSize:'0.95rem', boxShadow:'0 4px 12px rgba(79,70,229,0.3)' }}>
+                    style={{ padding:'12px 32px', borderRadius:'8px', border:'none', background:'var(--primary)', color:'white', fontWeight:700, cursor:'pointer', fontSize:'0.95rem', boxShadow:'0 4px 12px rgba(11, 35, 72,0.3)' }}>
                     Save
                   </button>
                 </div>
@@ -4883,11 +4883,11 @@ const FeesCollection = () => {
 
             {/* Step 57.13: Show Payment Summary Above the History Table */}
             <div className="mb-5 grid grid-cols-1 gap-3 sm:grid-cols-3" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '14px', marginBottom: '22px' }}>
-              <div className="rounded-lg bg-blue-50 p-4" style={{ padding: '16px', borderRadius: '12px', background: 'rgba(59, 130, 246, 0.08)', border: '1px solid rgba(59, 130, 246, 0.2)' }}>
-                <p className="text-sm text-gray-600" style={{ margin: 0, fontSize: '0.8rem', fontWeight: 700, color: '#1e40af', textTransform: 'uppercase', letterSpacing: '0.5px' }}>
+              <div className="rounded-lg bg-blue-50 p-4" style={{ padding: '16px', borderRadius: '12px', background: 'rgba(16, 47, 94, 0.08)', border: '1px solid rgba(16, 47, 94, 0.2)' }}>
+                <p className="text-sm text-gray-600" style={{ margin: 0, fontSize: '0.8rem', fontWeight: 700, color: '#0B2348', textTransform: 'uppercase', letterSpacing: '0.5px' }}>
                   Final Payable Fee
                 </p>
-                <p className="text-lg font-semibold" style={{ margin: '6px 0 0', fontSize: '1.35rem', fontWeight: 800, color: '#1d4ed8' }}>
+                <p className="text-lg font-semibold" style={{ margin: '6px 0 0', fontSize: '1.35rem', fontWeight: 800, color: '#102F5E' }}>
                   ₹{Number(historyAdmission.finalFee ?? historyAdmission.totalFee ?? 0).toLocaleString("en-IN")}
                 </p>
               </div>
@@ -4949,7 +4949,7 @@ const FeesCollection = () => {
 
                       return (
                         <tr key={payment._id || index} className="border-b" style={{ borderBottom: '1px solid var(--border-color, #e2e8f0)' }}>
-                          <td className="p-3 font-semibold" style={{ padding: '12px 14px', fontWeight: 700, color: '#2563eb' }}>
+                          <td className="p-3 font-semibold" style={{ padding: '12px 14px', fontWeight: 700, color: '#0B2348' }}>
                             {receiptNo}
                           </td>
                           <td className="p-3" style={{ padding: '12px 14px', color: 'var(--text-main, #334155)' }}>
@@ -4977,9 +4977,9 @@ const FeesCollection = () => {
                                 style={{
                                   padding: '4px 8px',
                                   borderRadius: '5px',
-                                  background: 'rgba(59, 130, 246, 0.1)',
-                                  border: '1px solid #3b82f6',
-                                  color: '#3b82f6',
+                                  background: 'rgba(16, 47, 94, 0.1)',
+                                  border: '1px solid #163B75',
+                                  color: '#163B75',
                                   fontWeight: 700,
                                   fontSize: '0.75rem',
                                   cursor: 'pointer',
@@ -5190,11 +5190,11 @@ const FeesCollection = () => {
                   padding: '9px 20px',
                   borderRadius: '6px',
                   border: 'none',
-                  background: 'linear-gradient(135deg, #3b82f6, #2563eb)',
+                  background: 'linear-gradient(135deg, #163B75, #0B2348)',
                   color: '#ffffff',
                   fontWeight: 700,
                   cursor: submitting ? 'not-allowed' : 'pointer',
-                  boxShadow: '0 4px 6px -1px rgba(59, 130, 246, 0.3)'
+                  boxShadow: '0 4px 6px -1px rgba(16, 47, 94, 0.3)'
                 }}
               >
                 {submitting ? 'Updating...' : 'Update Payment'}
@@ -5284,7 +5284,7 @@ const FeesCollection = () => {
 
               <div>
                 <p className="text-sm text-gray-500" style={{ margin: '0 0 2px', fontSize: '0.8rem', color: 'var(--text-muted, #64748b)', fontWeight: 600, textTransform: 'uppercase' }}>Admission Number</p>
-                <p className="font-semibold" style={{ margin: 0, fontSize: '1rem', fontWeight: 700, color: '#1e40af' }}>
+                <p className="font-semibold" style={{ margin: 0, fontSize: '1rem', fontWeight: 700, color: '#0B2348' }}>
                   {selectedFeeStudent.admissionNumber || selectedFeeStudent.admissionNo || selectedFeeStudent.id || selectedFeeStudent._id || "-"}
                 </p>
               </div>
@@ -5387,9 +5387,9 @@ const FeesCollection = () => {
                       </div>
                     )}
 
-                    <div className="rounded-lg bg-blue-50 p-3" style={{ padding: '12px', borderRadius: '10px', background: 'rgba(59, 130, 246, 0.08)', border: '1px solid rgba(59, 130, 246, 0.25)' }}>
-                      <p className="text-sm text-blue-700" style={{ margin: 0, fontSize: '0.72rem', fontWeight: 700, color: '#1e40af', textTransform: 'uppercase' }}>Final Payable Fee</p>
-                      <p className="text-xl font-bold text-blue-700" style={{ margin: '4px 0 0', fontSize: '1.2rem', fontWeight: 800, color: '#1d4ed8' }}>
+                    <div className="rounded-lg bg-blue-50 p-3" style={{ padding: '12px', borderRadius: '10px', background: 'rgba(16, 47, 94, 0.08)', border: '1px solid rgba(16, 47, 94, 0.25)' }}>
+                      <p className="text-sm text-blue-700" style={{ margin: 0, fontSize: '0.72rem', fontWeight: 700, color: '#0B2348', textTransform: 'uppercase' }}>Final Payable Fee</p>
+                      <p className="text-xl font-bold text-blue-700" style={{ margin: '4px 0 0', fontSize: '1.2rem', fontWeight: 800, color: '#102F5E' }}>
                         {formatCurrency(finalFee)}
                       </p>
                     </div>
@@ -5514,7 +5514,7 @@ const FeesCollection = () => {
                             <td style={{ padding: '12px 14px', fontWeight: 800, color: '#0f172a', fontSize: '1rem' }} colSpan={2}>
                               Final Net Payable Fee Assessment
                             </td>
-                            <td style={{ padding: '12px 14px', fontWeight: 800, color: '#1d4ed8', textAlign: 'right', fontSize: '1.05rem' }}>
+                            <td style={{ padding: '12px 14px', fontWeight: 800, color: '#102F5E', textAlign: 'right', fontSize: '1.05rem' }}>
                               ₹{finalFee.toLocaleString('en-IN')}
                             </td>
                           </tr>
