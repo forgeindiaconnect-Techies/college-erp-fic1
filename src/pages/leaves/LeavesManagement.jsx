@@ -237,17 +237,17 @@ const LeavesManagement = () => {
     <div className="leaves-management animate-fade-in" style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>
       
       {/* 1. Page Header */}
-      <div className="page-header" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '14px', background: '#ffffff', padding: '20px 24px', borderRadius: '16px', border: '1px solid #e2e8f0', boxShadow: '0 2px 8px rgba(0,0,0,0.02)' }}>
+      <div className="page-header" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '14px', background: 'var(--bg-card, #ffffff)', padding: '20px 24px', borderRadius: '16px', border: '1px solid var(--border-color, #e2e8f0)', boxShadow: '0 2px 8px rgba(0,0,0,0.02)' }}>
         <div>
           <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '4px' }}>
-            <h1 style={{ fontSize: '1.65rem', fontWeight: 800, margin: 0, color: '#0f172a' }}>
+            <h1 style={{ fontSize: '1.65rem', fontWeight: 800, margin: 0, color: 'var(--text-main, #0f172a)' }}>
               Institutional Leave & Attendance Console
             </h1>
-            <span style={{ fontSize: '0.75rem', fontWeight: 700, color: '#0B2348', background: '#eff6ff', padding: '3px 10px', borderRadius: '20px', border: '1px solid #bfdbfe' }}>
+            <span style={{ fontSize: '0.75rem', fontWeight: 700, color: 'var(--text-main, #0B2348)', background: 'var(--bg-inner, #eff6ff)', padding: '3px 10px', borderRadius: '20px', border: '1px solid var(--border-color, #bfdbfe)' }}>
               Central HRMS & Gate Operations
             </span>
           </div>
-          <p style={{ margin: 0, color: '#64748b', fontSize: '0.88rem', fontWeight: 500 }}>
+          <p style={{ margin: 0, color: 'var(--text-muted, #64748b)', fontSize: '0.88rem', fontWeight: 500 }}>
             Audit and approve leave requests for Watchmen, Drivers, Staff, Faculty, HODs, and Students. Monitor verified attendance vs absences.
           </p>
         </div>
@@ -261,11 +261,11 @@ const LeavesManagement = () => {
               gap: '6px',
               padding: '8px 14px',
               borderRadius: '10px',
-              border: '1px solid #cbd5e1',
-              background: '#ffffff',
+              border: '1px solid var(--border-color, #cbd5e1)',
+              background: 'var(--bg-card, #ffffff)',
               fontSize: '0.82rem',
               fontWeight: 700,
-              color: '#334155',
+              color: 'var(--text-main, #334155)',
               cursor: 'pointer'
             }}
           >
@@ -278,18 +278,18 @@ const LeavesManagement = () => {
       </div>
 
       {/* 2. SECTION: REAL-TIME ATTENDANCE AND ABSENCE REPORTS */}
-      <div style={{ background: '#ffffff', borderRadius: '16px', border: '1px solid #e2e8f0', padding: '22px', boxShadow: '0 2px 8px rgba(0,0,0,0.02)' }}>
-        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '14px', marginBottom: '18px', paddingBottom: '14px', borderBottom: '1px solid #f1f5f9' }}>
+      <div style={{ background: 'var(--bg-card, #ffffff)', borderRadius: '16px', border: '1px solid var(--border-color, #e2e8f0)', padding: '22px', boxShadow: '0 2px 8px rgba(0,0,0,0.02)' }}>
+        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '14px', marginBottom: '18px', paddingBottom: '14px', borderBottom: '1px solid var(--border-color, #f1f5f9)' }}>
           <div>
             <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
               <div style={{ background: '#0284c7', color: '#fff', padding: '6px', borderRadius: '8px' }}>
                 <Calendar size={18} />
               </div>
-              <h2 style={{ fontSize: '1.15rem', fontWeight: 800, margin: 0, color: '#0f172a' }}>
+              <h2 style={{ fontSize: '1.15rem', fontWeight: 800, margin: 0, color: 'var(--text-main, #0f172a)' }}>
                 Real-Time Attendance & Absence Summary
               </h2>
             </div>
-            <p style={{ margin: '4px 0 0', color: '#64748b', fontSize: '0.8rem' }}>
+            <p style={{ margin: '4px 0 0', color: 'var(--text-muted, #64748b)', fontSize: '0.8rem' }}>
               Calculated using actual attendance records, approved leave records, and the selected date. Approved leave is strictly segregated from unexplained absence.
             </p>
           </div>
@@ -297,23 +297,23 @@ const LeavesManagement = () => {
           {/* Filter Controls: Date Filter & Role Filter */}
           <div style={{ display: 'flex', alignItems: 'center', gap: '10px', flexWrap: 'wrap' }}>
             {/* Date Picker */}
-            <div style={{ display: 'flex', alignItems: 'center', gap: '6px', background: '#f8fafc', border: '1px solid #cbd5e1', borderRadius: '10px', padding: '6px 12px' }}>
-              <Calendar size={15} color="#475569" />
+            <div style={{ display: 'flex', alignItems: 'center', gap: '6px', background: 'var(--bg-inner, #f8fafc)', border: '1px solid var(--border-color, #cbd5e1)', borderRadius: '10px', padding: '6px 12px' }}>
+              <Calendar size={15} color="var(--text-muted, #475569)" />
               <input
                 type="date"
                 value={statsDate}
                 onChange={e => setStatsDate(e.target.value)}
-                style={{ border: 'none', background: 'transparent', outline: 'none', fontSize: '0.84rem', fontWeight: 700, color: '#0f172a' }}
+                style={{ border: 'none', background: 'transparent', outline: 'none', fontSize: '0.84rem', fontWeight: 700, color: 'var(--text-main, #0f172a)' }}
               />
             </div>
 
             {/* Role Filter Selector */}
-            <div style={{ display: 'flex', alignItems: 'center', gap: '6px', background: '#f8fafc', border: '1px solid #cbd5e1', borderRadius: '10px', padding: '6px 12px' }}>
-              <Filter size={15} color="#475569" />
+            <div style={{ display: 'flex', alignItems: 'center', gap: '6px', background: 'var(--bg-inner, #f8fafc)', border: '1px solid var(--border-color, #cbd5e1)', borderRadius: '10px', padding: '6px 12px' }}>
+              <Filter size={15} color="var(--text-muted, #475569)" />
               <select
                 value={statsRole}
                 onChange={e => setStatsRole(e.target.value)}
-                style={{ border: 'none', background: 'transparent', outline: 'none', fontSize: '0.84rem', fontWeight: 700, color: '#0f172a', cursor: 'pointer' }}
+                style={{ border: 'none', background: 'transparent', outline: 'none', fontSize: '0.84rem', fontWeight: 700, color: 'var(--text-main, #0f172a)', cursor: 'pointer' }}
               >
                 <option value="All">All Employees (Watchmen, Drivers, Staff, HODs)</option>
                 <option value="Watchman">Watchman Gate Guards Only</option>
@@ -329,12 +329,12 @@ const LeavesManagement = () => {
         <div className="leaves-kpi-grid">
           
           {/* 1. Total Employees */}
-          <div style={{ padding: '14px 18px', borderRadius: '12px', background: '#f8fafc', border: '1px solid #e2e8f0', borderLeft: '4px solid #163B75' }}>
-            <div style={{ fontSize: '0.72rem', fontWeight: 800, color: '#0B2348', textTransform: 'uppercase' }}>Total Employees</div>
-            <div style={{ fontSize: '1.55rem', fontWeight: 800, color: '#0f172a', margin: '4px 0 2px' }}>
-              {attendanceStats.totalEmployees} <span style={{ fontSize: '0.8rem', fontWeight: 600, color: '#64748b' }}>Staff</span>
+          <div style={{ padding: '14px 18px', borderRadius: '12px', background: 'var(--bg-inner, #f8fafc)', border: '1px solid var(--border-color, #e2e8f0)', borderLeft: '4px solid #163B75' }}>
+            <div style={{ fontSize: '0.72rem', fontWeight: 800, color: 'var(--text-main, #0B2348)', textTransform: 'uppercase' }}>Total Employees</div>
+            <div style={{ fontSize: '1.55rem', fontWeight: 800, color: 'var(--text-main, #0f172a)', margin: '4px 0 2px' }}>
+              {attendanceStats.totalEmployees} <span style={{ fontSize: '0.8rem', fontWeight: 600, color: 'var(--text-muted, #64748b)' }}>Staff</span>
             </div>
-            <div style={{ fontSize: '0.74rem', color: '#64748b' }}>Active in {statsRole === 'All' ? 'all operations' : statsRole}</div>
+            <div style={{ fontSize: '0.74rem', color: 'var(--text-muted, #64748b)' }}>Active in {statsRole === 'All' ? 'all operations' : statsRole}</div>
           </div>
 
           {/* 2. Number of Employees Present */}

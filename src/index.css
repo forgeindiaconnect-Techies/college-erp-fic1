@@ -5,6 +5,8 @@
   --bg-primary: #F1F6FF; 
   --bg-secondary: #FFFFFF;
   --bg-card: #FFFFFF; 
+  --bg-inner: #F8FAFC;
+  --bg-input: #FFFFFF;
   
   /* Sidebar Design: Dark Navy */
   --sidebar-bg: #09234A;
@@ -24,8 +26,8 @@
   --accent: #FFC83D;
   
   --text-main: #172B4D; 
-  --text-muted: #64748B;
-  --text-light: #64748B;
+  --text-muted: #52647A;
+  --text-light: #52647A;
   
   --border-color: #E2E8F0;
   
@@ -63,25 +65,27 @@
 
 .dark {
   /* Dark Theme Color Palette - Unified College ERP */
-  --bg-primary: #0B1220; 
-  --bg-secondary: #17263D; 
-  --bg-card: #17263D;
+  --bg-primary: #101827; 
+  --bg-secondary: #1B2738; 
+  --bg-card: #1B2738;
+  --bg-inner: #223249;
+  --bg-input: #223249;
   
-  --sidebar-bg: #071A33;
+  --sidebar-bg: #09234A;
   --sidebar-hover: rgba(255, 255, 255, 0.08);
   --sidebar-text: #CBD5E1;
   --sidebar-hover-text: #FFFFFF;
   --sidebar-header-text: #F8FAFC;
   --primary: #29466B;
   --primary-hover: #355885;
-  --navy-header: #203B5F;
+  --navy-header: #263B57;
   --secondary: #29466B;
   
   --text-main: #F8FAFC;
   --text-muted: #CBD5E1;
   --text-light: #94A3B8;
   
-  --border-color: #334155;
+  --border-color: #46566D;
   --success: #22C55E;
   --danger: #F87171;
   
@@ -3521,13 +3525,19 @@ img, svg, video, canvas {
   padding: 1.25rem 1.35rem;
 }
 
-/* 3. Standardized Action Buttons (Primary: Golden Yellow #FFC83D, Secondary: Navy Blue) */
+/* 3. Standardized Action Buttons (Primary: Golden Yellow #FFC83D, Secondary: Theme Neutral) */
 .btn-primary,
 .erp-btn-primary,
-.mgmt-btn-primary {
-  background: linear-gradient(135deg, #FFC83D 0%, #F5B800 100%) !important;
-  color: #09234A !important;
-  border: 1px solid #EAB308 !important;
+.mgmt-btn-primary,
+.sa-btn-primary,
+.btn-save-attendance,
+.btn-save,
+.btn-submit,
+.btn-add,
+.btn-create {
+  background: #FFC83D !important;
+  color: #172B4D !important;
+  border: 1px solid #E5AE24 !important;
   border-radius: 10px;
   padding: 0.58rem 1.15rem;
   font-size: 0.86rem;
@@ -3537,23 +3547,32 @@ img, svg, video, canvas {
   justify-content: center;
   gap: 0.45rem;
   cursor: pointer;
-  box-shadow: 0 3px 10px rgba(255, 200, 61, 0.28);
-  transition: transform 0.16s ease, box-shadow 0.16s ease, background 0.16s ease;
+  box-shadow: 0 3px 10px rgba(255, 200, 61, 0.25);
+  transition: transform 0.16s ease, box-shadow 0.16s ease, background-color 0.16s ease;
 }
 
-.btn-primary:hover,
-.erp-btn-primary:hover {
-  background: linear-gradient(135deg, #F5B800 0%, #EAB308 100%) !important;
+.btn-primary:hover:not(:disabled),
+.erp-btn-primary:hover:not(:disabled),
+.mgmt-btn-primary:hover:not(:disabled),
+.sa-btn-primary:hover:not(:disabled),
+.btn-save-attendance:hover:not(:disabled),
+.btn-save:hover:not(:disabled),
+.btn-submit:hover:not(:disabled),
+.btn-add:hover:not(:disabled),
+.btn-create:hover:not(:disabled) {
+  background: #F0B82E !important;
   color: #09234A !important;
-  box-shadow: 0 6px 16px rgba(255, 200, 61, 0.38);
+  border-color: #D9A11B !important;
+  box-shadow: 0 6px 16px rgba(255, 200, 61, 0.35);
   transform: translateY(-1px);
 }
 
 .btn-secondary,
-.erp-btn-secondary {
-  background: #102F5E !important;
-  color: #FFFFFF !important;
-  border: 1px solid #09234A !important;
+.erp-btn-secondary,
+.sa-btn-secondary {
+  background: var(--bg-card, #FFFFFF) !important;
+  color: var(--text-main, #172B4D) !important;
+  border: 1px solid var(--border-color, #CBD5E1) !important;
   border-radius: 10px;
   padding: 0.56rem 1.1rem;
   font-size: 0.85rem;
@@ -3566,10 +3585,12 @@ img, svg, video, canvas {
   transition: all 0.16s ease;
 }
 
-.btn-secondary:hover,
-.erp-btn-secondary:hover {
-  background: #09234A !important;
-  color: #FFFFFF !important;
+.btn-secondary:hover:not(:disabled),
+.erp-btn-secondary:hover:not(:disabled),
+.sa-btn-secondary:hover:not(:disabled) {
+  background: var(--bg-primary, #F1F6FF) !important;
+  color: var(--text-main, #09234A) !important;
+  border-color: #94A3B8 !important;
   transform: translateY(-1px);
 }
 
@@ -3910,7 +3931,7 @@ img, svg, video, canvas {
 body.dark,
 .dark .layout-container,
 .dark .main-content {
-  background-color: #0B1220 !important;
+  background-color: #101827 !important;
   color: #F8FAFC;
 }
 
@@ -3922,9 +3943,11 @@ body.dark,
 .dark .mgmt-kpi-card,
 .dark .mgmt-table-card,
 .dark .panel,
-.dark .card {
-  background: #17263D !important;
-  border-color: #334155 !important;
+.dark .card,
+.dark .modal-box,
+.dark .erp-ref-modal {
+  background: #1B2738 !important;
+  border-color: #46566D !important;
   color: #F8FAFC !important;
   box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
 }
@@ -3949,6 +3972,10 @@ body.dark,
 .dark .mgmt-header-title-area p,
 .dark .text-muted {
   color: #CBD5E1 !important;
+}
+
+.dark .text-primary {
+  color: #60A5FA !important;
 }
 
 /* Dark Mode Buttons — Guaranteed Visible Backgrounds, Text & Icons */
@@ -3981,17 +4008,20 @@ body.dark,
 .dark .btn-secondary,
 .dark .erp-btn-secondary,
 .dark .mgmt-btn-secondary,
+.dark .sa-btn-secondary,
 .dark .bg-slate-800 {
   background: #29466B !important;
   color: #FFFFFF !important;
-  border: 1px solid #3B5B84 !important;
+  border: 1px solid #475569 !important;
 }
 
-.dark .btn-secondary:hover,
-.dark .erp-btn-secondary:hover,
-.dark .mgmt-btn-secondary:hover {
+.dark .btn-secondary:hover:not(:disabled),
+.dark .erp-btn-secondary:hover:not(:disabled),
+.dark .mgmt-btn-secondary:hover:not(:disabled),
+.dark .sa-btn-secondary:hover:not(:disabled) {
   background: #355885 !important;
   color: #FFFFFF !important;
+  border-color: #64748B !important;
 }
 
 .dark .btn-outline,
@@ -4060,12 +4090,12 @@ body.dark,
 .dark .ref-table-wrap,
 .dark .mgmt-table-card,
 .dark .data-table-wrap {
-  background: #17263D !important;
-  border: 1px solid #475569 !important;
+  background: #1B2738 !important;
+  border: 1px solid #46566D !important;
 }
 
 .dark .main-content table {
-  border-color: #475569 !important;
+  border-color: #46566D !important;
 }
 
 .dark .main-content table thead th,
@@ -4073,9 +4103,9 @@ body.dark,
 .dark .table-wrapper thead th,
 .dark .erp-table-wrap thead th,
 .dark .data-table thead th {
-  background: #203B5F !important;
+  background: #263B57 !important;
   color: #F8FAFC !important;
-  border: 1px solid #475569 !important;
+  border: 1px solid #46566D !important;
 }
 
 .dark .main-content table tbody tr,
@@ -4083,7 +4113,7 @@ body.dark,
 .dark .table-wrapper tbody tr,
 .dark .erp-table-wrap tbody tr,
 .dark .data-table tbody tr {
-  background: #17263D !important;
+  background: #1B2738 !important;
 }
 
 .dark .main-content table tbody td,
@@ -4091,9 +4121,9 @@ body.dark,
 .dark .table-wrapper tbody td,
 .dark .erp-table-wrap tbody td,
 .dark .data-table tbody td {
-  background: #17263D !important;
+  background: #1B2738 !important;
   color: #F8FAFC !important;
-  border: 1px solid #475569 !important;
+  border: 1px solid #46566D !important;
 }
 
 .dark .main-content table tbody tr:nth-child(even) td,
@@ -4112,7 +4142,7 @@ body.dark,
   background: #223858 !important;
 }
 
-/* Dark Mode Form Controls */
+/* Dark Mode Form Controls (Including Portal Modals) */
 .dark .erp-input,
 .dark .erp-select,
 .dark .erp-textarea,
@@ -4120,15 +4150,23 @@ body.dark,
 .dark .search-input,
 .dark .main-content input:not([type="checkbox"]):not([type="radio"]),
 .dark .main-content select,
-.dark .main-content textarea {
-  background: #0F1A2E !important;
-  color: #F8FAFC !important;
-  border-color: #334155 !important;
+.dark .main-content textarea,
+.dark .modal-box input:not([type="checkbox"]):not([type="radio"]),
+.dark .modal-box select,
+.dark .modal-box textarea,
+.dark .erp-modal input:not([type="checkbox"]):not([type="radio"]),
+.dark .erp-modal select,
+.dark .erp-modal textarea {
+  background: #1E2D43 !important;
+  color: #F1F5F9 !important;
+  border-color: #465873 !important;
 }
 
-.dark .main-content select option {
-  background: #17263D;
-  color: #F8FAFC;
+.dark .main-content select option,
+.dark .modal-box select option,
+.dark .erp-modal select option {
+  background: #16243A;
+  color: #F1F5F9;
 }
 
 .dark .main-content input::placeholder,
@@ -4289,6 +4327,11 @@ body.dark,
 .dark .erp-badge-success { background: rgba(34, 197, 94, 0.22); color: #86EFAC; }
 .dark .erp-badge-danger { background: rgba(239, 68, 68, 0.22); color: #FCA5A5; }
 
+.dark .main-content .bg-green-100 { background: rgba(34, 197, 94, 0.22) !important; color: #86EFAC !important; }
+.dark .main-content .bg-red-100 { background: rgba(239, 68, 68, 0.22) !important; color: #FCA5A5 !important; }
+.dark .main-content .text-green-700 { color: #86EFAC !important; }
+.dark .main-content .text-red-700 { color: #FCA5A5 !important; }
+
 .dark .recharts-cartesian-axis-tick-value {
   fill: #CBD5E1 !important;
 }
@@ -4314,12 +4357,13 @@ body.dark,
 }
 
 .dark .code-pill,
+.dark .code-badge,
 .dark .badge-outline,
 .dark .designation-badge,
 .dark .category-tag {
   background: #203B5F !important;
   color: #F8FAFC !important;
-  border: 1px solid #334155 !important;
+  border: 1px solid #475569 !important;
 }
 
 .dark .role-badge.admin,
@@ -4424,6 +4468,269 @@ body.dark,
 .ref-btn-pri svg,
 .mgmt-btn-primary svg {
   color: #09234A !important;
+}
+
+/* =====================================================================
+   GLOBAL DARK MODE NORMALIZATION LAYER (Tailwind & Unscoped Utilities)
+   ===================================================================== */
+.dark .bg-white,
+.dark .glass-card,
+.dark .erp-card,
+.dark .mgmt-card,
+.dark .sa-card {
+  background-color: var(--bg-card, #1B2738) !important;
+  color: var(--text-main, #F8FAFC);
+  border-color: var(--border-color, #46566D) !important;
+}
+
+.dark .bg-slate-50,
+.dark .bg-slate-100,
+.dark .bg-gray-50,
+.dark .bg-gray-100,
+.dark .bg-zinc-50,
+.dark .bg-zinc-100 {
+  background-color: var(--bg-inner, #223249) !important;
+  color: var(--text-main, #F8FAFC) !important;
+  border-color: var(--border-color, #46566D) !important;
+}
+
+.dark .bg-slate-200,
+.dark .bg-gray-200 {
+  background-color: #263B57 !important;
+  color: var(--text-main, #F8FAFC) !important;
+}
+
+.dark .text-slate-900,
+.dark .text-slate-800,
+.dark .text-gray-900,
+.dark .text-gray-800,
+.dark .text-black {
+  color: var(--text-main, #F8FAFC) !important;
+}
+
+.dark .text-slate-700,
+.dark .text-slate-600,
+.dark .text-slate-500,
+.dark .text-gray-700,
+.dark .text-gray-600,
+.dark .text-gray-500 {
+  color: var(--text-muted, #CBD5E1) !important;
+}
+
+.dark .border-slate-100,
+.dark .border-slate-200,
+.dark .border-slate-300,
+.dark .border-gray-100,
+.dark .border-gray-200,
+.dark .border-gray-300 {
+  border-color: var(--border-color, #46566D) !important;
+}
+
+.dark input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="color"]),
+.dark select,
+.dark textarea {
+  background-color: var(--bg-input, #223249);
+  color: var(--text-main, #F8FAFC);
+  border-color: var(--border-color, #46566D);
+}
+
+.dark input::placeholder,
+.dark textarea::placeholder {
+  color: #94A3B8;
+  opacity: 1;
+}
+
+.dark .recharts-default-tooltip {
+  background-color: #1B2738 !important;
+  border-color: #46566D !important;
+  color: #F8FAFC !important;
+}
+
+.dark .recharts-tooltip-item,
+.dark .recharts-tooltip-label {
+  color: #F8FAFC !important;
+}
+
+/* ==========================================================================
+   Centralized Global Dark Mode Overrides
+   ========================================================================== */
+.dark {
+  --text-primary: var(--text-main, #F8FAFC);
+  --text-secondary: var(--text-muted, #CBD5E1);
+  --bg-main: var(--bg-primary, #101827);
+  --bg-muted: var(--bg-inner, #223249);
+}
+
+.dark .bg-white {
+  background-color: var(--bg-card, #1B2738) !important;
+  color: var(--text-main, #F8FAFC);
+}
+
+.dark .bg-slate-50,
+.dark .bg-gray-50,
+.dark .bg-slate-100,
+.dark .bg-gray-100 {
+  background-color: var(--bg-inner, #223249) !important;
+  color: var(--text-main, #F8FAFC);
+}
+
+.dark .text-slate-900,
+.dark .text-slate-800,
+.dark .text-slate-700,
+.dark .text-gray-900,
+.dark .text-gray-800,
+.dark .text-gray-700 {
+  color: var(--text-main, #F8FAFC) !important;
+}
+
+.dark .text-slate-600,
+.dark .text-slate-500,
+.dark .text-gray-600,
+.dark .text-gray-500 {
+  color: var(--text-muted, #CBD5E1) !important;
+}
+
+/* Override hardcoded inline white/light backgrounds across modules (browsers normalize hex to rgb) */
+.dark [style*="background: rgb(255, 255, 255)"],
+.dark [style*="background-color: rgb(255, 255, 255)"],
+.dark [style*="background: #ffffff"],
+.dark [style*="background:#ffffff"],
+.dark [style*="background: #fff"],
+.dark [style*="background:#fff"],
+.dark [style*="background: white"],
+.dark [style*="background:white"],
+.dark [style*="background-color: #ffffff"],
+.dark [style*="background-color:#ffffff"],
+.dark [style*="background-color: #fff"],
+.dark [style*="background-color: white"] {
+  background-color: var(--bg-card, #1B2738) !important;
+  background: var(--bg-card, #1B2738) !important;
+}
+
+.dark [style*="background: rgb(248, 250, 252)"],
+.dark [style*="background: rgb(241, 245, 249)"],
+.dark [style*="background: rgb(226, 232, 240)"],
+.dark [style*="background-color: rgb(248, 250, 252)"],
+.dark [style*="background-color: rgb(241, 245, 249)"],
+.dark [style*="background-color: rgb(226, 232, 240)"],
+.dark [style*="background: #f8fafc"],
+.dark [style*="background:#f8fafc"],
+.dark [style*="background: #f1f5f9"],
+.dark [style*="background:#f1f5f9"],
+.dark [style*="background-color: #f8fafc"],
+.dark [style*="background-color: #f1f5f9"] {
+  background-color: var(--bg-inner, #223249) !important;
+  background: var(--bg-inner, #223249) !important;
+}
+
+/* Override hardcoded inline light pastel card backgrounds */
+.dark [style*="background: rgb(239, 246, 255)"],
+.dark [style*="background-color: rgb(239, 246, 255)"],
+.dark [style*="background: rgb(219, 234, 254)"],
+.dark [style*="background-color: rgb(219, 234, 254)"] {
+  background-color: rgba(59, 130, 246, 0.14) !important;
+  background: rgba(59, 130, 246, 0.14) !important;
+}
+
+.dark [style*="background: rgb(240, 253, 244)"],
+.dark [style*="background-color: rgb(240, 253, 244)"],
+.dark [style*="background: rgb(236, 253, 245)"],
+.dark [style*="background-color: rgb(236, 253, 245)"] {
+  background-color: rgba(16, 185, 129, 0.14) !important;
+  background: rgba(16, 185, 129, 0.14) !important;
+}
+
+.dark [style*="background: rgb(254, 242, 242)"],
+.dark [style*="background-color: rgb(254, 242, 242)"],
+.dark [style*="background: rgb(255, 241, 242)"],
+.dark [style*="background-color: rgb(255, 241, 242)"] {
+  background-color: rgba(239, 68, 68, 0.14) !important;
+  background: rgba(239, 68, 68, 0.14) !important;
+}
+
+.dark [style*="background: rgb(255, 251, 235)"],
+.dark [style*="background-color: rgb(255, 251, 235)"],
+.dark [style*="background: rgb(254, 252, 232)"],
+.dark [style*="background-color: rgb(254, 252, 232)"] {
+  background-color: rgba(245, 158, 11, 0.14) !important;
+  background: rgba(245, 158, 11, 0.14) !important;
+}
+
+.dark [style*="background: rgb(250, 245, 255)"],
+.dark [style*="background-color: rgb(250, 245, 255)"],
+.dark [style*="background: rgb(243, 232, 255)"],
+.dark [style*="background-color: rgb(243, 232, 255)"] {
+  background-color: rgba(168, 85, 247, 0.14) !important;
+  background: rgba(168, 85, 247, 0.14) !important;
+}
+
+/* Global Dark Mode Tables, Modals, Dropdowns & Form Options */
+.dark table th,
+.dark thead th {
+  background-color: #263B57 !important;
+  color: #F8FAFC !important;
+  border-color: #46566D !important;
+}
+
+.dark table td,
+.dark tbody td {
+  border-color: #46566D !important;
+  color: #F8FAFC;
+}
+
+.dark table tbody tr:hover td {
+  background-color: #223249 !important;
+}
+
+.dark select option {
+  background-color: #1B2738;
+  color: #F8FAFC;
+}
+
+.dark [role="dialog"],
+.dark .modal-content,
+.dark .erp-modal-box,
+.dark .dropdown-menu {
+  background-color: #1B2738 !important;
+  color: #F8FAFC !important;
+  border-color: #46566D !important;
+}
+
+/* Override hardcoded inline dark text colors */
+.dark [style*="color: rgb(15, 23, 42)"],
+.dark [style*="color: rgb(30, 41, 59)"],
+.dark [style*="color: rgb(51, 65, 85)"],
+.dark [style*="color: rgb(11, 35, 72)"],
+.dark [style*="color: rgb(16, 47, 94)"],
+.dark [style*="color: #0f172a"],
+.dark [style*="color:#0f172a"],
+.dark [style*="color: #1e293b"],
+.dark [style*="color:#1e293b"],
+.dark [style*="color: #334155"],
+.dark [style*="color:#334155"],
+.dark [style*="color: #0B2348"],
+.dark [style*="color: #0b2348"],
+.dark [style*="color: #102F5E"],
+.dark [style*="color: #102f5e"] {
+  color: var(--text-main, #F8FAFC) !important;
+}
+
+.dark [style*="color: rgb(100, 116, 139)"],
+.dark [style*="color: rgb(71, 85, 105)"],
+.dark [style*="color: #64748b"],
+.dark [style*="color:#64748b"],
+.dark [style*="color: #475569"],
+.dark [style*="color:#475569"] {
+  color: var(--text-muted, #CBD5E1) !important;
+}
+
+/* Override hardcoded inline light borders */
+.dark [style*="border: 1px solid #e2e8f0"],
+.dark [style*="border: 1px solid #cbd5e1"],
+.dark [style*="border: 1px solid #f1f5f9"],
+.dark [style*="border-bottom: 1px solid #e2e8f0"],
+.dark [style*="border-bottom: 1px solid #f1f5f9"] {
+  border-color: var(--border-color, #46566D) !important;
 }
 
 
