@@ -909,21 +909,16 @@ const TransportManagement = ({ initialTab = 'Dashboard' }) => {
         <div style={{ display: 'flex', alignItems: 'center', gap: '10px', flexShrink: 0 }}>
           <button
             type="button"
+            className="btn-primary"
             onClick={() => window.location.href = '/admin/bus-tracking'}
             style={{
-              background: 'linear-gradient(135deg, #102F5E, #0B2348)',
-              color: '#ffffff',
-              border: 'none',
               borderRadius: '8px',
               padding: '10px 18px',
               fontSize: '0.88rem',
-              fontWeight: 700,
-              cursor: 'pointer',
               display: 'flex',
               alignItems: 'center',
               gap: '8px',
-              whiteSpace: 'nowrap',
-              boxShadow: '0 4px 12px rgba(11, 35, 72,0.3)'
+              whiteSpace: 'nowrap'
             }}
           >
             <Bus size={18} />
@@ -1200,19 +1195,19 @@ const TransportManagement = ({ initialTab = 'Dashboard' }) => {
                   {complaints.map(comp => (
                     <tr key={comp._id || comp.complaintId}>
                       <td style={{ whiteSpace: 'normal' }}>
-                        <div style={{ fontFamily: 'monospace', fontSize: '0.75rem', color: '#64748b' }}>{comp.complaintId}</div>
-                        <div style={{ fontWeight: '700', fontSize: '0.84rem', color: '#0f172a' }}>{comp.name}</div>
-                        <div style={{ fontFamily: 'monospace', fontSize: '0.74rem', color: '#475569' }}>{comp.studentId}</div>
+                        <div style={{ fontFamily: 'monospace', fontSize: '0.75rem', color: 'var(--text-muted)' }}>{comp.complaintId}</div>
+                        <div style={{ fontWeight: '700', fontSize: '0.84rem', color: 'var(--text-main)' }}>{comp.name}</div>
+                        <div style={{ fontFamily: 'monospace', fontSize: '0.74rem', color: 'var(--text-muted)' }}>{comp.studentId}</div>
                       </td>
                       <td>
                         <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-start', gap: '4px' }}>
-                          <span className="tm-badge" style={{ background: '#f1f5f9', color: '#334155', fontSize: '0.72rem' }}>Bus: {comp.busNumber || 'N/A'}</span>
+                          <span className="tm-badge" style={{ background: 'var(--bg-primary)', color: 'var(--text-main)', border: '1px solid var(--border-color)', fontSize: '0.72rem' }}>Bus: {comp.busNumber || 'N/A'}</span>
                           <span className="tm-badge tm-badge-route" style={{ fontSize: '0.72rem' }}>Route: {comp.routeId || 'N/A'}</span>
                         </div>
                       </td>
                       <td style={{ fontSize: '0.82rem', maxWidth: '240px', whiteSpace: 'normal', wordBreak: 'break-word' }}>
-                        <div style={{ fontWeight: '700', fontSize: '0.76rem', color: '#334155', marginBottom: '2px' }}>{comp.complaintType}</div>
-                        <div style={{ color: '#0f172a', lineHeight: 1.35 }} title={comp.description}>{comp.description}</div>
+                        <div style={{ fontWeight: '700', fontSize: '0.76rem', color: 'var(--text-muted)', marginBottom: '2px' }}>{comp.complaintType}</div>
+                        <div style={{ color: 'var(--text-main)', lineHeight: 1.35 }} title={comp.description}>{comp.description}</div>
                         {comp.resolutionNote && (
                           <div style={{ fontSize: '0.72rem', color: '#166534', background: '#dcfce7', padding: '0.2rem 0.45rem', borderRadius: '4px', marginTop: '4px', fontWeight: 600, whiteSpace: 'normal', wordBreak: 'break-word', lineHeight: 1.35 }}>
                             Note: {comp.resolutionNote}
@@ -1220,9 +1215,9 @@ const TransportManagement = ({ initialTab = 'Dashboard' }) => {
                         )}
                       </td>
                       <td style={{ whiteSpace: 'normal' }}>
-                        <span style={{ fontWeight: '700', color: '#0B2348' }}>{comp.assignedTo || 'Unassigned'}</span>
+                        <span style={{ fontWeight: '700', color: 'var(--text-main)' }}>{comp.assignedTo || 'Unassigned'}</span>
                         {comp.assignedBy && (
-                          <div style={{ fontSize: '0.72rem', color: '#64748b', marginTop: '2px' }}>By: {comp.assignedBy}</div>
+                          <div style={{ fontSize: '0.72rem', color: 'var(--text-muted)', marginTop: '2px' }}>By: {comp.assignedBy}</div>
                         )}
                       </td>
                       <td>
@@ -1327,7 +1322,7 @@ const TransportManagement = ({ initialTab = 'Dashboard' }) => {
                     <div>
                       {/* Top Header Row in Card */}
                       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '0.85rem' }}>
-                        <span style={{ fontFamily: 'monospace', fontWeight: '700', fontSize: '0.76rem', background: '#f1f5f9', padding: '2px 8px', borderRadius: '6px', color: '#334155', border: '1px solid #cbd5e1' }}>
+                        <span style={{ fontFamily: 'monospace', fontWeight: '700', fontSize: '0.76rem', background: 'var(--bg-primary)', padding: '2px 8px', borderRadius: '6px', color: 'var(--text-main)', border: '1px solid var(--border-color)' }}>
                           {driver.driverId || 'DRV-001'}
                         </span>
                         <span className={`tm-badge ${driver.status === 'Active' ? 'tm-badge-paid' : 'tm-badge-pending'}`}>
@@ -1337,7 +1332,7 @@ const TransportManagement = ({ initialTab = 'Dashboard' }) => {
 
                       {/* Avatar & Main Info */}
                       <div style={{ textAlign: 'center', marginBottom: '0.85rem' }}>
-                        <div style={{ width: '60px', height: '60px', borderRadius: '50%', background: '#eff6ff', color: '#0B2348', display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 0.65rem auto', border: '2px solid #bfdbfe', boxShadow: '0 2px 8px rgba(11, 35, 72,0.12)' }}>
+                        <div style={{ width: '60px', height: '60px', borderRadius: '50%', background: 'var(--bg-primary)', color: 'var(--text-main)', display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 0.65rem auto', border: '2px solid var(--border-color)', boxShadow: '0 2px 8px rgba(11, 35, 72,0.12)' }}>
                           <UserCheck size={28} />
                         </div>
                         <h3 className="tm-route-title" style={{ fontSize: '1.15rem', marginBottom: '0.25rem' }}>{driver.name}</h3>
@@ -1346,37 +1341,37 @@ const TransportManagement = ({ initialTab = 'Dashboard' }) => {
                             <Bus size={12} /> Route: {assignedRoute.routeId} ({assignedRoute.name})
                           </span>
                         ) : (
-                          <span style={{ fontSize: '0.72rem', color: '#94a3b8', fontWeight: '600', background: '#f8fafc', padding: '2px 8px', borderRadius: '6px', border: '1px solid #e2e8f0', display: 'inline-block', marginTop: '2px' }}>
+                          <span style={{ fontSize: '0.72rem', color: 'var(--text-muted)', fontWeight: '600', background: 'var(--bg-primary)', padding: '2px 8px', borderRadius: '6px', border: '1px solid var(--border-color)', display: 'inline-block', marginTop: '2px' }}>
                             No Route Assigned
                           </span>
                         )}
                       </div>
 
                       {/* Grid Details */}
-                      <div style={{ background: '#f8fafc', padding: '0.75rem', borderRadius: '10px', border: '1px solid #e2e8f0', display: 'flex', flexDirection: 'column', gap: '0.4rem', fontSize: '0.8rem', color: '#475569', marginBottom: '1rem' }}>
+                      <div style={{ background: 'var(--bg-primary)', padding: '0.75rem', borderRadius: '10px', border: '1px solid var(--border-color)', display: 'flex', flexDirection: 'column', gap: '0.4rem', fontSize: '0.8rem', color: 'var(--text-muted)', marginBottom: '1rem' }}>
                         <div style={{ display: 'flex', justifyContent: 'space-between' }}>
-                          <span style={{ fontWeight: '600', color: '#64748b' }}>Experience:</span>
-                          <span style={{ fontWeight: '700', color: '#0f172a' }}>{driver.experience || '5 Years'}</span>
+                          <span style={{ fontWeight: '600', color: 'var(--text-muted)' }}>Experience:</span>
+                          <span style={{ fontWeight: '700', color: 'var(--text-main)' }}>{driver.experience || '5 Years'}</span>
                         </div>
                         <div style={{ display: 'flex', justifyContent: 'space-between' }}>
-                          <span style={{ fontWeight: '600', color: '#64748b' }}>License:</span>
-                          <span style={{ fontWeight: '700', color: '#0f172a', fontFamily: 'monospace' }}>{driver.license || 'N/A'}</span>
+                          <span style={{ fontWeight: '600', color: 'var(--text-muted)' }}>License:</span>
+                          <span style={{ fontWeight: '700', color: 'var(--text-main)', fontFamily: 'monospace' }}>{driver.license || 'N/A'}</span>
                         </div>
                         <div style={{ display: 'flex', justifyContent: 'space-between' }}>
-                          <span style={{ fontWeight: '600', color: '#64748b' }}>Phone:</span>
-                          <span style={{ fontWeight: '700', color: '#0B2348', fontFamily: 'monospace' }}>{driver.phone || 'N/A'}</span>
+                          <span style={{ fontWeight: '600', color: 'var(--text-muted)' }}>Phone:</span>
+                          <span style={{ fontWeight: '700', color: 'var(--text-main)', fontFamily: 'monospace' }}>{driver.phone || 'N/A'}</span>
                         </div>
                         {driver.email && (
                           <div style={{ display: 'flex', justifyContent: 'space-between' }}>
-                            <span style={{ fontWeight: '600', color: '#64748b' }}>Email:</span>
-                            <span style={{ fontWeight: '600', color: '#0f172a', fontSize: '0.76rem' }}>{driver.email}</span>
+                            <span style={{ fontWeight: '600', color: 'var(--text-muted)' }}>Email:</span>
+                            <span style={{ fontWeight: '600', color: 'var(--text-main)', fontSize: '0.76rem' }}>{driver.email}</span>
                           </div>
                         )}
                       </div>
                     </div>
 
                     {/* Footer Actions */}
-                    <div style={{ display: 'flex', gap: '0.5rem', paddingTop: '0.5rem', borderTop: '1px solid #f1f5f9' }}>
+                    <div style={{ display: 'flex', gap: '0.5rem', paddingTop: '0.5rem', borderTop: '1px solid var(--border-color)' }}>
                       <button className="tm-btn tm-btn-secondary" style={{ flex: 1, padding: '0.45rem 0.5rem', fontSize: '0.78rem' }} onClick={() => handleOpenEditDriver(driver)}>
                         <Edit size={14} /> Edit
                       </button>
@@ -1388,7 +1383,7 @@ const TransportManagement = ({ initialTab = 'Dashboard' }) => {
                 );
               })}
             {drivers.length === 0 && (
-              <div style={{ gridColumn: '1 / -1', textAlign: 'center', padding: '3rem 1rem', background: '#ffffff', borderRadius: '12px', border: '1px solid #e2e8f0', color: '#64748b' }}>
+              <div style={{ gridColumn: '1 / -1', textAlign: 'center', padding: '3rem 1rem', background: 'var(--bg-card)', borderRadius: '12px', border: '1px solid var(--border-color)', color: 'var(--text-muted)' }}>
                 <UserCheck size={40} style={{ opacity: 0.5, marginBottom: '0.5rem' }} />
                 <p style={{ fontWeight: '700', margin: 0 }}>No drivers found</p>
                 <p style={{ fontSize: '0.82rem', margin: '0.25rem 0 0 0' }}>Click "+ Add Driver" to create a new transport driver.</p>
@@ -1401,18 +1396,11 @@ const TransportManagement = ({ initialTab = 'Dashboard' }) => {
       {activeTab === 'Attendance' && (
         <div className="animate-fade-in tm-panel">
           {/* Sub Tab Switcher & Filters */}
-          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', borderBottom: '1px solid #e2e8f0', paddingBottom: '1rem', marginBottom: '1.25rem', flexWrap: 'wrap', gap: '0.75rem' }}>
+          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', borderBottom: '1px solid var(--border-color)', paddingBottom: '1rem', marginBottom: '1.25rem', flexWrap: 'wrap', gap: '0.75rem' }}>
             <div style={{ display: 'flex', gap: '8px' }}>
               <button
-                className="tm-btn"
+                className={`tm-tab-btn ${attendanceSubTab === 'student' ? 'active' : ''}`}
                 style={{
-                  background: attendanceSubTab === 'student' ? '#1e3a8a' : '#f1f5f9',
-                  color: attendanceSubTab === 'student' ? '#ffffff' : '#475569',
-                  border: '1px solid',
-                  borderColor: attendanceSubTab === 'student' ? '#1e3a8a' : '#cbd5e1',
-                  fontWeight: '700',
-                  padding: '0.5rem 1rem',
-                  borderRadius: '8px',
                   display: 'flex',
                   alignItems: 'center',
                   gap: '6px'
@@ -1422,15 +1410,8 @@ const TransportManagement = ({ initialTab = 'Dashboard' }) => {
                 <Users size={16} /> Student Transit Attendance
               </button>
               <button
-                className="tm-btn"
+                className={`tm-tab-btn ${attendanceSubTab === 'driver' ? 'active' : ''}`}
                 style={{
-                  background: attendanceSubTab === 'driver' ? '#1e3a8a' : '#f1f5f9',
-                  color: attendanceSubTab === 'driver' ? '#ffffff' : '#475569',
-                  border: '1px solid',
-                  borderColor: attendanceSubTab === 'driver' ? '#1e3a8a' : '#cbd5e1',
-                  fontWeight: '700',
-                  padding: '0.5rem 1rem',
-                  borderRadius: '8px',
                   display: 'flex',
                   alignItems: 'center',
                   gap: '6px'
@@ -1494,32 +1475,32 @@ const TransportManagement = ({ initialTab = 'Dashboard' }) => {
 
                 return (
                   <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))', gap: '1rem', marginBottom: '1.25rem' }}>
-                    <div style={{ background: '#f8fafc', padding: '1rem', borderRadius: '10px', border: '1px solid #e2e8f0' }}>
-                      <div style={{ fontSize: '0.75rem', fontWeight: '700', color: '#64748b' }}>TOTAL STUDENTS</div>
-                      <div style={{ fontSize: '1.5rem', fontWeight: '800', color: '#0f172a', marginTop: '0.25rem' }}>{total}</div>
+                    <div style={{ background: 'var(--bg-primary)', padding: '1rem', borderRadius: '10px', border: '1px solid var(--border-color)' }}>
+                      <div style={{ fontSize: '0.75rem', fontWeight: '700', color: 'var(--text-muted)' }}>TOTAL STUDENTS</div>
+                      <div style={{ fontSize: '1.5rem', fontWeight: '800', color: 'var(--text-main)', marginTop: '0.25rem' }}>{total}</div>
                     </div>
-                    <div style={{ background: '#ecfdf5', padding: '1rem', borderRadius: '10px', border: '1px solid #a7f3d0' }}>
-                      <div style={{ fontSize: '0.75rem', fontWeight: '700', color: '#047857' }}>PRESENT TODAY</div>
-                      <div style={{ fontSize: '1.5rem', fontWeight: '800', color: '#059669', marginTop: '0.25rem' }}>{present}</div>
+                    <div style={{ background: 'rgba(16, 185, 129, 0.1)', padding: '1rem', borderRadius: '10px', border: '1px solid rgba(16, 185, 129, 0.3)' }}>
+                      <div style={{ fontSize: '0.75rem', fontWeight: '700', color: '#10b981' }}>PRESENT TODAY</div>
+                      <div style={{ fontSize: '1.5rem', fontWeight: '800', color: '#10b981', marginTop: '0.25rem' }}>{present}</div>
                     </div>
-                    <div style={{ background: '#fef2f2', padding: '1rem', borderRadius: '10px', border: '1px solid #fecaca' }}>
-                      <div style={{ fontSize: '0.75rem', fontWeight: '700', color: '#b91c1c' }}>ABSENT STUDENTS</div>
-                      <div style={{ fontSize: '1.5rem', fontWeight: '800', color: '#dc2626', marginTop: '0.25rem' }}>{absent}</div>
+                    <div style={{ background: 'rgba(239, 68, 68, 0.1)', padding: '1rem', borderRadius: '10px', border: '1px solid rgba(239, 68, 68, 0.3)' }}>
+                      <div style={{ fontSize: '0.75rem', fontWeight: '700', color: '#ef4444' }}>ABSENT STUDENTS</div>
+                      <div style={{ fontSize: '1.5rem', fontWeight: '800', color: '#ef4444', marginTop: '0.25rem' }}>{absent}</div>
                     </div>
-                    <div style={{ background: '#eff6ff', padding: '1rem', borderRadius: '10px', border: '1px solid #bfdbfe' }}>
-                      <div style={{ fontSize: '0.75rem', fontWeight: '700', color: '#102F5E' }}>BOARDED ON BUS</div>
-                      <div style={{ fontSize: '1.5rem', fontWeight: '800', color: '#0B2348', marginTop: '0.25rem' }}>{boarded}</div>
+                    <div style={{ background: 'rgba(59, 130, 246, 0.1)', padding: '1rem', borderRadius: '10px', border: '1px solid rgba(59, 130, 246, 0.3)' }}>
+                      <div style={{ fontSize: '0.75rem', fontWeight: '700', color: '#3b82f6' }}>BOARDED ON BUS</div>
+                      <div style={{ fontSize: '1.5rem', fontWeight: '800', color: '#3b82f6', marginTop: '0.25rem' }}>{boarded}</div>
                     </div>
-                    <div style={{ background: '#f5f3ff', padding: '1rem', borderRadius: '10px', border: '1px solid #ddd6fe' }}>
-                      <div style={{ fontSize: '0.75rem', fontWeight: '700', color: '#6d28d9' }}>ATTENDANCE RATE</div>
-                      <div style={{ fontSize: '1.5rem', fontWeight: '800', color: '#7c3aed', marginTop: '0.25rem' }}>{rate}%</div>
+                    <div style={{ background: 'rgba(139, 92, 246, 0.1)', padding: '1rem', borderRadius: '10px', border: '1px solid rgba(139, 92, 246, 0.3)' }}>
+                      <div style={{ fontSize: '0.75rem', fontWeight: '700', color: '#8b5cf6' }}>ATTENDANCE RATE</div>
+                      <div style={{ fontSize: '1.5rem', fontWeight: '800', color: '#8b5cf6', marginTop: '0.25rem' }}>{rate}%</div>
                     </div>
                   </div>
                 );
               })()}
 
               <div className="tm-panel-header" style={{ marginBottom: '1rem' }}>
-                <h3 style={{ fontSize: '1.05rem', fontWeight: '700', color: '#0f172a', margin: 0 }}>
+                <h3 style={{ fontSize: '1.05rem', fontWeight: '700', color: 'var(--text-main)', margin: 0 }}>
                   Saved Student Attendance Records
                 </h3>
                 <div className="tm-search-box">
@@ -1561,15 +1542,15 @@ const TransportManagement = ({ initialTab = 'Dashboard' }) => {
                         <tr key={r._id || `${r.studentId}-${idx}`}>
                           <td style={{ fontWeight: '600' }}>{r.date}</td>
                           <td>
-                            <div style={{ fontWeight: '700', color: '#0f172a' }}>{r.routeName || r.routeId || 'Default Route'}</div>
-                            <div style={{ fontSize: '0.75rem', color: '#64748b' }}>Trip: {r.tripType}</div>
+                            <div style={{ fontWeight: '700', color: 'var(--text-main)' }}>{r.routeName || r.routeId || 'Default Route'}</div>
+                            <div style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}>Trip: {r.tripType}</div>
                           </td>
                           <td>
-                            <div style={{ fontWeight: '700', color: '#0f172a' }}>{r.studentName || 'Student'}</div>
-                            <div style={{ fontSize: '0.78rem', color: '#64748b', fontFamily: 'monospace' }}>Roll: {r.rollNo || r.studentId}</div>
+                            <div style={{ fontWeight: '700', color: 'var(--text-main)' }}>{r.studentName || 'Student'}</div>
+                            <div style={{ fontSize: '0.78rem', color: 'var(--text-muted)', fontFamily: 'monospace' }}>Roll: {r.rollNo || r.studentId}</div>
                           </td>
                           <td>
-                            <span style={{ fontWeight: '600', color: '#334155' }}>📍 {r.pickupPoint || 'Campus Stop'}</span>
+                            <span style={{ fontWeight: '600', color: 'var(--text-main)' }}>📍 {r.pickupPoint || 'Campus Stop'}</span>
                           </td>
                           <td>
                             <span className={`tm-badge ${r.status === 'Present' ? 'tm-badge-paid' : 'tm-badge-overdue'}`}>
@@ -1648,11 +1629,11 @@ const TransportManagement = ({ initialTab = 'Dashboard' }) => {
                           </td>
                           <td>
                             <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
-                              <div style={{ width: '32px', height: '32px', borderRadius: '50%', background: '#eff6ff', color: '#0B2348', fontWeight: '800', fontSize: '0.82rem', display: 'flex', alignItems: 'center', justifyContent: 'center', border: '1px solid #bfdbfe' }}>
+                              <div style={{ width: '32px', height: '32px', borderRadius: '50%', background: 'var(--bg-primary)', color: 'var(--text-main)', fontWeight: '800', fontSize: '0.82rem', display: 'flex', alignItems: 'center', justifyContent: 'center', border: '1px solid var(--border-color)' }}>
                                 {(log.driverName || 'D').charAt(0).toUpperCase()}
                               </div>
                               <div>
-                                <div style={{ fontWeight: '700', color: '#0f172a', display: 'flex', alignItems: 'center', gap: '8px' }}>
+                                <div style={{ fontWeight: '700', color: 'var(--text-main)', display: 'flex', alignItems: 'center', gap: '8px' }}>
                                   {log.driverName}
                                   {log.assignedRoute && (
                                     <span className="tm-badge tm-badge-route">
@@ -1660,7 +1641,7 @@ const TransportManagement = ({ initialTab = 'Dashboard' }) => {
                                     </span>
                                   )}
                                 </div>
-                                <div style={{ fontSize: '0.78rem', color: '#64748b', display: 'flex', alignItems: 'center', gap: '6px', marginTop: '2px' }}>
+                                <div style={{ fontSize: '0.78rem', color: 'var(--text-muted)', display: 'flex', alignItems: 'center', gap: '6px', marginTop: '2px' }}>
                                   <span style={{ fontFamily: 'monospace', fontWeight: '600' }}>ID: {log.displayDriverId}</span>
                                   {log.phone && <span style={{ fontFamily: 'monospace' }}>• {log.phone}</span>}
                                 </div>
@@ -2114,16 +2095,16 @@ const TransportManagement = ({ initialTab = 'Dashboard' }) => {
                 </div>
                 <div className="form-group">
                   <label>Student Name</label>
-                  <input type="text" readOnly className="input-field" style={{ background: '#f8fafc', color: '#64748b' }} value={complaintForm.name} />
+                  <input type="text" readOnly className="input-field" style={{ background: 'var(--bg-primary)', color: 'var(--text-muted)' }} value={complaintForm.name} />
                 </div>
                 <div className="grid-2">
                   <div className="form-group">
                     <label>Bus Number</label>
-                    <input type="text" readOnly className="input-field" style={{ background: '#f8fafc', color: '#64748b' }} value={complaintForm.busNumber} />
+                    <input type="text" readOnly className="input-field" style={{ background: 'var(--bg-primary)', color: 'var(--text-muted)' }} value={complaintForm.busNumber} />
                   </div>
                   <div className="form-group">
                     <label>Route ID</label>
-                    <input type="text" readOnly className="input-field" style={{ background: '#f8fafc', color: '#64748b' }} value={complaintForm.routeId} />
+                    <input type="text" readOnly className="input-field" style={{ background: 'var(--bg-primary)', color: 'var(--text-muted)' }} value={complaintForm.routeId} />
                   </div>
                 </div>
                 <div className="form-group">
@@ -2169,10 +2150,10 @@ const TransportManagement = ({ initialTab = 'Dashboard' }) => {
             </div>
             <form onSubmit={handleSaveComplaintAssignment}>
               <div className="modal-body">
-                <div style={{ background: '#f8fafc', padding: '0.75rem', borderRadius: '6px', marginBottom: '1rem', border: '1px solid #e2e8f0', fontSize: '0.85rem' }}>
+                <div style={{ background: 'var(--bg-primary)', padding: '0.75rem', borderRadius: '6px', marginBottom: '1rem', border: '1px solid var(--border-color)', fontSize: '0.85rem' }}>
                   <div><strong>Issue:</strong> {selectedComplaint.complaintType}</div>
                   <div><strong>Bus:</strong> {selectedComplaint.busNumber || 'N/A'} | <strong>Route:</strong> {selectedComplaint.routeId || 'N/A'}</div>
-                  <div style={{ marginTop: '4px', color: '#475569' }}><strong>Description:</strong> {selectedComplaint.description}</div>
+                  <div style={{ marginTop: '4px', color: 'var(--text-muted)' }}><strong>Description:</strong> {selectedComplaint.description}</div>
                 </div>
 
                 <div className="form-group">
@@ -2237,7 +2218,7 @@ const TransportManagement = ({ initialTab = 'Dashboard' }) => {
             </div>
             <form onSubmit={handleSaveComplaintStatus}>
               <div className="modal-body">
-                <div style={{ background: '#f8fafc', padding: '0.75rem', borderRadius: '6px', marginBottom: '1rem', border: '1px solid #e2e8f0', fontSize: '0.85rem' }}>
+                <div style={{ background: 'var(--bg-primary)', padding: '0.75rem', borderRadius: '6px', marginBottom: '1rem', border: '1px solid var(--border-color)', fontSize: '0.85rem' }}>
                   <div><strong>Complaint:</strong> {selectedComplaint.complaintType} ({selectedComplaint.complaintId})</div>
                   <div><strong>Reporter:</strong> {selectedComplaint.name} ({selectedComplaint.studentId})</div>
                   <div><strong>Assigned To:</strong> {selectedComplaint.assignedTo || 'Unassigned'}</div>

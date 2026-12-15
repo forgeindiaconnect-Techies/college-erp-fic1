@@ -430,7 +430,7 @@ const StudentManagement = () => {
                             {s.transportRequired?.toLowerCase() === 'yes' ? (s.busRoute || 'Yes') : 'No'}
                           </span>
                         </td>
-                        <td><span className="code-badge" style={{ background: '#f8fafc', border: '1px solid #cbd5e1' }}>{s.sem || 'Sem 1'}</span></td>
+                        <td><span className="code-badge">{s.sem || 'Sem 1'}</span></td>
                         <td>
                           <span className={`status-badge ${
                             s.feeStatus === 'Paid' ? 'badge-paid' :

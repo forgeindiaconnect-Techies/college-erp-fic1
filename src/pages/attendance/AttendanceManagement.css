@@ -85,7 +85,7 @@ tr:hover td { background: #F8FBFF; }
 .status-inactive { background: rgba(239,68,68,0.08); color: var(--danger); }
 
 /* Interactive Marking Elements */
-.bulk-action-panel { display: flex; justify-content: space-between; align-items: center; background: #F1F6FF; border: 1px dashed #0B2348; padding: 0.8rem 1.2rem; border-radius: 10px; margin: 1.2rem 1.5rem; flex-wrap: wrap; gap: 0.8rem; }
+.bulk-action-panel { display: flex; justify-content: space-between; align-items: center; background: var(--bg-primary, #F1F6FF); border: 1px dashed var(--border-color, #0B2348); padding: 0.8rem 1.2rem; border-radius: 10px; margin: 1.2rem 1.5rem; flex-wrap: wrap; gap: 0.8rem; }
 .bulk-action-text { font-size: 0.88rem; font-weight: 500; color: var(--text-main); }
 .bulk-buttons { display: flex; gap: 0.6rem; }
 
@@ -95,8 +95,8 @@ tr:hover td { background: #F8FBFF; }
 .mark-btn.btn-absent:hover, .mark-btn.btn-absent.active { background: var(--danger); color: white; border-color: var(--danger); }
 
 .save-section { display: flex; justify-content: flex-end; padding: 1.5rem; border-top: 1px solid var(--border-color); }
-.btn-save-attendance { display: flex; align-items: center; gap: 0.5rem; background: var(--success); color: white; border: none; padding: 0.65rem 1.4rem; border-radius: 8px; font-weight: 600; cursor: pointer; box-shadow: 0 4px 12px rgba(16, 185, 129, 0.2); transition: all 0.2s ease; }
-.btn-save-attendance:hover { transform: translateY(-1px); box-shadow: 0 6px 16px rgba(16, 185, 129, 0.3); }
+.btn-save-attendance { display: flex; align-items: center; gap: 0.5rem; background: #FFC83D; color: #09234A; border: 1px solid #E5AE24; padding: 0.65rem 1.4rem; border-radius: 10px; font-weight: 700; cursor: pointer; box-shadow: 0 3px 10px rgba(255, 200, 61, 0.25); transition: all 0.2s ease; }
+.btn-save-attendance:hover { transform: translateY(-1px); background: #F0B82E; box-shadow: 0 6px 16px rgba(255, 200, 61, 0.35); }
 .btn-save-attendance:active { transform: translateY(0); }
 
 /* Table search and results details */
@@ -261,7 +261,7 @@ tr:hover td { background: #F8FBFF; }
   padding: 16px !important;
   gap: 12px;
   background: var(--bg-card, #ffffff);
-  border: 1px solid #dbe3ec;
+  border: 1px solid var(--border-color, #dbe3ec);
   border-radius: 12px;
 }
 
@@ -271,8 +271,8 @@ tr:hover td { background: #F8FBFF; }
   max-width: 420px;
   height: 42px !important;
   min-height: 42px !important;
-  background: #fff;
-  border: 1px solid #b9c8d4;
+  background: var(--bg-primary, #fff);
+  border: 1px solid var(--border-color, #b9c8d4);
   border-radius: 6px;
   padding: 0 12px;
   align-self: flex-start;
@@ -282,6 +282,7 @@ tr:hover td { background: #F8FBFF; }
 .attendance-page .search-box input {
   border: none !important;
   background: transparent !important;
+  color: var(--text-main) !important;
   height: 38px !important;
   min-height: 38px !important;
   padding: 0 !important;
@@ -303,8 +304,8 @@ tr:hover td { background: #F8FBFF; }
   width: 100%;
   height: 40px;
   padding: 0 10px;
-  background: #fff;
-  border: 1px solid #b9c8d4;
+  background: var(--bg-primary, #fff);
+  border: 1px solid var(--border-color, #b9c8d4);
   border-radius: 6px;
   box-sizing: border-box;
 }
@@ -334,16 +335,17 @@ tr:hover td { background: #F8FBFF; }
   width: 100%;
   height: 38px;
   padding: 7px 10px;
-  border: 1px solid #b9c8d4;
+  border: 1px solid var(--border-color, #b9c8d4);
   border-radius: 3px;
-  background: #fff;
+  background: var(--bg-primary, #fff);
+  color: var(--text-main);
   font-size: 13px;
 }
 
 .attendance-page table {
   width: 100%;
   border-collapse: collapse;
-  background: #fff;
+  background: var(--bg-card, #fff);
 }
 
 .attendance-page thead th {
@@ -484,10 +486,28 @@ tr:hover td { background: #F8FBFF; }
 /* ── Dark Mode Overrides for Attendance Management ── */
 .dark .attendance-page .attendance-card,
 .dark .attendance-page .filter-card,
+.dark .attendance-page .filters-row,
 .dark .attendance-page .summary-card,
+.dark .attendance-page .sm-summary-card,
 .dark .attendance-page .table-card {
   background: #17263D !important;
   border-color: #334155 !important;
+  color: #F8FAFC !important;
+}
+
+.dark .attendance-page .search-box,
+.dark .attendance-page .filter-select-wrapper,
+.dark .attendance-page .date-picker-wrapper,
+.dark .attendance-page .bulk-action-panel {
+  background: #0F1A2E !important;
+  border-color: #475569 !important;
+  color: #F8FAFC !important;
+}
+
+.dark .attendance-page .filter-select-wrapper select,
+.dark .attendance-page .date-picker-wrapper input,
+.dark .attendance-page .search-box input {
+  background: transparent !important;
   color: #F8FAFC !important;
 }
 

@@ -1496,7 +1496,7 @@ const PlacementManagement = ({ defaultTab = 'Dashboard' }) => {
       {/* ── Top Header ── */}
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '14px', borderBottom: '1px solid var(--border-color, #e2e8f0)', paddingBottom: '16px' }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
-          <div style={{ width: '44px', height: '44px', borderRadius: '12px', background: 'rgba(11, 35, 72,0.1)', color: '#0B2348', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+          <div style={{ width: '44px', height: '44px', borderRadius: '12px', background: 'rgba(59, 130, 246, 0.14)', border: '1px solid rgba(59, 130, 246, 0.25)', color: '#3b82f6', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
             <Briefcase size={24} />
           </div>
           <div>
@@ -1512,8 +1512,9 @@ const PlacementManagement = ({ defaultTab = 'Dashboard' }) => {
         <div style={{ display: 'flex', gap: '10px', alignItems: 'center', flexWrap: 'wrap' }}>
           <button 
             type="button" 
+            className="btn-primary"
             onClick={() => fetchPlacementData()} 
-            style={{ display: 'flex', alignItems: 'center', gap: '6px', padding: '7px 14px', background: '#0B2348', color: '#ffffff', border: 'none', borderRadius: '8px', fontSize: '0.82rem', fontWeight: 700, cursor: 'pointer' }}
+            style={{ display: 'flex', alignItems: 'center', gap: '6px', padding: '7px 14px', borderRadius: '8px', fontSize: '0.82rem' }}
           >
             <RefreshCw size={14} className={loading ? "animate-spin" : ""} /> Sync Live Data
           </button>
@@ -1561,9 +1562,9 @@ const PlacementManagement = ({ defaultTab = 'Dashboard' }) => {
                   padding: '9px 16px',
                   borderRadius: '8px 8px 0 0',
                   border: 'none',
-                  borderBottom: isActive ? '3px solid #0B2348' : '3px solid transparent',
+                  borderBottom: isActive ? '3px solid #FFC83D' : '3px solid transparent',
                   background: isActive ? 'var(--bg-card, #ffffff)' : 'transparent',
-                  color: isActive ? '#0B2348' : 'var(--text-muted, #64748b)',
+                  color: isActive ? 'var(--text-main, #0B2348)' : 'var(--text-muted, #64748b)',
                   fontWeight: isActive ? 800 : 600,
                   fontSize: '0.84rem',
                   cursor: 'pointer',
@@ -1581,8 +1582,9 @@ const PlacementManagement = ({ defaultTab = 'Dashboard' }) => {
                     fontWeight: 700,
                     padding: '1px 7px',
                     borderRadius: '10px',
-                    background: isActive ? 'rgba(11, 35, 72,0.12)' : '#e2e8f0',
-                    color: isActive ? '#0B2348' : '#475569'
+                    background: isActive ? '#FFC83D' : 'var(--bg-primary, #e2e8f0)',
+                    color: isActive ? '#172B4D' : 'var(--text-muted, #475569)',
+                    border: isActive ? '1px solid #E5AE24' : '1px solid var(--border-color, #cbd5e1)'
                   }}>
                     {tab.count}
                   </span>
@@ -1606,15 +1608,15 @@ const PlacementManagement = ({ defaultTab = 'Dashboard' }) => {
             style={{ background: 'var(--bg-card, #ffffff)', padding: '16px 18px', borderRadius: '14px', border: '1px solid var(--border-color, #e2e8f0)', boxShadow: '0 2px 6px rgba(0,0,0,0.02)', cursor: 'pointer', transition: 'transform 0.15s ease' }}
           >
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-              <span className="kpi-title" style={{ fontSize: '0.72rem', fontWeight: 700, color: '#0B2348', textTransform: 'uppercase' }}>Total Companies</span>
-              <div style={{ width: '32px', height: '32px', borderRadius: '8px', background: 'rgba(11, 35, 72,0.1)', color: '#0B2348', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+              <span className="kpi-title" style={{ fontSize: '0.72rem', fontWeight: 700, color: '#3b82f6', textTransform: 'uppercase' }}>Total Companies</span>
+              <div style={{ width: '32px', height: '32px', borderRadius: '8px', background: 'rgba(59, 130, 246, 0.14)', color: '#3b82f6', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
                 <Building size={16} />
               </div>
             </div>
             <div className="kpi-num" style={{ fontSize: '1.65rem', fontWeight: 800, color: 'var(--text-main, #0f172a)', marginTop: '4px' }}>{companies.length}</div>
             <div className="kpi-footer" style={{ fontSize: '0.72rem', color: 'var(--text-muted, #64748b)', marginTop: '2px', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
               <span>Corporate Partners</span>
-              <span style={{ color: '#0B2348', fontWeight: 700 }}>View →</span>
+              <span style={{ color: '#3b82f6', fontWeight: 700 }}>View →</span>
             </div>
           </div>
 
@@ -1721,7 +1723,7 @@ const PlacementManagement = ({ defaultTab = 'Dashboard' }) => {
                 <h3 style={{ margin: 0, fontSize: '1rem', fontWeight: 800, color: 'var(--text-main, #0f172a)' }}>
                   Cumulative Hiring Trends (YTD)
                 </h3>
-                <span style={{ fontSize: '0.75rem', fontWeight: 700, color: '#0B2348', background: '#eff6ff', padding: '2px 8px', borderRadius: '6px' }}>
+                <span style={{ fontSize: '0.75rem', fontWeight: 700, color: '#3b82f6', background: 'rgba(59, 130, 246, 0.14)', padding: '2px 8px', borderRadius: '6px' }}>
                   {selections.length} Total Offers
                 </span>
               </div>
@@ -1781,7 +1783,7 @@ const PlacementManagement = ({ defaultTab = 'Dashboard' }) => {
                 <button 
                   type="button"
                   onClick={() => setShowCompanyModal(true)}
-                  style={{ padding: '12px', background: 'rgba(11, 35, 72,0.06)', border: '1px solid rgba(11, 35, 72,0.2)', borderRadius: '10px', color: '#0B2348', fontWeight: 700, fontSize: '0.82rem', cursor: 'pointer', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '6px' }}
+                  style={{ padding: '12px', background: 'rgba(59, 130, 246, 0.1)', border: '1px solid rgba(59, 130, 246, 0.3)', borderRadius: '10px', color: '#3b82f6', fontWeight: 700, fontSize: '0.82rem', cursor: 'pointer', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '6px' }}
                 >
                   <Plus size={18} /> Add Recruiter
                 </button>
@@ -1817,7 +1819,7 @@ const PlacementManagement = ({ defaultTab = 'Dashboard' }) => {
                 <button 
                   type="button" 
                   onClick={() => handleTabClick('Interviews')}
-                  style={{ background: 'none', border: 'none', color: '#0B2348', fontWeight: 700, fontSize: '0.78rem', cursor: 'pointer' }}
+                  style={{ background: 'none', border: 'none', color: '#3b82f6', fontWeight: 700, fontSize: '0.78rem', cursor: 'pointer' }}
                 >
                   View All →
                 </button>
@@ -1829,7 +1831,7 @@ const PlacementManagement = ({ defaultTab = 'Dashboard' }) => {
                       <div style={{ fontWeight: 800, fontSize: '0.88rem', color: 'var(--text-main)' }}>{int.company} • {int.role}</div>
                       <div style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}>{int.round} • {int.date ? new Date(int.date).toLocaleDateString() : 'TBA'} ({int.time || '10:00 AM'})</div>
                     </div>
-                    <span style={{ fontSize: '0.72rem', fontWeight: 700, padding: '3px 8px', borderRadius: '4px', background: '#eff6ff', color: '#0B2348' }}>
+                    <span style={{ fontSize: '0.72rem', fontWeight: 700, padding: '3px 8px', borderRadius: '4px', background: 'rgba(59, 130, 246, 0.14)', color: '#3b82f6' }}>
                       {int.mode || 'Online'}
                     </span>
                   </div>

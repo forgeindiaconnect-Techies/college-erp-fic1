@@ -547,8 +547,10 @@ const Salary = () => {
           </select>
 
           <button 
+            type="button"
             onClick={openCustomModal}
-            style={{ display: 'inline-flex', alignItems: 'center', gap: '0.4rem', padding: '0.5rem 0.95rem', borderRadius: '6px', border: '1px solid #166534', background: '#16a34a', color: '#ffffff', fontSize: '0.82rem', fontWeight: 700, cursor: 'pointer', boxShadow: '0 2px 4px rgba(22,101,52,0.2)' }}
+            className="btn-primary"
+            style={{ fontSize: '0.82rem', padding: '0.5rem 0.95rem' }}
           >
             <UserPlus size={15} /> Add / Custom Payroll Voucher
           </button>
@@ -578,28 +580,28 @@ const Salary = () => {
 
       {/* ── 2. KPI Metrics Strip ── */}
       <div className="payroll-kpi-grid">
-        <div className="payroll-kpi-card" style={{ background: '#ffffff', border: '1px solid #e2e8f0', borderRadius: '8px', padding: '0.85rem 1rem' }}>
-          <div className="payroll-label" style={{ fontSize: '0.72rem', fontWeight: 700, color: '#64748b', textTransform: 'uppercase' }}>Total Personnel Across College</div>
-          <div className="payroll-value" style={{ fontSize: '1.3rem', fontWeight: 800, color: '#0f172a', marginTop: '0.2rem' }}>{staffList.length} Personnel</div>
-          <div className="payroll-sub" style={{ fontSize: '0.72rem', color: '#0B2348', fontWeight: 600, marginTop: '0.15rem' }}>HODs, Staff, Drivers, Hostel & Accounts</div>
+        <div className="payroll-kpi-card erp-card" style={{ padding: '0.85rem 1rem' }}>
+          <div className="payroll-label" style={{ fontSize: '0.72rem', fontWeight: 700, color: 'var(--text-muted, #64748b)', textTransform: 'uppercase' }}>Total Personnel Across College</div>
+          <div className="payroll-value" style={{ fontSize: '1.3rem', fontWeight: 800, color: 'var(--text-main, #0f172a)', marginTop: '0.2rem' }}>{staffList.length} Personnel</div>
+          <div className="payroll-sub" style={{ fontSize: '0.72rem', color: 'var(--text-muted, #0B2348)', fontWeight: 600, marginTop: '0.15rem' }}>HODs, Staff, Drivers, Hostel & Accounts</div>
         </div>
 
-        <div className="payroll-kpi-card" style={{ background: '#ffffff', border: '1px solid #e2e8f0', borderRadius: '8px', padding: '0.85rem 1rem' }}>
-          <div className="payroll-label" style={{ fontSize: '0.72rem', fontWeight: 700, color: '#64748b', textTransform: 'uppercase' }}>Total Payroll Value ({selectedMonth})</div>
-          <div className="payroll-value" style={{ fontSize: '1.3rem', fontWeight: 800, color: '#0f172a', marginTop: '0.2rem' }}>₹{Number(totalPayroll).toLocaleString('en-IN')}</div>
-          <div className="payroll-sub" style={{ fontSize: '0.72rem', color: '#16a34a', fontWeight: 600, marginTop: '0.15rem' }}>{monthSalaries.length} of {staffList.length} Generated</div>
+        <div className="payroll-kpi-card erp-card" style={{ padding: '0.85rem 1rem' }}>
+          <div className="payroll-label" style={{ fontSize: '0.72rem', fontWeight: 700, color: 'var(--text-muted, #64748b)', textTransform: 'uppercase' }}>Total Payroll Value ({selectedMonth})</div>
+          <div className="payroll-value" style={{ fontSize: '1.3rem', fontWeight: 800, color: 'var(--text-main, #0f172a)', marginTop: '0.2rem' }}>₹{Number(totalPayroll).toLocaleString('en-IN')}</div>
+          <div className="payroll-sub" style={{ fontSize: '0.72rem', color: '#22c55e', fontWeight: 600, marginTop: '0.15rem' }}>{monthSalaries.length} of {staffList.length} Generated</div>
         </div>
 
-        <div className="payroll-kpi-card" style={{ background: '#ffffff', border: '1px solid #e2e8f0', borderRadius: '8px', padding: '0.85rem 1rem' }}>
-          <div className="payroll-label" style={{ fontSize: '0.72rem', fontWeight: 700, color: '#64748b', textTransform: 'uppercase' }}>Disbursed Amount</div>
-          <div className="payroll-value" style={{ fontSize: '1.3rem', fontWeight: 800, color: '#166534', marginTop: '0.2rem' }}>₹{Number(disbursed).toLocaleString('en-IN')}</div>
-          <div className="payroll-sub" style={{ fontSize: '0.72rem', color: '#16a34a', fontWeight: 600, marginTop: '0.15rem' }}>● {monthSalaries.filter(s => s.status === 'Disbursed').length} Transfers Settled</div>
+        <div className="payroll-kpi-card erp-card" style={{ padding: '0.85rem 1rem' }}>
+          <div className="payroll-label" style={{ fontSize: '0.72rem', fontWeight: 700, color: 'var(--text-muted, #64748b)', textTransform: 'uppercase' }}>Disbursed Amount</div>
+          <div className="payroll-value" style={{ fontSize: '1.3rem', fontWeight: 800, color: '#22c55e', marginTop: '0.2rem' }}>₹{Number(disbursed).toLocaleString('en-IN')}</div>
+          <div className="payroll-sub" style={{ fontSize: '0.72rem', color: '#22c55e', fontWeight: 600, marginTop: '0.15rem' }}>● {monthSalaries.filter(s => s.status === 'Disbursed').length} Transfers Settled</div>
         </div>
 
-        <div className="payroll-kpi-card" style={{ background: '#ffffff', border: '1px solid #e2e8f0', borderRadius: '8px', padding: '0.85rem 1rem' }}>
-          <div className="payroll-label" style={{ fontSize: '0.72rem', fontWeight: 700, color: '#64748b', textTransform: 'uppercase' }}>Pending Disbursement</div>
-          <div className="payroll-value" style={{ fontSize: '1.3rem', fontWeight: 800, color: pending > 0 ? '#dc2626' : '#64748b', marginTop: '0.2rem' }}>₹{Number(pending).toLocaleString('en-IN')}</div>
-          <div className="payroll-sub" style={{ fontSize: '0.72rem', color: pending > 0 ? '#dc2626' : '#64748b', fontWeight: 600, marginTop: '0.15rem' }}>{monthSalaries.filter(s => s.status === 'Pending').length} Pending Vouchers</div>
+        <div className="payroll-kpi-card erp-card" style={{ padding: '0.85rem 1rem' }}>
+          <div className="payroll-label" style={{ fontSize: '0.72rem', fontWeight: 700, color: 'var(--text-muted, #64748b)', textTransform: 'uppercase' }}>Pending Disbursement</div>
+          <div className="payroll-value" style={{ fontSize: '1.3rem', fontWeight: 800, color: pending > 0 ? '#f87171' : 'var(--text-muted, #64748b)', marginTop: '0.2rem' }}>₹{Number(pending).toLocaleString('en-IN')}</div>
+          <div className="payroll-sub" style={{ fontSize: '0.72rem', color: pending > 0 ? '#f87171' : 'var(--text-muted, #64748b)', fontWeight: 600, marginTop: '0.15rem' }}>{monthSalaries.filter(s => s.status === 'Pending').length} Pending Vouchers</div>
         </div>
       </div>
 
@@ -626,9 +628,9 @@ const Salary = () => {
               fontSize: '0.78rem',
               fontWeight: 700,
               cursor: 'pointer',
-              border: categoryFilter === cat.key ? '1px solid #102F5E' : '1px solid #cbd5e1',
-              background: categoryFilter === cat.key ? '#0B2348' : '#ffffff',
-              color: categoryFilter === cat.key ? '#ffffff' : '#334155',
+              border: categoryFilter === cat.key ? '1px solid #E5AE24' : '1px solid var(--border-color, #cbd5e1)',
+              background: categoryFilter === cat.key ? '#FFC83D' : 'var(--bg-card, #ffffff)',
+              color: categoryFilter === cat.key ? '#09234A' : 'var(--text-main, #334155)',
               transition: 'all 0.15s ease'
             }}
           >
@@ -648,24 +650,25 @@ const Salary = () => {
       </div>
 
       {/* ── 4. Filters & Search Bar ── */}
-      <div className="payroll-filter-bar" style={{ background: '#ffffff', border: '1px solid #e2e8f0', borderRadius: '8px', padding: '0.85rem 1rem', marginBottom: '1rem', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '0.75rem' }}>
+      <div className="payroll-filter-bar erp-card" style={{ padding: '0.85rem 1rem', marginBottom: '1rem', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '0.75rem' }}>
         <div className="payroll-filter-inputs" style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', flex: 1, minWidth: '240px', flexWrap: 'wrap' }}>
           <div className="payroll-search-box" style={{ position: 'relative', width: '100%', maxWidth: '360px' }}>
-            <Search size={15} style={{ position: 'absolute', left: '10px', top: '50%', transform: 'translateY(-50%)', color: '#94a3b8' }} />
+            <Search size={15} style={{ position: 'absolute', left: '10px', top: '50%', transform: 'translateY(-50%)', color: 'var(--text-light, #94a3b8)' }} />
             <input 
               type="text" 
               placeholder="Search by Employee Name, Staff ID, Role, or Dept..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              style={{ width: '100%', padding: '0.45rem 0.75rem 0.45rem 2rem', borderRadius: '6px', border: '1px solid #cbd5e1', fontSize: '0.82rem', outline: 'none' }}
+              className="erp-input"
+              style={{ width: '100%', padding: '0.45rem 0.75rem 0.45rem 2rem', fontSize: '0.82rem' }}
             />
           </div>
 
           <select 
-            className="payroll-dept-select"
+            className="payroll-dept-select erp-select"
             value={departmentFilter} 
             onChange={(e) => setDepartmentFilter(e.target.value)}
-            style={{ padding: '0.45rem 0.75rem', borderRadius: '6px', border: '1px solid #cbd5e1', background: '#ffffff', color: '#334155', fontSize: '0.82rem', outline: 'none' }}
+            style={{ width: 'auto', padding: '0.45rem 0.75rem', fontSize: '0.82rem' }}
           >
             <option value="ALL">All Departments & Sections</option>
             {departments.map((dept, idx) => (
@@ -674,13 +677,13 @@ const Salary = () => {
           </select>
         </div>
 
-        <span style={{ fontSize: '0.78rem', color: '#64748b', fontWeight: 600 }}>
+        <span style={{ fontSize: '0.78rem', color: 'var(--text-muted, #64748b)', fontWeight: 600 }}>
           Showing <strong>{filteredStaff.length}</strong> of <strong>{staffList.length}</strong> registered personnel
         </span>
       </div>
 
       {/* ── 5. Master Payroll Ledger Table ── */}
-      <div style={{ background: '#ffffff', border: '1px solid #e2e8f0', borderRadius: '8px', overflow: 'hidden' }}>
+      <div className="erp-table-wrap" style={{ background: 'var(--bg-card, #ffffff)', borderRadius: '8px', overflow: 'hidden' }}>
         <div style={{ overflowX: 'auto', WebkitOverflowScrolling: 'touch' }}>
           <table className="salary-master-table" style={{ width: '100%', textAlign: 'left', fontSize: '0.82rem', minWidth: '850px' }}>
             <thead>
@@ -716,23 +719,23 @@ const Salary = () => {
                   const isBgWhite = Boolean(salaryRecord);
 
                   return (
-                    <tr key={staff._id || i} style={{ borderBottom: '1px solid #f1f5f9', background: isBgWhite ? '#ffffff' : '#fafafa' }}>
-                      <td className="salary-sticky-profile" style={{ padding: '0.65rem 1rem', position: 'sticky', left: 0, zIndex: 4, background: isBgWhite ? '#ffffff' : '#fafafa', minWidth: '200px', maxWidth: '240px', borderRight: '1px solid #e2e8f0', borderBottom: '1px solid #f1f5f9', boxShadow: '3px 0 6px -2px rgba(0,0,0,0.12)' }}>
+                    <tr key={staff._id || i}>
+                      <td className="salary-sticky-profile" style={{ padding: '0.65rem 1rem', position: 'sticky', left: 0, zIndex: 4, minWidth: '200px', maxWidth: '240px', boxShadow: '3px 0 6px -2px rgba(0,0,0,0.12)' }}>
                         <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
-                          <span style={{ fontWeight: 800, color: '#0f172a' }}>{staff.name || staff.staffName}</span>
+                          <span style={{ fontWeight: 800, color: 'var(--text-main, #0f172a)' }}>{staff.name || staff.staffName}</span>
                           {getCategoryBadge(staff)}
                         </div>
-                        <div style={{ fontSize: '0.72rem', color: '#64748b', fontFamily: 'monospace' }}>ID: {staffId}</div>
+                        <div style={{ fontSize: '0.72rem', color: 'var(--text-muted, #64748b)', fontFamily: 'monospace' }}>ID: {staffId}</div>
                       </td>
 
                       <td style={{ padding: '0.65rem 1rem' }}>
-                        <div style={{ fontWeight: 600, color: '#334155' }}>{staff.designation || staff.role || 'Staff'}</div>
-                        <div style={{ fontSize: '0.72rem', color: '#64748b' }}>{staff.department || staff.dept || 'General Administration'}</div>
+                        <div style={{ fontWeight: 600, color: 'var(--text-main, #334155)' }}>{staff.designation || staff.role || 'Staff'}</div>
+                        <div style={{ fontSize: '0.72rem', color: 'var(--text-muted, #64748b)' }}>{staff.department || staff.dept || 'General Administration'}</div>
                       </td>
 
                       <td style={{ padding: '0.65rem 1rem' }}>
-                        <div style={{ display: 'inline-flex', alignItems: 'center', gap: '4px', fontSize: '0.76rem', color: '#1e293b', fontWeight: 700 }}>
-                          <Calendar size={13} color="#0B2348" /> {selectedMonth}
+                        <div style={{ display: 'inline-flex', alignItems: 'center', gap: '4px', fontSize: '0.76rem', color: 'var(--text-main, #1e293b)', fontWeight: 700 }}>
+                          <Calendar size={13} className="text-primary" /> {selectedMonth}
                         </div>
                       </td>
 
@@ -752,7 +755,7 @@ const Salary = () => {
                         )}
                       </td>
 
-                      <td style={{ padding: '0.65rem 1rem', textAlign: 'right', fontWeight: 800, color: '#0f172a', fontVariantNumeric: 'tabular-nums' }}>
+                      <td style={{ padding: '0.65rem 1rem', textAlign: 'right', fontWeight: 800, color: 'var(--text-main, #0f172a)', fontVariantNumeric: 'tabular-nums' }}>
                         {salaryRecord ? `₹${Number(salaryRecord.netSalary || 0).toLocaleString('en-IN')}.00` : '—'}
                       </td>
 
@@ -1151,14 +1154,16 @@ const Salary = () => {
                 <button 
                   type="button" 
                   onClick={() => setShowForm(false)} 
-                  style={{ padding: '0.55rem 1.15rem', borderRadius: '6px', border: '1px solid #cbd5e1', background: '#ffffff', color: '#334155', fontSize: '0.82rem', fontWeight: 600, cursor: 'pointer' }}
+                  className="btn-secondary"
+                  style={{ padding: '0.55rem 1.15rem', fontSize: '0.82rem' }}
                 >
                   Discard / Cancel
                 </button>
                 <button 
                   type="submit" 
                   disabled={submitting} 
-                  style={{ display: 'inline-flex', alignItems: 'center', gap: '0.4rem', padding: '0.55rem 1.35rem', borderRadius: '6px', border: '1px solid #166534', background: '#16a34a', color: '#ffffff', fontSize: '0.85rem', fontWeight: 800, cursor: 'pointer', boxShadow: '0 2px 4px rgba(22,101,52,0.25)' }}
+                  className="btn-primary"
+                  style={{ padding: '0.55rem 1.35rem', fontSize: '0.85rem' }}
                 >
                   <CheckCircle size={15} />
                   {submitting ? 'Generating Voucher...' : 'Confirm & Authorize Payroll Voucher'}

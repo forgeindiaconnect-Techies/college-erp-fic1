@@ -964,21 +964,8 @@ const FeeStructure = () => {
           <button
             type="button"
             onClick={handleOpenAddModal}
-            style={{
-              display: "inline-flex",
-              alignItems: "center",
-              gap: "7px",
-              padding: "10px 18px",
-              borderRadius: "10px",
-              background: "linear-gradient(135deg, #0B2348 0%, #102F5E 100%)",
-              color: "#ffffff",
-              fontWeight: "700",
-              fontSize: "13.5px",
-              cursor: "pointer",
-              border: "none",
-              boxShadow: "0 4px 12px rgba(11, 35, 72, 0.3)",
-              transition: "all 0.15s ease"
-            }}
+            className="btn-primary"
+            style={{ padding: "10px 18px", fontSize: "13.5px" }}
           >
             <Plus size={16} />
             Define Fee Schedule
@@ -987,23 +974,10 @@ const FeeStructure = () => {
           <button
             type="button"
             onClick={handleExportCSV}
-            style={{
-              display: "inline-flex",
-              alignItems: "center",
-              gap: "7px",
-              padding: "9px 16px",
-              borderRadius: "10px",
-              border: "1px solid #cbd5e1",
-              background: "#ffffff",
-              color: "#334155",
-              fontWeight: "600",
-              fontSize: "13px",
-              cursor: "pointer",
-              boxShadow: "0 1px 3px rgba(0,0,0,0.05)",
-              transition: "all 0.15s ease"
-            }}
+            className="btn-secondary"
+            style={{ padding: "9px 16px", fontSize: "13px" }}
           >
-            <FileSpreadsheet size={16} color="#059669" />
+            <FileSpreadsheet size={16} color="#22c55e" />
             Export Master CSV
           </button>
 
@@ -1011,23 +985,10 @@ const FeeStructure = () => {
             type="button"
             onClick={loadData}
             disabled={loading}
-            style={{
-              display: "inline-flex",
-              alignItems: "center",
-              gap: "7px",
-              padding: "9px 16px",
-              borderRadius: "10px",
-              border: "1px solid #cbd5e1",
-              background: "#ffffff",
-              color: "#1e293b",
-              fontWeight: "600",
-              fontSize: "13px",
-              cursor: "pointer",
-              boxShadow: "0 1px 3px rgba(0,0,0,0.05)",
-              transition: "all 0.15s ease"
-            }}
+            className="btn-secondary"
+            style={{ padding: "9px 16px", fontSize: "13px" }}
           >
-            <RefreshCw size={15} className={loading ? "spin" : ""} color="#0B2348" />
+            <RefreshCw size={15} className={loading ? "spin" : ""} />
             Sync Records
           </button>
         </div>
@@ -1035,43 +996,43 @@ const FeeStructure = () => {
 
       {/* ── KPI Metrics Ribbon ── */}
       <div className="fs-kpi-grid">
-        <div className="fs-kpi-card">
-          <div className="fs-icon-box" style={{ width: "46px", height: "46px", borderRadius: "12px", background: "#eff6ff", color: "#0B2348", display: "flex", alignItems: "center", justifyContent: "center" }}>
+        <div className="fs-kpi-card erp-card">
+          <div className="fs-icon-box" style={{ width: "46px", height: "46px", borderRadius: "12px", background: "rgba(59, 130, 246, 0.14)", color: "#3b82f6", display: "flex", alignItems: "center", justifyContent: "center" }}>
             <Layers size={22} />
           </div>
           <div>
-            <div className="fs-label" style={{ fontSize: "11.5px", fontWeight: "700", color: "#64748b", textTransform: "uppercase", letterSpacing: "0.5px" }}>Configured Schedules</div>
-            <div className="fs-value" style={{ fontSize: "22px", fontWeight: "800", color: "#0f172a" }}>{metrics.totalSchedules}</div>
+            <div className="fs-label" style={{ fontSize: "11.5px", fontWeight: "700", color: "var(--text-muted, #64748b)", textTransform: "uppercase", letterSpacing: "0.5px" }}>Configured Schedules</div>
+            <div className="fs-value" style={{ fontSize: "22px", fontWeight: "800", color: "var(--text-main, #0f172a)" }}>{metrics.totalSchedules}</div>
           </div>
         </div>
 
-        <div className="fs-kpi-card">
-          <div className="fs-icon-box" style={{ width: "46px", height: "46px", borderRadius: "12px", background: "#f0fdf4", color: "#16a34a", display: "flex", alignItems: "center", justifyContent: "center" }}>
+        <div className="fs-kpi-card erp-card">
+          <div className="fs-icon-box" style={{ width: "46px", height: "46px", borderRadius: "12px", background: "rgba(34, 197, 94, 0.14)", color: "#22c55e", display: "flex", alignItems: "center", justifyContent: "center" }}>
             <Building2 size={22} />
           </div>
           <div>
-            <div className="fs-label" style={{ fontSize: "11.5px", fontWeight: "700", color: "#64748b", textTransform: "uppercase", letterSpacing: "0.5px" }}>Active Departments</div>
-            <div className="fs-value" style={{ fontSize: "22px", fontWeight: "800", color: "#0f172a" }}>{metrics.uniqueDepts}</div>
+            <div className="fs-label" style={{ fontSize: "11.5px", fontWeight: "700", color: "var(--text-muted, #64748b)", textTransform: "uppercase", letterSpacing: "0.5px" }}>Active Departments</div>
+            <div className="fs-value" style={{ fontSize: "22px", fontWeight: "800", color: "var(--text-main, #0f172a)" }}>{metrics.uniqueDepts}</div>
           </div>
         </div>
 
-        <div className="fs-kpi-card">
-          <div className="fs-icon-box" style={{ width: "46px", height: "46px", borderRadius: "12px", background: "#fdf2f8", color: "#db2777", display: "flex", alignItems: "center", justifyContent: "center" }}>
+        <div className="fs-kpi-card erp-card">
+          <div className="fs-icon-box" style={{ width: "46px", height: "46px", borderRadius: "12px", background: "rgba(236, 72, 153, 0.14)", color: "#ec4899", display: "flex", alignItems: "center", justifyContent: "center" }}>
             <GraduationCap size={22} />
           </div>
           <div>
-            <div className="fs-label" style={{ fontSize: "11.5px", fontWeight: "700", color: "#64748b", textTransform: "uppercase", letterSpacing: "0.5px" }}>Programs Covered</div>
-            <div className="fs-value" style={{ fontSize: "22px", fontWeight: "800", color: "#0f172a" }}>{metrics.uniqueCourses}</div>
+            <div className="fs-label" style={{ fontSize: "11.5px", fontWeight: "700", color: "var(--text-muted, #64748b)", textTransform: "uppercase", letterSpacing: "0.5px" }}>Programs Covered</div>
+            <div className="fs-value" style={{ fontSize: "22px", fontWeight: "800", color: "var(--text-main, #0f172a)" }}>{metrics.uniqueCourses}</div>
           </div>
         </div>
 
-        <div className="fs-kpi-card">
-          <div className="fs-icon-box" style={{ width: "46px", height: "46px", borderRadius: "12px", background: "#fffbeb", color: "#d97706", display: "flex", alignItems: "center", justifyContent: "center" }}>
+        <div className="fs-kpi-card erp-card">
+          <div className="fs-icon-box" style={{ width: "46px", height: "46px", borderRadius: "12px", background: "rgba(245, 158, 11, 0.14)", color: "#f59e0b", display: "flex", alignItems: "center", justifyContent: "center" }}>
             <IndianRupee size={22} />
           </div>
           <div>
-            <div className="fs-label" style={{ fontSize: "11.5px", fontWeight: "700", color: "#64748b", textTransform: "uppercase", letterSpacing: "0.5px" }}>Average Base Tariff</div>
-            <div className="fs-value" style={{ fontSize: "22px", fontWeight: "800", color: "#0f172a" }}>₹{metrics.avgFee.toLocaleString("en-IN")}</div>
+            <div className="fs-label" style={{ fontSize: "11.5px", fontWeight: "700", color: "var(--text-muted, #64748b)", textTransform: "uppercase", letterSpacing: "0.5px" }}>Average Base Tariff</div>
+            <div className="fs-value" style={{ fontSize: "22px", fontWeight: "800", color: "var(--text-main, #0f172a)" }}>₹{metrics.avgFee.toLocaleString("en-IN")}</div>
           </div>
         </div>
       </div>
@@ -1141,11 +1102,10 @@ const FeeStructure = () => {
 
       {/* ── Full-Width Master ERP Table Panel ── */}
       <div
+        className="erp-card"
         style={{
-          background: "#ffffff",
-          border: "1px solid #e2e8f0",
+          padding: 0,
           borderRadius: "16px",
-          boxShadow: "0 4px 16px rgba(0, 0, 0, 0.04)",
           display: "flex",
           flexDirection: "column",
           overflow: "hidden"
@@ -1155,8 +1115,8 @@ const FeeStructure = () => {
         <div
           style={{
             padding: "18px 24px",
-            borderBottom: "1px solid #e2e8f0",
-            background: "#ffffff",
+            borderBottom: "1px solid var(--border-color, #e2e8f0)",
+            background: "var(--bg-card, #ffffff)",
             display: "flex",
             flexDirection: "column",
             gap: "14px"
@@ -1165,13 +1125,13 @@ const FeeStructure = () => {
           <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: "12px" }}>
             <div>
               <div style={{ display: "flex", alignItems: "center", gap: "8px" }}>
-                <h2 style={{ fontSize: "17px", fontWeight: "800", color: "#0f172a", margin: 0 }}>
+                <h2 style={{ fontSize: "17px", fontWeight: "800", color: "var(--text-main, #0f172a)", margin: 0 }}>
                   Active Tariff Schedules
                 </h2>
                 <span
                   style={{
-                    background: "#eff6ff",
-                    color: "#0B2348",
+                    background: "rgba(59, 130, 246, 0.14)",
+                    color: "#3b82f6",
                     padding: "2px 9px",
                     borderRadius: "12px",
                     fontSize: "12px",
@@ -1181,7 +1141,7 @@ const FeeStructure = () => {
                   {filteredStructures.length} {filteredStructures.length === 1 ? 'Schedule' : 'Schedules'}
                 </span>
               </div>
-              <p style={{ fontSize: "12.5px", color: "#64748b", margin: "2px 0 0" }}>
+              <p style={{ fontSize: "12.5px", color: "var(--text-muted, #64748b)", margin: "2px 0 0" }}>
                 Official base tariffs mapped by department, degree program, and semester
               </p>
             </div>
@@ -1360,14 +1320,12 @@ const FeeStructure = () => {
           </div>
         ) : filteredStructures.length === 0 ? (
           <div
-            className="fs-empty-state-box"
+            className="fs-empty-state-box erp-empty-state"
             style={{
               textAlign: "center",
               padding: "40px 16px",
-              background: "#fafafa",
               margin: "16px",
               borderRadius: "14px",
-              border: "1px dashed #cbd5e1",
             }}
           >
             <div
@@ -1375,8 +1333,8 @@ const FeeStructure = () => {
                 width: "54px",
                 height: "54px",
                 borderRadius: "14px",
-                background: "#eff6ff",
-                color: "#163B75",
+                background: "rgba(59, 130, 246, 0.14)",
+                color: "#3b82f6",
                 display: "inline-flex",
                 alignItems: "center",
                 justifyContent: "center",
@@ -1385,10 +1343,10 @@ const FeeStructure = () => {
             >
               <BookOpen size={26} />
             </div>
-            <h3 style={{ fontSize: "16.5px", fontWeight: "800", color: "#1e293b", margin: "0 0 6px 0" }}>
+            <h3 style={{ fontSize: "16.5px", fontWeight: "800", color: "var(--text-main, #1e293b)", margin: "0 0 6px 0" }}>
               No Matching Fee Structures Found
             </h3>
-            <p style={{ fontSize: "13px", color: "#64748b", margin: 0, maxWidth: "440px", marginInline: "auto" }}>
+            <p style={{ fontSize: "13px", color: "var(--text-muted, #64748b)", margin: 0, maxWidth: "440px", marginInline: "auto" }}>
               {feeStructuresList.length === 0
                 ? (isAdmin
                     ? "No fee schedules have been configured yet. Click 'Define Fee Schedule' above to create your first tariff record."
@@ -1398,10 +1356,10 @@ const FeeStructure = () => {
           </div>
         ) : (
           <div style={{ overflowX: "auto", flex: 1, WebkitOverflowScrolling: "touch" }}>
-            <table className="fs-tariff-table" style={{ width: "100%", borderCollapse: "separate", borderSpacing: 0, textAlign: "left", fontSize: "13.5px", minWidth: "900px" }}>
+            <table className="fs-tariff-table" style={{ width: "100%", textAlign: "left", fontSize: "13.5px", minWidth: "900px" }}>
               <thead>
-                <tr style={{ background: "#f8fafc" }}>
-                  <th className="fs-sticky-dept" style={{ padding: "14px 20px", fontWeight: "700", color: "#475569", fontSize: "11.5px", textTransform: "uppercase", letterSpacing: "0.6px", position: "sticky", left: 0, zIndex: 10, background: "#f8fafc", minWidth: "180px", maxWidth: "230px", borderRight: "1px solid #e2e8f0", borderBottom: "1px solid #e2e8f0", boxShadow: "3px 0 6px -2px rgba(0,0,0,0.12)", whiteSpace: "nowrap" }}>
+                <tr>
+                  <th className="fs-sticky-dept" style={{ padding: "14px 20px", fontSize: "11.5px", textTransform: "uppercase", letterSpacing: "0.6px", position: "sticky", left: 0, zIndex: 10, minWidth: "180px", maxWidth: "230px", boxShadow: "3px 0 6px -2px rgba(0,0,0,0.12)", whiteSpace: "nowrap" }}>
                     Department
                   </th>
                   <th style={{ padding: "14px 20px", fontWeight: "700", color: "#475569", fontSize: "11.5px", textTransform: "uppercase", letterSpacing: "0.6px", minWidth: "180px", borderBottom: "1px solid #e2e8f0", whiteSpace: "nowrap" }}>Degree Program</th>
@@ -1605,13 +1563,13 @@ const FeeStructure = () => {
         <div
           style={{
             padding: "14px 24px",
-            borderTop: "1px solid #e2e8f0",
-            background: "#f8fafc",
+            borderTop: "1px solid var(--border-color, #e2e8f0)",
+            background: "var(--bg-primary, #f8fafc)",
             display: "flex",
             justifyContent: "space-between",
             alignItems: "center",
             fontSize: "12.5px",
-            color: "#64748b"
+            color: "var(--text-muted, #64748b)"
           }}
         >
           <span>
@@ -1643,9 +1601,9 @@ const FeeStructure = () => {
             style={{
               width: "100%",
               maxWidth: "1150px",
-              background: "#ffffff",
+              background: "var(--bg-card, #ffffff)",
               borderRadius: "18px",
-              border: "1px solid #e2e8f0",
+              border: "1px solid var(--border-color, #e2e8f0)",
               boxShadow: "0 25px 50px -12px rgba(0, 0, 0, 0.25)",
               overflow: "hidden",
               display: "flex",
@@ -1707,8 +1665,8 @@ const FeeStructure = () => {
                 {/* ── Column 1: Academic & Program Mapping + Live Summary Card ── */}
                 <div
                   style={{
-                    background: "#f8fafc",
-                    border: "1px solid #e2e8f0",
+                    background: "var(--bg-primary, #f8fafc)",
+                    border: "1px solid var(--border-color, #e2e8f0)",
                     borderRadius: "14px",
                     padding: "16px",
                     display: "flex",
@@ -1717,7 +1675,7 @@ const FeeStructure = () => {
                   }}
                 >
                   <div style={{ display: "flex", flexDirection: "column", gap: "12px" }}>
-                    <div style={{ display: "flex", alignItems: "center", gap: "6px", fontSize: "11.5px", fontWeight: "800", color: "#0B2348", textTransform: "uppercase", letterSpacing: "0.6px" }}>
+                    <div style={{ display: "flex", alignItems: "center", gap: "6px", fontSize: "11.5px", fontWeight: "800", color: "var(--text-main, #0B2348)", textTransform: "uppercase", letterSpacing: "0.6px" }}>
                       <GraduationCap size={14} />
                       <span>1. Academic Mapping</span>
                     </div>
@@ -1725,7 +1683,7 @@ const FeeStructure = () => {
                     <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "10px" }}>
                       {/* Academic Year */}
                       <div>
-                        <label style={{ display: "block", fontSize: "11.5px", fontWeight: "700", color: "#334155", marginBottom: "3px" }}>
+                        <label style={{ display: "block", fontSize: "11.5px", fontWeight: "700", color: "var(--text-muted, #334155)", marginBottom: "3px" }}>
                           Academic Year <span style={{ color: "#ef4444" }}>*</span>
                         </label>
                         <select
@@ -1736,11 +1694,11 @@ const FeeStructure = () => {
                             width: "100%",
                             padding: "7px 9px",
                             borderRadius: "7px",
-                            border: "1px solid #cbd5e1",
+                            border: "1px solid var(--border-color, #cbd5e1)",
                             fontSize: "12.5px",
-                            background: "#ffffff",
+                            background: "var(--bg-card, #ffffff)",
                             outline: "none",
-                            color: "#1e293b",
+                            color: "var(--text-main, #1e293b)",
                             fontWeight: "600"
                           }}
                           required
@@ -1753,7 +1711,7 @@ const FeeStructure = () => {
 
                       {/* Semester */}
                       <div>
-                        <label style={{ display: "block", fontSize: "11.5px", fontWeight: "700", color: "#334155", marginBottom: "3px" }}>
+                        <label style={{ display: "block", fontSize: "11.5px", fontWeight: "700", color: "var(--text-muted, #334155)", marginBottom: "3px" }}>
                           Semester <span style={{ color: "#ef4444" }}>*</span>
                         </label>
                         <select
@@ -1764,11 +1722,11 @@ const FeeStructure = () => {
                             width: "100%",
                             padding: "7px 9px",
                             borderRadius: "7px",
-                            border: "1px solid #cbd5e1",
+                            border: "1px solid var(--border-color, #cbd5e1)",
                             fontSize: "12.5px",
-                            background: "#ffffff",
+                            background: "var(--bg-card, #ffffff)",
                             outline: "none",
-                            color: "#1e293b",
+                            color: "var(--text-main, #1e293b)",
                             fontWeight: "600"
                           }}
                           required
@@ -1782,7 +1740,7 @@ const FeeStructure = () => {
 
                     {/* Department */}
                     <div>
-                      <label style={{ display: "block", fontSize: "11.5px", fontWeight: "700", color: "#334155", marginBottom: "3px" }}>
+                      <label style={{ display: "block", fontSize: "11.5px", fontWeight: "700", color: "var(--text-muted, #334155)", marginBottom: "3px" }}>
                         Department <span style={{ color: "#ef4444" }}>*</span>
                       </label>
                       <select
@@ -1793,11 +1751,11 @@ const FeeStructure = () => {
                           width: "100%",
                           padding: "7px 9px",
                           borderRadius: "7px",
-                          border: "1px solid #cbd5e1",
+                          border: "1px solid var(--border-color, #cbd5e1)",
                           fontSize: "12.5px",
-                          background: "#ffffff",
+                          background: "var(--bg-card, #ffffff)",
                           outline: "none",
-                          color: "#1e293b",
+                          color: "var(--text-main, #1e293b)",
                           fontWeight: "500"
                         }}
                         required
@@ -1816,7 +1774,7 @@ const FeeStructure = () => {
 
                     {/* Course / Program */}
                     <div>
-                      <label style={{ display: "block", fontSize: "11.5px", fontWeight: "700", color: "#334155", marginBottom: "3px" }}>
+                      <label style={{ display: "block", fontSize: "11.5px", fontWeight: "700", color: "var(--text-muted, #334155)", marginBottom: "3px" }}>
                         Course / Program <span style={{ color: "#ef4444" }}>*</span>
                       </label>
                       <select
@@ -1827,11 +1785,11 @@ const FeeStructure = () => {
                           width: "100%",
                           padding: "7px 9px",
                           borderRadius: "7px",
-                          border: "1px solid #cbd5e1",
+                          border: "1px solid var(--border-color, #cbd5e1)",
                           fontSize: "12.5px",
-                          background: "#ffffff",
+                          background: "var(--bg-card, #ffffff)",
                           outline: "none",
-                          color: "#1e293b",
+                          color: "var(--text-main, #1e293b)",
                           fontWeight: "500"
                         }}
                         required
@@ -1878,8 +1836,8 @@ const FeeStructure = () => {
                 {/* ── Column 2: Core Academic & Tuition Components ── */}
                 <div
                   style={{
-                    background: "#ffffff",
-                    border: "1px solid #e2e8f0",
+                    background: "var(--bg-primary, #ffffff)",
+                    border: "1px solid var(--border-color, #e2e8f0)",
                     borderRadius: "14px",
                     padding: "16px",
                     display: "flex",
@@ -1888,22 +1846,22 @@ const FeeStructure = () => {
                   }}
                 >
                   <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "4px" }}>
-                    <span style={{ fontSize: "12px", fontWeight: "800", color: "#0B2348", display: "flex", alignItems: "center", gap: "5px" }}>
+                    <span style={{ fontSize: "12px", fontWeight: "800", color: "var(--text-main, #0B2348)", display: "flex", alignItems: "center", gap: "5px" }}>
                       <Bookmark size={14} />
                       2. Core Academic Fees
                     </span>
-                    <span style={{ fontSize: "11px", fontWeight: "700", color: "#0B2348", background: "#eff6ff", padding: "2px 7px", borderRadius: "6px" }}>
+                    <span style={{ fontSize: "11px", fontWeight: "700", color: "#3b82f6", background: "rgba(59, 130, 246, 0.14)", padding: "2px 7px", borderRadius: "6px" }}>
                       Subtotal: ₹{formCoreTotal.toLocaleString("en-IN")}
                     </span>
                   </div>
 
                   {/* Tuition Fee (Mandatory) */}
                   <div>
-                    <label style={{ display: "block", fontSize: "11.5px", fontWeight: "700", color: "#0f172a", marginBottom: "3px" }}>
+                    <label style={{ display: "block", fontSize: "11.5px", fontWeight: "700", color: "var(--text-main, #0f172a)", marginBottom: "3px" }}>
                       Tuition Fee (₹) <span style={{ color: "#ef4444" }}>*</span>
                     </label>
                     <div style={{ position: "relative" }}>
-                      <span style={{ position: "absolute", left: "9px", top: "7px", color: "#0B2348", fontWeight: "700", fontSize: "12px" }}>₹</span>
+                      <span style={{ position: "absolute", left: "9px", top: "7px", color: "var(--text-main, #0B2348)", fontWeight: "700", fontSize: "12px" }}>₹</span>
                       <input
                         type="number"
                         min="0"
@@ -1916,13 +1874,13 @@ const FeeStructure = () => {
                           width: "100%",
                           padding: "7px 10px 7px 24px",
                           borderRadius: "7px",
-                          border: "1.5px solid #93c5fd",
+                          border: "1.5px solid var(--border-color, #93c5fd)",
                           fontSize: "13px",
                           outline: "none",
                           boxSizing: "border-box",
                           fontWeight: "700",
-                          color: "#1e3a8a",
-                          background: "#f0f7ff"
+                          color: "var(--text-main, #1e3a8a)",
+                          background: "var(--bg-card, #f0f7ff)"
                         }}
                       />
                     </div>
@@ -1930,11 +1888,11 @@ const FeeStructure = () => {
 
                   {/* Admission Fee */}
                   <div>
-                    <label style={{ display: "block", fontSize: "11px", fontWeight: "700", color: "#475569", marginBottom: "3px" }}>
+                    <label style={{ display: "block", fontSize: "11px", fontWeight: "700", color: "var(--text-muted, #475569)", marginBottom: "3px" }}>
                       Admission & Processing Fee (₹)
                     </label>
                     <div style={{ position: "relative" }}>
-                      <span style={{ position: "absolute", left: "9px", top: "7px", color: "#94a3b8", fontWeight: "600", fontSize: "12px" }}>₹</span>
+                      <span style={{ position: "absolute", left: "9px", top: "7px", color: "var(--text-muted, #94a3b8)", fontWeight: "600", fontSize: "12px" }}>₹</span>
                       <input
                         type="number"
                         min="0"
@@ -1942,18 +1900,18 @@ const FeeStructure = () => {
                         value={form.admissionFee}
                         onChange={handleChange}
                         placeholder="0"
-                        style={{ width: "100%", padding: "7px 10px 7px 24px", borderRadius: "7px", border: "1px solid #cbd5e1", fontSize: "12.5px", outline: "none", boxSizing: "border-box", fontWeight: "600", color: "#0f172a" }}
+                        style={{ width: "100%", padding: "7px 10px 7px 24px", borderRadius: "7px", border: "1px solid var(--border-color, #cbd5e1)", fontSize: "12.5px", outline: "none", boxSizing: "border-box", fontWeight: "600", color: "var(--text-main, #0f172a)", background: "var(--bg-card, #ffffff)" }}
                       />
                     </div>
                   </div>
 
                   {/* University Fee */}
                   <div>
-                    <label style={{ display: "block", fontSize: "11px", fontWeight: "700", color: "#475569", marginBottom: "3px" }}>
+                    <label style={{ display: "block", fontSize: "11px", fontWeight: "700", color: "var(--text-muted, #475569)", marginBottom: "3px" }}>
                       University / Exam Affiliation (₹)
                     </label>
                     <div style={{ position: "relative" }}>
-                      <span style={{ position: "absolute", left: "9px", top: "7px", color: "#94a3b8", fontWeight: "600", fontSize: "12px" }}>₹</span>
+                      <span style={{ position: "absolute", left: "9px", top: "7px", color: "var(--text-muted, #94a3b8)", fontWeight: "600", fontSize: "12px" }}>₹</span>
                       <input
                         type="number"
                         min="0"
@@ -1961,18 +1919,18 @@ const FeeStructure = () => {
                         value={form.universityFee}
                         onChange={handleChange}
                         placeholder="0"
-                        style={{ width: "100%", padding: "7px 10px 7px 24px", borderRadius: "7px", border: "1px solid #cbd5e1", fontSize: "12.5px", outline: "none", boxSizing: "border-box", fontWeight: "600", color: "#0f172a" }}
+                        style={{ width: "100%", padding: "7px 10px 7px 24px", borderRadius: "7px", border: "1px solid var(--border-color, #cbd5e1)", fontSize: "12.5px", outline: "none", boxSizing: "border-box", fontWeight: "600", color: "var(--text-main, #0f172a)", background: "var(--bg-card, #ffffff)" }}
                       />
                     </div>
                   </div>
 
                   {/* Marksheet Verification */}
                   <div>
-                    <label style={{ display: "block", fontSize: "11px", fontWeight: "700", color: "#475569", marginBottom: "3px" }}>
+                    <label style={{ display: "block", fontSize: "11px", fontWeight: "700", color: "var(--text-muted, #475569)", marginBottom: "3px" }}>
                       Marksheet & Doc Verification (₹)
                     </label>
                     <div style={{ position: "relative" }}>
-                      <span style={{ position: "absolute", left: "9px", top: "7px", color: "#94a3b8", fontWeight: "600", fontSize: "12px" }}>₹</span>
+                      <span style={{ position: "absolute", left: "9px", top: "7px", color: "var(--text-muted, #94a3b8)", fontWeight: "600", fontSize: "12px" }}>₹</span>
                       <input
                         type="number"
                         min="0"
@@ -1980,7 +1938,7 @@ const FeeStructure = () => {
                         value={form.marksheetVerification}
                         onChange={handleChange}
                         placeholder="0"
-                        style={{ width: "100%", padding: "7px 10px 7px 24px", borderRadius: "7px", border: "1px solid #cbd5e1", fontSize: "12.5px", outline: "none", boxSizing: "border-box", fontWeight: "600", color: "#0f172a" }}
+                        style={{ width: "100%", padding: "7px 10px 7px 24px", borderRadius: "7px", border: "1px solid var(--border-color, #cbd5e1)", fontSize: "12.5px", outline: "none", boxSizing: "border-box", fontWeight: "600", color: "var(--text-main, #0f172a)", background: "var(--bg-card, #ffffff)" }}
                       />
                     </div>
                   </div>
@@ -1989,8 +1947,8 @@ const FeeStructure = () => {
                 {/* ── Column 3: Labs, Facilities & Amenities ── */}
                 <div
                   style={{
-                    background: "#ffffff",
-                    border: "1px solid #e2e8f0",
+                    background: "var(--bg-primary, #ffffff)",
+                    border: "1px solid var(--border-color, #e2e8f0)",
                     borderRadius: "14px",
                     padding: "16px",
                     display: "flex",
@@ -1999,11 +1957,11 @@ const FeeStructure = () => {
                   }}
                 >
                   <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "4px" }}>
-                    <span style={{ fontSize: "12px", fontWeight: "800", color: "#0f766e", display: "flex", alignItems: "center", gap: "5px" }}>
+                    <span style={{ fontSize: "12px", fontWeight: "800", color: "#10b981", display: "flex", alignItems: "center", gap: "5px" }}>
                       <Cpu size={14} />
                       3. Labs & Amenities
                     </span>
-                    <span style={{ fontSize: "11px", fontWeight: "700", color: "#0f766e", background: "#f0fdfa", padding: "2px 7px", borderRadius: "6px" }}>
+                    <span style={{ fontSize: "11px", fontWeight: "700", color: "#10b981", background: "rgba(16, 185, 129, 0.14)", padding: "2px 7px", borderRadius: "6px" }}>
                       Subtotal: ₹{(formLabTotal + formAmenitiesTotal).toLocaleString("en-IN")}
                     </span>
                   </div>
@@ -2011,7 +1969,7 @@ const FeeStructure = () => {
                   <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "8px" }}>
                     {/* Special Lab */}
                     <div>
-                      <label style={{ display: "block", fontSize: "11px", fontWeight: "700", color: "#475569", marginBottom: "2px" }}>
+                      <label style={{ display: "block", fontSize: "11px", fontWeight: "700", color: "var(--text-muted, #475569)", marginBottom: "2px" }}>
                         Special Lab (₹)
                       </label>
                       <input
@@ -2021,13 +1979,13 @@ const FeeStructure = () => {
                         value={form.specialFee}
                         onChange={handleChange}
                         placeholder="0"
-                        style={{ width: "100%", padding: "6px 8px", borderRadius: "6px", border: "1px solid #cbd5e1", fontSize: "12px", outline: "none", boxSizing: "border-box", fontWeight: "600", color: "#0f172a" }}
+                        style={{ width: "100%", padding: "6px 8px", borderRadius: "6px", border: "1px solid var(--border-color, #cbd5e1)", fontSize: "12px", outline: "none", boxSizing: "border-box", fontWeight: "600", color: "var(--text-main, #0f172a)", background: "var(--bg-card, #ffffff)" }}
                       />
                     </div>
 
                     {/* Computer Lab */}
                     <div>
-                      <label style={{ display: "block", fontSize: "11px", fontWeight: "700", color: "#475569", marginBottom: "2px" }}>
+                      <label style={{ display: "block", fontSize: "11px", fontWeight: "700", color: "var(--text-muted, #475569)", marginBottom: "2px" }}>
                         Computer Lab (₹)
                       </label>
                       <input
@@ -2037,13 +1995,13 @@ const FeeStructure = () => {
                         value={form.computerLab}
                         onChange={handleChange}
                         placeholder="0"
-                        style={{ width: "100%", padding: "6px 8px", borderRadius: "6px", border: "1px solid #cbd5e1", fontSize: "12px", outline: "none", boxSizing: "border-box", fontWeight: "600", color: "#0f172a" }}
+                        style={{ width: "100%", padding: "6px 8px", borderRadius: "6px", border: "1px solid var(--border-color, #cbd5e1)", fontSize: "12px", outline: "none", boxSizing: "border-box", fontWeight: "600", color: "var(--text-main, #0f172a)", background: "var(--bg-card, #ffffff)" }}
                       />
                     </div>
 
                     {/* English / NSS */}
                     <div style={{ gridColumn: "span 2" }}>
-                      <label style={{ display: "block", fontSize: "11px", fontWeight: "700", color: "#475569", marginBottom: "2px" }}>
+                      <label style={{ display: "block", fontSize: "11px", fontWeight: "700", color: "var(--text-muted, #475569)", marginBottom: "2px" }}>
                         English Lab & NSS / ID Card (₹)
                       </label>
                       <input
@@ -2053,13 +2011,13 @@ const FeeStructure = () => {
                         value={form.englishLabNssId}
                         onChange={handleChange}
                         placeholder="0"
-                        style={{ width: "100%", padding: "6px 8px", borderRadius: "6px", border: "1px solid #cbd5e1", fontSize: "12px", outline: "none", boxSizing: "border-box", fontWeight: "600", color: "#0f172a" }}
+                        style={{ width: "100%", padding: "6px 8px", borderRadius: "6px", border: "1px solid var(--border-color, #cbd5e1)", fontSize: "12px", outline: "none", boxSizing: "border-box", fontWeight: "600", color: "var(--text-main, #0f172a)", background: "var(--bg-card, #ffffff)" }}
                       />
                     </div>
 
                     {/* Stationery */}
                     <div>
-                      <label style={{ display: "block", fontSize: "11px", fontWeight: "700", color: "#475569", marginBottom: "2px" }}>
+                      <label style={{ display: "block", fontSize: "11px", fontWeight: "700", color: "var(--text-muted, #475569)", marginBottom: "2px" }}>
                         Stationery / Kit (₹)
                       </label>
                       <input
@@ -2069,13 +2027,13 @@ const FeeStructure = () => {
                         value={form.stationary}
                         onChange={handleChange}
                         placeholder="0"
-                        style={{ width: "100%", padding: "6px 8px", borderRadius: "6px", border: "1px solid #cbd5e1", fontSize: "12px", outline: "none", boxSizing: "border-box", fontWeight: "600", color: "#0f172a" }}
+                        style={{ width: "100%", padding: "6px 8px", borderRadius: "6px", border: "1px solid var(--border-color, #cbd5e1)", fontSize: "12px", outline: "none", boxSizing: "border-box", fontWeight: "600", color: "var(--text-main, #0f172a)", background: "var(--bg-card, #ffffff)" }}
                       />
                     </div>
 
                     {/* PTA */}
                     <div>
-                      <label style={{ display: "block", fontSize: "11px", fontWeight: "700", color: "#475569", marginBottom: "2px" }}>
+                      <label style={{ display: "block", fontSize: "11px", fontWeight: "700", color: "var(--text-muted, #475569)", marginBottom: "2px" }}>
                         PTA Fee (₹)
                       </label>
                       <input
@@ -2085,13 +2043,13 @@ const FeeStructure = () => {
                         value={form.pta}
                         onChange={handleChange}
                         placeholder="0"
-                        style={{ width: "100%", padding: "6px 8px", borderRadius: "6px", border: "1px solid #cbd5e1", fontSize: "12px", outline: "none", boxSizing: "border-box", fontWeight: "600", color: "#0f172a" }}
+                        style={{ width: "100%", padding: "6px 8px", borderRadius: "6px", border: "1px solid var(--border-color, #cbd5e1)", fontSize: "12px", outline: "none", boxSizing: "border-box", fontWeight: "600", color: "var(--text-main, #0f172a)", background: "var(--bg-card, #ffffff)" }}
                       />
                     </div>
 
                     {/* Other Fee */}
                     <div style={{ gridColumn: "span 2" }}>
-                      <label style={{ display: "block", fontSize: "11px", fontWeight: "700", color: "#475569", marginBottom: "2px" }}>
+                      <label style={{ display: "block", fontSize: "11px", fontWeight: "700", color: "var(--text-muted, #475569)", marginBottom: "2px" }}>
                         Other Institutional Amenities (₹)
                       </label>
                       <input
@@ -2101,7 +2059,7 @@ const FeeStructure = () => {
                         value={form.otherFee}
                         onChange={handleChange}
                         placeholder="0"
-                        style={{ width: "100%", padding: "6px 8px", borderRadius: "6px", border: "1px solid #cbd5e1", fontSize: "12px", outline: "none", boxSizing: "border-box", fontWeight: "600", color: "#0f172a" }}
+                        style={{ width: "100%", padding: "6px 8px", borderRadius: "6px", border: "1px solid var(--border-color, #cbd5e1)", fontSize: "12px", outline: "none", boxSizing: "border-box", fontWeight: "600", color: "var(--text-main, #0f172a)", background: "var(--bg-card, #ffffff)" }}
                       />
                     </div>
                   </div>
@@ -2116,11 +2074,12 @@ const FeeStructure = () => {
                   alignItems: "center",
                   gap: "12px",
                   paddingTop: "14px",
-                  borderTop: "1px solid #e2e8f0"
+                  borderTop: "1px solid var(--border-color, #e2e8f0)"
                 }}
               >
                 <button
                   type="button"
+                  className="btn-secondary"
                   onClick={() => {
                     setModalOpen(false);
                     setEditingFee(null);
@@ -2128,12 +2087,7 @@ const FeeStructure = () => {
                   style={{
                     padding: "9px 18px",
                     borderRadius: "8px",
-                    background: "#f1f5f9",
-                    color: "#475569",
-                    border: "1px solid #cbd5e1",
-                    fontWeight: "600",
-                    fontSize: "13px",
-                    cursor: "pointer"
+                    fontSize: "13px"
                   }}
                 >
                   Cancel
@@ -2141,6 +2095,7 @@ const FeeStructure = () => {
 
                 <button
                   type="submit"
+                  className="btn-primary"
                   disabled={saving}
                   style={{
                     display: "inline-flex",
@@ -2148,15 +2103,7 @@ const FeeStructure = () => {
                     gap: "7px",
                     padding: "10px 22px",
                     borderRadius: "8px",
-                    background: editingFee
-                      ? "linear-gradient(135deg, #059669, #047857)"
-                      : "linear-gradient(135deg, #0B2348, #102F5E)",
-                    color: "#ffffff",
-                    border: "none",
-                    fontWeight: "700",
-                    fontSize: "13.5px",
-                    cursor: "pointer",
-                    boxShadow: "0 4px 12px rgba(11, 35, 72, 0.25)"
+                    fontSize: "13.5px"
                   }}
                 >
                   {saving ? (

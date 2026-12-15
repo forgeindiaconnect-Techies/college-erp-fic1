@@ -60,7 +60,7 @@ export default function AcademicMaster() {
       <div className="erp-card academic-master-header-bar">
         <div>
           <h1 className="academic-master-header-title">
-            <Settings size={22} color="#102F5E" />
+            <Settings size={22} className="text-primary" />
             Academic Master
           </h1>
           <p className="academic-master-header-sub">Manage core academic structures like Years and Regulations.</p>
@@ -99,7 +99,7 @@ export default function AcademicMaster() {
                 </div>
                 <div style={{ marginBottom: '1.25rem', display: 'flex', alignItems: 'center', gap: '8px' }}>
                   <input type="checkbox" checked={yearForm.isActive} onChange={e => setYearForm({...yearForm, isActive: e.target.checked})} id="isActY" />
-                  <label htmlFor="isActY" style={{ fontSize: '0.85rem', fontWeight: 600, color: '#172B4D' }}>Active</label>
+                  <label htmlFor="isActY" style={{ fontSize: '0.85rem', fontWeight: 600, color: 'var(--text-main, #172B4D)' }}>Active</label>
                 </div>
               </div>
               <button type="submit" className="btn-primary" style={{ width: '100%' }}>Create Year</button>
@@ -159,7 +159,7 @@ export default function AcademicMaster() {
                 </div>
                 <div style={{ marginBottom: '1.25rem', display: 'flex', alignItems: 'center', gap: '8px' }}>
                   <input type="checkbox" checked={regForm.isActive} onChange={e => setRegForm({...regForm, isActive: e.target.checked})} id="isActR" />
-                  <label htmlFor="isActR" style={{ fontSize: '0.85rem', fontWeight: 600, color: '#172B4D' }}>Active</label>
+                  <label htmlFor="isActR" style={{ fontSize: '0.85rem', fontWeight: 600, color: 'var(--text-main, #172B4D)' }}>Active</label>
                 </div>
               </div>
               <button type="submit" className="btn-primary" style={{ width: '100%' }}>Create Regulation</button>

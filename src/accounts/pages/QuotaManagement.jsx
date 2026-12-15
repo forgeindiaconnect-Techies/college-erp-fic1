@@ -640,23 +640,20 @@ const QuotaManagement = () => {
   const isFiltered = searchQuery || selectedDeptFilter !== "All" || selectedCourseFilter !== "All" || selectedQuotaFilter !== "All" || selectedStatusFilter !== "All";
 
   return (
-    <div className="quota-mgmt-page" style={{ padding: "20px 24px", maxWidth: "1600px", margin: "0 auto", color: "#0f172a", fontFamily: "inherit" }}>
+    <div className="quota-mgmt-page" style={{ padding: "20px 24px", maxWidth: "1600px", margin: "0 auto", color: "var(--text-main, #0f172a)", fontFamily: "inherit" }}>
       
       {/* ── Top Header Bar ── */}
       <div
-        className="qm-header-card"
+        className="qm-header-card erp-card"
         style={{
-          background: "#ffffff",
           borderRadius: "12px",
-          border: "1px solid #e2e8f0",
           padding: "16px 20px",
           marginBottom: "16px",
           display: "flex",
           justifyContent: "space-between",
           alignItems: "center",
           flexWrap: "wrap",
-          gap: "14px",
-          boxShadow: "0 1px 3px rgba(0,0,0,0.02)"
+          gap: "14px"
         }}
       >
         <div style={{ display: "flex", alignItems: "center", gap: "12px" }}>
@@ -677,7 +674,7 @@ const QuotaManagement = () => {
           </div>
           <div>
             <div style={{ display: "flex", alignItems: "center", gap: "8px" }}>
-              <h1 style={{ fontSize: "18px", fontWeight: "800", margin: 0, color: "#0f172a", letterSpacing: "-0.3px" }}>
+              <h1 style={{ fontSize: "18px", fontWeight: "800", margin: 0, color: "var(--text-main, #0f172a)", letterSpacing: "-0.3px" }}>
                 Quota Management
               </h1>
               <span
@@ -709,21 +706,8 @@ const QuotaManagement = () => {
           <button
             type="button"
             onClick={handleOpenAddDrawer}
-            style={{
-              display: "inline-flex",
-              alignItems: "center",
-              gap: "6px",
-              padding: "8px 16px",
-              borderRadius: "8px",
-              border: "none",
-              background: "#0B2348",
-              color: "#ffffff",
-              fontWeight: "700",
-              fontSize: "13px",
-              cursor: "pointer",
-              boxShadow: "0 2px 6px rgba(11, 35, 72, 0.2)",
-              transition: "background 0.15s ease"
-            }}
+            className="btn-primary"
+            style={{ padding: "8px 16px", fontSize: "13px" }}
           >
             <Plus size={16} />
             Add Quota Rule
@@ -732,21 +716,10 @@ const QuotaManagement = () => {
           <button
             type="button"
             onClick={handleExportCSV}
-            style={{
-              display: "inline-flex",
-              alignItems: "center",
-              gap: "6px",
-              padding: "8px 14px",
-              borderRadius: "8px",
-              border: "1px solid #cbd5e1",
-              background: "#ffffff",
-              color: "#334155",
-              fontWeight: "600",
-              fontSize: "12.5px",
-              cursor: "pointer"
-            }}
+            className="btn-secondary"
+            style={{ padding: "8px 14px", fontSize: "12.5px" }}
           >
-            <FileSpreadsheet size={15} color="#059669" />
+            <FileSpreadsheet size={15} color="#22c55e" />
             Export CSV
           </button>
 
@@ -755,63 +728,52 @@ const QuotaManagement = () => {
             onClick={loadData}
             disabled={loading}
             title="Refresh from server"
-            style={{
-              display: "inline-flex",
-              alignItems: "center",
-              gap: "6px",
-              padding: "8px 12px",
-              borderRadius: "8px",
-              border: "1px solid #cbd5e1",
-              background: "#ffffff",
-              color: "#475569",
-              fontWeight: "600",
-              fontSize: "12.5px",
-              cursor: "pointer"
-            }}
+            className="btn-secondary"
+            style={{ padding: "8px 12px", fontSize: "12.5px" }}
           >
-            <RefreshCw size={14} className={loading ? "spin" : ""} color="#0B2348" />
+            <RefreshCw size={14} className={loading ? "spin" : ""} />
           </button>
         </div>
       </div>
 
       {/* ── Metric Summary Cards ── */}
       <div className="qm-kpi-grid">
-        <div className="qm-kpi-card">
+        <div className="qm-kpi-card erp-card">
           <div>
-            <div className="qm-label" style={{ fontSize: "11px", fontWeight: "700", color: "#64748b", textTransform: "uppercase" }}>Total Quotas</div>
-            <div className="qm-value" style={{ fontSize: "22px", fontWeight: "800", color: "#0f172a", marginTop: "2px" }}>{metrics.totalRules}</div>
+            <div className="qm-label" style={{ fontSize: "11px", fontWeight: "700", color: "var(--text-muted, #64748b)", textTransform: "uppercase" }}>Total Quotas</div>
+            <div className="qm-value" style={{ fontSize: "22px", fontWeight: "800", color: "var(--text-main, #0f172a)", marginTop: "2px" }}>{metrics.totalRules}</div>
           </div>
-          <div className="qm-icon-box" style={{ width: "36px", height: "36px", borderRadius: "8px", background: "#eef2ff", color: "#0B2348", display: "flex", alignItems: "center", justifyContent: "center" }}>
+          <div className="qm-icon-box" style={{ width: "36px", height: "36px", borderRadius: "8px", background: "rgba(59, 130, 246, 0.14)", color: "#3b82f6", display: "flex", alignItems: "center", justifyContent: "center" }}>
             <Layers size={18} />
           </div>
         </div>
 
-        <div className="qm-kpi-card">
+        <div className="qm-kpi-card erp-card">
           <div>
-            <div className="qm-label" style={{ fontSize: "11px", fontWeight: "700", color: "#64748b", textTransform: "uppercase" }}>Active Rules</div>
-            <div className="qm-value" style={{ fontSize: "22px", fontWeight: "800", color: "#059669", marginTop: "2px" }}>{metrics.activeRules}</div>
+            <div className="qm-label" style={{ fontSize: "11px", fontWeight: "700", color: "var(--text-muted, #64748b)", textTransform: "uppercase" }}>Active Rules</div>
+            <div className="qm-value" style={{ fontSize: "22px", fontWeight: "800", color: "#22c55e", marginTop: "2px" }}>{metrics.activeRules}</div>
           </div>
-          <div className="qm-icon-box" style={{ width: "36px", height: "36px", borderRadius: "8px", background: "#ecfdf5", color: "#10b981", display: "flex", alignItems: "center", justifyContent: "center" }}>
+          <div className="qm-icon-box" style={{ width: "36px", height: "36px", borderRadius: "8px", background: "rgba(34, 197, 94, 0.14)", color: "#22c55e", display: "flex", alignItems: "center", justifyContent: "center" }}>
             <CheckCircle2 size={18} />
           </div>
         </div>
 
-        <div className="qm-kpi-card">
+        <div className="qm-kpi-card erp-card">
           <div>
-            <div className="qm-label" style={{ fontSize: "11px", fontWeight: "700", color: "#64748b", textTransform: "uppercase" }}>Departments Covered</div>
-            <div className="qm-value" style={{ fontSize: "22px", fontWeight: "800", color: "#0f172a", marginTop: "2px" }}>{metrics.uniqueDepts}</div>
+            <div className="qm-label" style={{ fontSize: "11px", fontWeight: "700", color: "var(--text-muted, #64748b)", textTransform: "uppercase" }}>Departments Covered</div>
+            <div className="qm-value" style={{ fontSize: "22px", fontWeight: "800", color: "var(--text-main, #0f172a)", marginTop: "2px" }}>{metrics.uniqueDepts}</div>
           </div>
-          <div className="qm-icon-box" style={{ width: "36px", height: "36px", borderRadius: "8px", background: "#eff6ff", color: "#163B75", display: "flex", alignItems: "center", justifyContent: "center" }}>
+          <div className="qm-icon-box" style={{ width: "36px", height: "36px", borderRadius: "8px", background: "rgba(99, 102, 241, 0.14)", color: "#6366f1", display: "flex", alignItems: "center", justifyContent: "center" }}>
             <Building2 size={18} />
           </div>
         </div>
 
-        <div className="qm-kpi-card">
+        <div className="qm-kpi-card erp-card">
           <div>
-            <div className="qm-label" style={{ fontSize: "11px", fontWeight: "700", color: "#64748b", textTransform: "uppercase" }}>Avg Concession</div>
-            <div className="qm-value" style={{ fontSize: "22px", fontWeight: "800", color: "#0f172a", marginTop: "2px" }}>₹{metrics.avgDiscount.toLocaleString("en-IN")}</div>
+            <div className="qm-label" style={{ fontSize: "11px", fontWeight: "700", color: "var(--text-muted, #64748b)", textTransform: "uppercase" }}>Avg Concession</div>
+            <div className="qm-value" style={{ fontSize: "22px", fontWeight: "800", color: "var(--text-main, #0f172a)", marginTop: "2px" }}>₹{metrics.avgDiscount.toLocaleString("en-IN")}</div>
           </div>
-          <div className="qm-icon-box" style={{ width: "36px", height: "36px", borderRadius: "8px", background: "#fff7ed", color: "#ea580c", display: "flex", alignItems: "center", justifyContent: "center" }}>
+          <div className="qm-icon-box" style={{ width: "36px", height: "36px", borderRadius: "8px", background: "rgba(249, 115, 22, 0.14)", color: "#f97316", display: "flex", alignItems: "center", justifyContent: "center" }}>
             <IndianRupee size={18} />
           </div>
         </div>
@@ -844,11 +806,10 @@ const QuotaManagement = () => {
 
       {/* ── Main Data Grid Card ── */}
       <div
+        className="erp-card"
         style={{
-          background: "#ffffff",
+          padding: 0,
           borderRadius: "12px",
-          border: "1px solid #e2e8f0",
-          boxShadow: "0 1px 3px rgba(0,0,0,0.02)",
           overflow: "hidden"
         }}
       >
@@ -857,8 +818,8 @@ const QuotaManagement = () => {
           className="qm-filters-bar"
           style={{
             padding: "12px 16px",
-            borderBottom: "1px solid #e2e8f0",
-            background: "#f8fafc",
+            borderBottom: "1px solid var(--border-color, #e2e8f0)",
+            background: "var(--bg-card, #f8fafc)",
             display: "flex",
             flexWrap: "wrap",
             gap: "10px",

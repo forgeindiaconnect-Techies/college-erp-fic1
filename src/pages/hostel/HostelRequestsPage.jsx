@@ -39,7 +39,7 @@ const StagePill = ({ label, status, approver }) => {
         {label ? `${label}: ${s}` : s}
       </span>
       {approver && (
-        <span style={{ fontSize: '0.7rem', color: '#64748b' }}>by {approver}</span>
+        <span style={{ fontSize: '0.7rem', color: 'var(--text-muted, #64748b)' }}>by {approver}</span>
       )}
     </div>
   );
@@ -137,20 +137,21 @@ const HostelRequestsPage = ({ mode = 'admin' }) => {
   return (
     <div style={{ padding: '16px 20px', display: 'flex', flexDirection: 'column', gap: '16px', maxWidth: '1440px', margin: '0 auto' }}>
       {/* Header */}
-      <div style={{ background: '#ffffff', borderRadius: '14px', border: '1px solid #e2e8f0', padding: '16px 20px', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '12px' }}>
+      <div style={{ background: 'var(--bg-card, #ffffff)', borderRadius: '14px', border: '1px solid var(--border-color, #e2e8f0)', padding: '16px 20px', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '12px' }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
-          <div style={{ background: '#0B2348', color: '#ffffff', padding: '10px', borderRadius: '10px' }}>
+          <div style={{ background: 'linear-gradient(135deg, #102F5E, #0B2348)', color: '#FFC83D', padding: '10px', borderRadius: '10px', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
             <Building2 size={20} />
           </div>
           <div>
-            <h1 style={{ margin: 0, fontSize: '1.35rem', fontWeight: 800, color: '#0f172a' }}>{titleMap[mode]}</h1>
-            <p style={{ margin: '2px 0 0', fontSize: '0.84rem', color: '#64748b' }}>{subtitleMap[mode]}</p>
+            <h1 style={{ margin: 0, fontSize: '1.35rem', fontWeight: 800, color: 'var(--text-main, #0f172a)' }}>{titleMap[mode]}</h1>
+            <p style={{ margin: '2px 0 0', fontSize: '0.84rem', color: 'var(--text-muted, #64748b)' }}>{subtitleMap[mode]}</p>
           </div>
         </div>
         <button
           type="button"
+          className="btn-secondary"
           onClick={() => fetchRequests(true)}
-          style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', padding: '8px 14px', borderRadius: '8px', border: '1px solid #cbd5e1', background: '#ffffff', fontWeight: 700, fontSize: '0.82rem', cursor: 'pointer', color: '#334155' }}
+          style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', padding: '8px 14px', fontSize: '0.82rem' }}
         >
           <RefreshCw size={14} className={loading ? 'animate-spin' : ''} /> Refresh
         </button>
@@ -158,45 +159,45 @@ const HostelRequestsPage = ({ mode = 'admin' }) => {
 
       {/* KPI Cards */}
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(170px, 1fr))', gap: '12px' }}>
-        <div style={{ background: '#fff', border: '1px solid #e2e8f0', borderLeft: '4px solid #163B75', borderRadius: '12px', padding: '12px 16px' }}>
-          <div style={{ fontSize: '0.72rem', fontWeight: 800, color: '#0B2348', textTransform: 'uppercase' }}>Total Requests</div>
-          <div style={{ fontSize: '1.45rem', fontWeight: 800, color: '#0f172a', marginTop: '2px' }}>{stats.total}</div>
+        <div style={{ background: 'var(--bg-card, #fff)', border: '1px solid var(--border-color, #e2e8f0)', borderLeft: '4px solid #3b82f6', borderRadius: '12px', padding: '12px 16px' }}>
+          <div style={{ fontSize: '0.72rem', fontWeight: 800, color: '#3b82f6', textTransform: 'uppercase' }}>Total Requests</div>
+          <div style={{ fontSize: '1.45rem', fontWeight: 800, color: 'var(--text-main, #0f172a)', marginTop: '2px' }}>{stats.total}</div>
         </div>
-        <div style={{ background: '#fffbeb', border: '1px solid #fde68a', borderLeft: '4px solid #d97706', borderRadius: '12px', padding: '12px 16px' }}>
-          <div style={{ fontSize: '0.72rem', fontWeight: 800, color: '#b45309', textTransform: 'uppercase' }}>Pending Hostel</div>
-          <div style={{ fontSize: '1.45rem', fontWeight: 800, color: '#92400e', marginTop: '2px' }}>{stats.pendingHostel}</div>
+        <div style={{ background: 'rgba(245, 158, 11, 0.1)', border: '1px solid rgba(245, 158, 11, 0.3)', borderLeft: '4px solid #f59e0b', borderRadius: '12px', padding: '12px 16px' }}>
+          <div style={{ fontSize: '0.72rem', fontWeight: 800, color: '#f59e0b', textTransform: 'uppercase' }}>Pending Hostel</div>
+          <div style={{ fontSize: '1.45rem', fontWeight: 800, color: '#f59e0b', marginTop: '2px' }}>{stats.pendingHostel}</div>
         </div>
-        <div style={{ background: '#eff6ff', border: '1px solid #bfdbfe', borderLeft: '4px solid #0B2348', borderRadius: '12px', padding: '12px 16px' }}>
-          <div style={{ fontSize: '0.72rem', fontWeight: 800, color: '#102F5E', textTransform: 'uppercase' }}>Pending Accounts</div>
-          <div style={{ fontSize: '1.45rem', fontWeight: 800, color: '#0B2348', marginTop: '2px' }}>{stats.pendingAccounts}</div>
+        <div style={{ background: 'rgba(59, 130, 246, 0.1)', border: '1px solid rgba(59, 130, 246, 0.3)', borderLeft: '4px solid #3b82f6', borderRadius: '12px', padding: '12px 16px' }}>
+          <div style={{ fontSize: '0.72rem', fontWeight: 800, color: '#3b82f6', textTransform: 'uppercase' }}>Pending Accounts</div>
+          <div style={{ fontSize: '1.45rem', fontWeight: 800, color: '#3b82f6', marginTop: '2px' }}>{stats.pendingAccounts}</div>
         </div>
-        <div style={{ background: '#f0fdf4', border: '1px solid #bbf7d0', borderLeft: '4px solid #16a34a', borderRadius: '12px', padding: '12px 16px' }}>
-          <div style={{ fontSize: '0.72rem', fontWeight: 800, color: '#15803d', textTransform: 'uppercase' }}>Approved</div>
-          <div style={{ fontSize: '1.45rem', fontWeight: 800, color: '#166534', marginTop: '2px' }}>{stats.approved}</div>
+        <div style={{ background: 'rgba(16, 185, 129, 0.1)', border: '1px solid rgba(16, 185, 129, 0.3)', borderLeft: '4px solid #10b981', borderRadius: '12px', padding: '12px 16px' }}>
+          <div style={{ fontSize: '0.72rem', fontWeight: 800, color: '#10b981', textTransform: 'uppercase' }}>Approved</div>
+          <div style={{ fontSize: '1.45rem', fontWeight: 800, color: '#10b981', marginTop: '2px' }}>{stats.approved}</div>
         </div>
-        <div style={{ background: '#fef2f2', border: '1px solid #fecaca', borderLeft: '4px solid #dc2626', borderRadius: '12px', padding: '12px 16px' }}>
-          <div style={{ fontSize: '0.72rem', fontWeight: 800, color: '#b91c1c', textTransform: 'uppercase' }}>Rejected</div>
-          <div style={{ fontSize: '1.45rem', fontWeight: 800, color: '#991b1b', marginTop: '2px' }}>{stats.rejected}</div>
+        <div style={{ background: 'rgba(239, 68, 68, 0.1)', border: '1px solid rgba(239, 68, 68, 0.3)', borderLeft: '4px solid #ef4444', borderRadius: '12px', padding: '12px 16px' }}>
+          <div style={{ fontSize: '0.72rem', fontWeight: 800, color: '#ef4444', textTransform: 'uppercase' }}>Rejected</div>
+          <div style={{ fontSize: '1.45rem', fontWeight: 800, color: '#ef4444', marginTop: '2px' }}>{stats.rejected}</div>
         </div>
       </div>
 
       {/* Filter & Table */}
-      <div style={{ background: '#ffffff', borderRadius: '14px', border: '1px solid #e2e8f0', padding: '16px 20px' }}>
+      <div style={{ background: 'var(--bg-card, #ffffff)', borderRadius: '14px', border: '1px solid var(--border-color, #e2e8f0)', padding: '16px 20px' }}>
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '10px', marginBottom: '14px' }}>
-          <div style={{ display: 'flex', alignItems: 'center', gap: '8px', background: '#f8fafc', border: '1px solid #cbd5e1', borderRadius: '8px', padding: '7px 12px', flex: '1 1 240px', maxWidth: '340px' }}>
-            <Search size={15} color="#64748b" />
+          <div style={{ display: 'flex', alignItems: 'center', gap: '8px', background: 'var(--bg-primary, #f8fafc)', border: '1px solid var(--border-color, #cbd5e1)', borderRadius: '8px', padding: '7px 12px', flex: '1 1 240px', maxWidth: '340px' }}>
+            <Search size={15} style={{ color: 'var(--text-muted, #64748b)' }} />
             <input
               type="text"
               placeholder="Search Request ID, student name, reg no..."
               value={search}
               onChange={e => setSearch(e.target.value)}
-              style={{ border: 'none', background: 'transparent', outline: 'none', width: '100%', fontSize: '0.84rem' }}
+              style={{ border: 'none', background: 'transparent', outline: 'none', width: '100%', fontSize: '0.84rem', color: 'var(--text-main, #0f172a)' }}
             />
           </div>
           <select
             value={statusFilter}
             onChange={e => setStatusFilter(e.target.value)}
-            style={{ padding: '8px 12px', borderRadius: '8px', border: '1px solid #cbd5e1', background: '#f8fafc', fontSize: '0.84rem', fontWeight: 600 }}
+            style={{ padding: '8px 12px', borderRadius: '8px', border: '1px solid var(--border-color, #cbd5e1)', background: 'var(--bg-primary, #f8fafc)', color: 'var(--text-main, #0f172a)', fontSize: '0.84rem', fontWeight: 600 }}
           >
             <option value="All">All Statuses</option>
             <option value="Pending Hostel Approval">Pending Hostel Approval</option>
@@ -209,7 +210,7 @@ const HostelRequestsPage = ({ mode = 'admin' }) => {
         <div style={{ width: '100%', overflowX: 'auto' }}>
           <table style={{ width: '100%', borderCollapse: 'collapse', minWidth: '780px' }}>
             <thead>
-              <tr style={{ borderBottom: '1px solid #e2e8f0', textAlign: 'left', background: '#f8fafc', fontSize: '0.73rem', color: '#64748b', textTransform: 'uppercase' }}>
+              <tr>
                 <th style={{ padding: '10px 12px' }}>Request ID</th>
                 <th style={{ padding: '10px 12px' }}>Student &amp; Reg No</th>
                 <th style={{ padding: '10px 12px' }}>Dept &amp; Year</th>
@@ -221,9 +222,9 @@ const HostelRequestsPage = ({ mode = 'admin' }) => {
             </thead>
             <tbody>
               {loading ? (
-                <tr><td colSpan="7" style={{ padding: '32px', textAlign: 'center', color: '#64748b' }}>Loading hostel requests...</td></tr>
+                <tr><td colSpan="7" style={{ padding: '32px', textAlign: 'center', color: 'var(--text-muted, #64748b)' }}>Loading hostel requests...</td></tr>
               ) : filtered.length === 0 ? (
-                <tr><td colSpan="7" style={{ padding: '36px', textAlign: 'center', color: '#64748b', fontWeight: 600 }}>No hostel requests found.</td></tr>
+                <tr><td colSpan="7" style={{ padding: '36px', textAlign: 'center', color: 'var(--text-muted, #64748b)', fontWeight: 600 }}>No hostel requests found.</td></tr>
               ) : (
                 filtered.map(r => {
                   const overall = STATUS_BADGE[r.status] || STATUS_BADGE['Pending'];
@@ -231,17 +232,17 @@ const HostelRequestsPage = ({ mode = 'admin' }) => {
                   const canAccountsAct = mode === 'accounts' && r.hostelApproval?.status === 'Approved' && r.accountsApproval?.status === 'Pending' && r.status !== 'Rejected';
 
                   return (
-                    <tr key={r._id} style={{ borderBottom: '1px solid #f1f5f9', fontSize: '0.84rem' }}>
-                      <td style={{ padding: '10px 12px', fontFamily: 'monospace', fontWeight: 700, color: '#1e293b' }}>
+                    <tr key={r._id} style={{ borderBottom: '1px solid var(--border-color, #f1f5f9)', fontSize: '0.84rem' }}>
+                      <td style={{ padding: '10px 12px', fontFamily: 'monospace', fontWeight: 700, color: 'var(--text-main, #1e293b)' }}>
                         {r.requestId || String(r._id).slice(-6).toUpperCase()}
                       </td>
                       <td style={{ padding: '10px 12px' }}>
-                        <div style={{ fontWeight: 700, color: '#0f172a' }}>{r.studentName}</div>
-                        <div style={{ fontSize: '0.74rem', color: '#64748b', fontFamily: 'monospace' }}>{r.studentId}</div>
+                        <div style={{ fontWeight: 700, color: 'var(--text-main, #0f172a)' }}>{r.studentName}</div>
+                        <div style={{ fontSize: '0.74rem', color: 'var(--text-muted, #64748b)', fontFamily: 'monospace' }}>{r.studentId}</div>
                       </td>
-                      <td style={{ padding: '10px 12px', color: '#475569' }}>
+                      <td style={{ padding: '10px 12px', color: 'var(--text-main, #475569)' }}>
                         <div>{r.department || '—'}</div>
-                        <div style={{ fontSize: '0.74rem', color: '#94a3b8' }}>{r.year ? `Year ${r.year}` : ''} {r.roomType ? `• ${r.roomType}` : ''}</div>
+                        <div style={{ fontSize: '0.74rem', color: 'var(--text-muted, #94a3b8)' }}>{r.year ? `Year ${r.year}` : ''} {r.roomType ? `• ${r.roomType}` : ''}</div>
                       </td>
                       <td style={{ padding: '10px 12px' }}>
                         <StagePill status={r.hostelApproval?.status} approver={r.hostelApproval?.approverName} />
@@ -261,8 +262,9 @@ const HostelRequestsPage = ({ mode = 'admin' }) => {
                         <div style={{ display: 'inline-flex', gap: '6px' }}>
                           <button
                             type="button"
+                            className="btn-secondary"
                             onClick={() => { setSelectedReq(r); setRemarks(''); }}
-                            style={{ padding: '5px 10px', borderRadius: '6px', border: '1px solid #cbd5e1', background: '#ffffff', fontSize: '0.76rem', fontWeight: 700, cursor: 'pointer', display: 'inline-flex', alignItems: 'center', gap: '4px' }}
+                            style={{ padding: '5px 10px', fontSize: '0.76rem', display: 'inline-flex', alignItems: 'center', gap: '4px' }}
                           >
                             <Eye size={13} /> {canHostelAct || canAccountsAct || mode === 'admin' ? 'Review' : 'View'}
                           </button>
@@ -289,7 +291,7 @@ const HostelRequestsPage = ({ mode = 'admin' }) => {
               <button type="button" className="modal-close-btn" onClick={() => setSelectedReq(null)}><X size={20} /></button>
             </div>
             <div className="modal-body" style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
-              <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '8px', background: '#f8fafc', padding: '12px', borderRadius: '8px', border: '1px solid #e2e8f0', fontSize: '0.82rem' }}>
+              <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '8px', background: 'var(--bg-primary, #f8fafc)', padding: '12px', borderRadius: '8px', border: '1px solid var(--border-color, #e2e8f0)', fontSize: '0.82rem', color: 'var(--text-main, #0f172a)' }}>
                 <div><strong>Preferred Block:</strong> {selectedReq.preferredBlock || 'Any'}</div>
                 <div><strong>Room Type:</strong> {selectedReq.roomType || '2-Sharing'}</div>
                 <div><strong>Contact:</strong> {selectedReq.phone || selectedReq.email || '—'}</div>
@@ -300,9 +302,9 @@ const HostelRequestsPage = ({ mode = 'admin' }) => {
               {(selectedReq.status === 'Approved' || selectedReq.status === 'Allocated') && (
                 <div style={{
                   padding: '10px 12px', borderRadius: '8px', fontSize: '0.82rem', fontWeight: 600,
-                  background: selectedReq.hostelFee > 0 ? '#f0fdf4' : '#fffbeb',
-                  border: `1px solid ${selectedReq.hostelFee > 0 ? '#bbf7d0' : '#fde68a'}`,
-                  color: selectedReq.hostelFee > 0 ? '#166534' : '#b45309',
+                  background: selectedReq.hostelFee > 0 ? 'rgba(16, 185, 129, 0.14)' : 'rgba(245, 158, 11, 0.14)',
+                  border: `1px solid ${selectedReq.hostelFee > 0 ? 'rgba(16, 185, 129, 0.35)' : 'rgba(245, 158, 11, 0.35)'}`,
+                  color: selectedReq.hostelFee > 0 ? '#10b981' : '#f59e0b',
                   display: 'flex', alignItems: 'center', gap: '8px'
                 }}>
                   {selectedReq.hostelFee > 0
@@ -314,15 +316,15 @@ const HostelRequestsPage = ({ mode = 'admin' }) => {
 
               {/* Audit History */}
               <div>
-                <div style={{ fontSize: '0.78rem', fontWeight: 800, color: '#475569', textTransform: 'uppercase', marginBottom: '6px' }}>Approval Audit History</div>
+                <div style={{ fontSize: '0.78rem', fontWeight: 800, color: 'var(--text-muted, #475569)', textTransform: 'uppercase', marginBottom: '6px' }}>Approval Audit History</div>
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '6px', maxHeight: '160px', overflowY: 'auto' }}>
                   {(selectedReq.approvalHistory || []).map((h, i) => (
-                    <div key={i} style={{ padding: '8px 10px', borderRadius: '6px', background: '#f8fafc', border: '1px solid #e2e8f0', fontSize: '0.78rem' }}>
-                      <div style={{ display: 'flex', justifyContent: 'space-between', fontWeight: 700, color: '#0f172a' }}>
+                    <div key={i} style={{ padding: '8px 10px', borderRadius: '6px', background: 'var(--bg-primary, #f8fafc)', border: '1px solid var(--border-color, #e2e8f0)', fontSize: '0.78rem' }}>
+                      <div style={{ display: 'flex', justifyContent: 'space-between', fontWeight: 700, color: 'var(--text-main, #0f172a)' }}>
                         <span>{h.stage} — {h.action}</span>
-                        <span style={{ color: '#64748b', fontWeight: 500 }}>{h.timestamp ? new Date(h.timestamp).toLocaleString() : ''}</span>
+                        <span style={{ color: 'var(--text-muted, #64748b)', fontWeight: 500 }}>{h.timestamp ? new Date(h.timestamp).toLocaleString() : ''}</span>
                       </div>
-                      <div style={{ color: '#475569', marginTop: '2px' }}>
+                      <div style={{ color: 'var(--text-muted, #475569)', marginTop: '2px' }}>
                         {h.approverName} ({h.department || h.approverRole}) {h.remarks ? `• "${h.remarks}"` : ''}
                       </div>
                     </div>

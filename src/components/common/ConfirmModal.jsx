@@ -30,10 +30,11 @@ const ConfirmModal = ({ isOpen, onClose, onConfirm, title, message, type = 'warn
       backgroundColor: 'rgba(0,0,0,0.5)', backdropFilter: 'blur(4px)',
       display: 'flex', alignItems: 'center', justifyContent: 'center', zIndex: 9999
     }}>
-      <div className="animate-fade-in" style={{
-        background: 'var(--bg-primary, #ffffff)', borderRadius: '16px',
+      <div className="erp-modal animate-fade-in" style={{
+        background: 'var(--bg-card, #ffffff)', borderRadius: '16px',
         padding: '32px', width: '90%', maxWidth: '400px',
-        boxShadow: '0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04)',
+        border: '1px solid var(--border-color, #e2e8f0)',
+        boxShadow: '0 20px 25px -5px rgba(0, 0, 0, 0.2), 0 10px 10px -5px rgba(0, 0, 0, 0.08)',
         display: 'flex', flexDirection: 'column', alignItems: 'center', textAlign: 'center',
         position: 'relative'
       }}>
@@ -60,7 +61,8 @@ const ConfirmModal = ({ isOpen, onClose, onConfirm, title, message, type = 'warn
           <div style={{ display: 'flex', gap: '12px', width: '100%' }}>
             <button 
               onClick={onClose}
-              style={{ flex: 1, padding: '10px', borderRadius: '8px', background: 'rgba(0,0,0,0.05)', color: 'var(--text-main, #111827)', border: 'none', fontWeight: 600, cursor: 'pointer' }}
+              className="btn-secondary"
+              style={{ flex: 1, padding: '10px', borderRadius: '8px' }}
             >
               {cancelText}
             </button>

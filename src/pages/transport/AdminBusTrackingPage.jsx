@@ -294,19 +294,14 @@ const AdminBusTrackingPage = () => {
         <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap', flexShrink: 0 }}>
           <button
             type="button"
+            className="btn-secondary"
             onClick={loadData}
             style={{
-              background: 'var(--bg-card, #ffffff)',
-              border: '1px solid var(--border-color, #cbd5e1)',
-              borderRadius: '8px',
-              color: 'var(--text-main, #334155)',
               padding: '8px 14px',
-              cursor: 'pointer',
               display: 'flex',
               alignItems: 'center',
               gap: '6px',
-              fontSize: '0.85rem',
-              fontWeight: 600
+              fontSize: '0.85rem'
             }}
           >
             <RefreshCw size={15} className={loading ? 'animate-spin' : ''} />
@@ -315,19 +310,14 @@ const AdminBusTrackingPage = () => {
 
           <button
             type="button"
+            className="btn-secondary"
             onClick={handleExportCSV}
             style={{
-              background: '#f8fafc',
-              border: '1px solid #cbd5e1',
-              borderRadius: '8px',
-              color: '#334155',
               padding: '8px 14px',
-              cursor: 'pointer',
               display: 'flex',
               alignItems: 'center',
               gap: '6px',
-              fontSize: '0.85rem',
-              fontWeight: 600
+              fontSize: '0.85rem'
             }}
           >
             <Download size={15} />
@@ -336,19 +326,14 @@ const AdminBusTrackingPage = () => {
 
           <button
             type="button"
+            className="btn-secondary"
             onClick={handlePrint}
             style={{
-              background: '#f8fafc',
-              border: '1px solid #cbd5e1',
-              borderRadius: '8px',
-              color: '#334155',
               padding: '8px 14px',
-              cursor: 'pointer',
               display: 'flex',
               alignItems: 'center',
               gap: '6px',
-              fontSize: '0.85rem',
-              fontWeight: 600
+              fontSize: '0.85rem'
             }}
           >
             <Printer size={15} />
@@ -357,20 +342,14 @@ const AdminBusTrackingPage = () => {
 
           <button
             type="button"
+            className="btn-primary"
             onClick={handleOpenAddBus}
             style={{
-              background: 'linear-gradient(135deg, #102F5E, #0B2348)',
-              color: '#ffffff',
-              border: 'none',
-              borderRadius: '8px',
               padding: '8px 16px',
-              cursor: 'pointer',
               display: 'flex',
               alignItems: 'center',
               gap: '6px',
-              fontSize: '0.85rem',
-              fontWeight: 700,
-              boxShadow: '0 2px 8px rgba(11, 35, 72, 0.3)'
+              fontSize: '0.85rem'
             }}
           >
             <Plus size={16} />
@@ -398,11 +377,11 @@ const AdminBusTrackingPage = () => {
           justifyContent: 'space-between'
         }}>
           <div>
-            <div style={{ fontSize: '0.82rem', color: '#64748b', fontWeight: 600 }}>Total Fleet Buses</div>
-            <div style={{ fontSize: '1.75rem', fontWeight: 800, color: '#0f172a', margin: '4px 0 2px' }}>
+            <div style={{ fontSize: '0.82rem', color: 'var(--text-muted, #64748b)', fontWeight: 600 }}>Total Fleet Buses</div>
+            <div style={{ fontSize: '1.75rem', fontWeight: 800, color: 'var(--text-main, #0f172a)', margin: '4px 0 2px' }}>
               {stats.totalRegistered || buses.length}
             </div>
-            <div style={{ fontSize: '0.78rem', color: '#64748b' }}>Registered with College</div>
+            <div style={{ fontSize: '0.78rem', color: 'var(--text-muted, #64748b)' }}>Registered with College</div>
           </div>
           <div style={{
             background: '#eff6ff',
@@ -427,11 +406,11 @@ const AdminBusTrackingPage = () => {
           justifyContent: 'space-between'
         }}>
           <div>
-            <div style={{ fontSize: '0.82rem', color: '#64748b', fontWeight: 600 }}>Currently Inside Campus</div>
-            <div style={{ fontSize: '1.75rem', fontWeight: 800, color: '#0f172a', margin: '4px 0 2px' }}>
+            <div style={{ fontSize: '0.82rem', color: 'var(--text-muted, #64748b)', fontWeight: 600 }}>Currently Inside Campus</div>
+            <div style={{ fontSize: '1.75rem', fontWeight: 800, color: 'var(--text-main, #0f172a)', margin: '4px 0 2px' }}>
               {stats.insideCampus}
             </div>
-            <div style={{ fontSize: '0.78rem', color: '#059669' }}>Active at parking / bay</div>
+            <div style={{ fontSize: '0.78rem', color: '#10b981' }}>Active at parking / bay</div>
           </div>
           <div style={{
             background: '#ecfdf5',
@@ -456,11 +435,11 @@ const AdminBusTrackingPage = () => {
           justifyContent: 'space-between'
         }}>
           <div>
-            <div style={{ fontSize: '0.82rem', color: '#64748b', fontWeight: 600 }}>Departed Today</div>
-            <div style={{ fontSize: '1.75rem', fontWeight: 800, color: '#0f172a', margin: '4px 0 2px' }}>
+            <div style={{ fontSize: '0.82rem', color: 'var(--text-muted, #64748b)', fontWeight: 600 }}>Departed Today</div>
+            <div style={{ fontSize: '1.75rem', fontWeight: 800, color: 'var(--text-main, #0f172a)', margin: '4px 0 2px' }}>
               {stats.departedToday}
             </div>
-            <div style={{ fontSize: '0.78rem', color: '#0B2348' }}>Exited gate safely</div>
+            <div style={{ fontSize: '0.78rem', color: '#3b82f6' }}>Exited gate safely</div>
           </div>
           <div style={{
             background: '#eff6ff',
@@ -485,11 +464,11 @@ const AdminBusTrackingPage = () => {
           justifyContent: 'space-between'
         }}>
           <div>
-            <div style={{ fontSize: '0.82rem', color: '#64748b', fontWeight: 600 }}>Not Yet Arrived</div>
-            <div style={{ fontSize: '1.75rem', fontWeight: 800, color: '#d97706', margin: '4px 0 2px' }}>
+            <div style={{ fontSize: '0.82rem', color: 'var(--text-muted, #64748b)', fontWeight: 600 }}>Not Yet Arrived</div>
+            <div style={{ fontSize: '1.75rem', fontWeight: 800, color: '#f59e0b', margin: '4px 0 2px' }}>
               {stats.notArrivedToday}
             </div>
-            <div style={{ fontSize: '0.78rem', color: '#b45309' }}>En route to campus</div>
+            <div style={{ fontSize: '0.78rem', color: '#f59e0b' }}>En route to campus</div>
           </div>
           <div style={{
             background: '#fef3c7',
@@ -509,7 +488,8 @@ const AdminBusTrackingPage = () => {
         alignItems: 'center',
         gap: '8px',
         borderBottom: '2px solid var(--border-color, #e2e8f0)',
-        marginBottom: '1.25rem'
+        marginBottom: '1.25rem',
+        flexWrap: 'wrap'
       }}>
         <button
           type="button"
@@ -518,8 +498,8 @@ const AdminBusTrackingPage = () => {
             padding: '10px 18px',
             background: 'none',
             border: 'none',
-            borderBottom: activeTab === 'monitoring' ? '3px solid #0B2348' : '3px solid transparent',
-            color: activeTab === 'monitoring' ? '#0B2348' : 'var(--text-muted, #64748b)',
+            borderBottom: activeTab === 'monitoring' ? '3px solid #FFC83D' : '3px solid transparent',
+            color: activeTab === 'monitoring' ? 'var(--text-main, #0B2348)' : 'var(--text-muted, #64748b)',
             fontWeight: 700,
             fontSize: '0.94rem',
             cursor: 'pointer',
@@ -532,8 +512,9 @@ const AdminBusTrackingPage = () => {
           <Clock size={18} />
           <span>Real-Time Gate Monitoring</span>
           <span style={{
-            background: activeTab === 'monitoring' ? '#dbeafe' : '#f1f5f9',
-            color: activeTab === 'monitoring' ? '#0B2348' : '#64748b',
+            background: activeTab === 'monitoring' ? '#FFC83D' : 'var(--bg-primary, #f1f5f9)',
+            color: activeTab === 'monitoring' ? '#172B4D' : 'var(--text-muted, #64748b)',
+            border: activeTab === 'monitoring' ? '1px solid #E5AE24' : '1px solid var(--border-color, #cbd5e1)',
             padding: '2px 8px',
             borderRadius: '12px',
             fontSize: '0.75rem',
@@ -550,8 +531,8 @@ const AdminBusTrackingPage = () => {
             padding: '10px 18px',
             background: 'none',
             border: 'none',
-            borderBottom: activeTab === 'fleet' ? '3px solid #0B2348' : '3px solid transparent',
-            color: activeTab === 'fleet' ? '#0B2348' : 'var(--text-muted, #64748b)',
+            borderBottom: activeTab === 'fleet' ? '3px solid #FFC83D' : '3px solid transparent',
+            color: activeTab === 'fleet' ? 'var(--text-main, #0B2348)' : 'var(--text-muted, #64748b)',
             fontWeight: 700,
             fontSize: '0.94rem',
             cursor: 'pointer',
@@ -572,8 +553,8 @@ const AdminBusTrackingPage = () => {
             padding: '10px 18px',
             background: 'none',
             border: 'none',
-            borderBottom: activeTab === 'reports' ? '3px solid #0B2348' : '3px solid transparent',
-            color: activeTab === 'reports' ? '#0B2348' : 'var(--text-muted, #64748b)',
+            borderBottom: activeTab === 'reports' ? '3px solid #FFC83D' : '3px solid transparent',
+            color: activeTab === 'reports' ? 'var(--text-main, #0B2348)' : 'var(--text-muted, #64748b)',
             fontWeight: 700,
             fontSize: '0.94rem',
             cursor: 'pointer',
@@ -586,8 +567,9 @@ const AdminBusTrackingPage = () => {
           <FileText size={18} />
           <span>Daily Gate History & Reports</span>
           <span style={{
-            background: activeTab === 'reports' ? '#dbeafe' : '#f1f5f9',
-            color: activeTab === 'reports' ? '#0B2348' : '#64748b',
+            background: activeTab === 'reports' ? '#FFC83D' : 'var(--bg-primary, #f1f5f9)',
+            color: activeTab === 'reports' ? '#172B4D' : 'var(--text-muted, #64748b)',
+            border: activeTab === 'reports' ? '1px solid #E5AE24' : '1px solid var(--border-color, #cbd5e1)',
             padding: '2px 8px',
             borderRadius: '12px',
             fontSize: '0.75rem',
@@ -630,11 +612,11 @@ const AdminBusTrackingPage = () => {
                     padding: '6px 14px',
                     borderRadius: '8px',
                     fontSize: '0.84rem',
-                    fontWeight: 600,
-                    border: 'none',
+                    fontWeight: 700,
                     cursor: 'pointer',
-                    background: statusFilter === f.id ? '#1e293b' : '#f1f5f9',
-                    color: statusFilter === f.id ? '#ffffff' : '#475569',
+                    background: statusFilter === f.id ? '#FFC83D' : 'var(--bg-primary, #f1f5f9)',
+                    color: statusFilter === f.id ? '#172B4D' : 'var(--text-main, #475569)',
+                    border: statusFilter === f.id ? '1px solid #E5AE24' : '1px solid var(--border-color, #cbd5e1)',
                     transition: 'all 0.15s ease'
                   }}
                 >
@@ -657,7 +639,7 @@ const AdminBusTrackingPage = () => {
                   fontSize: '0.85rem',
                   borderRadius: '8px',
                   border: '1px solid var(--border-color, #cbd5e1)',
-                  background: 'var(--bg-input, #f8fafc)',
+                  background: 'var(--bg-primary, #f8fafc)',
                   color: 'var(--text-main, #1e293b)',
                   outline: 'none'
                 }}
@@ -674,9 +656,9 @@ const AdminBusTrackingPage = () => {
             boxShadow: '0 2px 8px rgba(0,0,0,0.02)'
           }}>
             {filteredBuses.length === 0 ? (
-              <div style={{ padding: '60px 20px', textAlign: 'center', color: '#64748b' }}>
+              <div style={{ padding: '60px 20px', textAlign: 'center', color: 'var(--text-muted, #64748b)' }}>
                 <Bus size={42} style={{ margin: '0 auto 12px', opacity: 0.35 }} />
-                <h3 style={{ margin: '0 0 6px', color: '#1e293b' }}>No buses match current filter</h3>
+                <h3 style={{ margin: '0 0 6px', color: 'var(--text-main, #1e293b)' }}>No buses match current filter</h3>
                 <p style={{ margin: 0, fontSize: '0.88rem' }}>Check another status tab or clear the search field.</p>
               </div>
             ) : (
@@ -715,7 +697,7 @@ const AdminBusTrackingPage = () => {
                           key={bus._id}
                           style={{
                             borderBottom: '1px solid var(--border-color, #f1f5f9)',
-                            background: isArrived ? '#f0fdf4' : 'transparent',
+                            background: isArrived ? 'rgba(16, 185, 129, 0.08)' : 'transparent',
                             transition: 'background-color 0.15s ease'
                           }}
                         >
@@ -737,10 +719,10 @@ const AdminBusTrackingPage = () => {
                                 <Bus size={18} />
                               </div>
                               <div>
-                                <div style={{ fontWeight: 800, color: '#0f172a', fontSize: '0.94rem' }}>
+                                <div style={{ fontWeight: 800, color: 'var(--text-main, #0f172a)', fontSize: '0.94rem' }}>
                                   {bus.busNumber}
                                 </div>
-                                <div style={{ fontSize: '0.75rem', color: '#64748b' }}>
+                                <div style={{ fontSize: '0.75rem', color: 'var(--text-muted, #64748b)' }}>
                                   {bus.capacity || 50} Seats
                                 </div>
                               </div>
@@ -749,10 +731,10 @@ const AdminBusTrackingPage = () => {
 
                           {/* Owner & College */}
                           <td style={{ padding: '14px 16px', verticalAlign: 'middle' }}>
-                            <div style={{ fontWeight: 600, color: '#1e293b' }}>
+                            <div style={{ fontWeight: 600, color: 'var(--text-main, #1e293b)' }}>
                               {bus.ownerName}
                             </div>
-                            <div style={{ fontSize: '0.76rem', color: '#64748b', display: 'flex', alignItems: 'center', gap: '4px', marginTop: '2px' }}>
+                            <div style={{ fontSize: '0.76rem', color: 'var(--text-muted, #64748b)', display: 'flex', alignItems: 'center', gap: '4px', marginTop: '2px' }}>
                               <Building2 size={13} />
                               <span>{bus.collegeName || bus.collegeId || 'Main Campus'}</span>
                             </div>
@@ -760,11 +742,11 @@ const AdminBusTrackingPage = () => {
 
                           {/* Driver & Contact */}
                           <td style={{ padding: '14px 16px', verticalAlign: 'middle' }}>
-                            <div style={{ fontWeight: 600, color: '#1e293b', display: 'flex', alignItems: 'center', gap: '5px' }}>
-                              <User size={14} style={{ color: '#64748b' }} />
+                            <div style={{ fontWeight: 600, color: 'var(--text-main, #1e293b)', display: 'flex', alignItems: 'center', gap: '5px' }}>
+                              <User size={14} style={{ color: 'var(--text-muted, #64748b)' }} />
                               <span>{bus.driverName}</span>
                             </div>
-                            <div style={{ fontSize: '0.78rem', color: '#0B2348', display: 'flex', alignItems: 'center', gap: '4px', marginTop: '2px' }}>
+                            <div style={{ fontSize: '0.78rem', color: 'var(--text-muted, #0B2348)', display: 'flex', alignItems: 'center', gap: '4px', marginTop: '2px' }}>
                               <Phone size={13} />
                               <span>{bus.contactNumber}</span>
                             </div>
@@ -776,13 +758,13 @@ const AdminBusTrackingPage = () => {
                               display: 'inline-flex',
                               alignItems: 'center',
                               gap: '6px',
-                              background: '#f8fafc',
-                              border: '1px solid #e2e8f0',
+                              background: 'var(--bg-primary, #f8fafc)',
+                              border: '1px solid var(--border-color, #e2e8f0)',
                               padding: '4px 10px',
                               borderRadius: '6px',
                               fontSize: '0.8rem',
                               fontWeight: 600,
-                              color: '#334155'
+                              color: 'var(--text-main, #334155)'
                             }}>
                               <MapPin size={13} style={{ color: '#e11d48' }} />
                               <span>{bus.route}</span>
@@ -888,26 +870,27 @@ const AdminBusTrackingPage = () => {
                             {bus.todayDuration !== '-' ? (
                               <span style={{
                                 fontWeight: 700,
-                                color: isArrived ? '#047857' : '#1e293b',
-                                background: isArrived ? '#dcfce7' : '#f1f5f9',
+                                color: isArrived ? '#10b981' : 'var(--text-main, #1e293b)',
+                                background: isArrived ? 'rgba(16, 185, 129, 0.14)' : 'var(--bg-primary, #f1f5f9)',
+                                border: '1px solid var(--border-color, #e2e8f0)',
                                 padding: '3px 8px',
                                 borderRadius: '6px'
                               }}>
                                 {bus.todayDuration}
                               </span>
                             ) : (
-                              <span style={{ color: '#94a3b8' }}>-</span>
+                              <span style={{ color: 'var(--text-muted, #94a3b8)' }}>-</span>
                             )}
                           </td>
 
                           {/* Watchman Name */}
                           <td style={{ padding: '14px 16px', verticalAlign: 'middle', fontSize: '0.82rem' }}>
-                            <div style={{ display: 'flex', alignItems: 'center', gap: '5px', fontWeight: 600, color: '#334155' }}>
-                              <Shield size={14} style={{ color: '#0B2348' }} />
+                            <div style={{ display: 'flex', alignItems: 'center', gap: '5px', fontWeight: 600, color: 'var(--text-main, #334155)' }}>
+                              <Shield size={14} style={{ color: '#3b82f6' }} />
                               <span>{bus.entryWatchmanName || 'Gate Security'}</span>
                             </div>
                             {bus.exitWatchmanName && bus.exitWatchmanName !== '-' && (
-                              <div style={{ fontSize: '0.72rem', color: '#64748b', marginTop: '2px' }}>
+                              <div style={{ fontSize: '0.72rem', color: 'var(--text-muted, #64748b)', marginTop: '2px' }}>
                                 Exit: {bus.exitWatchmanName}
                               </div>
                             )}
@@ -918,15 +901,15 @@ const AdminBusTrackingPage = () => {
                             {bus.todayLog ? (
                               <div style={{ display: 'flex', flexDirection: 'column', gap: '3px' }}>
                                 {(bus.todayLog.odometerReading || bus.todayLog.studentCount !== null && bus.todayLog.studentCount !== undefined) && (
-                                  <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px', fontWeight: 700, color: '#1e293b' }}>
+                                  <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px', fontWeight: 700, color: 'var(--text-main, #1e293b)' }}>
                                     {bus.todayLog.odometerReading && <span>🛣️ {bus.todayLog.odometerReading}</span>}
                                     {bus.todayLog.studentCount !== null && bus.todayLog.studentCount !== undefined && (
-                                      <span style={{ color: '#0B2348' }}>👥 {bus.todayLog.studentCount} Students</span>
+                                      <span style={{ color: '#3b82f6' }}>👥 {bus.todayLog.studentCount} Students</span>
                                     )}
                                   </div>
                                 )}
                                 {bus.todayLog.notes ? (
-                                  <div style={{ fontSize: '0.74rem', color: '#475569' }}>{bus.todayLog.notes}</div>
+                                  <div style={{ fontSize: '0.74rem', color: 'var(--text-muted, #475569)' }}>{bus.todayLog.notes}</div>
                                 ) : (
                                   !bus.todayLog.odometerReading && bus.todayLog.studentCount == null && <span style={{ color: '#94a3b8' }}>-</span>
                                 )}
@@ -963,30 +946,24 @@ const AdminBusTrackingPage = () => {
             gap: '12px'
           }}>
             <div>
-              <h3 style={{ margin: '0 0 4px', fontSize: '1.1rem', fontWeight: 800, color: '#0f172a' }}>
+              <h3 style={{ margin: '0 0 4px', fontSize: '1.1rem', fontWeight: 800, color: 'var(--text-main, #0f172a)' }}>
                 Registered College Fleet Directory
               </h3>
-              <p style={{ margin: 0, fontSize: '0.82rem', color: '#64748b' }}>
+              <p style={{ margin: 0, fontSize: '0.82rem', color: 'var(--text-muted, #64748b)' }}>
                 Register, update, or decommission college buses, routes, and assigned drivers.
               </p>
             </div>
 
             <button
               type="button"
+              className="btn-primary"
               onClick={handleOpenAddBus}
               style={{
-                background: 'linear-gradient(135deg, #102F5E, #0B2348)',
-                color: '#ffffff',
-                border: 'none',
-                borderRadius: '8px',
                 padding: '9px 18px',
-                cursor: 'pointer',
                 display: 'flex',
                 alignItems: 'center',
                 gap: '8px',
-                fontSize: '0.88rem',
-                fontWeight: 700,
-                boxShadow: '0 2px 8px rgba(11, 35, 72, 0.3)'
+                fontSize: '0.88rem'
               }}
             >
               <Plus size={16} />
@@ -1034,25 +1011,25 @@ const AdminBusTrackingPage = () => {
                         transition: 'background-color 0.15s ease'
                       }}
                     >
-                      <td style={{ padding: '14px 16px', fontWeight: 800, color: '#0f172a' }}>
+                      <td style={{ padding: '14px 16px', fontWeight: 800, color: 'var(--text-main, #0f172a)' }}>
                         <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                          <Bus size={18} style={{ color: '#0B2348' }} />
+                          <Bus size={18} style={{ color: '#3b82f6' }} />
                           <span>{bus.busNumber}</span>
                         </div>
                       </td>
 
-                      <td style={{ padding: '14px 16px', fontWeight: 600, color: '#1e293b' }}>
+                      <td style={{ padding: '14px 16px', fontWeight: 600, color: 'var(--text-main, #1e293b)' }}>
                         {bus.ownerName}
                       </td>
 
-                      <td style={{ padding: '14px 16px', color: '#1e293b', fontWeight: 600 }}>
+                      <td style={{ padding: '14px 16px', color: 'var(--text-main, #1e293b)', fontWeight: 600 }}>
                         <div style={{ display: 'flex', alignItems: 'center', gap: '5px' }}>
-                          <User size={14} style={{ color: '#64748b' }} />
+                          <User size={14} style={{ color: 'var(--text-muted, #64748b)' }} />
                           <span>{bus.driverName}</span>
                         </div>
                       </td>
 
-                      <td style={{ padding: '14px 16px', color: '#0B2348', fontWeight: 600 }}>
+                      <td style={{ padding: '14px 16px', color: 'var(--text-muted, #0B2348)', fontWeight: 600 }}>
                         <div style={{ display: 'flex', alignItems: 'center', gap: '5px' }}>
                           <Phone size={14} />
                           <span>{bus.contactNumber}</span>
@@ -1064,27 +1041,27 @@ const AdminBusTrackingPage = () => {
                           display: 'inline-flex',
                           alignItems: 'center',
                           gap: '6px',
-                          background: '#f8fafc',
-                          border: '1px solid #e2e8f0',
+                          background: 'var(--bg-primary, #f8fafc)',
+                          border: '1px solid var(--border-color, #e2e8f0)',
                           padding: '4px 10px',
                           borderRadius: '6px',
                           fontSize: '0.8rem',
                           fontWeight: 600,
-                          color: '#334155'
+                          color: 'var(--text-main, #334155)'
                         }}>
                           <MapPin size={13} style={{ color: '#e11d48' }} />
                           <span>{bus.route}</span>
                         </div>
                       </td>
 
-                      <td style={{ padding: '14px 16px', color: '#475569', fontSize: '0.84rem' }}>
+                      <td style={{ padding: '14px 16px', color: 'var(--text-muted, #475569)', fontSize: '0.84rem' }}>
                         <div style={{ display: 'flex', alignItems: 'center', gap: '4px' }}>
-                          <Building2 size={13} style={{ color: '#64748b' }} />
+                          <Building2 size={13} style={{ color: 'var(--text-muted, #64748b)' }} />
                           <span>{bus.collegeName || bus.collegeId || 'Main Campus'}</span>
                         </div>
                       </td>
 
-                      <td style={{ padding: '14px 16px', color: '#475569', fontWeight: 600 }}>
+                      <td style={{ padding: '14px 16px', color: 'var(--text-muted, #475569)', fontWeight: 600 }}>
                         {bus.capacity || 50} Passengers
                       </td>
 
@@ -1162,8 +1139,8 @@ const AdminBusTrackingPage = () => {
             gap: '12px'
           }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-              <Calendar size={18} style={{ color: '#0B2348' }} />
-              <span style={{ fontWeight: 700, fontSize: '0.9rem', color: '#1e293b' }}>Select Tracking Date:</span>
+              <Calendar size={18} style={{ color: '#3b82f6' }} />
+              <span style={{ fontWeight: 700, fontSize: '0.9rem', color: 'var(--text-main, #1e293b)' }}>Select Tracking Date:</span>
               <input
                 type="date"
                 value={selectedDate}
@@ -1171,9 +1148,9 @@ const AdminBusTrackingPage = () => {
                 style={{
                   padding: '6px 12px',
                   borderRadius: '8px',
-                  border: '1px solid #cbd5e1',
-                  background: '#f8fafc',
-                  color: '#1e293b',
+                  border: '1px solid var(--border-color, #cbd5e1)',
+                  background: 'var(--bg-primary, #f8fafc)',
+                  color: 'var(--text-main, #1e293b)',
                   fontWeight: 600,
                   fontSize: '0.85rem'
                 }}
@@ -1183,16 +1160,11 @@ const AdminBusTrackingPage = () => {
             <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
               <button
                 type="button"
+                className="btn-primary"
                 onClick={handleExportCSV}
                 style={{
-                  background: '#1e293b',
-                  color: '#ffffff',
-                  border: 'none',
-                  borderRadius: '8px',
                   padding: '7px 14px',
                   fontSize: '0.84rem',
-                  fontWeight: 600,
-                  cursor: 'pointer',
                   display: 'flex',
                   alignItems: 'center',
                   gap: '6px'
@@ -1213,9 +1185,9 @@ const AdminBusTrackingPage = () => {
             boxShadow: '0 2px 8px rgba(0,0,0,0.02)'
           }}>
             {logs.length === 0 ? (
-              <div style={{ padding: '60px 20px', textAlign: 'center', color: '#64748b' }}>
+              <div style={{ padding: '60px 20px', textAlign: 'center', color: 'var(--text-muted, #64748b)' }}>
                 <Clock size={42} style={{ margin: '0 auto 12px', opacity: 0.35 }} />
-                <h3 style={{ margin: '0 0 6px', color: '#1e293b' }}>No movements logged for {selectedDate}</h3>
+                <h3 style={{ margin: '0 0 6px', color: 'var(--text-main, #1e293b)' }}>No movements logged for {selectedDate}</h3>
                 <p style={{ margin: 0, fontSize: '0.88rem' }}>Select another date or wait for gate security entries.</p>
               </div>
             ) : (
@@ -1349,14 +1321,14 @@ const AdminBusTrackingPage = () => {
                 }}>
                   <Bus size={20} />
                 </span>
-                <h3 style={{ margin: 0, fontSize: '1.2rem', fontWeight: 800, color: '#0f172a' }}>
+                <h3 style={{ margin: 0, fontSize: '1.2rem', fontWeight: 800, color: 'var(--text-main, #0f172a)' }}>
                   {editingBusId ? 'Edit College Bus Details' : 'Register New College Bus'}
                 </h3>
               </div>
               <button
                 type="button"
                 onClick={() => setBusModalOpen(false)}
-                style={{ background: 'none', border: 'none', cursor: 'pointer', color: '#64748b' }}
+                style={{ background: 'none', border: 'none', cursor: 'pointer', color: 'var(--text-muted, #64748b)' }}
               >
                 <X size={20} />
               </button>
@@ -1367,7 +1339,7 @@ const AdminBusTrackingPage = () => {
               <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '14px', marginBottom: '14px' }}>
                 {/* Bus Number */}
                 <div>
-                  <label style={{ display: 'block', fontSize: '0.82rem', fontWeight: 700, color: '#334155', marginBottom: '6px' }}>
+                  <label style={{ display: 'block', fontSize: '0.82rem', fontWeight: 700, color: 'var(--text-main, #334155)', marginBottom: '6px' }}>
                     Bus Number *
                   </label>
                   <input
@@ -1380,7 +1352,9 @@ const AdminBusTrackingPage = () => {
                       width: '100%',
                       padding: '9px 12px',
                       borderRadius: '8px',
-                      border: '1px solid #cbd5e1',
+                      border: '1px solid var(--border-color, #cbd5e1)',
+                      background: 'var(--bg-primary, #ffffff)',
+                      color: 'var(--text-main, #0f172a)',
                       fontSize: '0.88rem',
                       fontWeight: 600,
                       outline: 'none'
@@ -1390,7 +1364,7 @@ const AdminBusTrackingPage = () => {
 
                 {/* Capacity */}
                 <div>
-                  <label style={{ display: 'block', fontSize: '0.82rem', fontWeight: 700, color: '#334155', marginBottom: '6px' }}>
+                  <label style={{ display: 'block', fontSize: '0.82rem', fontWeight: 700, color: 'var(--text-main, #334155)', marginBottom: '6px' }}>
                     Seating Capacity
                   </label>
                   <input
@@ -1404,7 +1378,9 @@ const AdminBusTrackingPage = () => {
                       width: '100%',
                       padding: '9px 12px',
                       borderRadius: '8px',
-                      border: '1px solid #cbd5e1',
+                      border: '1px solid var(--border-color, #cbd5e1)',
+                      background: 'var(--bg-primary, #ffffff)',
+                      color: 'var(--text-main, #0f172a)',
                       fontSize: '0.88rem',
                       outline: 'none'
                     }}
@@ -1414,7 +1390,7 @@ const AdminBusTrackingPage = () => {
 
               {/* Owner Name */}
               <div style={{ marginBottom: '14px' }}>
-                <label style={{ display: 'block', fontSize: '0.82rem', fontWeight: 700, color: '#334155', marginBottom: '6px' }}>
+                <label style={{ display: 'block', fontSize: '0.82rem', fontWeight: 700, color: 'var(--text-main, #334155)', marginBottom: '6px' }}>
                   Bus Owner Name / Agency *
                 </label>
                 <input
@@ -1427,7 +1403,9 @@ const AdminBusTrackingPage = () => {
                     width: '100%',
                     padding: '9px 12px',
                     borderRadius: '8px',
-                    border: '1px solid #cbd5e1',
+                    border: '1px solid var(--border-color, #cbd5e1)',
+                    background: 'var(--bg-primary, #ffffff)',
+                    color: 'var(--text-main, #0f172a)',
                     fontSize: '0.88rem',
                     outline: 'none'
                   }}
@@ -1437,7 +1415,7 @@ const AdminBusTrackingPage = () => {
               <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '14px', marginBottom: '14px' }}>
                 {/* Driver Name */}
                 <div>
-                  <label style={{ display: 'block', fontSize: '0.82rem', fontWeight: 700, color: '#334155', marginBottom: '6px' }}>
+                  <label style={{ display: 'block', fontSize: '0.82rem', fontWeight: 700, color: 'var(--text-main, #334155)', marginBottom: '6px' }}>
                     Driver Name *
                   </label>
                   <input
@@ -1450,7 +1428,9 @@ const AdminBusTrackingPage = () => {
                       width: '100%',
                       padding: '9px 12px',
                       borderRadius: '8px',
-                      border: '1px solid #cbd5e1',
+                      border: '1px solid var(--border-color, #cbd5e1)',
+                      background: 'var(--bg-primary, #ffffff)',
+                      color: 'var(--text-main, #0f172a)',
                       fontSize: '0.88rem',
                       outline: 'none'
                     }}
@@ -1459,7 +1439,7 @@ const AdminBusTrackingPage = () => {
 
                 {/* Contact Number */}
                 <div>
-                  <label style={{ display: 'block', fontSize: '0.82rem', fontWeight: 700, color: '#334155', marginBottom: '6px' }}>
+                  <label style={{ display: 'block', fontSize: '0.82rem', fontWeight: 700, color: 'var(--text-main, #334155)', marginBottom: '6px' }}>
                     Contact Number *
                   </label>
                   <input
@@ -1481,7 +1461,9 @@ const AdminBusTrackingPage = () => {
                       width: '100%',
                       padding: '9px 12px',
                       borderRadius: '8px',
-                      border: '1px solid #cbd5e1',
+                      border: '1px solid var(--border-color, #cbd5e1)',
+                      background: 'var(--bg-primary, #ffffff)',
+                      color: 'var(--text-main, #0f172a)',
                       fontSize: '0.88rem',
                       outline: 'none'
                     }}
@@ -1491,7 +1473,7 @@ const AdminBusTrackingPage = () => {
 
               {/* Route */}
               <div style={{ marginBottom: '14px' }}>
-                <label style={{ display: 'block', fontSize: '0.82rem', fontWeight: 700, color: '#334155', marginBottom: '6px' }}>
+                <label style={{ display: 'block', fontSize: '0.82rem', fontWeight: 700, color: 'var(--text-main, #334155)', marginBottom: '6px' }}>
                   Assigned Route Details *
                 </label>
                 <input
@@ -1504,7 +1486,9 @@ const AdminBusTrackingPage = () => {
                     width: '100%',
                     padding: '9px 12px',
                     borderRadius: '8px',
-                    border: '1px solid #cbd5e1',
+                    border: '1px solid var(--border-color, #cbd5e1)',
+                    background: 'var(--bg-primary, #ffffff)',
+                    color: 'var(--text-main, #0f172a)',
                     fontSize: '0.88rem',
                     outline: 'none'
                   }}
@@ -1514,7 +1498,7 @@ const AdminBusTrackingPage = () => {
               {/* Assigned College Details */}
               <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '14px', marginBottom: '18px' }}>
                 <div>
-                  <label style={{ display: 'block', fontSize: '0.82rem', fontWeight: 700, color: '#334155', marginBottom: '6px' }}>
+                  <label style={{ display: 'block', fontSize: '0.82rem', fontWeight: 700, color: 'var(--text-main, #334155)', marginBottom: '6px' }}>
                     Assigned College Name
                   </label>
                   <input
@@ -1526,7 +1510,9 @@ const AdminBusTrackingPage = () => {
                       width: '100%',
                       padding: '9px 12px',
                       borderRadius: '8px',
-                      border: '1px solid #cbd5e1',
+                      border: '1px solid var(--border-color, #cbd5e1)',
+                      background: 'var(--bg-primary, #ffffff)',
+                      color: 'var(--text-main, #0f172a)',
                       fontSize: '0.88rem',
                       outline: 'none'
                     }}
@@ -1534,7 +1520,7 @@ const AdminBusTrackingPage = () => {
                 </div>
 
                 <div>
-                  <label style={{ display: 'block', fontSize: '0.82rem', fontWeight: 700, color: '#334155', marginBottom: '6px' }}>
+                  <label style={{ display: 'block', fontSize: '0.82rem', fontWeight: 700, color: 'var(--text-main, #334155)', marginBottom: '6px' }}>
                     Fleet Status
                   </label>
                   <select
@@ -1544,10 +1530,11 @@ const AdminBusTrackingPage = () => {
                       width: '100%',
                       padding: '9px 12px',
                       borderRadius: '8px',
-                      border: '1px solid #cbd5e1',
+                      border: '1px solid var(--border-color, #cbd5e1)',
+                      background: 'var(--bg-primary, #ffffff)',
+                      color: 'var(--text-main, #0f172a)',
                       fontSize: '0.88rem',
-                      outline: 'none',
-                      background: '#ffffff'
+                      outline: 'none'
                     }}
                   >
                     <option value="Active">Active</option>
@@ -1561,16 +1548,11 @@ const AdminBusTrackingPage = () => {
               <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'flex-end', gap: '10px' }}>
                 <button
                   type="button"
+                  className="btn-secondary"
                   onClick={() => setBusModalOpen(false)}
                   style={{
-                    background: '#f1f5f9',
-                    border: '1px solid #cbd5e1',
-                    borderRadius: '8px',
                     padding: '9px 16px',
-                    fontSize: '0.88rem',
-                    fontWeight: 600,
-                    cursor: 'pointer',
-                    color: '#475569'
+                    fontSize: '0.88rem'
                   }}
                 >
                   Cancel
@@ -1578,17 +1560,12 @@ const AdminBusTrackingPage = () => {
 
                 <button
                   type="submit"
+                  className="btn-primary"
                   disabled={submitting}
                   style={{
-                    background: 'linear-gradient(135deg, #102F5E, #0B2348)',
-                    color: '#ffffff',
-                    border: 'none',
-                    borderRadius: '8px',
                     padding: '9px 20px',
                     fontSize: '0.88rem',
-                    fontWeight: 700,
-                    cursor: submitting ? 'not-allowed' : 'pointer',
-                    boxShadow: '0 2px 8px rgba(11, 35, 72, 0.3)'
+                    cursor: submitting ? 'not-allowed' : 'pointer'
                   }}
                 >
                   {submitting ? 'Saving...' : editingBusId ? 'Update Bus' : 'Register Bus'}

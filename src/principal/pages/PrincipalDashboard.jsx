@@ -226,8 +226,8 @@ export default function PrincipalDashboard() {
                 width: 34,
                 height: 34,
                 borderRadius: '10px',
-                background: 'rgba(11, 35, 72, 0.12)',
-                color: '#163B75',
+                background: 'rgba(59, 130, 246, 0.14)',
+                color: '#3b82f6',
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center'
@@ -243,9 +243,9 @@ export default function PrincipalDashboard() {
           <span style={{
             fontSize: '0.78rem',
             fontWeight: 600,
-            color: '#0B2348',
-            background: 'rgba(11, 35, 72, 0.08)',
-            border: '1px solid rgba(11, 35, 72, 0.18)',
+            color: 'var(--text-main, #0B2348)',
+            background: 'var(--bg-primary, #EFF5FF)',
+            border: '1px solid var(--border-color, #CBD5E1)',
             padding: '6px 14px',
             borderRadius: '20px',
             display: 'flex',

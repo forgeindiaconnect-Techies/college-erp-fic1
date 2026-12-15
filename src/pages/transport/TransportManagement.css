@@ -460,9 +460,9 @@
   width: 100%;
   padding: 0.6rem 0.85rem;
   border-radius: 8px;
-  border: 1px solid #cbd5e1;
-  background: #ffffff;
-  color: #0f172a;
+  border: 1px solid var(--border-color, #cbd5e1);
+  background: var(--bg-primary, #ffffff);
+  color: var(--text-main, #0f172a);
   font-size: 0.88rem;
   font-weight: 500;
   outline: none;
@@ -491,8 +491,8 @@ textarea.input-field {
   align-items: center;
   gap: 0.75rem;
   padding: 1rem 1.4rem;
-  border-top: 1px solid #e2e8f0;
-  background: #f8fafc;
+  border-top: 1px solid var(--border-color, #e2e8f0);
+  background: var(--bg-secondary, #f8fafc);
   margin-top: 0.5rem;
 }
 
@@ -663,8 +663,8 @@ textarea.input-field {
   width: 32px;
   height: 32px;
   border-radius: 8px;
-  background: #f1f5f9;
-  color: #334155;
+  background: var(--bg-primary, #f1f5f9);
+  color: var(--text-main, #334155);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -799,13 +799,13 @@ textarea.input-field {
 }
 
 .tm-point-tag {
-  background: #f1f5f9;
-  border: 1px solid #cbd5e1;
+  background: var(--bg-primary, #f1f5f9);
+  border: 1px solid var(--border-color, #cbd5e1);
   border-radius: 6px;
   padding: 2px 8px;
   font-size: 0.72rem;
   font-weight: 700;
-  color: #334155;
+  color: var(--text-main, #334155);
 }
 
 /* ── Panel Layouts ── */
@@ -887,8 +887,8 @@ textarea.input-field {
   display: flex;
   align-items: center;
   gap: 8px;
-  background: #f8fafc;
-  border: 1px solid #cbd5e1;
+  background: var(--bg-primary, #f8fafc);
+  border: 1px solid var(--border-color, #cbd5e1);
   border-radius: 8px;
   padding: 0.45rem 0.75rem;
   width: 100%;
@@ -897,9 +897,9 @@ textarea.input-field {
 }
 
 .tm-search-box:focus-within {
-  border-color: #0B2348;
-  box-shadow: 0 0 0 3px rgba(11, 35, 72, 0.12);
-  background: #ffffff;
+  border-color: #FFC83D;
+  box-shadow: 0 0 0 3px rgba(255, 200, 61, 0.18);
+  background: var(--bg-card, #ffffff);
 }
 
 .tm-input {
@@ -927,25 +927,25 @@ textarea.input-field {
   white-space: nowrap;
 }
 
-.tm-btn-primary, .btn-primary {
-  background: #0B2348;
-  color: #ffffff;
-  border: 1px solid #102F5E;
+.tm-btn-primary {
+  background: #FFC83D;
+  color: #172B4D;
+  border: 1px solid #E5AE24;
 }
 
 .tm-btn-primary:hover {
-  background: #102F5E;
+  background: #F0B82E;
 }
 
 .tm-btn-secondary {
-  background: #ffffff;
-  color: #334155;
-  border: 1px solid #cbd5e1;
+  background: var(--bg-card, #ffffff);
+  color: var(--text-main, #334155);
+  border: 1px solid var(--border-color, #cbd5e1);
 }
 
 .tm-btn-secondary:hover {
-  background: #f8fafc;
-  border-color: #94a3b8;
+  background: var(--bg-primary, #f8fafc);
+  border-color: var(--border-color, #94a3b8);
 }
 
 /* ── Badges ── */
@@ -977,28 +977,8 @@ textarea.input-field {
   border: 1px solid #bfdbfe;
 }
 
-.bg-primary-light {
-  background: #eff6ff !important;
-}
-
-.text-primary {
-  color: #0B2348 !important;
-}
-
-.text-success {
-  color: #15803d !important;
-}
-
-.text-danger {
-  color: #dc2626 !important;
-}
-
-.bg-green-100 {
-  background: #dcfce7 !important;
-}
-
-.bg-red-100 {
-  background: #fee2e2 !important;
+.transport-page .bg-primary-light {
+  background: rgba(59, 130, 246, 0.12) !important;
 }
 
 /* ── Responsive Adaptations for Transport Management ── */
@@ -1077,24 +1057,49 @@ textarea.input-field {
 .dark .tm-card,
 .dark .tm-panel,
 .dark .tm-stat-card,
-.dark .tm-table-card {
-  background: #17263D !important;
-  border-color: #334155 !important;
+.dark .tm-table-card,
+.dark .tm-erp-header,
+.dark .tm-erp-tabs,
+.dark .tm-kpi-card,
+.dark .tm-route-card,
+.dark .transport-page .fm-tabs-container {
+  background: #1B2738 !important;
+  border-color: #46566D !important;
   color: #F8FAFC !important;
 }
 
+.dark .transport-fleet-item,
+.dark .tm-search-box,
+.dark .tm-point-tag,
+.dark .tm-icon-box,
+.dark .transport-fleet-icon-wrapper {
+  background: #223249 !important;
+  border-color: #46566D !important;
+  color: #F8FAFC !important;
+}
+
+.dark .tm-tab-btn {
+  color: #CBD5E1 !important;
+}
+
+.dark .tm-tab-btn.active {
+  background: #FFC83D !important;
+  color: #172B4D !important;
+}
+
 .dark .tm-btn-secondary {
-  background: #29466B !important;
-  color: #FFFFFF !important;
-  border-color: #3B5B84 !important;
+  background: #223249 !important;
+  color: #F8FAFC !important;
+  border-color: #46566D !important;
 }
 
 .dark .tm-btn-secondary:hover {
-  background: #355885 !important;
+  background: #263B57 !important;
 }
 
 .dark .tm-btn-primary {
-  background: linear-gradient(135deg, #FFC83D 0%, #F5B800 100%) !important;
-  color: #09234A !important;
+  background: #FFC83D !important;
+  color: #172B4D !important;
+  border-color: #E5AE24 !important;
 }
 

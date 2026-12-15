@@ -1383,23 +1383,24 @@ const HostelDashboard = ({ defaultTab = 'Dashboard' }) => {
         <div className="animate-fade-in" style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem' }}>
           
           {/* Executive Header Strip */}
-          <div style={{ background: '#ffffff', borderRadius: '16px', padding: '1.25rem 1.5rem', border: '1px solid #e2e8f0', boxShadow: '0 2px 8px rgba(0, 0, 0, 0.03)', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '1rem' }}>
+          <div style={{ background: 'var(--bg-card, #ffffff)', borderRadius: '16px', padding: '1.25rem 1.5rem', border: '1px solid var(--border-color, #e2e8f0)', boxShadow: '0 2px 8px rgba(0, 0, 0, 0.03)', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '1rem' }}>
             <div>
-              <div style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', background: '#eff6ff', color: '#102F5E', padding: '4px 12px', borderRadius: '20px', fontSize: '0.72rem', fontWeight: 700, letterSpacing: '0.05em', textTransform: 'uppercase', marginBottom: '0.4rem', border: '1px solid #bfdbfe' }}>
-                <Building size={13} style={{ color: '#0B2348' }} /> Residential Infrastructure Overview
+              <div style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', background: 'rgba(59, 130, 246, 0.14)', color: '#3b82f6', padding: '4px 12px', borderRadius: '20px', fontSize: '0.72rem', fontWeight: 700, letterSpacing: '0.05em', textTransform: 'uppercase', marginBottom: '0.4rem', border: '1px solid rgba(59, 130, 246, 0.3)' }}>
+                <Building size={13} /> Residential Infrastructure Overview
               </div>
-              <h2 style={{ fontSize: '1.35rem', fontWeight: 800, margin: '0 0 0.2rem 0', color: '#0f172a', letterSpacing: '-0.01em' }}>
+              <h2 style={{ fontSize: '1.35rem', fontWeight: 800, margin: '0 0 0.2rem 0', color: 'var(--text-main, #0f172a)', letterSpacing: '-0.01em' }}>
                 Hostel Buildings & Accommodation Blocks
               </h2>
-              <p style={{ margin: 0, fontSize: '0.82rem', color: '#64748b' }}>
+              <p style={{ margin: 0, fontSize: '0.82rem', color: 'var(--text-muted, #64748b)' }}>
                 Manage residential capacity, assigned wardens, room allocations, and bed density across all campus hostels.
               </p>
             </div>
 
             <button 
               type="button" 
+              className="btn-primary"
               onClick={() => setShowAddBlockModal(true)} 
-              style={{ background: '#0B2348', color: '#ffffff', border: 'none', padding: '0.55rem 1.15rem', borderRadius: '10px', fontWeight: 700, fontSize: '0.82rem', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '6px', boxShadow: '0 2px 6px rgba(11, 35, 72, 0.25)' }}
+              style={{ padding: '0.55rem 1.15rem', borderRadius: '10px', fontSize: '0.82rem', display: 'flex', alignItems: 'center', gap: '6px' }}
             >
               <Plus size={15} /> Add New Block
             </button>
@@ -1419,14 +1420,14 @@ const HostelDashboard = ({ defaultTab = 'Dashboard' }) => {
                 <div 
                   key={block.blockId} 
                   style={{ 
-                    background: '#ffffff', 
+                    background: 'var(--bg-card, #ffffff)', 
                     borderRadius: '16px', 
                     padding: '1.35rem', 
-                    border: '1px solid #e2e8f0', 
+                    border: '1px solid var(--border-color, #e2e8f0)', 
                     boxShadow: '0 4px 12px rgba(0,0,0,0.03)',
                     display: 'flex',
                     flexDirection: 'column',
-                    justify: 'space-between',
+                    justifyContent: 'space-between',
                     gap: '1.1rem'
                   }}
                 >
@@ -1434,66 +1435,68 @@ const HostelDashboard = ({ defaultTab = 'Dashboard' }) => {
                     {/* Header: Block Name & Badge */}
                     <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '0.85rem' }}>
                       <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-                        <div style={{ width: '38px', height: '38px', borderRadius: '10px', background: '#eff6ff', color: '#0B2348', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                        <div style={{ width: '38px', height: '38px', borderRadius: '10px', background: 'var(--bg-primary, #eff6ff)', border: '1px solid var(--border-color, #bfdbfe)', color: '#3b82f6', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
                           <Building size={20} />
                         </div>
                         <div>
-                          <h3 style={{ margin: 0, fontSize: '1.1rem', fontWeight: 800, color: '#0f172a' }}>{block.name}</h3>
-                          <span style={{ fontSize: '0.72rem', color: '#64748b', fontWeight: 600 }}>Block ID: {block.blockId || 'B1'}</span>
+                          <h3 style={{ margin: 0, fontSize: '1.1rem', fontWeight: 800, color: 'var(--text-main, #0f172a)' }}>{block.name}</h3>
+                          <span style={{ fontSize: '0.72rem', color: 'var(--text-muted, #64748b)', fontWeight: 600 }}>Block ID: {block.blockId || 'B1'}</span>
                         </div>
                       </div>
 
-                      <span style={{ fontSize: '0.72rem', fontWeight: 800, padding: '4px 10px', borderRadius: '20px', background: occRate > 85 ? '#fef2f2' : occRate > 60 ? '#fffbeb' : '#ecfdf5', color: occRate > 85 ? '#dc2626' : occRate > 60 ? '#d97706' : '#047857', border: `1px solid ${occRate > 85 ? '#fca5a5' : occRate > 60 ? '#fde68a' : '#a7f3d0'}` }}>
+                      <span style={{ fontSize: '0.72rem', fontWeight: 800, padding: '4px 10px', borderRadius: '20px', background: occRate > 85 ? 'rgba(239, 68, 68, 0.14)' : occRate > 60 ? 'rgba(245, 158, 11, 0.14)' : 'rgba(16, 185, 129, 0.14)', color: occRate > 85 ? '#ef4444' : occRate > 60 ? '#f59e0b' : '#10b981', border: `1px solid ${occRate > 85 ? 'rgba(239, 68, 68, 0.35)' : occRate > 60 ? 'rgba(245, 158, 11, 0.35)' : 'rgba(16, 185, 129, 0.35)'}` }}>
                         {occRate}% Occupied
                       </span>
                     </div>
 
                     {/* Warden Details Pill */}
-                    <div style={{ background: '#f8fafc', padding: '0.65rem 0.85rem', borderRadius: '10px', border: '1px solid #f1f5f9', display: 'flex', alignItems: 'center', gap: '8px', fontSize: '0.82rem', marginBottom: '1rem' }}>
-                      <UserCheck size={16} style={{ color: '#0B2348' }} />
-                      <span style={{ color: '#64748b', fontWeight: 500 }}>Chief Warden:</span>
-                      <strong style={{ color: '#0f172a', fontWeight: 700 }}>{block.warden || 'Unassigned'}</strong>
+                    <div style={{ background: 'var(--bg-primary, #f8fafc)', padding: '0.65rem 0.85rem', borderRadius: '10px', border: '1px solid var(--border-color, #f1f5f9)', display: 'flex', alignItems: 'center', gap: '8px', fontSize: '0.82rem', marginBottom: '1rem' }}>
+                      <UserCheck size={16} style={{ color: '#3b82f6' }} />
+                      <span style={{ color: 'var(--text-muted, #64748b)', fontWeight: 500 }}>Chief Warden:</span>
+                      <strong style={{ color: 'var(--text-main, #0f172a)', fontWeight: 700 }}>{block.warden || 'Unassigned'}</strong>
                     </div>
 
                     {/* Progress Bar */}
                     <div style={{ marginBottom: '1rem' }}>
-                      <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.75rem', fontWeight: 700, color: '#475569', marginBottom: '6px' }}>
+                      <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.75rem', fontWeight: 700, color: 'var(--text-muted, #475569)', marginBottom: '6px' }}>
                         <span>Occupancy Density</span>
                         <span>{blockOccupied} / {capacity} Beds</span>
                       </div>
-                      <div style={{ width: '100%', height: '10px', background: '#e2e8f0', borderRadius: '10px', overflow: 'hidden' }}>
+                      <div style={{ width: '100%', height: '10px', background: 'var(--border-color, #e2e8f0)', borderRadius: '10px', overflow: 'hidden' }}>
                         <div style={{ width: `${Math.min(100, occRate)}%`, height: '100%', background: progressColor, borderRadius: '10px', transition: 'width 0.4s ease' }}></div>
                       </div>
                     </div>
 
                     {/* Bed Capacity Counters */}
                     <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr 1fr', gap: '8px', textAlign: 'center' }}>
-                      <div style={{ background: '#f8fafc', padding: '0.6rem', borderRadius: '8px', border: '1px solid #e2e8f0' }}>
-                        <div style={{ fontSize: '0.68rem', color: '#64748b', fontWeight: 700, textTransform: 'uppercase' }}>Total</div>
-                        <div style={{ fontSize: '1rem', fontWeight: 800, color: '#0f172a', marginTop: '2px' }}>{capacity}</div>
+                      <div style={{ background: 'var(--bg-primary, #f8fafc)', padding: '0.6rem', borderRadius: '8px', border: '1px solid var(--border-color, #e2e8f0)' }}>
+                        <div style={{ fontSize: '0.68rem', color: 'var(--text-muted, #64748b)', fontWeight: 700, textTransform: 'uppercase' }}>Total</div>
+                        <div style={{ fontSize: '1rem', fontWeight: 800, color: 'var(--text-main, #0f172a)', marginTop: '2px' }}>{capacity}</div>
                       </div>
-                      <div style={{ background: '#f0fdf4', padding: '0.6rem', borderRadius: '8px', border: '1px solid #bbf7d0' }}>
-                        <div style={{ fontSize: '0.68rem', color: '#16a34a', fontWeight: 700, textTransform: 'uppercase' }}>Occupied</div>
-                        <div style={{ fontSize: '1rem', fontWeight: 800, color: '#15803d', marginTop: '2px' }}>{blockOccupied}</div>
+                      <div style={{ background: 'rgba(16, 185, 129, 0.1)', padding: '0.6rem', borderRadius: '8px', border: '1px solid rgba(16, 185, 129, 0.3)' }}>
+                        <div style={{ fontSize: '0.68rem', color: '#10b981', fontWeight: 700, textTransform: 'uppercase' }}>Occupied</div>
+                        <div style={{ fontSize: '1rem', fontWeight: 800, color: '#10b981', marginTop: '2px' }}>{blockOccupied}</div>
                       </div>
-                      <div style={{ background: '#eff6ff', padding: '0.6rem', borderRadius: '8px', border: '1px solid #bfdbfe' }}>
-                        <div style={{ fontSize: '0.68rem', color: '#0B2348', fontWeight: 700, textTransform: 'uppercase' }}>Available</div>
-                        <div style={{ fontSize: '1rem', fontWeight: 800, color: '#102F5E', marginTop: '2px' }}>{available}</div>
+                      <div style={{ background: 'rgba(59, 130, 246, 0.1)', padding: '0.6rem', borderRadius: '8px', border: '1px solid rgba(59, 130, 246, 0.3)' }}>
+                        <div style={{ fontSize: '0.68rem', color: '#3b82f6', fontWeight: 700, textTransform: 'uppercase' }}>Available</div>
+                        <div style={{ fontSize: '1rem', fontWeight: 800, color: '#3b82f6', marginTop: '2px' }}>{available}</div>
                       </div>
                     </div>
                   </div>
 
                   {/* Card Action Buttons */}
-                  <div style={{ display: 'flex', gap: '8px', paddingTop: '0.75rem', borderTop: '1px solid #f1f5f9' }}>
+                  <div style={{ display: 'flex', gap: '8px', paddingTop: '0.75rem', borderTop: '1px solid var(--border-color, #f1f5f9)' }}>
                     <button 
+                      className="btn-primary"
                       onClick={() => setShowAllocateModal(true)} 
-                      style={{ flex: 1, padding: '0.5rem 0.75rem', borderRadius: '8px', background: '#0B2348', color: '#ffffff', border: 'none', fontWeight: 700, fontSize: '0.78rem', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '4px' }}
+                      style={{ flex: 1, padding: '0.5rem 0.75rem', borderRadius: '8px', fontSize: '0.78rem', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '4px' }}
                     >
                       <Plus size={14} /> Allocate Bed
                     </button>
                     <button 
+                      className="btn-secondary"
                       onClick={() => setActiveTab('Rooms')} 
-                      style={{ flex: 1, padding: '0.5rem 0.75rem', borderRadius: '8px', background: '#f1f5f9', color: '#334155', border: '1px solid #cbd5e1', fontWeight: 700, fontSize: '0.78rem', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '4px' }}
+                      style={{ flex: 1, padding: '0.5rem 0.75rem', borderRadius: '8px', fontSize: '0.78rem', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '4px' }}
                     >
                       <DoorOpen size={14} /> View Rooms
                     </button>
@@ -1598,15 +1601,15 @@ const HostelDashboard = ({ defaultTab = 'Dashboard' }) => {
         <div className="animate-fade-in" style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem' }}>
           
           {/* Executive Mess Hero Banner */}
-          <div style={{ background: '#ffffff', borderRadius: '16px', padding: '1.25rem 1.5rem', color: '#0f172a', border: '1px solid #e2e8f0', boxShadow: '0 2px 8px rgba(0, 0, 0, 0.03)', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '1rem' }}>
+          <div style={{ background: 'var(--bg-card, #ffffff)', borderRadius: '16px', padding: '1.25rem 1.5rem', color: 'var(--text-main, #0f172a)', border: '1px solid var(--border-color, #e2e8f0)', boxShadow: '0 2px 8px rgba(0, 0, 0, 0.03)', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '1rem' }}>
             <div>
-              <div style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', background: '#eff6ff', color: '#102F5E', padding: '4px 12px', borderRadius: '20px', fontSize: '0.72rem', fontWeight: 700, letterSpacing: '0.05em', textTransform: 'uppercase', marginBottom: '0.5rem', border: '1px solid #bfdbfe' }}>
-                <Sparkles size={13} style={{ color: '#0B2348' }} /> Campus Dining & Nutrition Center
+              <div style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', background: 'rgba(59, 130, 246, 0.14)', color: '#3b82f6', padding: '4px 12px', borderRadius: '20px', fontSize: '0.72rem', fontWeight: 700, letterSpacing: '0.05em', textTransform: 'uppercase', marginBottom: '0.5rem', border: '1px solid rgba(59, 130, 246, 0.3)' }}>
+                <Sparkles size={13} /> Campus Dining & Nutrition Center
               </div>
-              <h2 style={{ fontSize: '1.35rem', fontWeight: 800, margin: '0 0 0.2rem 0', color: '#0f172a', letterSpacing: '-0.01em' }}>
+              <h2 style={{ fontSize: '1.35rem', fontWeight: 800, margin: '0 0 0.2rem 0', color: 'var(--text-main, #0f172a)', letterSpacing: '-0.01em' }}>
                 Weekly Hostel Mess & Catering Schedule
               </h2>
-              <p style={{ margin: 0, fontSize: '0.82rem', color: '#64748b', maxWidth: '650px' }}>
+              <p style={{ margin: 0, fontSize: '0.82rem', color: 'var(--text-muted, #64748b)', maxWidth: '650px' }}>
                 Nutritionally balanced 4-meal catering plan across all campus dining halls. Updated in real time by the Hostel Mess Committee.
               </p>
             </div>
@@ -1614,8 +1617,9 @@ const HostelDashboard = ({ defaultTab = 'Dashboard' }) => {
             <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
               <button 
                 type="button" 
+                className="btn-primary"
                 onClick={() => { setEditMenuForm([...messMenu]); setShowEditMenuModal(true); }} 
-                style={{ background: '#0B2348', color: '#ffffff', border: 'none', padding: '0.55rem 1.1rem', borderRadius: '10px', fontWeight: 700, fontSize: '0.82rem', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '6px', boxShadow: '0 2px 6px rgba(11, 35, 72, 0.25)' }}
+                style={{ padding: '0.55rem 1.1rem', borderRadius: '10px', fontSize: '0.82rem', display: 'flex', alignItems: 'center', gap: '6px' }}
               >
                 <Utensils size={15} /> Edit Menu Schedule
               </button>
@@ -1624,43 +1628,43 @@ const HostelDashboard = ({ defaultTab = 'Dashboard' }) => {
 
           {/* Quick Meal Timings Bar */}
           <div className="hostel-timings-grid">
-            <div style={{ background: '#ffffff', padding: '0.85rem 1rem', borderRadius: '12px', border: '1px solid #e2e8f0', display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
-              <div style={{ width: '38px', height: '38px', borderRadius: '10px', background: '#fef3c7', color: '#d97706', display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: 800 }}>
+            <div style={{ background: 'var(--bg-card, #ffffff)', padding: '0.85rem 1rem', borderRadius: '12px', border: '1px solid var(--border-color, #e2e8f0)', display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
+              <div style={{ width: '38px', height: '38px', borderRadius: '10px', background: 'rgba(245, 158, 11, 0.14)', color: '#f59e0b', display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: 800 }}>
                 🌅
               </div>
               <div>
-                <div style={{ fontSize: '0.72rem', fontWeight: 700, color: '#64748b', textTransform: 'uppercase' }}>Breakfast</div>
-                <div style={{ fontSize: '0.88rem', fontWeight: 800, color: '#0f172a' }}>07:30 AM – 09:30 AM</div>
+                <div style={{ fontSize: '0.72rem', fontWeight: 700, color: 'var(--text-muted, #64748b)', textTransform: 'uppercase' }}>Breakfast</div>
+                <div style={{ fontSize: '0.88rem', fontWeight: 800, color: 'var(--text-main, #0f172a)' }}>07:30 AM – 09:30 AM</div>
               </div>
             </div>
 
-            <div style={{ background: '#ffffff', padding: '0.85rem 1rem', borderRadius: '12px', border: '1px solid #e2e8f0', display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
-              <div style={{ width: '38px', height: '38px', borderRadius: '10px', background: '#dcfce7', color: '#16a34a', display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: 800 }}>
+            <div style={{ background: 'var(--bg-card, #ffffff)', padding: '0.85rem 1rem', borderRadius: '12px', border: '1px solid var(--border-color, #e2e8f0)', display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
+              <div style={{ width: '38px', height: '38px', borderRadius: '10px', background: 'rgba(16, 185, 129, 0.14)', color: '#10b981', display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: 800 }}>
                 🍲
               </div>
               <div>
-                <div style={{ fontSize: '0.72rem', fontWeight: 700, color: '#64748b', textTransform: 'uppercase' }}>Lunch</div>
-                <div style={{ fontSize: '0.88rem', fontWeight: 800, color: '#0f172a' }}>12:30 PM – 02:30 PM</div>
+                <div style={{ fontSize: '0.72rem', fontWeight: 700, color: 'var(--text-muted, #64748b)', textTransform: 'uppercase' }}>Lunch</div>
+                <div style={{ fontSize: '0.88rem', fontWeight: 800, color: 'var(--text-main, #0f172a)' }}>12:30 PM – 02:30 PM</div>
               </div>
             </div>
 
-            <div style={{ background: '#ffffff', padding: '0.85rem 1rem', borderRadius: '12px', border: '1px solid #e2e8f0', display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
-              <div style={{ width: '38px', height: '38px', borderRadius: '10px', background: '#ffedd5', color: '#ea580c', display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: 800 }}>
+            <div style={{ background: 'var(--bg-card, #ffffff)', padding: '0.85rem 1rem', borderRadius: '12px', border: '1px solid var(--border-color, #e2e8f0)', display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
+              <div style={{ width: '38px', height: '38px', borderRadius: '10px', background: 'rgba(249, 115, 22, 0.14)', color: '#f97316', display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: 800 }}>
                 ☕
               </div>
               <div>
-                <div style={{ fontSize: '0.72rem', fontWeight: 700, color: '#64748b', textTransform: 'uppercase' }}>Evening Snacks</div>
-                <div style={{ fontSize: '0.88rem', fontWeight: 800, color: '#0f172a' }}>05:00 PM – 06:00 PM</div>
+                <div style={{ fontSize: '0.72rem', fontWeight: 700, color: 'var(--text-muted, #64748b)', textTransform: 'uppercase' }}>Evening Snacks</div>
+                <div style={{ fontSize: '0.88rem', fontWeight: 800, color: 'var(--text-main, #0f172a)' }}>05:00 PM – 06:00 PM</div>
               </div>
             </div>
 
-            <div style={{ background: '#ffffff', padding: '0.85rem 1rem', borderRadius: '12px', border: '1px solid #e2e8f0', display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
-              <div style={{ width: '38px', height: '38px', borderRadius: '10px', background: '#e0e7ff', color: '#102F5E', display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: 800 }}>
+            <div style={{ background: 'var(--bg-card, #ffffff)', padding: '0.85rem 1rem', borderRadius: '12px', border: '1px solid var(--border-color, #e2e8f0)', display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
+              <div style={{ width: '38px', height: '38px', borderRadius: '10px', background: 'rgba(59, 130, 246, 0.14)', color: '#3b82f6', display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: 800 }}>
                 🍽️
               </div>
               <div>
-                <div style={{ fontSize: '0.72rem', fontWeight: 700, color: '#64748b', textTransform: 'uppercase' }}>Dinner</div>
-                <div style={{ fontSize: '0.88rem', fontWeight: 800, color: '#0f172a' }}>07:30 PM – 09:30 PM</div>
+                <div style={{ fontSize: '0.72rem', fontWeight: 700, color: 'var(--text-muted, #64748b)', textTransform: 'uppercase' }}>Dinner</div>
+                <div style={{ fontSize: '0.88rem', fontWeight: 800, color: 'var(--text-main, #0f172a)' }}>07:30 PM – 09:30 PM</div>
               </div>
             </div>
           </div>
@@ -1674,30 +1678,30 @@ const HostelDashboard = ({ defaultTab = 'Dashboard' }) => {
                 <div 
                   key={idx} 
                   style={{ 
-                    background: '#ffffff', 
+                    background: 'var(--bg-card, #ffffff)', 
                     borderRadius: '14px', 
                     padding: '1.25rem', 
-                    border: isToday ? '2px solid #102F5E' : '1px solid #e2e8f0', 
-                    boxShadow: isToday ? '0 10px 25px -5px rgba(67, 56, 202, 0.15)' : '0 2px 6px rgba(0,0,0,0.02)',
+                    border: isToday ? '2px solid #FFC83D' : '1px solid var(--border-color, #e2e8f0)', 
+                    boxShadow: isToday ? '0 10px 25px -5px rgba(255, 200, 61, 0.18)' : '0 2px 6px rgba(0,0,0,0.02)',
                     position: 'relative'
                   }}
                 >
                   {/* Card Header */}
-                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1rem', paddingBottom: '0.75rem', borderBottom: '1px solid #f1f5f9' }}>
+                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1rem', paddingBottom: '0.75rem', borderBottom: '1px solid var(--border-color, #f1f5f9)' }}>
                     <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                      <span style={{ fontSize: '1.1rem', fontWeight: 800, color: isToday ? '#102F5E' : '#0f172a' }}>
+                      <span style={{ fontSize: '1.1rem', fontWeight: 800, color: isToday ? '#FFC83D' : 'var(--text-main, #0f172a)' }}>
                         {menu.day}
                       </span>
                     </div>
 
                     <div style={{ display: 'flex', gap: '6px' }}>
                       {isToday && (
-                        <span style={{ fontSize: '0.7rem', fontWeight: 800, padding: '3px 10px', borderRadius: '20px', background: '#102F5E', color: '#ffffff', textTransform: 'uppercase', letterSpacing: '0.04em' }}>
+                        <span style={{ fontSize: '0.7rem', fontWeight: 800, padding: '3px 10px', borderRadius: '20px', background: '#FFC83D', color: '#172B4D', textTransform: 'uppercase', letterSpacing: '0.04em' }}>
                           TODAY
                         </span>
                       )}
                       {menu.day === 'Sunday' && (
-                        <span style={{ fontSize: '0.7rem', fontWeight: 800, padding: '3px 10px', borderRadius: '20px', background: '#ecfdf5', color: '#047857', border: '1px solid #a7f3d0' }}>
+                        <span style={{ fontSize: '0.7rem', fontWeight: 800, padding: '3px 10px', borderRadius: '20px', background: 'rgba(16, 185, 129, 0.14)', color: '#10b981', border: '1px solid rgba(16, 185, 129, 0.35)' }}>
                           SPECIAL FEAST
                         </span>
                       )}
@@ -1708,37 +1712,37 @@ const HostelDashboard = ({ defaultTab = 'Dashboard' }) => {
                   <div style={{ display: 'flex', flexDirection: 'column', gap: '0.85rem' }}>
                     
                     {/* Breakfast */}
-                    <div style={{ background: '#fefce8', border: '1px solid #fef08a', borderRadius: '10px', padding: '0.75rem 0.9rem' }}>
+                    <div style={{ background: 'rgba(245, 158, 11, 0.1)', border: '1px solid rgba(245, 158, 11, 0.3)', borderRadius: '10px', padding: '0.75rem 0.9rem' }}>
                       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '4px' }}>
-                        <span style={{ fontSize: '0.7rem', fontWeight: 800, color: '#b45309', textTransform: 'uppercase', letterSpacing: '0.04em', display: 'flex', alignItems: 'center', gap: '4px' }}>
+                        <span style={{ fontSize: '0.7rem', fontWeight: 800, color: '#f59e0b', textTransform: 'uppercase', letterSpacing: '0.04em', display: 'flex', alignItems: 'center', gap: '4px' }}>
                           🥐 BREAKFAST (7:30 – 9:30 AM)
                         </span>
                       </div>
-                      <div style={{ fontSize: '0.85rem', fontWeight: 700, color: '#1e293b' }}>
+                      <div style={{ fontSize: '0.85rem', fontWeight: 700, color: 'var(--text-main, #1e293b)' }}>
                         {menu.breakfast || 'Not specified'}
                       </div>
                     </div>
 
                     {/* Lunch */}
-                    <div style={{ background: '#f0fdf4', border: '1px solid #bbf7d0', borderRadius: '10px', padding: '0.75rem 0.9rem' }}>
+                    <div style={{ background: 'rgba(16, 185, 129, 0.1)', border: '1px solid rgba(16, 185, 129, 0.3)', borderRadius: '10px', padding: '0.75rem 0.9rem' }}>
                       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '4px' }}>
-                        <span style={{ fontSize: '0.7rem', fontWeight: 800, color: '#15803d', textTransform: 'uppercase', letterSpacing: '0.04em', display: 'flex', alignItems: 'center', gap: '4px' }}>
+                        <span style={{ fontSize: '0.7rem', fontWeight: 800, color: '#10b981', textTransform: 'uppercase', letterSpacing: '0.04em', display: 'flex', alignItems: 'center', gap: '4px' }}>
                           🍲 LUNCH (12:30 – 2:30 PM)
                         </span>
                       </div>
-                      <div style={{ fontSize: '0.85rem', fontWeight: 700, color: '#1e293b' }}>
+                      <div style={{ fontSize: '0.85rem', fontWeight: 700, color: 'var(--text-main, #1e293b)' }}>
                         {menu.lunch || 'Not specified'}
                       </div>
                     </div>
 
                     {/* Dinner */}
-                    <div style={{ background: '#eff6ff', border: '1px solid #bfdbfe', borderRadius: '10px', padding: '0.75rem 0.9rem' }}>
+                    <div style={{ background: 'rgba(59, 130, 246, 0.1)', border: '1px solid rgba(59, 130, 246, 0.3)', borderRadius: '10px', padding: '0.75rem 0.9rem' }}>
                       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '4px' }}>
-                        <span style={{ fontSize: '0.7rem', fontWeight: 800, color: '#102F5E', textTransform: 'uppercase', letterSpacing: '0.04em', display: 'flex', alignItems: 'center', gap: '4px' }}>
+                        <span style={{ fontSize: '0.7rem', fontWeight: 800, color: '#3b82f6', textTransform: 'uppercase', letterSpacing: '0.04em', display: 'flex', alignItems: 'center', gap: '4px' }}>
                           🍽️ DINNER (7:30 – 9:30 PM)
                         </span>
                       </div>
-                      <div style={{ fontSize: '0.85rem', fontWeight: 700, color: '#1e293b' }}>
+                      <div style={{ fontSize: '0.85rem', fontWeight: 700, color: 'var(--text-main, #1e293b)' }}>
                         {menu.dinner || 'Not specified'}
                       </div>
                     </div>
@@ -1746,7 +1750,7 @@ const HostelDashboard = ({ defaultTab = 'Dashboard' }) => {
                   </div>
 
                   {/* Card Footer Quality Note */}
-                  <div style={{ marginTop: '0.85rem', paddingTop: '0.6rem', borderTop: '1px dashed #e2e8f0', fontSize: '0.72rem', color: '#94a3b8', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                  <div style={{ marginTop: '0.85rem', paddingTop: '0.6rem', borderTop: '1px dashed var(--border-color, #e2e8f0)', fontSize: '0.72rem', color: 'var(--text-muted, #94a3b8)', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
                     <span>Fresh & Hygienic Prep</span>
                     <span style={{ fontWeight: 600, color: '#16a34a' }}>✓ FSSAI Standard</span>
                   </div>

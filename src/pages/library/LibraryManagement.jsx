@@ -2241,7 +2241,9 @@ const LibraryManagement = ({ defaultTab = 'Dashboard' }) => {
                     </span>
                   </div>
                   <button 
-                    className="text-xs text-primary hover:underline font-semibold flex items-center gap-1"
+                    type="button"
+                    className="btn-secondary"
+                    style={{ padding: '0.4rem 0.85rem', fontSize: '0.75rem', display: 'inline-flex', alignItems: 'center', gap: '4px', whiteSpace: 'nowrap', flexShrink: 0 }}
                     onClick={() => handleTabChange('Return Requests')}
                   >
                     Open Return Desk →
@@ -2332,7 +2334,9 @@ const LibraryManagement = ({ defaultTab = 'Dashboard' }) => {
                     <AlertTriangle size={18} /> Overdue Books Alert ({overdueTransactions.length})
                   </h3>
                   <button 
-                    className="text-xs text-primary hover:underline font-semibold"
+                    type="button"
+                    className="btn-secondary"
+                    style={{ padding: '0.4rem 0.85rem', fontSize: '0.75rem', display: 'inline-flex', alignItems: 'center', gap: '4px', whiteSpace: 'nowrap', flexShrink: 0 }}
                     onClick={() => setActiveTab('Issue & Returns')}
                   >
                     View All Circulation →
@@ -2389,7 +2393,9 @@ const LibraryManagement = ({ defaultTab = 'Dashboard' }) => {
                     <BookPlus size={18} className="text-primary" /> Recently Added Catalog Titles
                   </h3>
                   <button 
-                    className="text-xs text-primary hover:underline font-semibold"
+                    type="button"
+                    className="btn-secondary"
+                    style={{ padding: '0.4rem 0.85rem', fontSize: '0.75rem', display: 'inline-flex', alignItems: 'center', gap: '4px', whiteSpace: 'nowrap', flexShrink: 0 }}
                     onClick={() => setActiveTab('Book Inventory')}
                   >
                     Open Inventory →
@@ -2426,7 +2432,16 @@ const LibraryManagement = ({ defaultTab = 'Dashboard' }) => {
                       {recentlyAddedBooks.length === 0 && (
                         <tr>
                           <td colSpan="5" className="p-6 text-center text-muted">
-                            No books added to inventory yet. Click <button type="button" className="text-primary font-bold hover:underline" onClick={handleOpenAddBookModal}>+ Add Book</button> to get started.
+                            No books added to inventory yet. Click{' '}
+                            <button
+                              type="button"
+                              className="btn-primary"
+                              style={{ padding: '0.25rem 0.65rem', fontSize: '0.75rem', margin: '0 0.25rem', display: 'inline-flex', alignItems: 'center', gap: '4px', verticalAlign: 'middle' }}
+                              onClick={handleOpenAddBookModal}
+                            >
+                              + Add Book
+                            </button>{' '}
+                            to get started.
                           </td>
                         </tr>
                       )}
@@ -4617,15 +4632,23 @@ const LibraryManagement = ({ defaultTab = 'Dashboard' }) => {
             <button
               type="button"
               onClick={() => setActiveMemberSubTab('students')}
-              className={`px-4 py-2 rounded-xl text-xs font-bold transition flex items-center gap-2 ${
+              style={
                 activeMemberSubTab === 'students'
-                  ? 'bg-primary text-white shadow-glow'
-                  : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200'
-              }`}
+                  ? { background: '#FFC83D', color: '#172B4D', border: '1px solid #E5AE24' }
+                  : { background: 'var(--bg-card)', color: 'var(--text-main)', border: '1px solid var(--border-color)' }
+              }
+              className="px-4 py-2 rounded-xl text-xs font-bold transition flex items-center gap-2"
             >
               <GraduationCap size={15} />
               <span>Student Members</span>
-              <span className={`px-1.5 py-0.2 rounded-full text-[10px] ${activeMemberSubTab === 'students' ? 'bg-white/20 text-white' : 'bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-300'}`}>
+              <span
+                style={
+                  activeMemberSubTab === 'students'
+                    ? { background: 'rgba(23, 43, 77, 0.14)', color: '#172B4D' }
+                    : { background: 'var(--bg-primary)', color: 'var(--text-muted)', border: '1px solid var(--border-color)' }
+                }
+                className="px-2 py-0.5 rounded-full text-[10px] font-bold"
+              >
                 {studentsOnly.length}
               </span>
             </button>
@@ -4633,15 +4656,23 @@ const LibraryManagement = ({ defaultTab = 'Dashboard' }) => {
             <button
               type="button"
               onClick={() => setActiveMemberSubTab('staff')}
-              className={`px-4 py-2 rounded-xl text-xs font-bold transition flex items-center gap-2 ${
+              style={
                 activeMemberSubTab === 'staff'
-                  ? 'bg-slate-900 text-white shadow-glow'
-                  : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200'
-              }`}
+                  ? { background: '#FFC83D', color: '#172B4D', border: '1px solid #E5AE24' }
+                  : { background: 'var(--bg-card)', color: 'var(--text-main)', border: '1px solid var(--border-color)' }
+              }
+              className="px-4 py-2 rounded-xl text-xs font-bold transition flex items-center gap-2"
             >
               <UserCheck size={15} />
               <span>Staff / Faculty Members</span>
-              <span className={`px-1.5 py-0.2 rounded-full text-[10px] ${activeMemberSubTab === 'staff' ? 'bg-white/20 text-white' : 'bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-300'}`}>
+              <span
+                style={
+                  activeMemberSubTab === 'staff'
+                    ? { background: 'rgba(23, 43, 77, 0.14)', color: '#172B4D' }
+                    : { background: 'var(--bg-primary)', color: 'var(--text-muted)', border: '1px solid var(--border-color)' }
+                }
+                className="px-2 py-0.5 rounded-full text-[10px] font-bold"
+              >
                 {facultyOnly.length}
               </span>
             </button>
@@ -4649,16 +4680,23 @@ const LibraryManagement = ({ defaultTab = 'Dashboard' }) => {
             <button
               type="button"
               onClick={() => setActiveMemberSubTab('hod')}
-              style={activeMemberSubTab === 'hod' ? { backgroundColor: '#7c3aed', color: '#ffffff' } : undefined}
-              className={`px-4 py-2 rounded-xl text-xs font-bold transition flex items-center gap-2 ${
+              style={
                 activeMemberSubTab === 'hod'
-                  ? 'bg-purple-600 text-white shadow-glow'
-                  : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200'
-              }`}
+                  ? { background: '#FFC83D', color: '#172B4D', border: '1px solid #E5AE24' }
+                  : { background: 'var(--bg-card)', color: 'var(--text-main)', border: '1px solid var(--border-color)' }
+              }
+              className="px-4 py-2 rounded-xl text-xs font-bold transition flex items-center gap-2"
             >
               <Building size={15} />
               <span>Department HODs</span>
-              <span className={`px-1.5 py-0.2 rounded-full text-[10px] ${activeMemberSubTab === 'hod' ? 'bg-white/20 text-white' : 'bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-300'}`}>
+              <span
+                style={
+                  activeMemberSubTab === 'hod'
+                    ? { background: 'rgba(23, 43, 77, 0.14)', color: '#172B4D' }
+                    : { background: 'var(--bg-primary)', color: 'var(--text-muted)', border: '1px solid var(--border-color)' }
+                }
+                className="px-2 py-0.5 rounded-full text-[10px] font-bold"
+              >
                 {hodOnly.length}
               </span>
             </button>
@@ -4739,7 +4777,14 @@ const LibraryManagement = ({ defaultTab = 'Dashboard' }) => {
                           </div>
                         </td>
                         <td>
-                          <span className={`px-2 py-0.5 rounded text-xs font-bold ${studentLoans.length > 0 ? 'bg-primary/10 text-primary' : 'bg-gray-100 text-gray-600 dark:bg-gray-800 dark:text-gray-400'}`}>
+                          <span
+                            className="px-2 py-0.5 rounded text-xs font-bold"
+                            style={
+                              studentLoans.length > 0
+                                ? { background: 'rgba(37, 99, 235, 0.14)', color: '#3b82f6' }
+                                : { background: 'var(--bg-primary)', color: 'var(--text-muted)', border: '1px solid var(--border-color)' }
+                            }
+                          >
                             {studentLoans.length} Books
                           </span>
                         </td>
@@ -4786,7 +4831,7 @@ const LibraryManagement = ({ defaultTab = 'Dashboard' }) => {
                   <button className="modal-close-btn" onClick={() => setSelectedMemberForDetails(null)}><X size={20}/></button>
                 </div>
                 <div className="p-4 space-y-4">
-                  <div className="grid grid-cols-2 gap-3 p-3 rounded-xl bg-gray-50 dark:bg-gray-800/50 text-xs">
+                  <div className="grid grid-cols-2 gap-3 p-3 rounded-xl text-xs" style={{ background: 'var(--bg-primary)', border: '1px solid var(--border-color)' }}>
                     <div>
                       <span className="text-muted block">Department:</span>
                       <span className="font-bold">{selectedMemberForDetails.member?.dept || selectedMemberForDetails.member?.department || selectedMemberForDetails.student?.dept || selectedMemberForDetails.student?.department || 'General'}</span>
@@ -4908,21 +4953,25 @@ const LibraryManagement = ({ defaultTab = 'Dashboard' }) => {
                     key={subTab.key}
                     type="button"
                     onClick={() => setActiveReportSubTab(subTab.key)}
-                    className={`px-3 py-2 rounded-lg text-xs font-bold flex items-center gap-2 transition-all ${
+                    style={
                       isActive
-                        ? 'bg-primary text-white shadow-sm'
-                        : 'bg-[var(--bg-secondary)] hover:bg-[var(--bg-card)] text-[var(--text-main)] border border-[var(--border-color)]'
-                    }`}
+                        ? { background: '#FFC83D', color: '#172B4D', border: '1px solid #E5AE24' }
+                        : { background: 'var(--bg-primary)', color: 'var(--text-main)', border: '1px solid var(--border-color)' }
+                    }
+                    className="px-3 py-2 rounded-lg text-xs font-bold flex items-center gap-2 transition-all shadow-sm"
                   >
                     <Icon size={14} />
                     <span>{subTab.label}</span>
-                    <span className={`px-1.5 py-0.2 rounded-full text-[10px] font-mono ${
-                      isActive 
-                        ? 'bg-white/20 text-white' 
-                        : subTab.danger 
-                          ? 'bg-rose-500/10 text-rose-600' 
-                          : 'bg-primary/10 text-primary'
-                    }`}>
+                    <span
+                      style={
+                        isActive
+                          ? { background: 'rgba(23, 43, 77, 0.14)', color: '#172B4D' }
+                          : subTab.danger
+                            ? { background: 'rgba(239, 68, 68, 0.14)', color: '#ef4444' }
+                            : { background: 'var(--bg-card)', color: 'var(--text-muted)', border: '1px solid var(--border-color)' }
+                      }
+                      className="px-1.5 py-0.5 rounded-full text-[10px] font-mono font-bold"
+                    >
                       {subTab.count}
                     </span>
                   </button>
@@ -4975,11 +5024,12 @@ const LibraryManagement = ({ defaultTab = 'Dashboard' }) => {
 
               {/* Weekly Date Selector & Quick Step */}
               {activeReportSubTab === 'weekly' && (
-                <div className="flex items-center gap-1.5 bg-[var(--bg-secondary)] p-1 rounded-lg border border-[var(--border-color)] flex-wrap">
+                <div className="flex items-center gap-1.5 p-1 rounded-lg flex-wrap" style={{ background: 'var(--bg-primary)', border: '1px solid var(--border-color)' }}>
                   <span className="text-[11px] font-bold text-muted px-1.5">Week:</span>
                   <input
                     type="date"
-                    className="p-1 rounded bg-[var(--bg-card)] border border-[var(--border-color)] text-xs font-semibold"
+                    className="p-1 rounded text-xs font-semibold"
+                    style={{ background: 'var(--bg-card)', color: 'var(--text-main)', border: '1px solid var(--border-color)' }}
                     value={selectedReportWeekDate}
                     onChange={e => setSelectedReportWeekDate(e.target.value)}
                   />
@@ -4990,7 +5040,8 @@ const LibraryManagement = ({ defaultTab = 'Dashboard' }) => {
                       d.setDate(d.getDate() - 7);
                       setSelectedReportWeekDate(d.toISOString().slice(0, 10));
                     }}
-                    className="px-2 py-1 text-xs rounded bg-[var(--bg-card)] hover:bg-primary/10 hover:text-primary font-bold border border-[var(--border-color)]"
+                    className="btn-secondary"
+                    style={{ padding: '0.3rem 0.65rem', fontSize: '0.75rem' }}
                     title="Previous Week"
                   >
                     ◀ Prev
@@ -4998,7 +5049,8 @@ const LibraryManagement = ({ defaultTab = 'Dashboard' }) => {
                   <button
                     type="button"
                     onClick={() => setSelectedReportWeekDate(new Date().toISOString().slice(0, 10))}
-                    className="px-2 py-1 text-xs rounded bg-[var(--bg-card)] hover:bg-primary/10 hover:text-primary font-bold border border-[var(--border-color)]"
+                    className="btn-secondary"
+                    style={{ padding: '0.3rem 0.65rem', fontSize: '0.75rem' }}
                     title="Jump to Current Week"
                   >
                     This Week
@@ -5010,7 +5062,8 @@ const LibraryManagement = ({ defaultTab = 'Dashboard' }) => {
                       d.setDate(d.getDate() + 7);
                       setSelectedReportWeekDate(d.toISOString().slice(0, 10));
                     }}
-                    className="px-2 py-1 text-xs rounded bg-[var(--bg-card)] hover:bg-primary/10 hover:text-primary font-bold border border-[var(--border-color)]"
+                    className="btn-secondary"
+                    style={{ padding: '0.3rem 0.65rem', fontSize: '0.75rem' }}
                     title="Next Week"
                   >
                     Next ▶
@@ -5020,11 +5073,12 @@ const LibraryManagement = ({ defaultTab = 'Dashboard' }) => {
 
               {/* Monthly Date Selector & Quick Step */}
               {activeReportSubTab === 'monthly' && (
-                <div className="flex items-center gap-1.5 bg-[var(--bg-secondary)] p-1 rounded-lg border border-[var(--border-color)] flex-wrap">
+                <div className="flex items-center gap-1.5 p-1 rounded-lg flex-wrap" style={{ background: 'var(--bg-primary)', border: '1px solid var(--border-color)' }}>
                   <span className="text-[11px] font-bold text-muted px-1.5">Month:</span>
                   <input
                     type="month"
-                    className="p-1 rounded bg-[var(--bg-card)] border border-[var(--border-color)] text-xs font-semibold"
+                    className="p-1 rounded text-xs font-semibold"
+                    style={{ background: 'var(--bg-card)', color: 'var(--text-main)', border: '1px solid var(--border-color)' }}
                     value={selectedReportMonth}
                     onChange={e => setSelectedReportMonth(e.target.value)}
                   />
@@ -5037,7 +5091,8 @@ const LibraryManagement = ({ defaultTab = 'Dashboard' }) => {
                       const prevM = String(d.getMonth() + 1).padStart(2, '0');
                       setSelectedReportMonth(`${prevY}-${prevM}`);
                     }}
-                    className="px-2 py-1 text-xs rounded bg-[var(--bg-card)] hover:bg-primary/10 hover:text-primary font-bold border border-[var(--border-color)]"
+                    className="btn-secondary"
+                    style={{ padding: '0.3rem 0.65rem', fontSize: '0.75rem' }}
                     title="Previous Month"
                   >
                     ◀ Prev
@@ -5045,7 +5100,8 @@ const LibraryManagement = ({ defaultTab = 'Dashboard' }) => {
                   <button
                     type="button"
                     onClick={() => setSelectedReportMonth(new Date().toISOString().slice(0, 7))}
-                    className="px-2 py-1 text-xs rounded bg-[var(--bg-card)] hover:bg-primary/10 hover:text-primary font-bold border border-[var(--border-color)]"
+                    className="btn-secondary"
+                    style={{ padding: '0.3rem 0.65rem', fontSize: '0.75rem' }}
                     title="Jump to Current Month"
                   >
                     This Month
@@ -5059,7 +5115,8 @@ const LibraryManagement = ({ defaultTab = 'Dashboard' }) => {
                       const nextM = String(d.getMonth() + 1).padStart(2, '0');
                       setSelectedReportMonth(`${nextY}-${nextM}`);
                     }}
-                    className="px-2 py-1 text-xs rounded bg-[var(--bg-card)] hover:bg-primary/10 hover:text-primary font-bold border border-[var(--border-color)]"
+                    className="btn-secondary"
+                    style={{ padding: '0.3rem 0.65rem', fontSize: '0.75rem' }}
                     title="Next Month"
                   >
                     Next ▶
@@ -5069,7 +5126,8 @@ const LibraryManagement = ({ defaultTab = 'Dashboard' }) => {
 
               {(activeReportSubTab === 'weekly' || activeReportSubTab === 'monthly') && (
                 <select
-                  className="p-2 rounded-lg border border-[var(--border-color)] bg-[var(--bg-card)] text-xs font-semibold"
+                  className="p-2 rounded-lg text-xs font-semibold"
+                  style={{ background: 'var(--bg-card)', color: 'var(--text-main)', border: '1px solid var(--border-color)' }}
                   value={reportStatusFilter}
                   onChange={e => setReportStatusFilter(e.target.value)}
                 >

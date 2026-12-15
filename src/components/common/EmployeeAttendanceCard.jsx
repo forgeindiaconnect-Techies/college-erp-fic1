@@ -179,11 +179,11 @@ const EmployeeAttendanceCard = ({ layout = 'bar' }) => {
   // ── Card Style (For 2-column or grid layouts) ──
   if (layout === 'card') {
     return (
-      <div style={{
-        background: '#ffffff',
+      <div className="employee-attendance-card" style={{
+        background: 'var(--bg-card, #ffffff)',
         borderRadius: '14px',
         padding: '1.25rem 1.5rem',
-        border: '1px solid #e2e8f0',
+        border: '1px solid var(--border-color, #e2e8f0)',
         display: 'flex',
         flexDirection: 'column',
         justifyContent: 'space-between',
@@ -196,8 +196,8 @@ const EmployeeAttendanceCard = ({ layout = 'bar' }) => {
               width: '38px',
               height: '38px',
               borderRadius: '10px',
-              background: isCheckedIn ? 'rgba(16, 185, 129, 0.1)' : 'rgba(11, 35, 72, 0.08)',
-              color: isCheckedIn ? '#10b981' : '#0B2348',
+              background: isCheckedIn ? 'rgba(16, 185, 129, 0.14)' : 'rgba(59, 130, 246, 0.14)',
+              color: isCheckedIn ? '#10b981' : '#3b82f6',
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'center'
@@ -205,10 +205,10 @@ const EmployeeAttendanceCard = ({ layout = 'bar' }) => {
               {isCheckedIn ? <UserCheck size={20} /> : <Clock size={20} />}
             </div>
             <div>
-              <h4 style={{ margin: 0, fontSize: '0.92rem', fontWeight: 800, color: '#0f172a' }}>
+              <h4 style={{ margin: 0, fontSize: '0.92rem', fontWeight: 800, color: 'var(--text-main, #0f172a)' }}>
                 Duty Attendance
               </h4>
-              <p style={{ margin: '2px 0 0', fontSize: '0.75rem', color: '#64748b' }}>
+              <p style={{ margin: '2px 0 0', fontSize: '0.75rem', color: 'var(--text-muted, #64748b)' }}>
                 {new Date().toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' })}
               </p>
             </div>
@@ -234,20 +234,20 @@ const EmployeeAttendanceCard = ({ layout = 'bar' }) => {
           display: 'grid',
           gridTemplateColumns: '1fr 1fr',
           gap: '8px',
-          background: '#f8fafc',
+          background: 'var(--bg-primary, #f8fafc)',
           borderRadius: '8px',
           padding: '8px 12px',
-          border: '1px solid #f1f5f9'
+          border: '1px solid var(--border-color, #f1f5f9)'
         }}>
           <div>
-            <span style={{ fontSize: '0.68rem', color: '#64748b', fontWeight: 600 }}>IN:</span>
-            <div style={{ fontSize: '0.85rem', fontWeight: 800, color: isCheckedIn ? '#0f172a' : '#94a3b8' }}>
+            <span style={{ fontSize: '0.68rem', color: 'var(--text-muted, #64748b)', fontWeight: 600 }}>IN:</span>
+            <div style={{ fontSize: '0.85rem', fontWeight: 800, color: isCheckedIn ? 'var(--text-main, #0f172a)' : 'var(--text-light, #94a3b8)' }}>
               {formatTime(attendance?.checkIn)}
             </div>
           </div>
           <div>
-            <span style={{ fontSize: '0.68rem', color: '#64748b', fontWeight: 600 }}>OUT:</span>
-            <div style={{ fontSize: '0.85rem', fontWeight: 800, color: isCheckedOut ? '#0f172a' : '#94a3b8' }}>
+            <span style={{ fontSize: '0.68rem', color: 'var(--text-muted, #64748b)', fontWeight: 600 }}>OUT:</span>
+            <div style={{ fontSize: '0.85rem', fontWeight: 800, color: isCheckedOut ? 'var(--text-main, #0f172a)' : 'var(--text-light, #94a3b8)' }}>
               {formatTime(attendance?.checkOut)}
             </div>
           </div>
@@ -329,10 +329,10 @@ const EmployeeAttendanceCard = ({ layout = 'bar' }) => {
   // ── Default Bar Style (Sleek, Compact Header Strip) ──
   return (
     <div className="employee-attendance-card" style={{
-      background: '#ffffff',
+      background: 'var(--bg-card, #ffffff)',
       borderRadius: '12px',
       padding: '0.65rem 1.15rem',
-      border: '1px solid #e2e8f0',
+      border: '1px solid var(--border-color, #e2e8f0)',
       display: 'flex',
       alignItems: 'center',
       justifyContent: 'space-between',
@@ -347,8 +347,8 @@ const EmployeeAttendanceCard = ({ layout = 'bar' }) => {
           width: '36px',
           height: '36px',
           borderRadius: '9px',
-          background: isCheckedIn ? 'rgba(16, 185, 129, 0.1)' : 'rgba(11, 35, 72, 0.08)',
-          color: isCheckedIn ? '#10b981' : '#0B2348',
+          background: isCheckedIn ? 'rgba(16, 185, 129, 0.14)' : 'rgba(59, 130, 246, 0.14)',
+          color: isCheckedIn ? '#10b981' : '#3b82f6',
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'center',
@@ -358,7 +358,7 @@ const EmployeeAttendanceCard = ({ layout = 'bar' }) => {
         </div>
         <div>
           <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-            <span style={{ fontSize: '0.88rem', fontWeight: 800, color: '#0f172a' }}>
+            <span style={{ fontSize: '0.88rem', fontWeight: 800, color: 'var(--text-main, #0f172a)' }}>
               Daily Duty Attendance
             </span>
             <span style={{
@@ -377,7 +377,7 @@ const EmployeeAttendanceCard = ({ layout = 'bar' }) => {
               {status}
             </span>
           </div>
-          <p style={{ margin: '1px 0 0', fontSize: '0.73rem', color: '#64748b', fontWeight: 500 }}>
+          <p style={{ margin: '1px 0 0', fontSize: '0.73rem', color: 'var(--text-muted, #64748b)', fontWeight: 500 }}>
             {new Date().toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric', year: 'numeric' })}
           </p>
         </div>
@@ -388,21 +388,21 @@ const EmployeeAttendanceCard = ({ layout = 'bar' }) => {
         display: 'flex',
         alignItems: 'center',
         gap: '12px',
-        background: '#f8fafc',
+        background: 'var(--bg-primary, #f8fafc)',
         padding: '5px 12px',
         borderRadius: '8px',
-        border: '1px solid #f1f5f9'
+        border: '1px solid var(--border-color, #f1f5f9)'
       }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: '5px' }}>
-          <span style={{ fontSize: '0.7rem', color: '#64748b', fontWeight: 600 }}>IN:</span>
-          <span style={{ fontSize: '0.82rem', fontWeight: 800, color: isCheckedIn ? '#0f172a' : '#94a3b8' }}>
+          <span style={{ fontSize: '0.7rem', color: 'var(--text-muted, #64748b)', fontWeight: 600 }}>IN:</span>
+          <span style={{ fontSize: '0.82rem', fontWeight: 800, color: isCheckedIn ? 'var(--text-main, #0f172a)' : 'var(--text-light, #94a3b8)' }}>
             {formatTime(attendance?.checkIn)}
           </span>
         </div>
-        <span style={{ color: '#cbd5e1', fontSize: '0.8rem' }}>•</span>
+        <span style={{ color: 'var(--border-color, #cbd5e1)', fontSize: '0.8rem' }}>•</span>
         <div style={{ display: 'flex', alignItems: 'center', gap: '5px' }}>
-          <span style={{ fontSize: '0.7rem', color: '#64748b', fontWeight: 600 }}>OUT:</span>
-          <span style={{ fontSize: '0.82rem', fontWeight: 800, color: isCheckedOut ? '#0f172a' : '#94a3b8' }}>
+          <span style={{ fontSize: '0.7rem', color: 'var(--text-muted, #64748b)', fontWeight: 600 }}>OUT:</span>
+          <span style={{ fontSize: '0.82rem', fontWeight: 800, color: isCheckedOut ? 'var(--text-main, #0f172a)' : 'var(--text-light, #94a3b8)' }}>
             {formatTime(attendance?.checkOut)}
           </span>
         </div>
