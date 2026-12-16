@@ -4540,6 +4540,17 @@ body.dark,
   opacity: 1;
 }
 
+.dark input:-webkit-autofill,
+.dark input:-webkit-autofill:hover,
+.dark input:-webkit-autofill:focus,
+.dark textarea:-webkit-autofill,
+.dark select:-webkit-autofill {
+  -webkit-box-shadow: 0 0 0 1000px var(--bg-input, #223249) inset !important;
+  -webkit-text-fill-color: var(--text-main, #F8FAFC) !important;
+  caret-color: var(--text-main, #F8FAFC) !important;
+  transition: background-color 5000s ease-in-out 0s;
+}
+
 .dark .recharts-default-tooltip {
   background-color: #1B2738 !important;
   border-color: #46566D !important;
@@ -4561,7 +4572,10 @@ body.dark,
   --bg-muted: var(--bg-inner, #223249);
 }
 
-.dark .bg-white {
+.dark .bg-white,
+.dark .bg-white\/95,
+.dark .bg-white\/90,
+.dark .bg-white\/80 {
   background-color: var(--bg-card, #1B2738) !important;
   color: var(--text-main, #F8FAFC);
 }
@@ -4572,6 +4586,12 @@ body.dark,
 .dark .bg-gray-100 {
   background-color: var(--bg-inner, #223249) !important;
   color: var(--text-main, #F8FAFC);
+}
+
+.dark .bg-blue-50,
+.dark .bg-indigo-50,
+.dark .bg-sky-50 {
+  background-color: rgba(59, 130, 246, 0.14) !important;
 }
 
 .dark .text-slate-900,
@@ -4626,8 +4646,14 @@ body.dark,
 /* Override hardcoded inline light pastel card backgrounds */
 .dark [style*="background: rgb(239, 246, 255)"],
 .dark [style*="background-color: rgb(239, 246, 255)"],
+.dark [style*="background: rgb(240, 249, 255)"],
+.dark [style*="background-color: rgb(240, 249, 255)"],
 .dark [style*="background: rgb(219, 234, 254)"],
-.dark [style*="background-color: rgb(219, 234, 254)"] {
+.dark [style*="background-color: rgb(219, 234, 254)"],
+.dark [style*="background: rgb(224, 231, 255)"],
+.dark [style*="background-color: rgb(224, 231, 255)"],
+.dark [style*="background: rgb(238, 242, 255)"],
+.dark [style*="background-color: rgb(238, 242, 255)"] {
   background-color: rgba(59, 130, 246, 0.14) !important;
   background: rgba(59, 130, 246, 0.14) !important;
 }
@@ -4650,6 +4676,8 @@ body.dark,
 
 .dark [style*="background: rgb(255, 251, 235)"],
 .dark [style*="background-color: rgb(255, 251, 235)"],
+.dark [style*="background: rgb(255, 247, 237)"],
+.dark [style*="background-color: rgb(255, 247, 237)"],
 .dark [style*="background: rgb(254, 252, 232)"],
 .dark [style*="background-color: rgb(254, 252, 232)"] {
   background-color: rgba(245, 158, 11, 0.14) !important;
@@ -4694,6 +4722,30 @@ body.dark,
   background-color: #1B2738 !important;
   color: #F8FAFC !important;
   border-color: #46566D !important;
+}
+
+.dark .ref-nav-tabs-bar,
+.dark .ref-nav-tabs,
+.dark .ref-category-card {
+  background-color: var(--bg-card, #1B2738) !important;
+  border-color: var(--border-color, #46566D) !important;
+  color: var(--text-main, #F8FAFC) !important;
+}
+
+.dark .ref-nav-tab-btn {
+  color: var(--text-muted, #CBD5E1) !important;
+  background-color: transparent !important;
+}
+
+.dark .ref-nav-tab-btn.active {
+  background-color: var(--bg-inner, #223249) !important;
+  color: var(--text-main, #F8FAFC) !important;
+  border-color: var(--border-color, #46566D) !important;
+}
+
+.dark .ref-nav-tab-badge {
+  background-color: #263B57 !important;
+  color: #F8FAFC !important;
 }
 
 /* Override hardcoded inline dark text colors */

@@ -2834,3 +2834,166 @@
     gap: 6px !important;
   }
 }
+
+/* ==========================================================================
+   COMPREHENSIVE DARK MODE OVERRIDES — BUSINESS REFERRAL MANAGEMENT CONSOLE
+   ========================================================================== */
+.dark .ref-mgmt-container,
+.dark .management-page {
+  background-color: #101827 !important;
+  color: #F8FAFC !important;
+}
+
+.dark .mgmt-header-card,
+.dark .mgmt-table-card,
+.dark .mgmt-table-card-body,
+.dark .mgmt-kpi-card,
+.dark .ref-cat-card,
+.dark .ref-floating-toast {
+  background-color: #1B2738 !important;
+  border-color: #46566D !important;
+  color: #F8FAFC !important;
+}
+
+.dark .ref-stat-box,
+.dark .ref-finance-box {
+  background-color: #223249 !important;
+  border-color: #46566D !important;
+  color: #F8FAFC !important;
+}
+
+.dark .ref-header-title,
+.dark .ref-cat-label-text,
+.dark .ref-stat-val,
+.dark .ref-finance-val,
+.dark .mgmt-kpi-value,
+.dark .ref-toast-title {
+  color: #F8FAFC !important;
+}
+
+.dark .ref-header-sub,
+.dark .ref-breadcrumb-item,
+.dark .ref-breadcrumb-link,
+.dark .ref-stat-label,
+.dark .ref-finance-label,
+.dark .mgmt-kpi-label-text,
+.dark .ref-toast-desc {
+  color: #CBD5E1 !important;
+}
+
+.dark .ref-nav-tabs-bar {
+  background-color: #1B2738 !important;
+  border-color: #46566D !important;
+}
+
+.dark .ref-nav-tab-btn {
+  background-color: transparent !important;
+  color: #CBD5E1 !important;
+}
+
+.dark .ref-nav-tab-btn:hover {
+  background-color: #223249 !important;
+  color: #F8FAFC !important;
+}
+
+.dark .ref-nav-tab-btn.active {
+  background-color: #223249 !important;
+  color: #F8FAFC !important;
+  border-color: #46566D !important;
+}
+
+.dark .ref-nav-tab-badge {
+  background-color: #263B57 !important;
+  color: #F8FAFC !important;
+}
+
+.dark .ref-cat-report-btn {
+  background-color: #223249 !important;
+  color: #F8FAFC !important;
+  border-color: #46566D !important;
+}
+
+.dark .ref-cat-report-btn:hover {
+  background-color: #263B57 !important;
+}
+
+.dark .management-page table th,
+.dark .ref-mgmt-container table th {
+  background-color: #263B57 !important;
+  color: #F8FAFC !important;
+  border-color: #46566D !important;
+}
+
+.dark .management-page table td,
+.dark .ref-mgmt-container table td {
+  background-color: #1B2738 !important;
+  color: #F8FAFC !important;
+  border-color: #46566D !important;
+}
+
+.dark .management-page table tbody tr:hover td,
+.dark .ref-mgmt-container table tbody tr:hover td {
+  background-color: #223249 !important;
+}
+
+.dark .management-page input:not([type="checkbox"]):not([type="radio"]),
+.dark .management-page select,
+.dark .management-page textarea,
+.dark .ref-mgmt-container input:not([type="checkbox"]):not([type="radio"]),
+.dark .ref-mgmt-container select,
+.dark .ref-mgmt-container textarea {
+  background-color: #223249 !important;
+  color: #F8FAFC !important;
+  border-color: #46566D !important;
+}
+
+.dark .management-page input::placeholder,
+.dark .management-page textarea::placeholder {
+  color: #94A3B8 !important;
+}
+
+/* Fix remaining light backgrounds in Business Referral Management Console */
+.dark .management-page .ref-filter-toolbar {
+  background: #1B2738 !important;
+  color: #F8FAFC !important;
+  border-color: #46566D !important;
+}
+
+.dark .management-page .ref-filter-toolbar label,
+.dark .management-page .ref-filter-toolbar span {
+  color: #CBD5E1 !important;
+}
+
+.dark .management-page .ref-filter-toolbar input,
+.dark .management-page .ref-filter-toolbar select {
+  background: #223249 !important;
+  color: #F8FAFC !important;
+  border-color: #46566D !important;
+}
+
+.dark .management-page .ref-filter-toolbar select option {
+  background: #1B2738 !important;
+  color: #F8FAFC !important;
+}
+
+.dark .management-page .mgmt-table {
+  background: #1B2738 !important;
+  color: #F8FAFC !important;
+  border-color: #46566D !important;
+}
+
+.dark .management-page .mgmt-table th {
+  background: #263B57 !important;
+  color: #F8FAFC !important;
+  border-color: #46566D !important;
+}
+
+.dark .management-page .mgmt-table td {
+  background: #1B2738 !important;
+  color: #F8FAFC !important;
+  border-color: #46566D !important;
+}
+
+.dark .management-page .mgmt-table tbody tr:hover td {
+  background: #223249 !important;
+}

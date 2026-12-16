@@ -363,6 +363,8 @@ const AccountsOfficerManagement = () => {
                   <label>Login Email</label>
                   <input
                     type="email"
+                    name="officer-login-email"
+                    autoComplete="off"
                     placeholder="e.g. accounts@college.edu"
                     value={formData.email}
                     onChange={(e) => setFormData(prev => ({ ...prev, email: cleanEmailInput(e.target.value) }))}
@@ -376,6 +378,8 @@ const AccountsOfficerManagement = () => {
                   <div style={{ position: 'relative', display: 'flex', alignItems: 'center' }}>
                     <input
                       type={showPassword ? 'text' : 'password'}
+                      name="officer-login-password"
+                      autoComplete="new-password"
                       placeholder="••••••••"
                       value={formData.password}
                       onChange={(e) => setFormData(prev => ({ ...prev, password: e.target.value }))}
