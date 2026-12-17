@@ -1049,3 +1049,9 @@ export const applyLeave = (data) => api.post('/leaves', data);
 export const updateLeaveStatus = (id, data) => api.patch(`/leaves/${id}`, data);
 export const deleteLeave = (id) => api.delete(`/leaves/${id}`);
 export const getLeaveAttendanceSummary = (params = {}) => api.get('/leaves/attendance-summary', { params });
+
+// ── Book a Demo Request APIs ─────────────────────────────────────────────────
+export const submitDemoRequest = (data) => api.post('/demo-requests', data);
+export const getDemoRequests = () => api.get('/demo-requests');
+export const updateDemoRequest = (id, data) => api.patch(`/demo-requests/${id}`, data);
+export const deleteDemoRequest = (id) => api.delete(`/demo-requests/${id}`);
