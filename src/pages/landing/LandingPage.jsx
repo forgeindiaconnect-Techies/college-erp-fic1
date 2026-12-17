@@ -1,5 +1,6 @@
-﻿import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { useNavigate } from 'react-router-dom';
+import { submitDemoRequest } from '../../api';
 import {
   GraduationCap,
   Crown,
@@ -315,7 +316,7 @@ const LandingPage = () => {
                         className="lp-popover-item"
                         onClick={() => handleFeatureOpen(f)}
                       >
-                        <IconComp size={15} color={f.color} />
+                        {IconComp && <IconComp size={15} color={f.color} />}
                         <span>{f.title}</span>
                       </button>
                     );
@@ -340,15 +341,6 @@ const LandingPage = () => {
           </nav>
 
           <div className="lp-nav-actions">
-            <button
-              type="button"
-              className="lp-theme-btn"
-              onClick={() => setDarkToggle((prev) => !prev)}
-              title="Toggle contrast"
-              aria-label="Toggle theme"
-            >
-              {darkToggle ? <Sun size={16} color="#F5C542" /> : <Moon size={16} color="#F5C542" />}
-            </button>
             <button
               type="button"
               className="lp-btn-login"
@@ -901,14 +893,45 @@ const LandingPage = () => {
             ) : (
               <form
                 className="lp-modal-form"
-                onSubmit={(e) => {
+                onSubmit={async (e) => {
                   e.preventDefault();
-                  setDemoSubmitted(true);
+                  const form = e.target;
+                  const inputs = form.querySelectorAll('input');
+                  const institutionName = inputs[0]?.value?.trim();
+                  const contactPerson = inputs[1]?.value?.trim();
+                  const email = inputs[2]?.value?.trim();
+                  const mobile = (inputs[3]?.value || '').replace(/\D/g, '');
+                  const preferredDemoDate = inputs[4]?.value?.trim() || '';
+                  if (!/^[6-9]\d{9}$/.test(mobile)) {
+                    alert('Please enter a valid 10-digit mobile number starting with 6, 7, 8, or 9.');
+                    return;
+                  }
+                  try {
+                    const res = await submitDemoRequest({ institutionName, contactPerson, email, mobile, preferredDemoDate });
+                    if (res?.data?.success) {
+                      setDemoSubmitted(true);
+                    } else {
+                      alert(res?.data?.message || 'Failed to submit demo request.');
+                    }
+                  } catch (err) {
+                    alert(err?.response?.data?.message || 'Failed to submit demo request.');
+                  }
                 }}
               >
                 <input type="text" required placeholder="College / Institution Name" />
+                <input type="text" required placeholder="Contact Person Name" />
                 <input type="email" required placeholder="Official Email Address" />
-                <input type="tel" required placeholder="Contact Number" />
+                <input
+                  type="tel"
+                  required
+                  maxLength={10}
+                  inputMode="numeric"
+                  pattern="[6-9][0-9]{9}"
+                  title="Enter a valid 10-digit mobile number starting with 6, 7, 8, or 9"
+                  onInput={(e) => { e.target.value = e.target.value.replace(/\D/g, '').slice(0, 10); }}
+                  placeholder="Contact Number (10 digits, starts with 6-9)"
+                />
+                <input type="date" placeholder="Preferred Demo Date" title="Preferred Demo Date" />
                 <div className="lp-modal-ft">
                   <button type="button" className="lp-btn-login" onClick={() => setShowDemoModal(false)}>Cancel</button>
                   <button type="submit" className="lp-btn-gold">Request Live Demo &rarr;</button>

@@ -1126,15 +1126,10 @@
 }
 
 .sa-kpi-card {
-  border: none !important;
-  border-right: 1px solid var(--border-color, #E2E8F0) !important;
-  border-radius: 0 !important;
-  box-shadow: none !important;
-  background: transparent !important;
-}
-
-.sa-kpi-card:last-child {
-  border-right: none !important;
+  border: 1px solid var(--border-color, #E2E8F0) !important;
+  border-radius: 12px !important;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.06) !important;
+  background: var(--bg-card, #FFFFFF) !important;
 }
 
 .sa-table {
