@@ -2140,3 +2140,49 @@
     margin-bottom: 1.15rem;
   }
 }
+
+/* ==========================================================================
+   TYPOGRAPHY & TEXT READABILITY IMPROVEMENTS ONLY
+   ========================================================================== */
+.client-reg-page h1,
+.client-reg-page h2,
+.client-reg-page h3,
+.client-reg-page h4 {
+  line-height: 1.28;
+  letter-spacing: -0.015em;
+  overflow-wrap: break-word;
+}
+
+.client-reg-page p,
+.client-reg-page li,
+.client-reg-page span {
+  line-height: 1.55;
+  overflow-wrap: break-word;
+}
+
+.client-reg-page label {
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: 0.005em;
+  margin-bottom: 0.35rem;
+}
+
+.client-reg-page input,
+.client-reg-page select,
+.client-reg-page textarea {
+  font-size: 0.925rem;
+  line-height: 1.45;
+  letter-spacing: 0.005em;
+}
+
+.client-reg-page input::placeholder,
+.client-reg-page textarea::placeholder {
+  font-size: 0.875rem;
+  opacity: 0.8;
+}
+
+.client-reg-page button {
+  line-height: 1.35;
+  letter-spacing: 0.01em;
+}

@@ -97,6 +97,7 @@ import SuperAdminPayments from './superadmin/pages/SuperAdminPayments';
 import SuperAdminReports from './superadmin/pages/SuperAdminReports';
 import SuperAdminSettings from './superadmin/pages/SuperAdminSettings';
 import SuperAdminReferrals from './superadmin/pages/SuperAdminReferrals';
+import SuperAdminDemoRequests from './superadmin/pages/SuperAdminDemoRequests';
 import AdminReferralManagement from './pages/referrals/AdminReferralManagement';
 import PersonalReferrals from './pages/referrals/PersonalReferrals';
 import BusinessReferralLanding from './pages/business-referral/BusinessReferralLanding';
@@ -490,6 +491,7 @@ function App() {
               <Route path="dashboard" element={<SuperAdminDashboard />} />
               <Route path="colleges" element={<SuperAdminColleges />} />
               <Route path="subscriptions" element={<SuperAdminSubscriptions />} />
+            <Route path="demo-requests" element={<SuperAdminDemoRequests />} />
               <Route path="trials" element={<SuperAdminTrials />} />
               <Route path="payments" element={<SuperAdminPayments />} />
               <Route path="business-referrals" element={<SuperAdminReferrals />} />

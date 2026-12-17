@@ -1,0 +1,100 @@
+/* Category Tab Navigation for Business Referral Module */
+.br-category-nav-container {
+  margin-bottom: 24px;
+  background: var(--bg-card, #ffffff);
+  border: 1px solid var(--border-color, var(--border-color));
+  border-radius: 12px;
+  padding: 6px 10px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
+}
+
+.br-category-tabs-scroll {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  overflow: visible;
+}
+
+.br-cat-tab-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 8px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--text-muted, #64748b);
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  text-decoration: none;
+}
+
+.br-cat-tab-btn:hover {
+  background: var(--bg-primary);
+  color: var(--text-main);
+}
+
+.br-cat-tab-btn.active {
+  background: #0B2348;
+  color: #ffffff;
+  font-weight: 700;
+  box-shadow: 0 3px 10px rgba(11, 35, 72, 0.22);
+  border-color: #0B2348;
+}
+
+.br-cat-tab-btn.active .br-cat-tab-icon {
+  color: #ffffff;
+}
+
+.br-cat-tab-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: color 0.2s ease;
+}
+
+.br-cat-tab-tag {
+  font-size: 0.65rem;
+  font-weight: 800;
+  padding: 1px 6px;
+  border-radius: 10px;
+  letter-spacing: 0.3px;
+  text-transform: uppercase;
+}
+
+.br-cat-tab-btn.active .br-cat-tab-tag {
+  background: rgba(255, 255, 255, 0.25);
+  color: #ffffff;
+}
+
+.br-cat-tab-btn:not(.active) .br-cat-tab-tag {
+  background: #e2e8f0;
+  color: var(--text-muted);
+}
+
+.br-cat-nav-divider {
+  width: 1px;
+  height: 20px;
+  background: #e2e8f0;
+  margin: 0 4px;
+  flex-shrink: 0;
+}
+
+@media (max-width: 900px) {
+  .br-category-tabs-scroll {
+    overflow-x: auto;
+    flex-wrap: nowrap;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+    overscroll-behavior-x: contain;
+  }
+  .br-category-tabs-scroll::-webkit-scrollbar {
+    display: none;
+    width: 0;
+    height: 0;
+  }
+}

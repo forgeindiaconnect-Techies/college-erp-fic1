@@ -65,6 +65,7 @@ const SuperAdminSidebar = ({ isOpen, onClose }) => {
   ];
 
   const navItemsAfter = [
+    { name: 'Demo Requests', path: '/superadmin/demo-requests', icon: <Award size={20} /> },
     { name: 'Subscriptions', path: '/superadmin/subscriptions', icon: <Crown size={20} /> },
     { name: 'Trials', path: '/superadmin/trials', icon: <ShieldAlert size={20} /> },
     { name: 'Payments', path: '/superadmin/payments', icon: <CreditCard size={20} /> },

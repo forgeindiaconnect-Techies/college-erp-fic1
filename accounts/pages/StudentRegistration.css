@@ -1,0 +1,664 @@
+/* ==========================================================================
+   COLLEGE ERP - ADMISSION & ENROLLMENT WORKBENCH (FULL STEP WIZARD)
+   ========================================================================== */
+
+.erp-workbench {
+  min-height: calc(100vh - 72px);
+  background: var(--bg-primary);
+  padding: 16px 20px 40px;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  color: var(--text-main);
+  box-sizing: border-box;
+}
+
+/* ── 1. Header Command Card ── */
+.erp-header-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  padding: 14px 20px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+  margin-bottom: 14px;
+}
+
+.erp-header-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.erp-header-title-box {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.erp-brand-badge {
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #0B2348 0%, #163B75 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #ffffff;
+  box-shadow: 0 4px 10px rgba(11, 35, 72, 0.25);
+  flex-shrink: 0;
+}
+
+.erp-header-title {
+  margin: 0;
+  font-size: 1.15rem;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  color: var(--text-main);
+  text-transform: uppercase;
+}
+
+.erp-header-sub {
+  margin: 3px 0 0 0;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.erp-status-live {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: #ecfdf5;
+  color: #059669;
+  border: 1px solid #a7f3d0;
+  padding: 2px 8px;
+  border-radius: 20px;
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+
+.erp-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.erp-btn-header {
+  height: 34px;
+  padding: 0 12px;
+  border-radius: 7px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  transition: all 0.2s;
+  border: 1px solid var(--border-color);
+  background: var(--bg-card);
+  color: var(--text-muted);
+}
+
+.erp-btn-header:hover {
+  background: var(--bg-primary);
+  color: var(--text-main);
+}
+
+.erp-btn-header-primary {
+  background: #0B2348;
+  color: #ffffff;
+  border-color: #102F5E;
+  box-shadow: 0 2px 4px rgba(11, 35, 72, 0.2);
+}
+
+.erp-btn-header-primary:hover {
+  background: #102F5E;
+}
+
+/* ── 2. KPI Metrics Strip ── */
+.erp-kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+@media (max-width: 1100px) {
+  .erp-kpi-grid { grid-template-columns: repeat(3, 1fr); }
+}
+
+@media (max-width: 768px) {
+  .erp-kpi-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+.erp-kpi-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: 10px;
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03);
+}
+
+.erp-kpi-icon-wrap {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 6px;
+}
+
+.erp-kpi-label {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 2px;
+}
+
+.erp-kpi-value {
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: var(--text-main);
+}
+
+/* ── 3. Horizontal Step Navigator Strip ── */
+.erp-steps-bar {
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: 10px;
+  padding: 8px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 16px;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+
+.erp-steps-bar::-webkit-scrollbar {
+  display: none;
+}
+
+.erp-step-tab {
+  flex: 0 0 auto;
+  min-width: max-content;
+  height: 40px;
+  border: 1px solid transparent;
+  border-radius: 7px;
+  background: transparent;
+  padding: 0 12px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: all 0.2s;
+  white-space: nowrap;
+}
+
+.erp-step-tab:hover {
+  background: var(--bg-primary);
+  color: var(--text-main);
+}
+
+.erp-step-tab.active {
+  background: var(--bg-card);
+  border: 1px solid #163B75;
+  color: var(--text-main);
+  box-shadow: 0 1px 3px rgba(16, 47, 94, 0.15);
+}
+
+.erp-step-number {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--bg-primary);
+  color: var(--text-muted);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.72rem;
+  font-weight: 800;
+}
+
+.erp-step-tab.active .erp-step-number {
+  background: #0B2348;
+  color: #ffffff;
+}
+
+.erp-step-tab-text {
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+}
+
+.erp-step-tag {
+  font-size: 0.65rem;
+  color: #94a3b8;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.erp-step-tab.active .erp-step-tag {
+  color: #163B75;
+}
+
+/* ── 4. Main Step Body Card ── */
+.erp-card-main {
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  padding: 20px 24px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+  margin-bottom: 20px;
+}
+
+.erp-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid #f1f5f9;
+  padding-bottom: 12px;
+  margin-bottom: 18px;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.erp-card-header-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.erp-card-header-left .step-icon-bubble {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  background: #eff6ff;
+  color: var(--text-main);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.erp-card-title {
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--text-main);
+}
+
+.erp-card-subtitle {
+  margin: 2px 0 0 0;
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+.erp-badge-auto-reg {
+  background: var(--bg-primary);
+  border: 1px solid var(--border-color);
+  color: var(--text-main);
+  padding: 4px 10px;
+  border-radius: 6px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  font-family: monospace;
+}
+
+/* ── 5. Field Group Box ── */
+.erp-section-box {
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  padding: 16px 18px;
+  margin-bottom: 16px;
+}
+
+.erp-section-title {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #1e3a8a;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 14px;
+  border-bottom: 1px solid #f1f5f9;
+  padding-bottom: 6px;
+}
+
+.erp-form-grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px 18px;
+}
+
+.erp-form-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px 18px;
+}
+
+.erp-form-grid-4 {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px 18px;
+}
+
+@media (max-width: 900px) {
+  .erp-form-grid-3, .erp-form-grid-4 { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 600px) {
+  .erp-form-grid-3, .erp-form-grid-2, .erp-form-grid-4 { grid-template-columns: 1fr; }
+}
+
+.erp-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.erp-field-label {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.erp-field-label .req {
+  color: #dc2626;
+  font-weight: 700;
+}
+
+.erp-input,
+.erp-select {
+  height: 36px;
+  padding: 6px 10px;
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+  font-size: 0.85rem;
+  background: var(--bg-card);
+  color: var(--text-main);
+  outline: none;
+  transition: all 0.2s;
+}
+
+.erp-input:focus,
+.erp-select:focus {
+  border-color: #163B75;
+  box-shadow: 0 0 0 3px rgba(16, 47, 94, 0.12);
+}
+
+.erp-textarea {
+  min-height: 64px;
+  padding: 8px 10px;
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+  font-size: 0.85rem;
+  background: var(--bg-card);
+  color: var(--text-main);
+  outline: none;
+  resize: vertical;
+}
+
+.erp-textarea:focus {
+  border-color: #163B75;
+  box-shadow: 0 0 0 3px rgba(16, 47, 94, 0.12);
+}
+
+/* Radio Pill Group */
+.erp-pill-group {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.erp-pill-btn {
+  flex: 1;
+  height: 34px;
+  border: 1px solid var(--border-color);
+  background: var(--bg-card);
+  color: var(--text-muted);
+  border-radius: 6px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.15s;
+}
+
+.erp-pill-btn:hover {
+  background: var(--bg-primary);
+}
+
+.erp-pill-btn.active {
+  background: #0B2348;
+  color: #ffffff;
+  border-color: #0B2348;
+}
+
+/* ── 6. Bottom Wizard Step Actions ── */
+.erp-wizard-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 24px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border-color);
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.erp-btn-step-prev {
+  height: 38px;
+  padding: 0 16px;
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  color: var(--text-muted);
+  border-radius: 6px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.erp-btn-step-prev:hover {
+  background: var(--bg-primary);
+  color: var(--text-main);
+}
+
+.erp-btn-step-next {
+  height: 38px;
+  padding: 0 20px;
+  background: #0B2348;
+  border: 1px solid #102F5E;
+  color: #ffffff;
+  border-radius: 6px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  box-shadow: 0 2px 5px rgba(11, 35, 72, 0.2);
+  transition: all 0.2s;
+}
+
+.erp-btn-step-next:hover {
+  background: #102F5E;
+}
+
+.erp-btn-step-save {
+  height: 38px;
+  padding: 0 22px;
+  background: #16a34a;
+  border: 1px solid #15803d;
+  color: #ffffff;
+  border-radius: 6px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  box-shadow: 0 2px 5px rgba(22, 163, 74, 0.2);
+  transition: all 0.2s;
+}
+
+.erp-btn-step-save:hover {
+  background: #15803d;
+}
+
+/* ── 7. Data Tables (Step 3 & Step 6) ── */
+.erp-table-responsive {
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  background: var(--bg-card);
+  margin-top: 10px;
+}
+
+.erp-table {
+  width: 100%;
+  min-width: 600px;
+  border-collapse: collapse;
+  font-size: 0.85rem;
+}
+
+.erp-table thead th {
+  background: var(--bg-primary);
+  color: var(--text-muted);
+  padding: 10px 12px;
+  font-weight: 700;
+  text-align: left;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.erp-table tbody td {
+  padding: 10px 12px;
+  border-bottom: 1px solid #f1f5f9;
+  color: var(--text-main);
+}
+
+.erp-table tbody tr:hover {
+  background: var(--bg-primary);
+}
+
+/* ── 8. Alerts ── */
+.erp-alert {
+  padding: 12px 16px;
+  border-radius: 8px;
+  font-size: 0.85rem;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.erp-alert-success {
+  background: #ecfdf5;
+  border: 1px solid #a7f3d0;
+  color: #065f46;
+}
+
+.erp-alert-error {
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+  color: #991b1b;
+}
+
+/* ── Responsive Mobile Rules ── */
+@media (max-width: 768px) {
+  .erp-workbench {
+    padding: 10px 10px 30px;
+  }
+  .erp-header-card {
+    padding: 12px 14px;
+  }
+  .erp-header-top {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+  }
+  .erp-header-actions {
+    display: grid !important;
+    grid-template-columns: repeat(3, 1fr) !important;
+    width: 100% !important;
+    gap: 8px !important;
+  }
+  .erp-btn-header {
+    justify-content: center !important;
+    width: 100% !important;
+    padding: 0 8px !important;
+    font-size: 0.8rem !important;
+  }
+  .erp-btn-header-primary {
+    grid-column: 1 / -1 !important;
+  }
+  .erp-card-main {
+    padding: 14px 16px;
+  }
+  .erp-section-box {
+    padding: 12px 14px;
+  }
+}
+
+@media (max-width: 480px) {
+  .erp-header-title {
+    font-size: 1.1rem !important;
+  }
+  .erp-header-actions {
+    grid-template-columns: repeat(3, 1fr) !important;
+    gap: 6px !important;
+  }
+  .erp-btn-header {
+    height: 32px !important;
+    font-size: 0.74rem !important;
+    padding: 0 4px !important;
+  }
+  .erp-kpi-grid {
+    grid-template-columns: repeat(2, 1fr) !important;
+    gap: 8px !important;
+  }
+  .erp-kpi-card:last-child {
+    grid-column: 1 / -1 !important;
+  }
+  .erp-kpi-card {
+    padding: 10px 8px !important;
+  }
+  .erp-kpi-value {
+    font-size: 1.05rem !important;
+  }
+  .erp-wizard-footer {
+    flex-direction: column-reverse;
+  }
+  .erp-wizard-footer button {
+    width: 100%;
+    justify-content: center;
+  }
+}

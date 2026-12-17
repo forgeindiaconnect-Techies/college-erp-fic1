@@ -1,0 +1,207 @@
+.faculty-allocation-page {
+  width: 100%;
+  color: var(--text-main);
+}
+
+/* Page header */
+.faculty-allocation-page > .flex:first-child {
+  margin-bottom: 1.25rem !important;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.faculty-allocation-page > .flex:first-child h1 {
+  margin: 0 0 4px;
+  color: var(--text-main);
+  font-size: 1.5rem;
+  font-weight: 800;
+}
+
+.faculty-allocation-page > .flex:first-child p {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 0.86rem;
+}
+
+/* Form and table layout */
+.faculty-allocation-page > .grid {
+  display: grid;
+  grid-template-columns: 360px minmax(0, 1fr);
+  gap: 1.25rem !important;
+}
+
+.faculty-allocation-page > .grid > div {
+  padding: 0 !important;
+  background: var(--bg-card) !important;
+  border: 1px solid var(--border-color) !important;
+  border-radius: 16px !important;
+  box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04) !important;
+  overflow: hidden;
+}
+
+/* New Allocation heading */
+.faculty-allocation-page > .grid > div:first-child > h3 {
+  margin: 0 !important;
+  padding: 14px 18px;
+  color: #FFFFFF;
+  background: linear-gradient(90deg, #0B2348 0%, #102F5E 100%);
+  border-bottom: 1px solid #1E3A8A;
+  font-size: 0.96rem;
+  font-weight: 700;
+}
+
+/* Allocation form */
+.faculty-allocation-page form {
+  padding: 15px;
+}
+
+.faculty-allocation-page form > div {
+  margin-bottom: 12px !important;
+}
+
+.faculty-allocation-page form label {
+  display: block;
+  margin-bottom: 5px !important;
+  color: var(--text-muted);
+  font-size: 0.74rem !important;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.faculty-allocation-page form select,
+.faculty-allocation-page form input {
+  width: 100%;
+  min-height: 38px;
+  padding: 7px 10px !important;
+  color: var(--text-main);
+  background: var(--bg-card);
+  border: 1px solid var(--border-color) !important;
+  border-radius: 10px !important;
+  font-size: 0.85rem;
+  outline: none;
+}
+
+.faculty-allocation-page form select:focus,
+.faculty-allocation-page form input:focus {
+  border-color: #0B2348 !important;
+  box-shadow: 0 0 0 3px rgba(11, 35, 72, 0.14);
+}
+
+.faculty-allocation-page form select:disabled {
+  color: #94A3B8;
+  background: var(--bg-primary);
+  cursor: not-allowed;
+}
+
+.faculty-allocation-page form button[type="submit"] {
+  width: 100%;
+  min-height: 40px;
+  padding: 8px 16px;
+  color: var(--text-main);
+  background: linear-gradient(135deg, #FFC83D 0%, #F5B800 100%) !important;
+  border: 1px solid #EAB308;
+  border-radius: 10px !important;
+  font-size: 0.88rem;
+  font-weight: 700;
+  box-shadow: 0 3px 10px rgba(255, 200, 61, 0.28);
+}
+
+.faculty-allocation-page form button[type="submit"]:hover {
+  background: linear-gradient(135deg, #F5B800 0%, #EAB308 100%) !important;
+}
+
+/* Current Allocations header */
+.faculty-allocation-page > .grid > div:nth-child(2) {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.faculty-allocation-page > .grid > div:nth-child(2) > div:first-child {
+  min-height: 52px;
+  padding: 12px 16px !important;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  background: #F8FBFF !important;
+  border-bottom: 1px solid var(--border-color) !important;
+  flex-wrap: wrap;
+}
+
+.faculty-allocation-page > .grid > div:nth-child(2) h3 {
+  margin: 0;
+  color: var(--text-main);
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.faculty-allocation-page > .grid > div:nth-child(2) select {
+  min-width: 190px;
+  min-height: 36px;
+  border: 1px solid var(--border-color);
+  border-radius: 10px !important;
+}
+
+/* Allocation table */
+.faculty-allocation-page table {
+  width: 100%;
+  min-width: 520px;
+  border-collapse: collapse;
+}
+
+.faculty-allocation-page th {
+  padding: 11px 14px !important;
+  color: #FFFFFF !important;
+  background: #123568 !important;
+  border-bottom: 1px solid #09234A;
+  font-size: 0.74rem !important;
+  font-weight: 700;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.faculty-allocation-page td {
+  padding: 11px 14px !important;
+  color: var(--text-main);
+  background: var(--bg-card);
+  border-bottom: 1px solid var(--border-color);
+  font-size: 0.85rem !important;
+}
+
+.faculty-allocation-page tbody tr:nth-child(even) td {
+  background: #F4F8FF;
+}
+
+.faculty-allocation-page tbody tr:hover td {
+  background: #E8F1FF;
+}
+
+.faculty-allocation-page td button {
+  width: 32px;
+  height: 32px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #EF4444;
+  background: #FEF2F2;
+  border: 1px solid #FECACA;
+  border-radius: 8px;
+}
+
+@media (max-width: 1000px) {
+  .faculty-allocation-page > .grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 480px) {
+  .faculty-allocation-page > .grid > div:nth-child(2) > div:first-child {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .faculty-allocation-page > .grid > div:nth-child(2) select {
+    width: 100%;
+    min-width: 0;
+  }
+}

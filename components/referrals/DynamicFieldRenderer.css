@@ -1,0 +1,181 @@
+.dfr-fields-container {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+}
+
+.dfr-field-group {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  margin-bottom: 4px;
+  width: 100%;
+}
+
+.dfr-label {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  letter-spacing: -0.01em;
+}
+
+.dfr-req {
+  color: #ef4444;
+  font-weight: 800;
+}
+
+.dfr-description {
+  margin: -2px 0 4px 0;
+  font-size: 0.74rem;
+  color: var(--text-muted);
+  line-height: 1.35;
+}
+
+.dfr-input {
+  width: 100%;
+  padding: 8px 12px;
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  font-size: 0.85rem;
+  color: var(--text-main);
+  background: var(--bg-card);
+  transition: all 0.15s ease;
+  box-sizing: border-box;
+}
+
+.dfr-input:focus {
+  outline: none;
+  border-color: #0B2348;
+  box-shadow: 0 0 0 3px rgba(11, 35, 72, 0.12);
+}
+
+.dfr-input.dfr-error {
+  border-color: #ef4444;
+  background: #fffafa;
+}
+
+.dfr-textarea {
+  resize: vertical;
+  min-height: 70px;
+  font-family: inherit;
+  line-height: 1.4;
+}
+
+.dfr-select-wrap {
+  position: relative;
+  width: 100%;
+}
+
+.dfr-select {
+  width: 100%;
+  padding: 8px 12px;
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  font-size: 0.85rem;
+  color: var(--text-main);
+  background: var(--bg-card);
+  appearance: auto;
+  box-sizing: border-box;
+}
+
+.dfr-select:focus {
+  outline: none;
+  border-color: #0B2348;
+  box-shadow: 0 0 0 3px rgba(11, 35, 72, 0.12);
+}
+
+.dfr-phone-wrap {
+  display: flex;
+  align-items: center;
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  overflow: hidden;
+  background: var(--bg-card);
+  transition: border-color 0.15s ease;
+}
+
+.dfr-phone-wrap:focus-within {
+  border-color: #0B2348;
+  box-shadow: 0 0 0 3px rgba(11, 35, 72, 0.12);
+}
+
+.dfr-phone-wrap.dfr-error {
+  border-color: #ef4444;
+  background: #fffafa;
+}
+
+.dfr-phone-prefix {
+  padding: 0 10px;
+  background: var(--bg-primary);
+  border-right: 1px solid var(--border-color);
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  display: flex;
+  align-items: center;
+  height: 38px;
+}
+
+.dfr-phone-input {
+  flex: 1;
+  border: none;
+  padding: 8px 12px;
+  font-size: 0.85rem;
+  color: var(--text-main);
+  outline: none;
+}
+
+.dfr-radio-group,
+.dfr-checkbox-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 4px 0;
+}
+
+.dfr-radio-label,
+.dfr-checkbox-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 12px;
+  background: var(--bg-primary);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: all 0.15s ease;
+  user-select: none;
+}
+
+.dfr-radio-label:hover,
+.dfr-checkbox-label:hover {
+  background: var(--bg-primary);
+  border-color: var(--border-color);
+}
+
+.dfr-checkbox-label.single {
+  background: transparent;
+  border: none;
+  padding: 2px 0;
+}
+
+.dfr-help {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+}
+
+.dfr-error-msg {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.75rem;
+  color: #dc2626;
+  font-weight: 600;
+  margin-top: 2px;
+}

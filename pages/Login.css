@@ -1,0 +1,733 @@
+/* College ERP — Split Navy/Campus & Warm Cream Login Page */
+
+.unified-login-container {
+  display: flex;
+  min-height: 100vh;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  font-family: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background: #fef8ea;
+  color: #0f172a;
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  overflow-x: hidden;
+}
+
+.login-wrapper-card {
+  display: flex;
+  flex-direction: row;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  min-height: 100vh;
+  position: relative;
+  overflow: hidden;
+}
+
+/* ── LEFT PANEL: Deep Navy + Campus Photo + S-Wave Divider ── */
+.login-visual-section {
+  position: relative;
+  flex: 0 0 54%;
+  width: 54%;
+  min-height: 100vh;
+  background: #081332;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 34px 96px 36px 48px;
+  box-sizing: border-box;
+  overflow: hidden;
+}
+
+.visual-image-bg {
+  position: absolute;
+  top: 18%;
+  left: 0;
+  right: 45px;
+  bottom: 0;
+  background: url('/login_campus_left.jpg') 46% 56% / cover no-repeat;
+  filter: brightness(1.04) saturate(1.12) contrast(1.03);
+  z-index: 1;
+}
+
+/* Deep navy top & bottom scrim for crisp headline and role badge contrast */
+.visual-top-scrim {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(
+      180deg,
+      #081332 0%,
+      #081332 24%,
+      rgba(8, 19, 50, 0) 40%,
+      rgba(8, 19, 50, 0) 78%,
+      #081332 100%
+    );
+  z-index: 2;
+  pointer-events: none;
+}
+
+.login-wave-divider {
+  position: absolute;
+  top: 0;
+  right: -1px;
+  width: 300px;
+  height: 100%;
+  z-index: 4;
+  pointer-events: none;
+}
+
+.visual-content {
+  position: relative;
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: 100%;
+}
+
+.visual-brand-header {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  align-self: flex-start;
+}
+
+.visual-brand-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.visual-brand-name {
+  font-size: 1.3rem;
+  font-weight: 800;
+  color: #ffffff;
+  letter-spacing: -0.02em;
+}
+
+.visual-hero-text {
+  margin-top: 26px;
+  margin-bottom: auto;
+}
+
+.brand-headline {
+  font-size: clamp(2rem, 3.2vw, 2.85rem);
+  line-height: 1.14;
+  font-weight: 800;
+  color: #ffffff;
+  margin: 0 0 14px;
+  letter-spacing: -0.025em;
+}
+
+.brand-headline-gold {
+  color: #f5c542;
+}
+
+.brand-description {
+  color: rgba(226, 232, 240, 0.94);
+  font-size: 1rem;
+  line-height: 1.55;
+  margin: 0;
+  font-weight: 400;
+  max-width: 420px;
+}
+
+/* Bottom Gold-Ringed Role Badges */
+.glass-role-pills {
+  display: flex;
+  align-items: center;
+  gap: 34px;
+  padding-top: 16px;
+}
+
+.glass-pill-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  color: #ffffff;
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.5);
+}
+
+.glass-pill-circle {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: rgba(11, 22, 52, 0.78);
+  border: 2px solid #f5c542;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.3);
+}
+
+.glass-pill-divider {
+  width: 1px;
+  height: 54px;
+  background: rgba(245, 197, 66, 0.55);
+}
+
+/* ── RIGHT PANEL: Warm Cream + Centered White Card ── */
+.login-form-section {
+  position: relative;
+  flex: 1;
+  min-height: 100vh;
+  background: linear-gradient(145deg, #fffdf8 0%, #fef7e6 55%, #fdf0d2 100%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 28px 32px;
+  box-sizing: border-box;
+  overflow: hidden;
+}
+
+.login-right-bg-watermark {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 100%;
+  height: 68%;
+  background: url('/login_right_bg.jpg') center top / cover no-repeat;
+  opacity: 0.9;
+  mix-blend-mode: multiply;
+  -webkit-mask-image:
+    linear-gradient(180deg, rgba(0, 0, 0, 1) 48%, transparent 100%),
+    linear-gradient(90deg, transparent 0%, rgba(0, 0, 0, 1) 14%);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    linear-gradient(180deg, rgba(0, 0, 0, 1) 48%, transparent 100%),
+    linear-gradient(90deg, transparent 0%, rgba(0, 0, 0, 1) 14%);
+  mask-composite: intersect;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.login-card-container {
+  position: relative;
+  z-index: 3;
+  width: 100%;
+  max-width: 420px;
+  background: #ffffff;
+  border-radius: 20px;
+  padding: 34px 32px 28px;
+  box-shadow: 0 22px 55px rgba(15, 23, 42, 0.09), 0 0 0 1px rgba(226, 232, 240, 0.7);
+  box-sizing: border-box;
+}
+
+.login-card-header {
+  text-align: center;
+  margin-bottom: 22px;
+}
+
+.login-logo-wrap {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-bottom: 10px;
+  font-size: 1.18rem;
+  font-weight: 800;
+  color: #0b193c;
+}
+
+.login-title {
+  margin: 0 0 4px;
+  font-size: 1.75rem;
+  font-weight: 800;
+  color: #0b193c;
+  letter-spacing: -0.02em;
+}
+
+.login-subtitle {
+  margin: 0;
+  font-size: 0.88rem;
+  color: #64748b;
+  font-weight: 500;
+}
+
+.unified-form {
+  display: flex;
+  flex-direction: column;
+}
+
+.login-form-main-fields {
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+}
+
+.input-group {
+  display: flex;
+  flex-direction: column;
+}
+
+.input-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.form-icon {
+  position: absolute;
+  left: 14px;
+  color: #3b82f6;
+  pointer-events: none;
+}
+
+.input-wrapper input {
+  width: 100%;
+  height: 44px;
+  padding: 0 42px 0 42px;
+  border-radius: 10px;
+  border: 1px solid #e4eaf3;
+  background: #f3f6fb;
+  color: #0f172a;
+  font-size: 0.9rem;
+  font-weight: 500;
+  outline: none;
+  box-sizing: border-box;
+  font-family: inherit;
+  transition: border-color 0.15s ease, background 0.15s ease, box-shadow 0.15s ease;
+}
+
+.input-wrapper input::placeholder {
+  color: #94a3b8;
+  font-weight: 400;
+}
+
+.input-wrapper input:focus {
+  background: #ffffff;
+  border-color: #3b82f6;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.14);
+}
+
+.input-wrapper input::-ms-reveal,
+.input-wrapper input::-ms-clear {
+  display: none;
+}
+
+.pwd-toggle-btn {
+  position: absolute;
+  right: 12px;
+  background: transparent;
+  border: none;
+  color: #64748b;
+  cursor: pointer;
+  padding: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.pwd-toggle-btn:hover,
+.pwd-toggle-btn.active {
+  color: #2563eb;
+}
+
+.form-meta-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-size: 0.82rem;
+  margin: 2px 0;
+}
+
+.remember-me-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: #334155;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.remember-me-label input[type='checkbox'] {
+  width: 15px;
+  height: 15px;
+  accent-color: #2563eb;
+  cursor: pointer;
+}
+
+.forgot-pwd-link {
+  color: #2563eb;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.forgot-pwd-link:hover {
+  text-decoration: underline;
+}
+
+.login-error-msg {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 12px;
+  border-radius: 9px;
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+  color: #b91c1c;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.error-icon {
+  flex-shrink: 0;
+}
+
+/* Primary Gold Login Button */
+.login-submit-btn {
+  width: 100%;
+  height: 45px;
+  border-radius: 10px;
+  border: none;
+  background: #ffca3a;
+  color: #0b132b;
+  font-size: 0.96rem;
+  font-weight: 800;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-family: inherit;
+  box-shadow: 0 8px 18px rgba(245, 158, 11, 0.28);
+  transition: transform 0.15s ease, filter 0.15s ease;
+}
+
+.login-submit-btn:hover:not(:disabled) {
+  filter: brightness(0.98);
+  transform: translateY(-1px);
+}
+
+.login-submit-btn:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+.login-spinner {
+  width: 16px;
+  height: 16px;
+  border: 2.5px solid rgba(11, 19, 43, 0.25);
+  border-top-color: #0b132b;
+  border-radius: 50%;
+  animation: loginSpin 0.7s linear infinite;
+}
+
+@keyframes loginSpin {
+  to { transform: rotate(360deg); }
+}
+
+.login-or-divider {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: #94a3b8;
+  font-size: 0.75rem;
+  font-weight: 700;
+  margin: 2px 0;
+}
+
+.login-or-divider::before,
+.login-or-divider::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: #e2e8f0;
+}
+
+.login-google-btn {
+  width: 100%;
+  height: 43px;
+  border-radius: 10px;
+  border: 1px solid #cbd5e1;
+  background: #ffffff;
+  color: #1e293b;
+  font-size: 0.88rem;
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  font-family: inherit;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+.login-google-btn:hover {
+  background: #f8fafc;
+  border-color: #94a3b8;
+}
+
+.login-form-bottom-links {
+  margin-top: 16px;
+  text-align: center;
+}
+
+.login-register-row {
+  font-size: 0.82rem;
+  color: #475569;
+}
+
+.create-account-link {
+  color: #2563eb;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.create-account-link:hover {
+  text-decoration: underline;
+}
+
+.login-copyright-footer {
+  position: relative;
+  z-index: 3;
+  margin-top: 20px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  max-width: 410px;
+  font-size: 0.75rem;
+  color: #64748b;
+}
+
+.login-copyright-footer::before,
+.login-copyright-footer::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: rgba(148, 163, 184, 0.35);
+}
+
+/* ── RESPONSIVE (Tablets & All Mobile Phones) ── */
+@media (max-width: 960px) {
+  .login-wrapper-card {
+    flex-direction: column;
+    min-height: 100vh;
+    min-height: 100dvh;
+  }
+
+  .login-visual-section {
+    flex: none;
+    width: 100%;
+    min-width: 0;
+    min-height: 270px;
+    padding: 24px 20px 24px;
+  }
+
+  .visual-image-bg {
+    top: 0;
+    right: 0;
+    background-position: center 45%;
+  }
+
+  .visual-top-scrim {
+    background: linear-gradient(
+      180deg,
+      rgba(8, 19, 50, 0.94) 0%,
+      rgba(8, 19, 50, 0.72) 52%,
+      rgba(8, 19, 50, 0.94) 100%
+    );
+  }
+
+  .login-wave-divider {
+    display: none;
+  }
+
+  .visual-content {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .visual-hero-text {
+    margin-top: 16px;
+    margin-bottom: 16px;
+  }
+
+  .brand-description {
+    max-width: 100%;
+    text-shadow: 0 1px 4px rgba(0, 0, 0, 0.5);
+  }
+
+  .glass-role-pills {
+    width: 100%;
+    gap: 16px;
+    padding-top: 8px;
+  }
+
+  .login-form-section {
+    flex: 1;
+    width: 100%;
+    min-width: 0;
+    min-height: auto;
+    justify-content: flex-start;
+    padding: 24px 16px 28px;
+  }
+
+  .login-card-container {
+    min-width: 0;
+  }
+
+  .login-right-bg-watermark {
+    display: none;
+  }
+}
+
+@media (max-width: 520px) {
+  .login-visual-section {
+    min-height: 235px;
+    padding: 18px 16px 20px;
+  }
+
+  .visual-brand-name {
+    font-size: 1.15rem;
+  }
+
+  .visual-hero-text {
+    margin-top: 12px;
+    margin-bottom: 12px;
+  }
+
+  .brand-headline {
+    font-size: 1.65rem;
+    margin-bottom: 8px;
+  }
+
+  .brand-description {
+    font-size: 0.85rem;
+    line-height: 1.45;
+  }
+
+  .glass-role-pills {
+    justify-content: space-between;
+    gap: 6px;
+    padding-top: 6px;
+  }
+
+  .glass-pill-item {
+    flex: 1 1 0;
+    min-width: 0;
+    text-align: center;
+    font-size: 0.76rem;
+    gap: 6px;
+  }
+
+  .glass-pill-circle {
+    width: 38px;
+    height: 38px;
+  }
+
+  .glass-pill-divider {
+    flex-shrink: 0;
+    height: 36px;
+  }
+
+  .login-form-section {
+    padding: 16px 12px 24px;
+  }
+
+  .login-card-container {
+    padding: 22px 16px 20px;
+    border-radius: 16px;
+  }
+
+  .login-card-header {
+    margin-bottom: 18px;
+  }
+
+  .login-title {
+    font-size: 1.42rem;
+  }
+
+  .input-wrapper input {
+    height: 42px;
+    padding: 0 38px;
+    font-size: 0.875rem;
+  }
+
+  .form-icon {
+    left: 12px;
+  }
+
+  .pwd-toggle-btn {
+    right: 10px;
+  }
+
+  .login-google-btn {
+    padding: 0 12px;
+    font-size: 0.84rem;
+  }
+
+  .login-copyright-footer {
+    margin-top: 16px;
+    font-size: 0.72rem;
+    gap: 10px;
+    justify-content: center;
+    text-align: center;
+  }
+}
+
+@media (max-width: 380px) {
+  .login-visual-section {
+    min-height: 215px;
+    padding: 16px 12px 18px;
+  }
+
+  .brand-headline {
+    font-size: 1.42rem;
+  }
+
+  .brand-description {
+    font-size: 0.78rem;
+  }
+
+  .glass-role-pills {
+    gap: 4px;
+    flex-wrap: wrap;
+    justify-content: space-around;
+  }
+
+  .glass-pill-item {
+    font-size: 0.68rem;
+    min-width: 68px;
+  }
+
+  .glass-pill-circle {
+    width: 34px;
+    height: 34px;
+  }
+
+  .glass-pill-divider {
+    display: none;
+  }
+
+  .login-form-section {
+    padding: 12px 10px 20px;
+  }
+
+  .login-card-container {
+    padding: 18px 12px 16px;
+  }
+
+  .input-wrapper input {
+    padding: 0 34px;
+    font-size: 0.84rem;
+  }
+
+  .form-icon {
+    left: 10px;
+  }
+
+  .pwd-toggle-btn {
+    right: 8px;
+  }
+}

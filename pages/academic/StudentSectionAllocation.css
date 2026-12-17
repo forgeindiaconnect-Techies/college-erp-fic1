@@ -1,0 +1,133 @@
+.student-section-page {
+  width: 100%;
+}
+
+.allocation-panel {
+  padding: 0;
+  overflow: hidden;
+}
+
+.allocation-filters {
+  padding: 16px;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(160px, 1fr));
+  gap: 12px;
+  background: #F8FBFF;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.allocation-filters .form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.allocation-filters select {
+  width: 100%;
+}
+
+.allocation-filters select:disabled {
+  color: #94a3b8;
+  background: var(--bg-primary);
+  cursor: not-allowed;
+}
+
+.allocation-table-header {
+  padding: 14px 15px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  background: var(--bg-card);
+}
+
+.allocation-table-header h2 {
+  margin: 0 0 3px;
+  font-size: 17px;
+}
+
+.allocation-table-header p {
+  margin: 0;
+  color: #65788a;
+  font-size: 12px;
+}
+
+.allocation-table-header .btn-primary:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.allocation-table {
+  border-right: 0;
+  border-bottom: 0;
+  border-left: 0;
+  border-radius: 0;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.allocation-table table {
+  min-width: 850px;
+  border-collapse: collapse;
+}
+
+.allocation-table th {
+  padding: 11px 14px;
+  color: #FFFFFF;
+  background: #123568;
+  border-bottom: 1px solid #09234A;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.allocation-table td {
+  padding: 11px 14px;
+  border-bottom: 1px solid var(--border-color);
+  font-size: 0.85rem;
+  color: var(--text-main);
+  background: var(--bg-card);
+}
+
+.allocation-table tbody tr:nth-child(even) td {
+  background: #F4F8FF;
+}
+
+.allocation-table tbody tr:hover td {
+  background: var(--bg-primary);
+}
+
+.allocation-table input[type="checkbox"] {
+  width: 16px;
+  height: 16px;
+  min-height: 0;
+  accent-color: #102F5E;
+}
+
+.allocation-message {
+  height: 100px;
+  color: #65788a;
+  text-align: center;
+}
+
+@media (max-width: 1200px) {
+  .allocation-filters {
+    grid-template-columns: repeat(3, minmax(170px, 1fr));
+  }
+}
+
+@media (max-width: 768px) {
+  .allocation-filters {
+    grid-template-columns: 1fr;
+  }
+
+  .allocation-table-header {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .allocation-table-header .btn-primary {
+    width: 100%;
+    justify-content: center;
+  }
+}

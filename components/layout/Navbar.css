@@ -1,0 +1,452 @@
+/* Modern Navy Top Header */
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 150;
+  flex-shrink: 0;
+  margin-top: 0;
+  width: 100%;
+  min-height: 70px;
+  padding: 0 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  flex-wrap: nowrap;
+  color: #ffffff;
+  background: linear-gradient(90deg, #09234A 0%, #102F5E 75%, #123568 100%) !important;
+  border: 0 !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
+  border-radius: 0 !important;
+  box-shadow: 0 4px 16px rgba(7, 21, 48, 0.22) !important;
+  overflow: visible;
+}
+
+.dark .navbar {
+  background: #102F5E !important;
+  border-bottom: 1px solid #1E3A5F !important;
+}
+
+.navbar::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 44px;
+  height: 100%;
+  background: linear-gradient(135deg, transparent 55%, rgba(255, 200, 61, 0.92) 56%, rgba(245, 184, 0, 0.96) 100%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.navbar-left,
+.navbar-actions {
+  position: relative;
+  z-index: 1;
+}
+
+.navbar-actions {
+  margin-right: 12px;
+}
+
+.navbar-left {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 14px !important;
+}
+
+.hamburger-btn {
+  flex-shrink: 0;
+  margin: 0;
+  cursor: pointer;
+}
+
+.navbar-logo {
+  display: none !important;
+}
+
+.navbar-greeting {
+  min-width: 0;
+}
+
+.navbar-greeting h3 {
+  margin: 0 !important;
+  color: #ffffff !important;
+  font-size: 16px !important;
+  font-weight: 600 !important;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.navbar-greeting span {
+  color: #dbe8f1 !important;
+  font-size: 12px !important;
+}
+
+.navbar-actions {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+/* Theme toggle pill */
+.theme-toggle-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.theme-toggle-pill:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.theme-pill-icon {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: rgba(255, 255, 255, 0.65);
+  transition: all 0.2s ease;
+}
+
+.theme-pill-icon.active {
+  background: #fbbf24;
+  color: #0b2247;
+  box-shadow: 0 2px 6px rgba(251, 191, 36, 0.45);
+}
+
+/* Header icon buttons */
+.navbar .icon-btn {
+  position: relative;
+  width: 38px;
+  height: 38px;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #edf6fc;
+  background: transparent;
+  border: 0;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.navbar .icon-btn:hover {
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.15);
+}
+
+/* Notification counter */
+.badge {
+  position: absolute;
+  top: 1px;
+  right: 0;
+  min-width: 17px;
+  height: 17px;
+  padding: 0 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #ffffff;
+  background: #ef4444;
+  border: 2px solid #0f2c5c;
+  border-radius: 10px;
+  font-size: 9px;
+  font-weight: 700;
+}
+
+/* User profile */
+.navbar-profile {
+  min-width: 0;
+  padding: 4px 10px 4px 5px;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: #ffffff;
+  background: rgba(15, 23, 42, 0.35);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.navbar-profile:hover {
+  background: rgba(15, 23, 42, 0.55);
+}
+
+.profile-img {
+  width: 36px;
+  height: 36px;
+  flex-shrink: 0;
+  border: 2px solid rgba(255, 255, 255, 0.8);
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.profile-info {
+  max-width: 180px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.profile-name {
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.profile-role {
+  color: #dbe8f1;
+  font-size: 11px;
+}
+
+/* Dropdowns */
+.notification-wrapper,
+.navbar-profile-wrapper {
+  position: relative;
+}
+
+.notification-dropdown,
+.profile-dropdown {
+  position: absolute;
+  top: calc(100% + 12px);
+  right: 0;
+  color: #172033;
+  background: #ffffff !important;
+  border: 1px solid #d8e0e7;
+  border-radius: 5px;
+  box-shadow: 0 12px 30px rgba(15, 23, 42, 0.2);
+  overflow: hidden;
+}
+
+.notification-dropdown {
+  width: 340px;
+}
+
+.profile-dropdown {
+  width: 205px;
+  display: flex;
+  flex-direction: column;
+}
+
+.dropdown-header {
+  padding: 13px 15px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #f4f6f8;
+  border-bottom: 1px solid #d8e0e7;
+}
+
+.dropdown-header h3 {
+  margin: 0;
+  color: #172033;
+  font-size: 14px;
+}
+
+.notification-list {
+  max-height: 360px;
+  overflow-y: auto;
+}
+
+.notification-item {
+  padding: 11px 14px;
+  background: #ffffff;
+  border-bottom: 1px solid #e5e9ed;
+  cursor: pointer;
+}
+
+.notification-item:hover,
+.notification-item.unread {
+  background: #eef5fa;
+}
+
+.dropdown-item {
+  padding: 12px 15px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #273549;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.dropdown-item:hover {
+  background: #eef5fa;
+}
+
+.dropdown-divider {
+  height: 1px;
+  background: #e2e8f0;
+}
+
+/* Compact Laptop Header (1024x600, 1082x662, 1280x720, 1366x768) */
+@media (max-width: 1366px) and (min-width: 769px), (max-height: 768px) and (min-width: 769px) {
+  .navbar {
+    min-height: 56px;
+    padding: 0 14px;
+    gap: 10px;
+  }
+  .navbar-greeting h3 {
+    font-size: 14.5px !important;
+  }
+  .navbar-greeting span {
+    font-size: 11px !important;
+  }
+  .profile-info {
+    max-width: 135px;
+  }
+  .profile-img {
+    width: 32px;
+    height: 32px;
+  }
+  .navbar .icon-btn {
+    width: 34px;
+    height: 34px;
+  }
+}
+
+/* Mobile */
+/* Mobile Responsive Media Queries */
+.welcome-prefix {
+  display: inline;
+}
+
+@media (max-width: 768px) {
+  .navbar {
+    min-height: 60px;
+    padding: 0 10px;
+    gap: 8px;
+  }
+
+  .navbar::after {
+    width: 24px;
+  }
+
+  .navbar-left {
+    flex: 1 1 auto;
+    min-width: 0;
+    overflow: hidden;
+  }
+
+  .navbar-logo {
+    display: none;
+  }
+
+  .welcome-prefix {
+    display: none;
+  }
+
+  .navbar-greeting {
+    min-width: 0;
+  }
+
+  .navbar-greeting h3,
+  .navbar-greeting-title {
+    max-width: 100%;
+    font-size: 13.5px !important;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .navbar-date-subtitle,
+  .navbar-greeting span {
+    display: none;
+  }
+
+  .profile-info,
+  .navbar-profile > svg {
+    display: none;
+  }
+
+  .navbar-actions {
+    gap: 6px;
+    margin-right: 4px;
+    flex-shrink: 0;
+  }
+
+  .navbar-daily-attendance-btn {
+    padding: 7px 9px !important;
+  }
+
+  .navbar-daily-attendance-btn span {
+    display: none;
+  }
+
+  .notification-dropdown {
+    position: fixed;
+    top: 64px;
+    right: 10px;
+    left: 10px;
+    width: auto;
+    max-width: none;
+    z-index: 300;
+  }
+
+  .profile-dropdown {
+    position: absolute;
+    top: calc(100% + 8px);
+    right: 0;
+    left: auto;
+    width: 210px !important;
+    min-width: 200px !important;
+    max-width: calc(100vw - 20px) !important;
+    z-index: 300;
+    box-shadow: 0 12px 32px rgba(15, 23, 42, 0.25) !important;
+  }
+
+  .profile-dropdown .dropdown-item {
+    white-space: nowrap !important;
+    font-size: 13px !important;
+    padding: 10px 14px !important;
+  }
+}
+
+@media (max-width: 480px) {
+  .navbar-greeting h3,
+  .navbar-greeting-title {
+    max-width: 120px;
+    font-size: 12px !important;
+  }
+
+  .navbar .icon-btn {
+    width: 36px;
+    height: 36px;
+  }
+
+  .profile-img {
+    width: 32px;
+    height: 32px;
+  }
+}
+
+@media (max-width: 360px) {
+  .navbar {
+    padding: 0 6px;
+    gap: 4px;
+  }
+
+  .navbar-greeting h3,
+  .navbar-greeting-title {
+    max-width: 95px;
+    font-size: 11px !important;
+  }
+}

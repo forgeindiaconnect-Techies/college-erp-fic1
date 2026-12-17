@@ -145,6 +145,7 @@ import busTrackingRoutes from './routes/busTrackingRoutes.js';
 import parcelRoutes from './routes/parcelRoutes.js';
 import meetingRoutes from './routes/meetingRoutes.js';
 import leaveRoutes from './routes/leaveRoutes.js';
+import demoRequestRoutes from './routes/demoRequestRoutes.js';
 import { verifyCloudinaryConnection } from './config/cloudinary.js';
 
 // Import Cron Jobs
@@ -1243,6 +1244,8 @@ app.get('/api/sync-hero-image', (_req, res) => {
     return res.status(500).json({ error: e.message });
   }
 });
+
+app.use('/api/demo-requests', demoRequestRoutes);
 
 app.get('/api', (req, res) => {
   res.json({ status: 'online', message: 'College ERP API is running...', timestamp: new Date().toISOString() });

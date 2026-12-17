@@ -1,0 +1,190 @@
+/* Global ERP page structure */
+.layout-container {
+  display: flex;
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+  min-height: 100vh;
+  min-height: 100dvh;
+  background: #F1F6FF;
+  overflow: hidden;
+}
+
+.dark .layout-container,
+.dark .main-content {
+  background: #101827 !important;
+}
+
+/* Area beside the sidebar */
+.main-wrapper {
+  flex: 1;
+  width: 100%;
+  min-width: 0;
+  min-height: 0;
+  height: 100%;
+  max-height: 100vh;
+  max-height: 100dvh;
+  margin-left: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  transition: margin-left 0.25s cubic-bezier(0.4, 0, 0.2, 1), width 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Desktop & All Laptops (Small, Medium, Large >= 641px): fluid sidebar spacing */
+@media (min-width: 641px) {
+  .main-wrapper.sidebar-open {
+    margin-left: var(--sidebar-width, 280px);
+    width: calc(100% - var(--sidebar-width, 280px));
+    max-width: calc(100% - var(--sidebar-width, 280px));
+    flex: 0 0 auto;
+  }
+
+  .main-wrapper:not(.sidebar-open) {
+    margin-left: 0;
+    width: 100%;
+    max-width: 100%;
+    flex: 1 1 auto;
+  }
+}
+
+/* Every dashboard page appears here */
+.main-content {
+  flex: 1 1 0%;
+  min-width: 0;
+  min-height: 0;
+  width: 100%;
+  height: auto;
+  padding: 18px 20px 28px;
+  background: #F1F6FF;
+  overflow-x: hidden;
+  overflow-y: auto !important;
+  scrollbar-gutter: stable;
+  -webkit-overflow-scrolling: touch;
+  touch-action: pan-y;
+  box-sizing: border-box;
+}
+
+/* Prevent nested .main-content containers from locking scroll */
+.main-content .main-content,
+.main-content .principal-page-container {
+  height: auto !important;
+  min-height: auto !important;
+  max-height: none !important;
+  overflow-y: visible !important;
+  overflow-x: visible !important;
+  padding: 0 !important;
+  background: transparent !important;
+  flex: none !important;
+}
+
+/* Shared page content width */
+.main-content > *,
+.main-content .page-content {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+}
+
+/* Small & Medium Laptops (641px to 1366px) */
+@media (max-width: 1366px) and (min-width: 641px) {
+  .main-content {
+    padding: 12px 14px 22px;
+  }
+}
+
+/* Tablet layout (641px to 1024px) */
+@media (max-width: 1024px) {
+  .main-content {
+    padding: 14px 16px 28px;
+    overflow-y: auto !important;
+  }
+}
+
+/* Mobile layout (<= 640px) */
+@media (max-width: 640px) {
+  .layout-container {
+    height: 100vh;
+    height: 100dvh;
+    overflow: hidden;
+  }
+
+  .main-wrapper,
+  .main-wrapper.sidebar-open {
+    width: 100%;
+    margin-left: 0;
+    height: 100%;
+    max-height: 100vh;
+    max-height: 100dvh;
+    min-height: 0;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .main-content {
+    padding: 10px 10px 48px;
+    overflow-x: hidden !important;
+    overflow-y: auto !important;
+    -webkit-overflow-scrolling: touch !important;
+    overscroll-behavior-y: contain;
+    touch-action: pan-y;
+    flex: 1 1 0% !important;
+    min-height: 0 !important;
+    height: 100% !important;
+    width: 100% !important;
+    box-sizing: border-box !important;
+  }
+
+  /* Prevent nested containers from locking vertical touch scroll on mobile */
+  .main-content .main-content,
+  .main-content .page-content,
+  .main-content .principal-page-container,
+  .main-content .attendance-page,
+  .main-content .hod-library-container,
+  .main-content .dashboard-container,
+  .page-content > div {
+    height: auto !important;
+    min-height: auto !important;
+    max-height: none !important;
+    overflow-y: visible !important;
+    overflow-x: visible !important;
+    flex: none !important;
+    width: 100% !important;
+    box-sizing: border-box !important;
+    touch-action: pan-y;
+  }
+}
+
+/* Small mobile layout (<= 480px) */
+@media (max-width: 480px) {
+  .main-content {
+    padding: 8px 8px 48px;
+    overflow-x: hidden !important;
+    overflow-y: auto !important;
+    -webkit-overflow-scrolling: touch !important;
+    overscroll-behavior-y: contain;
+    touch-action: pan-y;
+    flex: 1 1 0% !important;
+    min-height: 0 !important;
+    height: 100% !important;
+    width: 100% !important;
+    box-sizing: border-box !important;
+  }
+
+  .main-content .main-content,
+  .main-content .page-content,
+  .main-content .principal-page-container,
+  .page-content > div {
+    height: auto !important;
+    min-height: auto !important;
+    max-height: none !important;
+    overflow-y: visible !important;
+    overflow-x: visible !important;
+    flex: none !important;
+    width: 100% !important;
+    box-sizing: border-box !important;
+    touch-action: pan-y;
+  }
+}
