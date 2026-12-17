@@ -1112,4 +1112,82 @@
   }
 }
 
+/* ==========================================================================
+   CLEAN FLAT TABLE & STAT BAR DESIGN — SUPER ADMIN
+   ========================================================================== */
+.sa-card:has(table),
+.sa-table-card,
+.sa-table-wrap {
+  border: none !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  background: transparent !important;
+  padding: 0 !important;
+}
+
+.sa-kpi-card {
+  border: none !important;
+  border-right: 1px solid var(--border-color, #E2E8F0) !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  background: transparent !important;
+}
+
+.sa-kpi-card:last-child {
+  border-right: none !important;
+}
+
+.sa-table {
+  width: 100%;
+  border-collapse: collapse !important;
+  border-spacing: 0 !important;
+}
+
+.sa-table th {
+  background: #123568 !important;
+  color: #FFFFFF !important;
+  border-bottom: 1px solid #09234A !important;
+  padding: 11px 14px !important;
+  font-size: 0.78rem !important;
+  font-weight: 700 !important;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.sa-table td {
+  background: #FFFFFF !important;
+  color: #172B4D !important;
+  border-bottom: 1px solid #E2E8F0 !important;
+  padding: 11px 14px !important;
+  vertical-align: middle !important;
+}
+
+.sa-table tbody tr:nth-child(even) td {
+  background: #F4F8FF !important;
+}
+
+.sa-table tbody tr:hover td {
+  background: #EBF3FF !important;
+}
+
+.dark .sa-table th {
+  background: #263B57 !important;
+  color: #F8FAFC !important;
+  border-bottom: 1px solid #46566D !important;
+}
+
+.dark .sa-table td {
+  background: #1B2738 !important;
+  color: #F8FAFC !important;
+  border-bottom: 1px solid #46566D !important;
+}
+
+.dark .sa-table tbody tr:nth-child(even) td {
+  background: #223249 !important;
+}
+
+.dark .sa-table tbody tr:hover td {
+  background: #263B57 !important;
+}
+
 

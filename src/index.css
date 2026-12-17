@@ -4724,10 +4724,16 @@ body.dark,
   border-color: #46566D !important;
 }
 
-/* Prevent ancestor transforms from trapping position:fixed modals */
+/* Prevent ancestor transforms/filters from trapping position:fixed modals */
+.layout-container,
 .main-wrapper,
-.main-content {
+.main-content,
+.page-content,
+.animate-fade-in {
   transform: none !important;
+  filter: none !important;
+  backdrop-filter: none !important;
+  will-change: auto !important;
 }
 
 /* Global Super Admin & Referral Modal Centering & Viewport Fit */
@@ -4759,6 +4765,103 @@ body.dark,
   display: flex !important;
   flex-direction: column !important;
   overflow: hidden !important;
+}
+
+/* ==========================================================================
+   GLOBAL CLEAN FLAT TABLE DESIGN (LIGHT & DARK MODE)
+   ========================================================================== */
+.table-container,
+.table-wrapper,
+.mgmt-table-card,
+.awt-table-card,
+.sa-table-card,
+.sa-card:has(table),
+.card:has(table) {
+  border: none !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  background: transparent !important;
+  padding: 0 !important;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.mgmt-table-card-body {
+  padding: 0 !important;
+  background: transparent !important;
+}
+
+table,
+.mgmt-table,
+.sa-table {
+  width: 100%;
+  border-collapse: collapse !important;
+  border-spacing: 0 !important;
+}
+
+table thead th,
+.mgmt-table th,
+.sa-table th {
+  background-color: #123568;
+  color: #FFFFFF;
+  font-weight: 700;
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  padding: 11px 14px;
+  border-bottom: 1px solid #09234A;
+  white-space: nowrap;
+  text-align: left;
+}
+
+table tbody td,
+.mgmt-table td,
+.sa-table td {
+  padding: 11px 14px;
+  border-bottom: 1px solid #E2E8F0;
+  background-color: #FFFFFF;
+  color: #172B4D;
+  vertical-align: middle;
+}
+
+table tbody tr:nth-child(even) td,
+.mgmt-table tbody tr:nth-child(even) td,
+.sa-table tbody tr:nth-child(even) td {
+  background-color: #F4F8FF;
+}
+
+table tbody tr:hover td,
+.mgmt-table tbody tr:hover td,
+.sa-table tbody tr:hover td {
+  background-color: #EBF3FF;
+}
+
+.dark table thead th,
+.dark .mgmt-table th,
+.dark .sa-table th {
+  background-color: #263B57 !important;
+  color: #F8FAFC !important;
+  border-bottom: 1px solid #46566D !important;
+}
+
+.dark table tbody td,
+.dark .mgmt-table td,
+.dark .sa-table td {
+  background-color: #1B2738 !important;
+  color: #F8FAFC !important;
+  border-bottom: 1px solid #46566D !important;
+}
+
+.dark table tbody tr:nth-child(even) td,
+.dark .mgmt-table tbody tr:nth-child(even) td,
+.dark .sa-table tbody tr:nth-child(even) td {
+  background-color: #223249 !important;
+}
+
+.dark table tbody tr:hover td,
+.dark .mgmt-table tbody tr:hover td,
+.dark .sa-table tbody tr:hover td {
+  background-color: #263B57 !important;
 }
 
 .dark .ref-nav-tabs-bar,
@@ -4820,6 +4923,124 @@ body.dark,
 .dark [style*="border-bottom: 1px solid #e2e8f0"],
 .dark [style*="border-bottom: 1px solid #f1f5f9"] {
   border-color: var(--border-color, #46566D) !important;
+}
+
+/* =====================================================
+   COLLEGE ERP - GLOBAL FLAT TABLE DESIGN
+   Apply across all modules and roles
+   ===================================================== */
+
+/* Remove unnecessary table container boxes */
+.table-container,
+.table-wrapper,
+.table-responsive,
+.table-card,
+.table-box,
+.erp-table-wrap,
+.data-table-wrap,
+.cat-table-wrap,
+.ref-table-wrap,
+.mgmt-table-card,
+.sa-table-card,
+.awt-table-card,
+.glass-card:has(table),
+.card:has(table),
+.erp-card:has(table) {
+  border: none !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  background: transparent !important;
+}
+
+/* Continuous table */
+.main-content table,
+table {
+  width: 100% !important;
+  border-collapse: collapse !important;
+  border-spacing: 0 !important;
+  border: none !important;
+}
+
+/* Navy table headings */
+.main-content table thead th,
+table thead th {
+  background: #123568 !important;
+  color: #ffffff !important;
+  border: none !important;
+  border-bottom: 2px solid #09234A !important;
+  padding: 13px 15px !important;
+  text-align: left;
+  white-space: nowrap;
+}
+
+/* Flat table rows */
+.main-content table tbody td,
+table tbody td {
+  background: #ffffff !important;
+  color: #172B4D !important;
+  border: none !important;
+  border-bottom: 1px solid #E2E8F0 !important;
+  padding: 13px 15px !important;
+  vertical-align: middle;
+}
+
+/* Alternate rows */
+.main-content table tbody tr:nth-child(even) td,
+table tbody tr:nth-child(even) td {
+  background: #F4F8FF !important;
+}
+
+/* Hover */
+.main-content table tbody tr:hover td,
+table tbody tr:hover td {
+  background: #EBF3FF !important;
+}
+
+/* Dark mode */
+.dark .table-container,
+.dark .table-wrapper,
+.dark .table-responsive,
+.dark .table-card,
+.dark .table-box,
+.dark .erp-table-wrap,
+.dark .data-table-wrap,
+.dark .cat-table-wrap,
+.dark .ref-table-wrap,
+.dark .mgmt-table-card,
+.dark .sa-table-card,
+.dark .awt-table-card,
+.dark .glass-card:has(table),
+.dark .card:has(table),
+.dark .erp-card:has(table) {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+
+.dark .main-content table thead th,
+.dark table thead th {
+  background: #263B57 !important;
+  color: #FFFFFF !important;
+  border: none !important;
+  border-bottom: 1px solid #46566D !important;
+}
+
+.dark .main-content table tbody td,
+.dark table tbody td {
+  background: #1B2738 !important;
+  color: #F8FAFC !important;
+  border: none !important;
+  border-bottom: 1px solid #46566D !important;
+}
+
+.dark .main-content table tbody tr:nth-child(even) td,
+.dark table tbody tr:nth-child(even) td {
+  background: #223249 !important;
+}
+
+.dark .main-content table tbody tr:hover td,
+.dark table tbody tr:hover td {
+  background: #263B57 !important;
 }
 
 
