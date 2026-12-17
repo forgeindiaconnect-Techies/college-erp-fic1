@@ -1185,4 +1185,17 @@
   background: #263B57 !important;
 }
 
+.sa-table td:last-child {
+  white-space: nowrap !important;
+}
+
+.sa-table td:last-child > div {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  flex-wrap: nowrap !important;
+  gap: 6px !important;
+  white-space: nowrap !important;
+}
+
 
