@@ -4724,6 +4724,43 @@ body.dark,
   border-color: #46566D !important;
 }
 
+/* Prevent ancestor transforms from trapping position:fixed modals */
+.main-wrapper,
+.main-content {
+  transform: none !important;
+}
+
+/* Global Super Admin & Referral Modal Centering & Viewport Fit */
+.sa-modal-overlay,
+.ref-modal-overlay,
+.cc-modal-overlay,
+.ins-modal-overlay,
+.job-modal-overlay,
+.bank-modal-overlay {
+  position: fixed !important;
+  inset: 0 !important;
+  z-index: 999999 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  padding: 20px 16px !important;
+  overflow-y: auto !important;
+}
+
+.sa-modal-card,
+.ref-modal-card,
+.ref-modal-box,
+.cc-modal-dialog,
+.ins-modal-dialog,
+.job-modal-dialog,
+.bank-modal-dialog {
+  margin: auto !important;
+  max-height: calc(100vh - 40px) !important;
+  display: flex !important;
+  flex-direction: column !important;
+  overflow: hidden !important;
+}
+
 .dark .ref-nav-tabs-bar,
 .dark .ref-nav-tabs,
 .dark .ref-category-card {

@@ -7,7 +7,7 @@ import {
   Layers, Users, Check, Clock, AlertTriangle, ArrowLeft, LayoutDashboard,
   Edit, Save, RotateCcw, X, Building2
 } from 'lucide-react';
-import { getIncentiveRules } from '../../api';
+import { getIncentiveRules, getAllReferralFormConfigs } from '../../api';
 import EditCategoryModal from '../../components/referrals/EditCategoryModal';
 import TopReferralPerformers from '../../components/referrals/TopReferralPerformers';
 import { getCustomCategoryOverrides } from '../../utils/categoryConfig';
@@ -27,6 +27,34 @@ export default function BusinessReferralLanding() {
   // Super Admin custom category overrides synced globally
   const [customCategoryOverrides, setCustomCategoryOverrides] = useState(() => getCustomCategoryOverrides());
   const [editingCategory, setEditingCategory] = useState(null);
+  const [publishedOffers, setPublishedOffers] = useState([]);
+
+  useEffect(() => {
+    let mounted = true;
+    getAllReferralFormConfigs()
+      .then((res) => {
+        if (!mounted) return;
+        const configs = Array.isArray(res?.data) ? res.data : Array.isArray(res) ? res : [];
+        const items = [];
+        configs.forEach((cfg) => {
+          const catName = cfg.category || cfg.name || 'Referral';
+          const slug = catName.toLowerCase().includes('credit') ? 'credit-cards'
+            : catName.toLowerCase().includes('insur') ? 'insurance'
+            : catName.toLowerCase().includes('job') ? 'jobs'
+            : catName.toLowerCase().includes('bank') || catName.toLowerCase().includes('account') ? 'bank-accounts'
+            : 'credit-cards';
+          (cfg.partners || []).filter(p => p.isActive !== false).forEach((p) => {
+            items.push({ id: `${catName}-p-${p.name}`, title: p.name, category: catName, type: 'Partner', slug });
+          });
+          (cfg.products || []).filter(p => p.isActive !== false).forEach((p) => {
+            items.push({ id: `${catName}-prod-${p.name}`, title: p.name, category: catName, type: 'Offer / Product', slug });
+          });
+        });
+        setPublishedOffers(items);
+      })
+      .catch(() => {});
+    return () => { mounted = false; };
+  }, []);
 
   useEffect(() => {
     const handleSync = () => {
@@ -591,6 +619,39 @@ export default function BusinessReferralLanding() {
           </div>
         ))}
       </div>
+
+      {publishedOffers.length > 0 && (
+        <div style={{ marginTop: '1.5rem', marginBottom: '1.5rem' }}>
+          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '0.75rem' }}>
+            <h3 style={{ margin: 0, fontSize: '1.05rem', fontWeight: 700, color: 'var(--text-main)' }}>
+              Published Partners & Offers ({publishedOffers.length})
+            </h3>
+          </div>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(240px, 1fr))', gap: '12px' }}>
+            {publishedOffers.map((item) => (
+              <div
+                key={item.id}
+                onClick={() => navigate(`${basePath}/${item.slug}`)}
+                style={{
+                  background: 'var(--bg-card, #ffffff)',
+                  border: '1px solid var(--border-color, #e2e8f0)',
+                  borderRadius: '12px',
+                  padding: '14px 16px',
+                  cursor: 'pointer',
+                  display: 'flex',
+                  flexDirection: 'column',
+                  gap: '4px'
+                }}
+              >
+                <span style={{ fontSize: '0.7rem', fontWeight: 700, color: 'var(--text-muted)', textTransform: 'uppercase' }}>
+                  {item.category} • {item.type}
+                </span>
+                <strong style={{ fontSize: '0.95rem', color: 'var(--text-main)' }}>{item.title}</strong>
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
 
       {/* ── Top Referral Performers Section (Desktop Leaderboard) ── */}
       <TopReferralPerformers />

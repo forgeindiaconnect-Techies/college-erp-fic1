@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useMemo } from 'react';
+import { createPortal } from 'react-dom';
 import { useNavigate } from 'react-router-dom';
 import {
   Shield, Heart, Car, UserCheck, Building2, User, FileCheck, CheckCircle2,
@@ -494,7 +495,7 @@ export default function InsuranceReferralModal({
 
   if (!isOpen) return null;
 
-  return (
+  return createPortal(
     <div className="cc-modal-overlay" onClick={onClose}>
       <div className="cc-modal-dialog" onClick={(e) => e.stopPropagation()}>
         
@@ -965,6 +966,7 @@ export default function InsuranceReferralModal({
           </>
         )}
       </div>
-    </div>
+    </div>,
+    document.body
   );
 }

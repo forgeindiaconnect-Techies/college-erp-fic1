@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useMemo } from 'react';
+import { createPortal } from 'react-dom';
 import { useNavigate } from 'react-router-dom';
 import {
   CreditCard, Shield, User, Building2, FileCheck, CheckCircle2,
@@ -506,7 +507,7 @@ export default function CreditCardReferralModal({
 
   if (!isOpen) return null;
 
-  return (
+  return createPortal(
     <div className="cc-modal-overlay" onClick={onClose}>
       <div className="cc-modal-dialog" onClick={(e) => e.stopPropagation()}>
         
@@ -976,6 +977,7 @@ export default function CreditCardReferralModal({
           </>
         )}
       </div>
-    </div>
+    </div>,
+    document.body
   );
 }

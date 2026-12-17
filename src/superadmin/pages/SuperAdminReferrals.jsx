@@ -53,10 +53,14 @@ export default function SuperAdminReferrals() {
 
   useEffect(() => {
     const tab = searchParams.get('tab');
+    const action = searchParams.get('action');
     if (tab === 'colleges') {
       setActiveModule('colleges');
     } else if (tab && ['Insurance', 'Credit Card', 'Bank Account', 'Job Referral'].includes(tab)) {
       setActiveModule(tab);
+    }
+    if (action === 'new') {
+      handleOpenCreateModal(tab && ['Insurance', 'Credit Card', 'Bank Account', 'Job Referral'].includes(tab) ? tab : 'Insurance');
     }
   }, [searchParams]);
 
@@ -536,7 +540,8 @@ export default function SuperAdminReferrals() {
       </div>
 
       {/* ── 5 SEPARATE MODULE NAVIGATION TABS ── */}
-      <div className="opp-module-tabs">
+      {activeModule !== 'colleges' && (
+        <div className="opp-module-tabs">
         <button
           className="opp-module-tab"
           onClick={() => navigate('/superadmin/business-referral')}
@@ -594,7 +599,8 @@ export default function SuperAdminReferrals() {
           <span>College Multi-Tenant Lead Central</span>
           <span className="opp-badge-count">{colleges.length}</span>
         </button>
-      </div>
+        </div>
+      )}
 
       {/* ── MODULE 1, 2, 3, 4: OPPORTUNITY PUBLISHING SECTIONS ── */}
       {activeModule !== 'colleges' && (

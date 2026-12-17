@@ -1,4 +1,4 @@
-import React, { useState, useContext } from 'react';
+import React, { useState, useContext, useEffect } from 'react';
 import { Outlet, NavLink, useNavigate, useLocation } from 'react-router-dom';
 import Navbar from '../../components/layout/Navbar';
 import { ThemeContext } from '../../App';
@@ -160,7 +160,15 @@ const SuperAdminSidebar = ({ isOpen, onClose }) => {
                   <NavLink 
                     to={item.path} 
                     end={item.exact}
-                    className={({ isActive }) => (isActive ? "nav-link active" : "nav-link")}
+                    className={({ isActive }) => {
+                      if (item.path.includes('?')) {
+                        return (location.pathname + location.search === item.path) ? "nav-link active" : "nav-link";
+                      }
+                      if (item.path === '/superadmin/business-referrals') {
+                        return (isActive && !location.search.includes('tab=colleges')) ? "nav-link active" : "nav-link";
+                      }
+                      return isActive ? "nav-link active" : "nav-link";
+                    }}
                     style={{ paddingLeft: '2.2rem' }}
                     title={item.name}
                     onClick={handleNavClick}
@@ -204,6 +212,12 @@ const SuperAdminSidebar = ({ isOpen, onClose }) => {
 const SuperAdminLayout = () => {
   const [isSidebarOpen, setSidebarOpen] = useState(window.innerWidth > 768);
   const { theme } = useContext(ThemeContext);
+  const location = useLocation();
+
+  useEffect(() => {
+    const mainEl = document.querySelector('.main-content');
+    if (mainEl) mainEl.scrollTop = 0;
+  }, [location.pathname, location.search]);
 
   const toggleSidebar = () => {
     setSidebarOpen(!isSidebarOpen);

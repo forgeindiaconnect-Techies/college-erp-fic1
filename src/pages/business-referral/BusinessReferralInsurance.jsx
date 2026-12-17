@@ -32,6 +32,24 @@ export default function BusinessReferralInsurance() {
 
   // Opportunity Publishing Modal States
   const [showOpportunityModal, setShowOpportunityModal] = useState(false);
+
+  // Close modals on route change or Escape key
+  useEffect(() => {
+    setShowSubmitModal(false);
+    setShowOpportunityModal(false);
+    setSelectedOpportunity(null);
+  }, [location.pathname]);
+
+  useEffect(() => {
+    const handleKeyDown = (e) => {
+      if (e.key === 'Escape') {
+        setShowSubmitModal(false);
+        setShowOpportunityModal(false);
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, []);
   const [oppModalTab, setOppModalTab] = useState('details'); // 'details' | 'benefits' | 'form' | 'incentives'
   const [savingOpp, setSavingOpp] = useState(false);
   const [toastMessage, setToastMessage] = useState(null);
